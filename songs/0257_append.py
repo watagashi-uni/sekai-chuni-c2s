@@ -1,9 +1,7 @@
 """てらてら APPEND"""
 from song import *
 e = start()
-# 21, 23: a pair of slides that change places every 1/32, an effect: the two held still side by side.
-for m, cell in ((21, 0), (23, 8)):
-    for key in (cell, cell + 4): e.drop(m, key); e.hold(m, m + .25, key, 4)
+# 21, 23: a pair of slides that change places every 1/32: an effect, kept as PJSK draws it.
 # 42-51.75: each hand's slide has a second one on it, with no head, a key or so further in: one slide a hand.
 for m in (42, 43.75, 50, 51.75):
     for key in (3, 12): e.drop(m + 93/384, key, end=True)
