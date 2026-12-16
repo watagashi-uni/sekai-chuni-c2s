@@ -193,7 +193,7 @@ def untangle(chart, stair=()):
             n.width -= 1
 
 
-def sweeps(c):
+def sweeps(c, narrow=()):
     """FLKs one close after another that move along (4 or more, each within
     SWEEP_SECONDS of the last) are a hand sliding over the floor: as flicks
     they are very hard to hit. One SLIDE through them, as wide as each, nodes
@@ -201,20 +201,23 @@ def sweeps(c):
     turn at nearly every step) over most of the field or in one place stays:
     that is the play. One that jitters on its way across goes."""
     mid = lambda n: n.cell + n.width / 2
+    # A two-lane critical trace rounds to either two or three keys. The
+    # narrow ones are TAPs in isolation, but belong to the same moving run.
     runs = []
-    for n in sorted((n for n in c.notes if n.kind == 'FLK'), key=lambda n: (n.tick, n.cell)):
+    for n in sorted((n for n in c.notes if n.kind == 'FLK' or id(n) in narrow), key=lambda n: (n.tick, n.cell)):
         open_ = [r for r in runs if r[-1].tick < n.tick and c.seconds(n.tick) - c.seconds(r[-1].tick) <= SWEEP_SECONDS and abs(mid(n) - mid(r[-1])) <= 6]
         if open_: min(open_, key=lambda r: abs(mid(n) - mid(r[-1]))).append(n)
         else: runs.append([n])
     for run in runs:
         if len(run) < 4 or len({(n.cell, n.width) for n in run}) < 2: continue
+        if not any(n.kind == 'FLK' for n in run): continue
         steps = [mid(b) - mid(a) for a, b in zip(run, run[1:]) if mid(b) != mid(a)]
         turns = sum(x * y < 0 for x, y in zip(steps, steps[1:]))
         half = len(run) // 2
         drift = abs(sum(map(mid, run[half:])) / (len(run) - half) - sum(map(mid, run[:half])) / half)   # of the two halves
         if turns >= 0.6 * max(1, len(steps) - 1) and (sum(n.width for n in run) / len(run) >= 8 or drift <= 2): continue
         first = run[0]
-        head = max((n for n in c.notes if n.kind in ('TAP', 'CHR') and not n.air and 0 < c.seconds(first.tick) - c.seconds(n.tick) <= SWEEP_SECONDS
+        head = max((n for n in c.notes if n.kind in ('TAP', 'CHR') and id(n) not in narrow and not n.air and 0 < c.seconds(first.tick) - c.seconds(n.tick) <= SWEEP_SECONDS
                     and min(n.cell + n.width, first.cell + first.width) - max(n.cell, first.cell) > -1),
                    key=lambda n: min(n.cell + n.width, first.cell + first.width) - max(n.cell, first.cell), default=None)
         notes = ([head] if head else []) + run
@@ -507,6 +510,7 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
     for l in c.longs:
         t, *keys = l.points[-1][:3]
         if l.kind == 'SLD' and t - l.points[-2][0] >= 12 and any(m is not l and m.kind == 'SLD' and m.points[0][:3] == (t, *keys) for m in c.longs): l.points[-1] = (t - APART, *l.points[-1][1:])
+    narrow = set()
     for i, n in enumerate(p.notes):
         if i in on_long: continue
         cell, w = placed.get(id(n)) or span(n.cell, n.width)
@@ -531,11 +535,12 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
         if kind != 'FLK' and w > 2 and any(m is not n and m.trace and over(m.cell - 2, m.width + 4, n.cell, n.width) and 0 < abs(c.seconds(m.tick) - c.seconds(n.tick)) < RUN_SECONDS for m in p.notes): kind = 'FLK'
         if kind == 'CHR' and w <= 2: kind = 'TAP'   # a run of one-lane ones
         c.notes.append(Note(kind, n.tick, cell, w, flick='' if kind != 'FLK' else n.flick if n.flick in ('L', 'R') else 'L' if cell + w / 2 < 8 else 'R'))
+        if kind == 'TAP' and n.crit and n.width > 1.5: narrow.add(id(c.notes[-1]))
     last = None
     for n in sorted((n for n in c.notes if n.kind == 'FLK'), key=lambda n: n.tick):
         if last and 0 < c.seconds(n.tick) - c.seconds(last.tick) < FLK_SECONDS and abs(2 * last.cell + last.width - 2 * n.cell - n.width) <= 1: c.notes.remove(n)
         else: last = n
-    sweeps(c)
+    sweeps(c, narrow)
     starts = [(n.tick, n.cell, n.width, n) for n in c.notes if n.air or n.kind == 'FLK'] + [(l.last, *l.points[-1][1:3], l) for l in flicked]
     lands = [(n.tick, n.cell, n.width, n) for n in c.notes] + [(l.tick, *l.points[0][1:3], l) for l in c.longs]
     left, seen = [], set()

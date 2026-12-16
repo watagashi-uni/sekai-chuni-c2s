@@ -52,6 +52,20 @@ class Draft(Charts):
         self.assertEqual((sweep.kind, len(sweep.points)), ('SLD', 6))
         self.assertTrue(all(b[1] + b[2] == a[1] for a, b in zip(sweep.points, sweep.points[1:])), 'side by side')
 
+    def test_two_key_critical_traces_do_not_break_a_sweep(self):
+        # Two-lane traces map to 2 or 3 keys depending on the lane.
+        s = Score(bpm=250)
+        s.tap(1, 0, 2, crit=True)
+        for i in range(1, 6): s.trace(1 + i / 24, 2 * i, 2, crit=True)
+        s.tap(1.125, 0, 2)
+        s.trace(2, 2, 2, crit=True)
+        c = self.again(draft(self.pjsk(s))[0])
+        slide, = c.longs
+        self.assertEqual([(t, x, w) for t, x, w, _ in slide.points],
+                         [(RES + 16 * i, x, w) for i, (x, w) in enumerate(
+                             [(0, 3), (3, 2), (5, 3), (8, 3), (11, 2), (13, 3)])])
+        self.assertEqual([(n.tick, n.kind) for n in c.notes], [(432, 'TAP'), (768, 'TAP')])
+
     def test_the_file_keeps_everything(self):
         c, _ = draft(self.pjsk(demo()))
         once = self.again(c); text = (self.dir / 'chart.c2s').read_text()
