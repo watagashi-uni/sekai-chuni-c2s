@@ -1,8 +1,8 @@
 """地球最後の告白を APPEND"""
 from song import *
 e = start()
-# 49.375, 50.375: the free hand comes over the note held; a key of it showed beside that, now two do
-for m, cell in ((49.375, 6), (49.5, 6), (50.375, 4), (50.5, 4)): e.place(m, cell+3, cell, 6)
+# 49.375, 50.375: the free hand strikes across a held note. Keep the
+# five-key span. Its overlap with the held note is present in PJSK.
 # 53.5, 54.5, 55.5: thirteen traces 1/48 apart to and fro over half the field -> one scrub, left and right, 1/16 a stroke
 for m, cell in ((53.5, 0), (54.5, 8), (55.5, 0)):
     e.clear(m, m+.26, ('FLK',), (cell, cell+8))
