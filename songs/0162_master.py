@@ -2,13 +2,8 @@
 from song import *
 e = start()
 # PJSK's MASTER has no traces and no guides; the swinging slides (arcs and zigzags with a note on each
-# turn, 54-57 and 120-123) are moves a hand follows, kept as they are. What shakes is straightened:
-# 24-25: the left slide jumps between lanes 0 and 3.7 every 16 ticks (0.04 s) while the right hand plays
-# the beats: an effect. A HOLD where it starts and ends (1-5), its flick up at 25 kept.
-l = e.long(24, 2); l.kind, l.points = 'HLD', [(l.tick, 1, 4, True), (l.last, 1, 4, True)]
-# 89-89.5: two wide slides that shake by a key every 12 ticks, flicked out at the end: two HOLDs, one a hand.
-for key, cell in ((2, 0), (12, 9)):
-    l = e.long(89, key); l.kind, l.points = 'HLD', [(l.tick, cell, 7, True), (l.last, cell, 7, True)]
+# turn, 54-57 and 120-123) are moves a hand follows, and the ones that shake (the left slide jumping every
+# 16 ticks at 24-25, the two wide ones at 89-89.5) are effects: all kept as PJSK draws them.
 # AIRs the draft took off because it splits hands at key 8 (two hands on one side, or one hand across):
 # 27: the left hand flicks up off 5-9 while the right one's slide comes in to the same keys; its next AIR
 # is 0.47 s later.
