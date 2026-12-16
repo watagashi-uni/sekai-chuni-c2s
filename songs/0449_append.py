@@ -5,31 +5,33 @@ e = start()
 e.burst(13.75)
 # the flick over the whole width and the guide that blooms from it: the arm goes with it
 e.line(16, 12, 17, 15)
-# 25.77-27.1 and its mirror. One hand has two long notes that change places, a HOLD and
-# a SLIDE: it keeps both, the HOLD let go a moment early so that the fingers get over, and
-# no AIR before the last. The other: PJSK's long one with keys beside it, as a hold a beat.
-# All four as they are were too much; one slide for the pair was too little.
-EARLY = 24
-def pair(m, start, slide, holds, air):
-    """slide, holds: the cell in each of the four parts, 3 wide; start: the tick the slide comes in."""
+# 25.77-27.1 and its mirror. One hand has a short HOLD that changes sides every quarter (0-3, 7-10)
+# and a SLIDE between them that shifts the other way as it does. Two, not three: the HOLDs, each with
+# an ExTAP head (struck as the hand comes over: no ATTACK), and at each change a FLK from the one let
+# go over the gap toward the next, the way the hand goes. No AIR before the last. The other hand:
+# PJSK's long one with keys beside it, as a hold a beat.
+def pair(m, start, holds, air):
+    """holds: the cell of the HOLD in each of the four parts, 3 wide; start: the tick the first begins."""
     parts = ((start, 384), (392, 528), (536, 672), (680, 816))
-    points = []
-    for (a, b), cell in zip(parts, slide): points += [(m(a), cell, 3), (m(b - 8 if b < 816 else b), cell, 3, b == 816)]
-    e.slide(*points, ex=True, air=air)
-    for (a, b), cell in zip(parts, holds):
-        if cell is not None: e.hold(m(a), m(b - EARLY if b < 816 else b), cell, 3, ex=True, air=air if b == 816 else '')
+    for i, ((a, b), cell) in enumerate(zip(parts, holds)):
+        last = i == len(parts) - 1
+        e.hold(m(a), m(b), cell, 3, ex=True, air=air if last else '')
+        if last: break
+        to = holds[i + 1]
+        lo, hi = (cell, to) if to > cell else (to + 3, cell + 3)
+        e.add('FLK', m(b), lo, hi - lo, flick='R' if to > cell else 'L')
 m = lambda t: 25 + t/384
 e.drop(m(216), 3); e.hold(m(216), m(284), 2, 3)
 for t, k in ((296, 1), (392, 8), (536, 1), (680, 8)): e.drop(m(t), k)
 e.drop(m(296), 14)
-pair(m, 296, (4, 2, 4, 2), (0, 7, 0, 7), 'AUL')
+pair(m, 296, (0, 7, 0, 7), 'AUL')
 e.hold(m(296), m(456), 13, 3, ex=True)
 for t in (480, 624, 768): e.cut(m(t), 11); e.hold(m(t), m(t+120), 11, 5, ex=True)
 for t in (912, 936, 1008): e.place(m(t), 11, 11, 5)
 m = lambda t: 27 + t/384
 e.drop(m(300), 1); e.drop(m(336), 10)
 for t, k in ((392, 8), (536, 14), (680, 8)): e.drop(m(t), k)
-pair(m, 336, (9, 11, 9, 11), (None, 6, 13, 6), 'AUR')
+pair(m, 336, (9, 6, 13, 6), 'AUR')
 e.hold(m(300), m(456), 0, 3)
 for t in (480, 624, 768): e.cut(m(t), 3); e.hold(m(t), m(t+120), 0, 5, ex=True)
 for t in (912, 1008, 1032, 1104): e.place(m(t), 3, 0, 5)
