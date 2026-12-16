@@ -6,13 +6,14 @@ for i in range(16):
     m = 2+i/4
     if any(n.tick == e.t(m) and 3<n.cell<12 for n in e.c.notes): e.cut(m, 0); e.cut(m, 15)
 e.burst(9.75)
-# 44: the held slide is an arm in the air, an ACTION on each stair's first note
-e.unhold(43.875, 12, 'CHR')
-e.line(43.875, 12, 47.75, via=[(44.25+i/2, 10, 6, 5.0, True) for i in range(7)])
-# 48: a trill on one key is two hands in two places
+# 43.875-47.75 (PJSK 42.875-46.75): the right slide narrows to the
+# edge. Keep it on the floor so the thumb can take the last keys of
+# the 69 ms stairs while the outer fingers stay on the slide.
+# 48: alternate the fast trill across the field. Keep its original
+# three keys on the right so it clears the last step of the stairs.
 for i, n in enumerate(sorted((n for n in e.c.notes if e.t(47.87)<=n.tick<=e.t(49.42) and n.cell == 13), key=lambda n:n.tick)):
-    n.cell, n.width = (12, 4) if i%2 == 0 else (5, 4)
-    if i%6 == 0: n.kind = 'CHR'
+    if i % 2: n.cell = 5
+    if i % 6 == 0: n.kind = 'CHR'
 # 51 55 59 63: two narrow holds with a melody between. One hand covers half the field: its outer
 # fingers hold the two, the middle one plays the key that lies across the gap (the game's 1100
 # MASTER, 2-4; there the two are broad and touch). Nothing goes. The other hand plays the beats.
