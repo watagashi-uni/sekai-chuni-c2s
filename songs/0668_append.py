@@ -3,11 +3,7 @@ from song import *
 e = start()
 # 3.25: a guide that only leads the hand on from the end of a hold: a grey stroke after a note
 e.c.crushes = [z for z in e.c.crushes if z.tick != e.t(3.25)]
-# 4, 47.75, 95.75: slides shaken from side to side as they start, for the look of it: still, over the same keys
-for m, key, m2 in ((4, 12, 4.25), (4.375, 1, 4.625)):
-    l = e.long(m, key); e.drop(m, key); e.hold(m, m2, *l.points[0][1:3])
-for m, key, *end in ((47.75, 12, 8, 8), (95.75, 9, 8, 4)):
-    e.drop(m, key); e.slide((m, 9 if m < 48 else 8, 7 if m < 48 else 4), (m + .125, *end, False), (m + .25, *end))
+# 4, 47.75, 95.75: slides shaken from side to side as they start, for the look of it: an effect, kept.
 # Two keys of one hand that go up together: the draft takes the AIR off one of them only. At 254 a
 # beat is 0.236 s, too short for an AIR on each: in a row of them every second one, from the last back.
 for m, *keys in ((4.75, 1, 5), (14.75, 8, 12), (65, 9, 13), (78.25, 9, 13), (110.25, 9, 13), (110.75, 1, 5)):
@@ -62,9 +58,10 @@ for m, key in ((46.75 + 1 / 24, 3), (46.75 + 4 / 24, 11)): e.kind(m, key, 'FLK')
 e.drop(65.5, 8); e.hold(65.5, 66, 0, 16, ex=True, air='AIR')
 for m, m2 in ((65.5, 66), (75.75, 76), (82, 82.5), (113.5, 114)):
     e.clear(m + .01, m2 - .01)
+    e.c.longs = [l for l in e.c.longs if not (e.t(m) < l.tick < e.t(m2) and l.kind == 'SLD')]   # (sweeps() in the draft)
     for i in range(1, round((m2 - m) * 16)): e.add('FLK', m + i / 16, 0 if i % 2 else 5, 11)
 # 82: no hand goes up before the scrub; both do after it
-e.air(82, 8, ''); e.cut(82.5, 8)
+e.air(82, 8, ''); e.c.notes = [n for n in e.c.notes if not (n.tick == e.t(82.5) and n.width == 16)]
 for cell, air in ((0, 'AUL'), (8, 'AUR')): e.add('CHR', 82.5, cell, 8, air)
 # 84, 86: a hold struck again halfway, by the other hand: PJSK lets the first go without a judgement, and the draft made one of the two
 for m, m2 in ((84, 84.5), (86, 86.5)):
@@ -74,5 +71,5 @@ for m, m2 in ((84, 84.5), (86, 86.5)):
 # 40.5, 64: critical traces that only mark the end of long notes: PJSK gives them to the hand that is there.
 # As ExTAPs they would have to be struck on the keys still held.
 for m, *keys in ((40.5, 5), (64, 1, 5, 9, 13)):
-    for key in keys: e.cut(m, key)
+    for key in keys: e.c.notes = [n for n in e.c.notes if not (n.tick == e.t(m) and n.cell <= key < n.cell + n.width)]
 save(e, 668, 37)
