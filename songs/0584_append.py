@@ -3,16 +3,8 @@ from song import *
 e = start()
 T = e.t
 
-
-def straight(l):
-    """A long note held still on the keys of its head, up to its end."""
-    l.kind, l.points = 'HLD', [l.points[0], (l.last, *l.points[0][1:3], True)]
-
-
-# 6, 94.56-94.63: keys side by side in PJSK that rounding laid one key over the end of the long note
-# beside them: narrowed by that key.
-e.place(6, 4, 3, 2)
-e.place(94.5625, 11, 10, 3); e.place(94.625, 8, 7, 2)
+# 6, 94.56-94.63: the lane boundaries now meet the adjacent slide exactly.
+# Keep the four-key critical note at 94.56 to match the original span.
 
 # 7.5, 30.5: one tap and two slides on the same keys under it, which part to either side (and at 30.5
 # come back): the tap is their heads, a half each, so that two heads are not on top of each other.
