@@ -56,11 +56,14 @@ e.c.crushes = [z for z in e.c.crushes if not T(72) <= z.tick < T(73)]
 # under them are not drawn.
 e.c.lines = [l for l in e.c.lines if not T(73.5) <= l.points[0][0] < T(73.6)]
 e.c.crushes = [z for z in e.c.crushes if not T(73.5) <= z.tick < T(74)]
-# 73.75 (the critical sweep of the X), 77.5 (a critical tap and three critical traces up a guide to the
-# right, 0.06 s apart): the same sweeps as 73.5 and 77.75, which the draft makes SLIDEs: SLIDEs too.
+# 73.75 and 77.5: the hand follows both guides on the floor. Keep any
+# complete draft sweep (the second half of the X at 73.75). Only build
+# a slide by hand where the guide has too few traces, as at 77.5.
 def sweep(m, m2):
+    if any(l.tick == T(m) and abs(l.last - T(m2)) <= 2 for l in e.c.longs): return
     run = sorted((n for n in e.c.notes if T(m) <= n.tick <= T(m2) and not n.air and n.width < 8), key=lambda n: n.tick)
     run = [n for i, n in enumerate(run) if i == 0 or n.tick != run[i - 1].tick]
+    assert len(run) >= 4
     e.c.notes = [n for n in e.c.notes if not any(n is x for x in run)]
     e.slide(*((n.tick / 384 + e.off, n.cell, n.width, n is run[0] or n is run[-1]) for n in run))
 sweep(73.75, 73.96); sweep(77.5, 77.69)
