@@ -78,7 +78,7 @@ def picture(name):
     print(f'  drew {out.relative_to(ROOT)}')
 
 
-def build(name, show=False):
+def build(name, show=False, draw=True):
     script, out = SONGS / f'{name}.py', CHARTS / f'{name}.c2s'
     source = score(name)
     if not script.exists():
@@ -95,13 +95,14 @@ def build(name, show=False):
     for m, gone, come in changes(old.decode(), new.decode()) if old else ():
         print(f'  measure {m}: {len(gone)} records gone, {len(come)} new' if m >= 0 else '  header')
         if show: print('\n'.join([f'    - {r}' for r in gone] + [f'    + {r}' for r in come]).replace('\t', ' '))
-    picture(name)
+    if draw: picture(name)
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('names', nargs='*'); ap.add_argument('--diff', action='store_true', help='print the records that changed')
+    ap.add_argument('--no-picture', action='store_true', help='leave docs/charts alone: for several people at once, each on songs of their own')
     a = ap.parse_args()
     for name in a.names or sorted(p.stem for p in SONGS.glob('*.py')):
         if not NAME.fullmatch(name): sys.exit(f'not <music id, 4 digits>_<difficulty>: {name}')
-        build(name, a.diff)
+        build(name, a.diff, not a.no_picture)
