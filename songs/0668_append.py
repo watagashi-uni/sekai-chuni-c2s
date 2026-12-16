@@ -14,8 +14,8 @@ for m, key, air in ((7.75, 1, 'AUL'), (11.75, 14, 'AUR'), (48, 1, 'AUL'), (48.5,
 # 87.5, 87.75, 88: three flicks up, wider each time: one hand, the other, and the first again beside the holds
 for m in (87.5, 87.75): e.air(m, 8, 'AIR')
 e.split(88, 1); e.air(88, 14, '')
-# 89: the slide jumps to the whole width on its last tick, over the holds the other hand starts there
-l = e.long(88.875, 13); l.points = [l.points[0], (e.t(89) - 2, 12, 3, False), (e.t(89), 8, 8, True)]
+# 89: the slide flashes full width above the new holds. Keep the flash,
+# since the other hand can start those holds underneath it.
 # 14, 15: flicks on the heads of slides: the hand stays on them
 for m, *keys in ((14, 1, 14), (15, 2, 8)):
     for key in keys: e.note(m, key).air = ''
@@ -32,27 +32,21 @@ for m, key, air in ((27.25, 1, 'AIR'), (27.75, 14, 'AIR'), (31.25, 14, 'AIR'), (
 for m, key in ((27.5, 1), (31.5, 14)): e.air(m, key, '')
 # 43.75, 55.75, 103.75: both hands go up together, and a beat after one of them is asked up again: the pair stays
 for m, key, air, key2 in ((43.75, 14, 'AUR', 13), (55.75, 14, 'AUR', 13), (103.75, 1, 'AUL', 1)): e.air(m, key, air); e.note(m + .25, key2).air = ''
-# 34-42, 67-75: a board over the whole width, in PJSK one slide that jumps to whatever part is not played,
-# under slides and holds in gold. In c2s all of that would be one blue. Where the board is whole it is a
-# hold here, and what lies on it slides; where it has holes the notes beside them are held anyway.
-e.drop(42, 8, end=True); e.drop(75, 8, end=True)
-for m, m2 in ((34, 35.75), (36.5, 37), (37.75, 39.75), (40.5, 41), (41.625, 42), (67, 68.75), (70.5, 72.75), (74, 75)):
-    for l in e.c.longs:
-        if l.kind == 'HLD' and l.tick < e.t(m2) and l.last > e.t(m): l.kind = 'SLD'
-    e.hold(m, m2, 0, 16, air='AIR' if m2 in (42, 75) else '')
+# 34-42, 67-75: the background slide jumps around the gold notes.
+# Keep the continuous path under the hands so the gaps stay visible and
+# there are no extra heads each time it returns to full width.
 # 74.64: a cat's head, broad strokes in PJSK: its outline instead of their middles (the whiskers stay)
 e.c.crushes = [z for z in e.c.crushes if not (e.t(74.6) < z.tick < e.t(74.9) and (z.duration > 8 or abs(z.cell - z.cell2) > 3 or z.tick > e.t(74.73)))]
 e.draw(*((m, 8 + s * x) for s, side in ((-1, 1), (1, -1)) for m, x in ((74.6354, 1.33), (74.7188, 6.67), (74.8021, 5.33), (74.875, 3.33), (74.8021, 1.33))[::side]), (74.6354, 6.67), color='BLK')
-# 69.5-70.25: the board is a face's two cheeks, left and right of the slide in the middle, each from a TAP: holds
-for m, m2, key, cell in ((69.5, 69.75, 1, 0), (69.75, 70.25, 14, 11)): e.cut(m, key); e.hold(m, m2, cell, 5)
+# 69.5-70.25: the moving slide already forms the cheeks. Keep the taps
+# beside it and draw the eyes over the original face.
 for m, x, w in ((69.578, 2.67, 2), (69.828, 13.33, 2), (103.578, 8, 3.33)): e.draw((m, x), (m + .047, x - w), (m + .094, x), (m + .047, x + w), (m, x), color='BLK')
 # 70.5: traces along a guide from left to right, 1/12 each, off the TAP: the hand goes over with them
 e.cut(70.5, 1); e.c.notes.remove(e.note(71, 14, ('FLK',))); e.slide((70.5, 0, 8), *((70.5 + i / 12, round(i * 4 / 3), 8) for i in range(1, 6)), (71 - 2 / 384, 8, 8), ex=True, air='AUR')
-# 73.375-74: the board and a slide change sides under hands that stay where they are: a slide a hand
-e.cut(73.375, 1); e.hold(73.375, 74, 0, 4, ex=True, air='AIR')
-l = e.long(73.5, 14); l.air = ''; l.points = [q for q in l.points if q[0] < e.t(73.74)] + [(e.t(74), 12, 4, True)]
-# 46.75: a stair of critical traces; the ones that are 2 keys wide for the rounding are no TAPs
-for m, key in ((46.75 + 1 / 24, 3), (46.75 + 4 / 24, 11)): e.kind(m, key, 'FLK')
+# 73.375-74: the board and the side slide exchange places under stationary
+# hands. Leave both paths intact and let the side slide lift on the left.
+# 46.75: five critical traces sweep right from the CHR every 0.039 s.
+# Keep the draft slide through all five, including the two narrow steps.
 # 65.5, 113.5: a hold over the whole width with a wide trace, or flick, every 1/64 on it. And 75.75, 82:
 # such traces alone, 1/48 and 1/24. What is played is a scrub: FLKs every 1/16, left and right.
 e.drop(65.5, 8); e.hold(65.5, 66, 0, 16, ex=True, air='AIR')
