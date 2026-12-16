@@ -8,16 +8,15 @@ for m, color in ((0, 'GRY'), (14.875, 'BLK'), (15.375, 'BLK')):
     at = {(q[0] / 384, q[1] + q[2] / 2) for l in pjsk.longs if not l.head and not l.end and e.t(m) <= l.tick < e.t(m + .44) for q in l.points}
     e.draw(*sorted(at), color=color)
 e.c.longs = [l for l in e.c.longs if l.kind == 'HLD' or l.tick not in (e.t(0), e.t(14.875), e.t(15.375))]
-# 10.5, 12, 12.5, 20.5: slides that shake or flare up for a moment, an effect: held still.
-for m, *keys in ((10.5, (0, 4), (12, 4)), (12, (0, 4), (4, 4)), (12.5, (8, 4), (12, 4)), (20.5, (0, 5), (5, 6))):
-    for cell, w in keys: e.drop(m, cell + 1); e.hold(m, m + .25, cell, w)
+# 10.5, 12, 12.5, 20.5: slides that shake or flare up for a moment: effects, kept as PJSK draws them.
 # 23.25-24: one hand stays on the middle while the other sweeps over it, right to left and back. PJSK cuts the
 # held note up around the sweep: here it is one, and the sweep has all its keys, 1/32 apart.
 for m, key in ((23 + 156/384, 10), (23 + 252/384, 5)): e.drop(m, key)
 l = e.long(23.25, 1)
 l.points = [q for q in l.points if q[0] <= e.t(23.35)] + [(e.t(23.875), 4, 8, False), (e.t(23.96875), 0, 4, False), (e.t(24), 0, 4, True)]
 for t, cell, w in ((156, 9, 3), (168, 7, 2), (180, 4, 3)): e.add('FLK', 23 + t/384, cell, w, flick='L')
-for t, key in ((276, 10), (288, 13)): e.cut(23 + t/384, key)
+for t, key in ((276, 10), (288, 13)):   # (the first may be the end of a piece dropped above)
+    e.c.notes = [n for n in e.c.notes if not (abs(n.tick - e.t(23 + t/384)) <= 2 and n.cell <= key < n.cell + n.width)]
 for t, cell, w in ((252, 4, 3), (264, 7, 2), (276, 9, 3), (288, 12, 3)): e.add('CHR' if w > 2 else 'TAP', 23 + t/384, cell, w)
 e.long(23.875, 11).ex = True
 # 24-24.5: a note in the middle that stays held and grows twice, each time with a hit on either side of it: a
