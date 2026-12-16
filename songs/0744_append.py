@@ -3,12 +3,16 @@ from song import *
 e = start()
 
 
+def pos(l, t):
+    """Where the long note l is at tick t, in whole keys."""
+    c, w = l.at(t); c = min(15, round(c)); return c, max(1, min(16 - c, round(w)))
+
+
 def reshape(m, key, *points, air=None, ex=None):
-    """The long note with its head at (m, key) along points (measure, cell, width[, shown]) instead of
-    the path that shakes every tick; a HOLD when it no longer moves."""
-    l = e.long(m, key)
-    l.points = [(e.t(p[0]), p[1], p[2], p[3] if len(p) > 3 else True) for p in points]
-    if len({p[1:3] for p in l.points}) == 1: l.kind, l.points = 'HLD', [l.points[0], l.points[-1]]
+    """The long note with its head at (m, key): its path shakes or flashes every tick, an effect kept as
+    PJSK draws it; it is let go of where points end, if that is sooner (a hand needed elsewhere)."""
+    l = e.long(m, key); t = e.t(points[-1][0])
+    if t < l.last: l.points = [q for q in l.points if q[0] < t] + [(t, *pos(l, t), True)]
     if air is not None: l.air = air
     if ex is not None: l.ex = ex
     return l
@@ -22,25 +26,14 @@ def head(m, key):
 # Critical traces that only mark the beat where long notes end (or are held through): the hand on
 # them passes them in PJSK. As a CHR it would have to strike keys it still holds. Plain tails.
 for m, key in ((14.25, 10), (14.75, 8), (15.75, 8), (25.4375, 2), (27.4375, 13), (43.875, 2), (44.125, 2), (44.125, 5), (53.75, 9)):
-    e.cut(m, key)
+    e.c.notes = [n for n in e.c.notes if not (n.tick == e.t(m) and n.cell <= key < n.cell + n.width)]
 # 10: the beat 5.3-10.7 lies beside the hold that starts with it (10.7-13.3); rounding made them share key 10
 e.place(10, 7, 5, 5)
 
-# 19.875-21: the glitch. Two halves that shake every tick from one critical tap, then flick out: two
-# holds from the tap, a half each. 20.44-21: a middle slide and two pairs that cross back and forth
-# every tick: a short hold, then both halves held from the full-width critical tap (let go 24 ticks
-# before the full-width head at 20.81, PJSK does not judge those ends), and the last pair flicks out.
-for key in (5, 9): e.drop(19.875, key)
+# 19.875-21: the glitch: two halves that shake every tick from one critical tap, then a middle slide and
+# pairs that cross back and forth every tick: effects, kept. The critical tap is the halves' heads.
 e.cut(19.875, 8)
-e.slide((19.875, 4, 4), (20.25, 0, 8), ex=True, air='AUL')
-e.slide((19.875, 8, 4), (20.25, 8, 8), ex=True, air='AUR')
-e.drop(20.4375, 8); e.hold(20.4375, 20.5625, 7, 3)
-e.cut(20.625, 8)
-for key in (1, 12): e.drop(20.625, key)
-for key in (0, 8): e.drop(20.8125, key)
-for cell, a in ((0, 'AUL'), (8, 'AUR')):
-    e.hold(20.625, 20.75, cell, 8, ex=True)
-    e.hold(20.8125, 21, cell, 8, air=a)
+for key in (5, 9): e.long(19.875, key).ex = True
 
 # 25-28: a full-width critical flick sideways that pulls two slides that way: the hand goes along them,
 # it does not lift (no AIR). The right half of the tap is the slides' heads.
@@ -68,7 +61,7 @@ for key, a in ((2, 'AUR'), (12, 'AUL')):
 for key in (1, 12): e.drop(29.625, key)
 head(29.8125, 2); head(29.8125, 13)
 # 35-37: the trace where the slide ends is its tail; the one beside it ends the other hand's guide
-for m, key in ((35.125, 9), (35.5, 5), (35.875, 9), (36.875, 7)): e.cut(m, key)
+for m, key in ((35.125, 9), (35.5, 5), (35.875, 9), (36.875, 7)): e.c.notes = [n for n in e.c.notes if not (n.tick == e.t(m) and n.cell <= key < n.cell + n.width)]
 
 # 40.52: four slides, judged nowhere, that burst out of the middle of the full-width hold: drawn on it
 for key in (6, 6, 8, 8): e.drop(40.5234, key)
@@ -78,17 +71,17 @@ e.draw((40.5234, 8.7), (40.625, 10.7), (40.7266, 12.7), color='BLK')
 e.draw((40.5234, 8.7), (40.6094, 0.7), (40.625, 0.7), (40.6953, 8.7), color='BLK')
 # 40.75: the full-width critical trace flick up on the hold's end is an AIR on it
 e.cut(40.75, 8); e.long(40, 8).air = 'AIR'
-# 41-43: two full-width slides that swap sides every tick (41-41.5) and then grow out of the left edge
-# in a sawtooth. Both hands strike the full width; the right one lifts at 41.5 with the critical
-# flick in the middle; the left one holds the edge until its flick left at 42.5 (the right one strikes
-# 6.7-16 at 42.375 and 42.5). The second slide then runs right under flicks up every 1/16 and ends
-# with one more: a slide from 42.63 (the left hand, down again) with the FLKs on it.
-for key in (0, 0): e.drop(41, key)
-e.cut(41.5, 8)
-e.slide((41, 0, 8), (41.5, 0, 3, False), (42.375, 0, 6, False), (42.5, 0, 7), air='AUL')
-e.slide((41, 8, 8), (41.5, 7, 3), air='AIR')
-e.cut(42.625, 4)
-e.slide((42.625, 1, 7), (43, 8, 8), air='AIR')
+# 41-43: two full-width slides that swap sides every tick and then grow out of the left edge in a
+# sawtooth: effects, kept as PJSK draws them.
+# Both hands strike the full width; the right one lifts at 41.5 with the critical flick in the middle and
+# strikes 7-16 at 42.375 and 42.5; the left one holds on to its flick left at 42.5. The second slide is
+# down again from 42.625 (the left hand) to 43, with the FLKs on it.
+l = next(l for l in e.c.longs if l.tick == e.t(41) and l.last == e.t(43))
+a, b = e.t(41.5), e.t(42.625)
+rest = Long('SLD', [(b, *pos(l, b), True)] + [q for q in l.points if q[0] > b], air='AIR')
+l.points = [q for q in l.points if q[0] < a] + [(a, *pos(l, a), True)]; l.air = 'AIR'
+e.c.longs.append(rest)
+e.c.notes = [n for n in e.c.notes if not (n.tick in (a, b) and n.kind == 'FLK' and n.width <= 7)]
 # 43-44.5: slides that step or shake every tick, straightened
 reshape(43, 2, (43, 0, 5), (43.0625, 8, 5), (43.25, 8, 5))
 reshape(43.25, 4, (43.25, 3, 5), (43.3125, 11, 5, False), (43.375, 9, 7, False), (43.5, 5, 11))
@@ -134,16 +127,7 @@ for i, m in enumerate((49.5625, 49.625, 49.6875, 49.75, 49.7917, 49.8333, 49.875
 # 50.5-50.75: three full-width trace flicks up, 0.2 s apart: half the field each, by turns
 for m in (50.5, 50.625, 50.75): e.cut(m, 8)
 for m, kind, cell in ((50.5, 'CHR', 0), (50.625, 'TAP', 8), (50.75, 'TAP', 0)): e.add(kind, m, cell, 8, air='AIR')
-# 50.875, 51.875: three slides side by side, two of them swapping places every tick: three holds
-# (one hand has the two that lie together, 8 keys), the swapping ones as long as either is there
-for key in (4, 8, 12): e.drop(50.875, key)
-e.drop(51.25, 5)
-e.cut(50.875, 5); e.cut(50.875, 13)
-e.hold(50.875, 51.375, 4, 4, ex=True); e.hold(50.875, 51.25, 8, 4); e.hold(50.875, 51.125, 12, 4, ex=True)
-for key in (0, 4, 8): e.drop(51.875, key)
-e.drop(52.25, 9)
-e.cut(51.875, 1); e.cut(51.875, 9)
-e.hold(51.875, 52.125, 0, 4, ex=True); e.hold(51.875, 52.25, 4, 4); e.hold(51.875, 52.375, 8, 4, ex=True)
+# 50.875, 51.875: three slides side by side, two of them swapping places every tick: an effect, kept.
 
 # 53: a slide that shakes wider until the full-width tap; let go just before it (PJSK judges no end)
 # 53.875-54.25: the two sweeps right are FLKs 0.025 s apart; draft.py halves their tails (12-16 twice).
