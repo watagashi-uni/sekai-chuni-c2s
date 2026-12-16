@@ -118,4 +118,9 @@ for l in e.c.longs:
 # 79-85: TAPs inside wide holds and on a hold over the whole field, for the hand that is not holding.
 # 138-139: two holds a hand and a broad TAP over one of them for the other hand.
 # 216.03: the trace flick over the critical flick it starts on is one with it (the draft's rule).
+# 14, 22: four wide flicks alternate sides with three taps inside each
+# one, 68 ms apart. Keep every accent and lift only on the last of each
+# group so the hands can alternate on the roll.
+for m in (14, 22):
+    for i in range(3): e.air(m + i / 4, 8, '')
 save(e, 676, 37)
