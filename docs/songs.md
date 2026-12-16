@@ -95,7 +95,87 @@
 
 ## 预览图
 
-用 [chuni-chart-rs](https://github.com/watagashi-uni/chuni-chart-rs) 画的转换结果，从左往右、从下往上看，绿色的 `#` 是 PJSK 的小节数（从 0 数）。点开看原尺寸。谱面变了，`build.py` 会重画；`charts/versions.json` 记着每张图对应的谱面版本。
+用 [chuni-chart-rs](https://github.com/watagashi-uni/chuni-chart-rs) 画的转换结果，从左往右、从下往上看，绿色的 `#` 是 PJSK 的小节数（从 0 数）。按制作时间排，最新的在最上面。点开看原尺寸。谱面变了，`build.py` 会重画；`charts/versions.json` 记着每张图对应的谱面版本。
+
+### Don't Fight The Music（0164_master）
+
+[![Don't Fight The Music](charts/0164_master.webp)](charts/0164_master.webp)
+
+### マシンガンポエムドール（0176_master）
+
+[![マシンガンポエムドール](charts/0176_master.webp)](charts/0176_master.webp)
+
+### 初音ミクの消失−劇場版−（0709_append）
+
+[![初音ミクの消失−劇場版−](charts/0709_append.webp)](charts/0709_append.webp)
+
+### 超ナイト・オブ・ナイツ（0622_append）
+
+[![超ナイト・オブ・ナイツ](charts/0622_append.webp)](charts/0622_append.webp)
+
+### the EmpErroR（0163_master）
+
+[![the EmpErroR](charts/0163_master.webp)](charts/0163_master.webp)
+
+### エンドマークに希望と涙を添えて（0162_master）
+
+[![エンドマークに希望と涙を添えて](charts/0162_master.webp)](charts/0162_master.webp)
+
+### 初音ミクの激唱（0388_append）
+
+[![初音ミクの激唱](charts/0388_append.webp)](charts/0388_append.webp)
+
+### 嬢王（0465_append）
+
+[![嬢王](charts/0465_append.webp)](charts/0465_append.webp)
+
+### 初音狂奏曲第01番「彗惺」（0755_append）
+
+[![初音狂奏曲第01番「彗惺」](charts/0755_append.webp)](charts/0755_append.webp)
+
+### こわれちゃった！！（0814_append）
+
+[![こわれちゃった！！](charts/0814_append.webp)](charts/0814_append.webp)
+
+### ヤミナベ!!!!（0329_master）
+
+[![ヤミナベ!!!!](charts/0329_master.webp)](charts/0329_master.webp)
+
+### 人生（0370_master）
+
+[![人生](charts/0370_master.webp)](charts/0370_master.webp)
+
+### What's up? Pop!（0315_master）
+
+[![What's up? Pop!](charts/0315_master.webp)](charts/0315_master.webp)
+
+### 周年記念高難易度書き下ろし楽曲メドレー（0676_append）
+
+[![周年記念高難易度書き下ろし楽曲メドレー](charts/0676_append.webp)](charts/0676_append.webp)
+
+### 0.0000034（0691_append）
+
+[![0.0000034](charts/0691_append.webp)](charts/0691_append.webp)
+
+### プロセカULTIMATE楽曲メドレー（0675_append）
+
+[![プロセカULTIMATE楽曲メドレー](charts/0675_append.webp)](charts/0675_append.webp)
+
+### 怪獣になりたい（0671_append）
+
+[![怪獣になりたい](charts/0671_append.webp)](charts/0671_append.webp)
+
+### ULTIM@TE☆BE∀M!!（0783_append）
+
+[![ULTIM@TE☆BE∀M!!](charts/0783_append.webp)](charts/0783_append.webp)
+
+### ダイジョブですか？（0487_append）
+
+[![ダイジョブですか？](charts/0487_append.webp)](charts/0487_append.webp)
+
+### おぎゃりないざー（0486_append）
+
+[![おぎゃりないざー](charts/0486_append.webp)](charts/0486_append.webp)
 
 ### ステラ（0064_append）
 
@@ -113,17 +193,9 @@
 
 [![千本桜](charts/0110_append.webp)](charts/0110_append.webp)
 
-### いかないで（0120_append）
-
-[![いかないで](charts/0120_append.webp)](charts/0120_append.webp)
-
 ### Brand New Day（0128_append）
 
 [![Brand New Day](charts/0128_append.webp)](charts/0128_append.webp)
-
-### 六兆年と一夜物語（0135_append）
-
-[![六兆年と一夜物語](charts/0135_append.webp)](charts/0135_append.webp)
 
 ### 地球最後の告白を（0154_append）
 
@@ -132,22 +204,6 @@
 ### ショウタイム・ルーラー（0160_append）
 
 [![ショウタイム・ルーラー](charts/0160_append.webp)](charts/0160_append.webp)
-
-### エンドマークに希望と涙を添えて（0162_master）
-
-[![エンドマークに希望と涙を添えて](charts/0162_master.webp)](charts/0162_master.webp)
-
-### the EmpErroR（0163_master）
-
-[![the EmpErroR](charts/0163_master.webp)](charts/0163_master.webp)
-
-### Don't Fight The Music（0164_master）
-
-[![Don't Fight The Music](charts/0164_master.webp)](charts/0164_master.webp)
-
-### マシンガンポエムドール（0176_master）
-
-[![マシンガンポエムドール](charts/0176_master.webp)](charts/0176_master.webp)
 
 ### 88☆彡（0224_append）
 
@@ -181,25 +237,9 @@
 
 [![Flyway](charts/0310_append.webp)](charts/0310_append.webp)
 
-### What's up? Pop!（0315_master）
-
-[![What's up? Pop!](charts/0315_master.webp)](charts/0315_master.webp)
-
-### ヤミナベ!!!!（0329_master）
-
-[![ヤミナベ!!!!](charts/0329_master.webp)](charts/0329_master.webp)
-
 ### NEO（0366_append）
 
 [![NEO](charts/0366_append.webp)](charts/0366_append.webp)
-
-### 人生（0370_master）
-
-[![人生](charts/0370_master.webp)](charts/0370_master.webp)
-
-### 初音ミクの激唱（0388_append）
-
-[![初音ミクの激唱](charts/0388_append.webp)](charts/0388_append.webp)
 
 ### 東京テディベア（0396_append）
 
@@ -209,18 +249,6 @@
 
 [![一千光年](charts/0439_append.webp)](charts/0439_append.webp)
 
-### folern（0447_append）
-
-[![folern](charts/0447_append.webp)](charts/0447_append.webp)
-
-### Sage（0448_append）
-
-[![Sage](charts/0448_append.webp)](charts/0448_append.webp)
-
-### MarbleBlue.（0449_append）
-
-[![MarbleBlue.](charts/0449_append.webp)](charts/0449_append.webp)
-
 ### オペラ！スペースオペラ！（0450_append）
 
 [![オペラ！スペースオペラ！](charts/0450_append.webp)](charts/0450_append.webp)
@@ -229,22 +257,6 @@
 
 [![幾望の月](charts/0456_append.webp)](charts/0456_append.webp)
 
-### 嬢王（0465_append）
-
-[![嬢王](charts/0465_append.webp)](charts/0465_append.webp)
-
-### おぎゃりないざー（0486_append）
-
-[![おぎゃりないざー](charts/0486_append.webp)](charts/0486_append.webp)
-
-### ダイジョブですか？（0487_append）
-
-[![ダイジョブですか？](charts/0487_append.webp)](charts/0487_append.webp)
-
-### メモリア（0488_append）
-
-[![メモリア](charts/0488_append.webp)](charts/0488_append.webp)
-
 ### Bad Apple!! feat.SEKAI（0501_append）
 
 [![Bad Apple!! feat.SEKAI](charts/0501_append.webp)](charts/0501_append.webp)
@@ -252,10 +264,6 @@
 ### Help me, ERINNNNNN!!（0502_append）
 
 [![Help me, ERINNNNNN!!](charts/0502_append.webp)](charts/0502_append.webp)
-
-### 超最終鬼畜妹フランドール・Ｓ（0503_append）
-
-[![超最終鬼畜妹フランドール・Ｓ](charts/0503_append.webp)](charts/0503_append.webp)
 
 ### 生命性シンドロウム（0543_append）
 
@@ -277,45 +285,17 @@
 
 [![アクセラレイト](charts/0583_append.webp)](charts/0583_append.webp)
 
-### 超ナイト・オブ・ナイツ（0622_append）
-
-[![超ナイト・オブ・ナイツ](charts/0622_append.webp)](charts/0622_append.webp)
-
 ### とうほう☆ワンダーランド（0623_append）
 
 [![とうほう☆ワンダーランド](charts/0623_append.webp)](charts/0623_append.webp)
-
-### チルノのパーフェクトさんすう学園（0624_append）
-
-[![チルノのパーフェクトさんすう学園](charts/0624_append.webp)](charts/0624_append.webp)
 
 ### 生きる（0644_append）
 
 [![生きる](charts/0644_append.webp)](charts/0644_append.webp)
 
-### SAN値直葬（0647_append）
-
-[![SAN値直葬](charts/0647_append.webp)](charts/0647_append.webp)
-
 ### ネクラチューンサーカス（0668_append）
 
 [![ネクラチューンサーカス](charts/0668_append.webp)](charts/0668_append.webp)
-
-### 怪獣になりたい（0671_append）
-
-[![怪獣になりたい](charts/0671_append.webp)](charts/0671_append.webp)
-
-### プロセカULTIMATE楽曲メドレー（0675_append）
-
-[![プロセカULTIMATE楽曲メドレー](charts/0675_append.webp)](charts/0675_append.webp)
-
-### 周年記念高難易度書き下ろし楽曲メドレー（0676_append）
-
-[![周年記念高難易度書き下ろし楽曲メドレー](charts/0676_append.webp)](charts/0676_append.webp)
-
-### 0.0000034（0691_append）
-
-[![0.0000034](charts/0691_append.webp)](charts/0691_append.webp)
 
 ### さいたま2000（0707_append）
 
@@ -325,34 +305,54 @@
 
 [![幽玄ノ乱](charts/0708_append.webp)](charts/0708_append.webp)
 
-### 初音ミクの消失−劇場版−（0709_append）
-
-[![初音ミクの消失−劇場版−](charts/0709_append.webp)](charts/0709_append.webp)
-
 ### ANiMA（0745_append）
 
 [![ANiMA](charts/0745_append.webp)](charts/0745_append.webp)
-
-### 初音狂奏曲第01番「彗惺」（0755_append）
-
-[![初音狂奏曲第01番「彗惺」](charts/0755_append.webp)](charts/0755_append.webp)
 
 ### プシ（0782_append）
 
 [![プシ](charts/0782_append.webp)](charts/0782_append.webp)
 
-### ULTIM@TE☆BE∀M!!（0783_append）
-
-[![ULTIM@TE☆BE∀M!!](charts/0783_append.webp)](charts/0783_append.webp)
-
-### ジグソーパズル（0796_master）
-
-[![ジグソーパズル](charts/0796_master.webp)](charts/0796_master.webp)
-
 ### at（0813_append）
 
 [![at](charts/0813_append.webp)](charts/0813_append.webp)
 
-### こわれちゃった！！（0814_append）
+### いかないで（0120_append）
 
-[![こわれちゃった！！](charts/0814_append.webp)](charts/0814_append.webp)
+[![いかないで](charts/0120_append.webp)](charts/0120_append.webp)
+
+### 六兆年と一夜物語（0135_append）
+
+[![六兆年と一夜物語](charts/0135_append.webp)](charts/0135_append.webp)
+
+### folern（0447_append）
+
+[![folern](charts/0447_append.webp)](charts/0447_append.webp)
+
+### Sage（0448_append）
+
+[![Sage](charts/0448_append.webp)](charts/0448_append.webp)
+
+### MarbleBlue.（0449_append）
+
+[![MarbleBlue.](charts/0449_append.webp)](charts/0449_append.webp)
+
+### メモリア（0488_append）
+
+[![メモリア](charts/0488_append.webp)](charts/0488_append.webp)
+
+### 超最終鬼畜妹フランドール・Ｓ（0503_append）
+
+[![超最終鬼畜妹フランドール・Ｓ](charts/0503_append.webp)](charts/0503_append.webp)
+
+### チルノのパーフェクトさんすう学園（0624_append）
+
+[![チルノのパーフェクトさんすう学園](charts/0624_append.webp)](charts/0624_append.webp)
+
+### SAN値直葬（0647_append）
+
+[![SAN値直葬](charts/0647_append.webp)](charts/0647_append.webp)
+
+### ジグソーパズル（0796_master）
+
+[![ジグソーパズル](charts/0796_master.webp)](charts/0796_master.webp)
