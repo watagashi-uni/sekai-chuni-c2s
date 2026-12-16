@@ -8,7 +8,8 @@ line, a leap no hand makes, an AIR line too short to lift for, and AIR CRUSH
 with no hand free; an AIR, or a fast run of keys, while both hands hold; TAPs
 that creep along (the hand slides there); plates and ACTIONs where the scroll
 stops or leaps, plates that hide the next keys, a FLK on the end of a long
-note. A finding is a place to look at, not always a fault (real charts have
+note; an AIR line or AIR CRUSH in the air that arrives while the scroll is fast
+(it rushes into the face). A finding is a place to look at, not always a fault (real charts have
 each of them somewhere).
 """
 import sys
@@ -158,6 +159,8 @@ def check(chart):
             gap = max(q[1] - p[2], p[1] - q[2], 0)
             for seconds, keys in LEAP:
                 if S(q[0]) - S(p[0]) < seconds and gap > keys: say(q[0], f'one hand leaps {gap} keys in {S(q[0]) - S(p[0]):.3f}s under an AIR line'); break
+    from draft import rushed
+    for t, what in rushed(chart): say(t, f'{what} ends in the air while the scroll is fast: it rushes into the face')
     return sorted(set(found))
 
 

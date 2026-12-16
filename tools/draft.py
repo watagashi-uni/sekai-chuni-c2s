@@ -27,6 +27,8 @@ AIR_GAP = 0.25       # seconds between two AIRs of one hand
 HELD_SECONDS = 0.1   # traces on the same keys this soon after a note: the finger stays down
 NEAR_TICKS = 12      # a long note that leaps is under a trace that falls where it is this close by
 SWEEP_SECONDS = 0.06 # FLKs this close one after another, 4 or more, that move along: one SLIDE
+RUSH = 2.0           # scroll this fast as something in the air arrives: it rushes into the face
+RUSH_TICKS = 24      # over the ticks just before it arrives
 AIRS = {'U': 'AIR', 'L': 'AUL', 'R': 'AUR'}
 
 
@@ -292,7 +294,55 @@ def guard(chart):
             else: n.kind = 'CHR'
             swept += 1
             break
+    unrushed(chart)
     return swept
+
+
+def rushing(chart, t):
+    """Something in the air arriving at t comes at the player's face: the scroll is fast just before."""
+    return max([v for a, d, v in chart.sfl if a < t and a + d > t - RUSH_TICKS] + [1.0]) >= RUSH
+
+
+def rushed(chart):
+    """(tick, what) for each AIR line ending in the air, or AIR CRUSH in the air, that arrives rushing."""
+    lands = [(n.tick, n.cell, n.width) for n in chart.notes] + [(l.tick, *l.points[0][1:3]) for l in chart.longs]
+    out = [(l.points[-1][0], 'AIR line') for l in chart.lines if rushing(chart, l.points[-1][0])
+           and not any(abs(t - l.points[-1][0]) <= SLACK and over(c, v, *l.points[-1][1:3]) for t, c, v in lands)]
+    return out + [(z.tick + z.duration, 'AIR CRUSH') for z in chart.crushes if max(z.height, z.height2) >= 2 and rushing(chart, z.tick + z.duration)]
+
+
+def unrushed(chart):
+    """An AIR line that ends in the air, or AIR CRUSH up in the air, must not
+    arrive while the scroll is fast (a speed-up, or PJSK's leaps of 10000x):
+    its end flies into the player's face (folern 64). It ends before the scroll
+    gets fast; a line left shorter than LINE_SECONDS is an AIR on its note, a
+    crush left with nothing goes."""
+    fast = lambda t: rushing(chart, t)
+    def calm(a, b):
+        """The latest tick in [a, b] that arrives slowly, or None."""
+        return next((t for t in range(b, a - 1, -1) if not fast(t)), None)
+    lands = [(n.tick, n.cell, n.width) for n in chart.notes] + [(l.tick, *l.points[0][1:3]) for l in chart.longs]
+    for line in list(chart.lines):
+        a, (b, cell, w) = line.points[0][0], line.points[-1][:3]
+        if not fast(b) or any(abs(t - b) <= SLACK and over(c, v, cell, w) for t, c, v in lands): continue
+        t = calm(a, b)
+        if t is not None and chart.seconds(t) - chart.seconds(a) >= LINE_SECONDS:
+            last = [q for q in line.points if q[0] < t][-1]
+            line.points = [q for q in line.points if q[0] < t] + [(t, *last[1:4], False)]
+            continue
+        chart.lines.remove(line)
+        start = next((n for n in chart.notes if n.tick == a and over(n.cell, n.width, *line.points[0][1:3])), None)
+        if start: start.air = start.air or 'AIR'
+        else:
+            l = next((l for l in chart.longs if l.last == a and over(*l.points[-1][1:3], *line.points[0][1:3])), None)
+            if l: l.air = l.air or 'AIR'
+    for z in list(chart.crushes):
+        if max(z.height, z.height2) < 2 or not fast(z.tick + z.duration): continue
+        t = calm(z.tick, z.tick + z.duration)
+        if t is None or t <= z.tick: chart.crushes.remove(z); continue
+        f = (t - z.tick) / z.duration
+        z.cell2, z.width2, z.height2 = (z.cell + (z.cell2 - z.cell) * f, z.width + (z.width2 - z.width) * f, z.height + (z.height2 - z.height) * f)
+        z.duration = t - z.tick
 
 
 def bend(a, b, g, was=None):
