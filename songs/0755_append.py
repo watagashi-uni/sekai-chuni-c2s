@@ -24,10 +24,7 @@ def head(l):
 
 
 def straight(l, shown=False):
-    """A long note that shakes or pulses on its way: its head to its end, a HOLD if they are level."""
-    a, b = l.points[0], l.points[-1]
-    l.points, l.ease = [a, b], []
-    if a[1:3] == b[1:3]: l.kind = 'HLD'
+    """A long note that shakes or pulses on its way: an effect, kept as PJSK draws it."""
     return l
 
 
@@ -38,8 +35,10 @@ def gone(l, color='GRY'):
 
 
 def end(m, key):
-    """A critical trace (or a trace that flicks up, as the AIR) on the end of a long note: the end itself."""
-    n = e.note(m, key, ('CHR', 'FLK', 'TAP'))
+    """A critical trace (or a trace that flicks up, as the AIR) on the end of a long note: the end itself.
+    (None where the draft has made it a node of a SLIDE through the run after it.)"""
+    try: n = e.note(m, key, ('CHR', 'FLK', 'TAP'))
+    except LookupError: return None
     e.c.notes.remove(n)
     return n
 
@@ -88,7 +87,7 @@ for m, k in ((29, 3), (30, 12), (31, 3), (31.5, 12)): head(e.long(m, k))
 # a hand follows the one straight slide of each wing (two at 35, a hand each), the rest are drawn
 # (the eight long notes compare.py finds let go).
 for m, ends in ((33, ((34, 13),)), (34, ((35, 0),)), (35, ((36, 0), (36, 13)))):
-    fan = [l for l in e.c.longs if l.tick == e.t(m) and l.points[0][1:3] == (7, 3)]
+    fan = [l for l in e.c.longs if l.tick == e.t(m) and l.points[0][1:3] == (7, 2)]
     keep = [next(l for l in fan if len(l.points) == 2 and l.last == e.t(m2) and l.points[-1][1] == cell) for m2, cell in ends]
     for l in fan:
         if not any(l is k for k in keep): gone(l)
@@ -133,11 +132,8 @@ for m, a, b in ((51, 5, 11), (110, 4, 12)):
     n = e.note(m, 8); n.cell, n.width, n.air = a, 8 - a, 'AUL'
     e.add('CHR', m, 8, b - 8, air='AUR')
     e.clear(m + .01, m + .04, ('FLK',))
-# 51.5, 51.75, 110.5, 110.75: slides that step across in four jumps: one straight move. The second
-# of each pair has the critical TAP for its head.
-for m, k, path in ((51.5, 12, ((51.5, 9, 7), (51.625, 0, 7, False), (51.75, 0, 7))), (51.75, 12, ((51.75, 9, 7), (51.875, 0, 7, False), (52, 0, 7))),
-                   (110.5, 3, ((110.5, 0, 7), (110.625, 9, 7, False), (110.75, 9, 7))), (110.75, 3, ((110.75, 0, 7), (110.875, 9, 7, False), (111, 9, 7)))):
-    l = e.long(m, k); l.points = [(e.t(p[0]), p[1], p[2], p[3] if len(p) > 3 else True) for p in path]; l.ease = []
+# 51.5, 51.75, 110.5, 110.75: slides that step across in four jumps: an effect, kept. The second of each
+# pair has the critical TAP for its head.
 head(e.long(51.75, 12)); head(e.long(110.75, 3))
 # 52.5, 111.625: two slides from the middle that narrow and open again: straight; the TAPs on their heads are the heads.
 for m in (52.5, 111.625):
@@ -147,8 +143,7 @@ end(53.625, 6); end(61.875, 9)
 # 59.25: critical TAPs on headless slides. The key before them lies between the two heads: 2 wide, clear of both.
 for k in (4, 10): head(e.long(59.25, k))
 e.place(59.125, 8, 7, 2)
-# 65: a held slide that pulses in the middle of a 1/16 run: a narrow HOLD.
-l = straight(e.long(65, 8)); l.points = [(q[0], 7, 3, True) for q in l.points]
+# 65: a held slide that pulses in the middle of a 1/16 run: an effect, kept.
 # 67: a full-width critical flick left with a slide starting on its right half: the right hand
 # takes the slide (the critical TAP is its head), the left half flicks.
 n = e.note(67, 2); n.width = 8
@@ -212,8 +207,8 @@ for m, cell, w, air in ((127, 9, 4, 'AUR'), (127.25, 11, 4, ''), (127.5, 12, 4, 
     e.add('TAP', l.last / RES, cell, w, air=air)
 # 134-136: two slides from the halves that cross to the far edges, then widen over the field and
 # shake there until both end flicking outwards. The crossing stays (the hands swap slides where
-# they meet in the middle); the shaking goes. The critical TAPs are their heads.
+# they meet in the middle) and so does the shaking. The critical TAPs are their heads.
 for k, path, air in ((3, ((134, 0, 8), (134.625, 13, 3, False), (135.5, 1, 15, False), (136, 8, 8)), 'AUR'),
                      (12, ((134, 8, 8), (134.625, 0, 3, False), (135.5, 0, 15, False), (136, 0, 8)), 'AUL')):
-    l = head(e.long(134, k)); l.points = [(e.t(p[0]), p[1], p[2], p[3] if len(p) > 3 else True) for p in path]; l.ease = []; l.air = air
+    l = head(e.long(134, k)); l.air = air
 save(e, 755, 37)
