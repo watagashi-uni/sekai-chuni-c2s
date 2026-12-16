@@ -4,14 +4,6 @@ from song import *
 from draft import drawing
 e = start()
 
-
-def straight(l, m, m2):
-    """A long note's glitch between m and m2 (an effect: its width jumps about every few ticks) taken out."""
-    a, b = e.t(m), e.t(m2)
-    assert any(p[0] == a for p in l.points) and any(p[0] == b for p in l.points), (m, m2)
-    l.points = [p for p in l.points if not a < p[0] < b]
-
-
 # 13: a wide flick up on either side of the hold that began at 12.5 in the middle. The hand on the
 # hold strikes its side with an outer finger and cannot lift: an ExTAP, no AIR. The other side flicks.
 e.air(13, 12, ''); e.kind(13, 12, 'CHR')
@@ -20,12 +12,18 @@ e.air(13, 12, ''); e.kind(13, 12, 'CHR')
 e.long(29, 1, end=True).air = ''; e.long(29, 14, end=True).air = ''
 # 29.25-30: the two broad slides grow over the whole field and glitch, a new width every 4 ticks: an
 # effect, kept as PJSK draws it.
-# 50-52.75: four lanes held by two hands, cut at 50.75 for "GAME OVER" spelt in slides nobody judges,
-# all of them glitching. Left as they were, the letters are 13 heads to strike in 0.2 s. The four are
-# held through as plain holds and the letters drawn on them in black, like any drawing on a hold.
-e.c.longs = [l for l in e.c.longs if not e.t(50) <= l.tick <= e.t(51)]
-for cell, m2 in ((0, 52.75), (4, 52), (8, 52), (12, 52.75)): e.hold(50, m2, cell, 4)
+# 50-52.75: the four lanes glitch around GAME OVER. Join matching lanes
+# across the lettering to keep both bursts without adding heads at 51.
+# Only the unjudged letters become black ribbons.
 a, b = e.t(50.75), e.t(51)
+e.c.longs = [l for l in e.c.longs if not a < l.tick < b]
+for key in (1, 5, 9, 13):
+    before, after = e.long(50, key), e.long(51, key)
+    assert before.last == a and before.points[-1][1:3] == after.points[0][1:3]
+    before.points[-1] = (a, *before.points[-1][1:3], False)
+    before.points.extend([(b, *after.points[0][1:3], False), *after.points[1:]])
+    before.air = after.air
+    e.c.longs.remove(after)
 letters = [l for l in load_pjsk(sys.argv[1]).longs if a < l.tick < b and not l.head and not l.end]
 e.c.crushes = [z for z in e.c.crushes if not a <= z.tick < b]
 e.c.crushes += drawing(letters, seconds=(e.c.seconds(b) - e.c.seconds(a)) / (b - a))
@@ -42,8 +40,8 @@ l = e.long(85.8542, 5); l.points[0] = (l.tick, 3, 2, True)
 # missed these where two AIRs of a hand come at once).
 e.air(104.5, 8, '')
 for m in (112.25, 112.375, 112.625, 112.875, 113.125, 113.25, 113.375): e.air(m, 1, '')
-# 121.75: one sweep of critical traces to the right, 0.03 s apart: all FLK (rounding made two of them 2 keys, TAP).
-for m in (121.84375, 121.9375): n = e.note(m, m == 121.9375 and 12 or 8); n.kind, n.flick = 'FLK', 'R'
+# 121.75-122: critical traces sweep right while the other hand holds the
+# left edge. The draft slide includes both narrow steps, with no extra flicks.
 # 125: a flick up on a hold over the whole field, and up again every 1/8 on it: one hand holds, the other
 # flicks. A hold on the left half that lifts at its end; on the right an AIR line from 125 with a plate for
 # each flick, its end the last one (125.375); no plate 0.25 s before the keys at 125.625.
