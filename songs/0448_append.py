@@ -39,7 +39,10 @@ for m in (67.875, 80.75):
     for k, a in ((2, 'AUL'), (12, 'AUR')): e.kind(m, k, 'CHR'); e.air(m, k, a)
     e.burst(m)
 # the end: the left hand runs up and stays up over the slide
-n = e.note(86.96875, 9); n.kind = 'CHR'; n.flick = ''; n.width = 2
+# (the run up to it is a SLIDE from the TAP: its last step is the key the line leaves from)
+l = next(l for l in e.c.longs if l.last == e.t(86.96875))
+l.points = l.points[:-1]; l.points[-1] = (*l.points[-1][:3], True)
+e.add('CHR', 86.96875, 9, 2)
 e.line(86.96875, 9, 89, via=[(87.5, 11, 2, 5), (88.2, 13, 3, 6)])
 e.c.lines[-1].points[-1] = (e.t(89), 14, 2, 7.0, True)
 save(e, 448, 36)

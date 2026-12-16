@@ -24,5 +24,9 @@ for m, key, key2 in ((57, 2, 8), (59, 2, 8)):
 # PJSK judges one head for them: one hand holds that one, the other swipes, from where each of them ended.
 for m, key, key2, swipes in ((66, 5, 4, ((4, 4), (4, 5), (3, 8))), (68, 10, 12, ((8, 4), (7, 5), (5, 8))), (74, 10, 12, ((8, 4), (7, 5), (5, 8))), (76, 5, 4, ((4, 4), (4, 5), (3, 8)))):
     for d, (cell, w) in zip((84, 180, 276), swipes):
-        e.drop(m + d/384, cell + 2, end=True); e.add('FLK', m + d/384, cell, w, flick='R' if m in (66, 76) else 'L')
+        # each swipe 0.02 s a step: dense, a SLIDE from where the slide ended through its traces
+        a = m + d/384; e.drop(a, cell + 2, end=True)
+        run = sorted((n for n in e.c.notes if n.kind == 'FLK' and e.t(a) < n.tick <= e.t(a) + 40), key=lambda n: n.tick)
+        e.c.notes = [n for n in e.c.notes if not any(n is x for x in run)]
+        e.slide((a, cell, w), *((n.tick / 384, n.cell, n.width, n is run[-1]) for n in run), ex=True)
 save(e, 160, 31)

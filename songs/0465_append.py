@@ -22,8 +22,9 @@ for k in range(8):
 # 56.75-59.7: a full-width hold with the keys and shorter holds on top stays: whichever hand is not
 # striking holds it on keys left free (check.py lists these keys on it).
 # 66.83-67.75: two narrow traces 4 keys apart walking left and back, a key and a third every 0.1 s
-# (a short hold under each step): two narrow SLIDEs, lifted where the full-width trace flicks up.
-assert e.clear(66.83, 67.76, ('FLK',)) == 44
+# (a short hold under each step): two narrow SLIDEs, smooth, lifted where the full-width trace flicks up
+# (the draft's go step by step, one onto the full-width trace).
+e.c.longs = [l for l in e.c.longs if not (e.t(66.83) <= l.tick <= e.t(66.88) and l.kind == 'SLD')]
 e.slide((66 + 10/12, 8, 3), (67 + 4/12, 0, 3, False), (67 + 8/12, 5.333, 3, False), (67.75, 5, 3), air='AIR')
 e.slide((66.875, 12, 3), (67.375, 4, 3, False), (67.7083, 9.333, 3, False), (67.75, 9, 3), air='AIR')
 # 77: three taps, each with a guide and traces creeping right together a key and a third every
@@ -37,8 +38,7 @@ for cell in (0, 4, 8): e.slide((77, cell, 3), (77.25, cell + 5, 3), air='AIR')
 # flicks are hard to hit, so it is one SLIDE along the traces (nodes unseen), from the tap.
 from draft import span
 run = [n for n in load_pjsk(sys.argv[1]).notes if n.trace and e.t(80) < n.tick <= e.t(80.75) and n.cell + n.width > 2]
-e.clear(80.01, 80.76, ('FLK',))
-e.c.notes = [n for n in e.c.notes if not (n.tick == e.t(80) and n.cell == 12)]
+e.c.longs = [l for l in e.c.longs if not (e.t(80) <= l.tick < e.t(80.75) and l.kind == 'SLD')]   # the draft's two, cut at 80.5
 e.slide((80, 12, 4), *((n.tick / 384, *span(n.cell, n.width), n.tick == run[-1].tick) for n in run))
 # 88-89: a tap swept along into a hold: the rub reaches the hold's keys before its head.
 for m, key in ((88.0625, 1), (88.3125, 13), (88.5625, 1), (88.8125, 13)): e.long(m, key).ex = True

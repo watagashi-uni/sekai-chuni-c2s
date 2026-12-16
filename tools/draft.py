@@ -26,6 +26,7 @@ THIN = 0.1           # seconds: a stroke no longer than this that is wide goes a
 AIR_GAP = 0.25       # seconds between two AIRs of one hand
 HELD_SECONDS = 0.1   # traces on the same keys this soon after a note: the finger stays down
 NEAR_TICKS = 12      # a long note that leaps is under a trace that falls where it is this close by
+SWEEP_SECONDS = 0.06 # FLKs this close one after another, 4 or more, that move along: one SLIDE
 AIRS = {'U': 'AIR', 'L': 'AUL', 'R': 'AUR'}
 
 
@@ -188,6 +189,32 @@ def untangle(chart, stair=()):
             if not 0.3 < both <= 1.4 or n.cell >= cell and n.cell + n.width <= cell + w: continue
             if n.cell + n.width / 2 > cell + w / 2: n.cell += 1
             n.width -= 1
+
+
+def sweeps(c):
+    """FLKs one close after another that move along (4 or more, each within
+    SWEEP_SECONDS of the last) are a hand sliding over the floor: as flicks
+    they are very hard to hit. One SLIDE through them, as wide as each, nodes
+    unseen, from the TAP it starts from if there is one. A rub to and fro (a
+    turn at nearly every step) stays: that is the play."""
+    mid = lambda n: n.cell + n.width / 2
+    runs = []
+    for n in sorted((n for n in c.notes if n.kind == 'FLK'), key=lambda n: (n.tick, n.cell)):
+        open_ = [r for r in runs if r[-1].tick < n.tick and c.seconds(n.tick) - c.seconds(r[-1].tick) <= SWEEP_SECONDS and abs(mid(n) - mid(r[-1])) <= 6]
+        if open_: min(open_, key=lambda r: abs(mid(n) - mid(r[-1]))).append(n)
+        else: runs.append([n])
+    for run in runs:
+        if len(run) < 4 or len({(n.cell, n.width) for n in run}) < 2: continue
+        steps = [mid(b) - mid(a) for a, b in zip(run, run[1:]) if mid(b) != mid(a)]
+        turns = sum(x * y < 0 for x, y in zip(steps, steps[1:]))
+        if turns >= 0.6 * max(1, len(steps) - 1): continue
+        first = run[0]
+        head = max((n for n in c.notes if n.kind in ('TAP', 'CHR') and not n.air and 0 < c.seconds(first.tick) - c.seconds(n.tick) <= SWEEP_SECONDS
+                    and min(n.cell + n.width, first.cell + first.width) - max(n.cell, first.cell) > -1),
+                   key=lambda n: min(n.cell + n.width, first.cell + first.width) - max(n.cell, first.cell), default=None)
+        notes = ([head] if head else []) + run
+        c.notes = [n for n in c.notes if not any(n is x for x in notes)]
+        c.longs.append(Long('SLD', [(n.tick, n.cell, n.width, i in (0, len(notes) - 1)) for i, n in enumerate(notes)]))
 
 
 def joined(longs):
@@ -449,6 +476,7 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
     for n in sorted((n for n in c.notes if n.kind == 'FLK'), key=lambda n: n.tick):
         if last and 0 < c.seconds(n.tick) - c.seconds(last.tick) < FLK_SECONDS and abs(2 * last.cell + last.width - 2 * n.cell - n.width) <= 1: c.notes.remove(n)
         else: last = n
+    sweeps(c)
     starts = [(n.tick, n.cell, n.width, n) for n in c.notes if n.air or n.kind == 'FLK'] + [(l.last, *l.points[-1][1:3], l) for l in flicked]
     lands = [(n.tick, n.cell, n.width, n) for n in c.notes] + [(l.tick, *l.points[0][1:3], l) for l in c.longs]
     left, seen = [], set()

@@ -21,11 +21,6 @@ for m, first, to in ((42.75, (0, 7), 8), (44.75, (9, 7), 0)):
 # 49.75-50, 75.5-75.83: sweeps of traces 0.02-0.05 s apart from right to left, as wide as the field half
 # way (a wave along a guide): dense flicks are hard to hit, so each is one SLIDE through the traces, as
 # wide as they are. 50: the full-width flick up after it stays.
-from draft import span
-pjsk = load_pjsk(sys.argv[1])
-for m, m2 in ((49.75, 49.96), (75.5, 75.66), (75.6719, 75.83)):
-    traces = [n for n in pjsk.notes if n.trace and e.t(m) <= n.tick <= e.t(m2)]
-    run = [max((n for n in traces if n.tick == t), key=lambda n: n.cell) for t in sorted({n.tick for n in traces})]
-    e.clear(m, m2 + .001, ('FLK', 'CHR', 'TAP'), keys=(0, 16))
-    e.slide(*((n.tick / 384, *span(n.cell, n.width), n is run[0] or n is run[-1]) for n in run))
+# (draft: sweeps()). 75.5: the critical trace on the ends of the two held ones is their end, not a key.
+e.cut(75.5, 8)
 save(e, 745, 36)
