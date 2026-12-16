@@ -19,8 +19,7 @@ e.air(13, 12, ''); e.kind(13, 12, 'CHR')
 # broad slides under them to 32): the hands lift once, at 29.25, where the inner ones end.
 e.long(29, 1, end=True).air = ''; e.long(29, 14, end=True).air = ''
 # 29.25-30: the two broad slides grow over the whole field and glitch, a new width every 4 ticks: an
-# effect. Each hand stays on its half until they part around the run in the middle at 30.
-straight(e.long(26, 5), 29.25, 30); straight(e.long(26.5, 9), 29.25, 30)
+# effect, kept as PJSK draws it.
 # 50-52.75: four lanes held by two hands, cut at 50.75 for "GAME OVER" spelt in slides nobody judges,
 # all of them glitching. Left as they were, the letters are 13 heads to strike in 0.2 s. The four are
 # held through as plain holds and the letters drawn on them in black, like any drawing on a hold.
@@ -38,8 +37,7 @@ for m, key in ((56.8125, 12), (56.875, 6), (56.9375, 13), (57, 5)): e.cut(m, key
 # 0.16 s next to the wall it holds (the right one 8-14 from its wall at 13). Kept.
 # 85.85: the slide starts where the tap 0.2 s before it was (PJSK lane 4), not on the key of the tap just before.
 l = e.long(85.8542, 5); l.points[0] = (l.tick, 3, 2, True)
-# 96-97: the slide under the run glitches narrower twice: one hold.
-l = e.long(96, 2); l.points = [l.points[0], l.points[-1]]; l.kind = 'HLD'
+# 96-97: the slide under the run glitches narrower twice: an effect, kept.
 # 104.5, 112.25-113.4: a hand's flicks up 0.12-0.24 s apart; only the last is kept (the draft's rule, which
 # missed these where two AIRs of a hand come at once).
 e.air(104.5, 8, '')
