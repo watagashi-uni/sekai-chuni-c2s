@@ -86,7 +86,7 @@ python3 tools/render.py out.png --from 60 --to 68 --cell 9 .cache/scores/0447_ap
 1. `python3 tools/build.py <ID>_<难度>`，没有脚本时只准备好 JSON。
 2. 用 `draft.py` 出草稿，用 `render.py` 和原谱并排从头看到尾。
 3. 照 `songs/` 里现有的写一份 `songs/<ID>_<难度>.py`。常用动作在 `tools/edit.py`，找不到指定的键会直接报错。
-4. 再运行 `build.py`，按 [规矩里的检查](docs/charting.md#8-检查) 过一遍，最后在 [谱面列表](docs/songs.md) 里加一行。
+4. 再运行 `build.py`，按 [规矩里的检查](docs/charting.md#9-检查) 过一遍，最后在 [谱面列表](docs/songs.md) 里加一行。
 
 不要直接改 `charts/` 里的 c2s，下次生成会丢。
 
