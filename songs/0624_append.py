@@ -16,21 +16,22 @@ for m, lines in ((17.016, GO), (17.141, GO), (17.391, GO), (17.516, LETS)): writ
 # 43.5: the right hand holds the note beside this one, and lifts with it at 44.
 e.air(43.5, 13, '')
 # 48.75-50: stairs over the whole field, 1/16, past the note held in the middle: both hands are in them.
-e.drop(48.75, 7); e.hold(48.75, 48.9375, 6, 5)
-# 50-54: five SLIDEs one over the other, the widest over the whole field, that weave together and part
-# at the end. One hand follows the first of them; the other strikes where the next ones start, and
-# takes its own half of the last bar.
-weave = e.long(50, 1)
-e.drop(51, 1); e.drop(52, 12); e.drop(53, 1)
-weave.points = [q for q in weave.points if q[0] <= e.t(53)] + [(e.t(53.5), 8, 5, False), (e.t(54), 8, 8, True)]
-weave.ex, weave.air = True, 'AUR'
+# Keep the original middle six keys up to the release.
+e.drop(48.75, 7); e.hold(48.75, 48.9375, 5, 6)
+# 50-54: the five stacked slides share a path. Strike the two intermediate
+# heads with the free hand. At 53 follow the original pair through the crossing
+# and lift on their own sides at 54, keeping the middle bend and both widths.
+e.drop(51, 1); e.drop(52, 12)
 for m, cell, w in ((51, 0, 4), (52, 11, 5)): e.add('CHR', m, cell, w)
-e.slide((53, 0, 5), (53.5, 3, 5, False), (54, 0, 8), ex=True, air='AUL')
+for m in (50, 53): e.long(m, 1).ex = True
 # 56, 56.5, 57: ① ② ⑨ out of critical traces, 6 to 12 ticks a row and up to four in one: a picture to
 # rub over. Here they are held, and drawn on the note like everything else in this chart.
 ROW = 12
 for m, m2, figure in ((56, 56.25, 1), (56.5, 56.75, 2), (57, 57.5, 9)):
     e.clear(m, m2 + .01)
+    # 56-57.5: all the strokes are traces. Remove the draft sweeps too,
+    # otherwise the digits add slide heads on top of the full-width hold.
+    e.c.longs = [l for l in e.c.longs if not (e.t(m) <= l.tick and l.last <= e.t(m2))]
     e.hold(m, m2 + ROW / 384, 0, 16, ex=True)
     high = m2 - m + ROW / 384
     write(e, m, high, [arc(8, .5, 6.6, .44, 0, 2, 32)])
