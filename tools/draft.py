@@ -509,7 +509,13 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
     # same one, and its head is gone: the first lets go a moment before.
     for l in c.longs:
         t, *keys = l.points[-1][:3]
-        if l.kind == 'SLD' and t - l.points[-2][0] >= 12 and any(m is not l and m.kind == 'SLD' and m.points[0][:3] == (t, *keys) for m in c.longs): l.points[-1] = (t - APART, *l.points[-1][1:])
+        # A curved last segment can be only a few ticks long even when the
+        # slide is long. Keep its bends and leave at least two ticks after
+        # the last one. Otherwise reading the file joins two judged heads.
+        if l.kind != 'SLD' or t - l.tick < 2 * APART: continue
+        gap = min(APART, t - l.points[-2][0] - STEP)
+        if gap > 0 and any(m is not l and m.kind == 'SLD' and m.points[0][:3] == (t, *keys) for m in c.longs):
+            l.points[-1] = (t - gap, *l.points[-1][1:])
     narrow = set()
     for i, n in enumerate(p.notes):
         if i in on_long: continue

@@ -66,6 +66,17 @@ class Draft(Charts):
                              [(0, 3), (3, 2), (5, 3), (8, 3), (11, 2), (13, 3)])])
         self.assertEqual([(n.tick, n.kind) for n in c.notes], [(432, 'TAP'), (768, 'TAP')])
 
+    def test_curved_slide_gives_way_to_the_next_head(self):
+        s = Score()
+        s.chain((1, 0, 3, 1), (1.125, 3, 3))
+        s.chain((1.125, 3, 3, 2), (1.25, 6, 3))
+        s.tap(2, 8)
+        a, b = self.again(draft(self.pjsk(s))[0]).longs
+        self.assertEqual(b.tick, 432)
+        self.assertLess(a.last, b.tick)
+        self.assertGreaterEqual(a.last, b.tick - 6)
+        self.assertGreater(len(a.points), 2)
+
     def test_the_file_keeps_everything(self):
         c, _ = draft(self.pjsk(demo()))
         once = self.again(c); text = (self.dir / 'chart.c2s').read_text()
