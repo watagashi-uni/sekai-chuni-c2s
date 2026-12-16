@@ -17,8 +17,8 @@ for m in (20.8125, 20.96875): e.draw((m, 1), (m, 15), color='BLK')
 # 34, 62: a cross. The upright is held by one hand. Its arm is 1/16 across the whole field past that
 # hand: one note where it starts and the arm a drawing
 for m, a, b in ((34, 0, 12), (62, 12, 0)):
-    drop(m, m + .3, *((6, 5, 0) if a == 0 else (6, 9, 12)))
-    e.hold(m, m + .5, 6, 5, air='AIR')
+    drop(m, m + .3, *((5, 5, 0) if a == 0 else (5, 9, 12)))
+    e.hold(m, m + .5, 5, 6, air='AIR')
     e.clear(m + .27, m + .29)
     e.add('TAP', m + .21875, a, 4)
     e.draw((m + .21875, a + 2), (m + .28125, b + 2), color='BLK')
