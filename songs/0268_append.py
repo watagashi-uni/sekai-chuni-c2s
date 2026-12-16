@@ -15,13 +15,20 @@ cat(40.012, 0, .1)
 # 44.77: a swipe from the ExTAP over the held note to the left edge: the two of it past the note are
 # 0.008 s apart on the same keys, one FLK.
 e.cut(44.7656, 3); e.place(44.7708, 0, 0, 6)
-# 68-72: three notes lie on each other from 69 on. The right hand follows the one that goes on to the end;
-# the left has the other until it strikes the wide one at 69. At 68 they change sides every 6 ticks, a comb
-# of spikes: here the two close in from the whole width as their edges do there. (The head at 68 was there twice.)
+# 68-69: two slides swap sides every six ticks. Keep the comb on both paths.
+# The left tap is the first slide's head. Release it at 69 to strike the wide one.
 e.cut(68, 0)
-right = e.long(68, 8); right.points = [(e.t(68), 8, 8, True), (e.t(68.75), 4, 8, False)] + [q for q in right.points if q[0] >= e.t(69)]
-e.drop(68, 0); e.slide((68, 0, 8), (68.75, 4, 8, False), (69, 4, 8), ex=True)
-l = e.long(69, 1); l.points = [q for q in l.points if q[0] < e.t(71.8)] + [(e.t(71.86), 6, 5, True)]; l.ex = True
-# 71.875: two wide ones a quarter bar long with a cat on each. Their ends were struck once more as ExTAPs.
-for key in (0, 8): e.drop(71.875, key); e.cut(72.125, key); e.hold(71.875, 72.125, key, 8, ex=True); cat(71.94, key)
+left = e.long(68, 0)
+left.ex = True
+left.points = [q for q in left.points if q[0] < e.t(69)] + [(e.t(69), 4, 8, True)]
+# 71.86: release the middle to take the cats, still at its full six keys.
+l = e.long(69, 1)
+l.points = [q for q in l.points if q[0] < e.t(71.86)] + [(e.t(71.86), 5, 6, True)]
+l.ex = True
+# 71.875: the sides notch inward under the cats. Keep both notches and
+# the outlines. The end traces pass under the fingers already holding them.
+for key in (0, 8):
+    e.long(71.875, key).ex = True
+    e.cut(72.125, key)
+    cat(71.94, key)
 save(e, 268, 32)
