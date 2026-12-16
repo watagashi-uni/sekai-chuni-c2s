@@ -70,6 +70,9 @@ e.air(55.5, 9, '')
 # 60: a full-width critical hold, then a guide over it with three critical traces 0.025 s apart and
 # one that flicks up at 60.25: the hands stay down on it and lift. One hold to 60.25 with an AIR.
 l = e.long(60, 8); l.points[-1] = (e.t(60.25), 0, 16, True); l.air = 'AIR'
+# 60.14: the draft also holds the three traces separately. The extended
+# hold already covers them, so the resting hand needs no second head.
+e.drop(60.140625, 8)
 e.clear(60.13, 60.26, ('FLK',))
 # The guides on the field after 60.125 and 92 are the long notes going on past their ends: not drawn.
 e.c.crushes = [z for z in e.c.crushes if z.tick not in (e.t(60.125), e.t(92))]
