@@ -1,8 +1,10 @@
 """初音ミクの激唱 MASTER"""
 from song import *
 e = start()
-# PJSK's MASTER has no traces, no guides and no notes on long notes; every flick keeps its AIR, none
-# closer than 0.25 s to the next of its hand. The swinging slides (4-10, the O at 25, the X at 27 and
-# 103.25, 51.5-52.75, 55-62, 109-110.75, the helix at 85.25-86.75) are moves a hand follows, and the ones
-# that shake (38.25, 38.75, 53-54.5, 122.25-126.25) are effects: all kept as PJSK draws them.
+# 98-99.25: six full-width flicks frame groups of three taps 75 ms
+# apart. Lift on the opening and closing hits. In between, the hands
+# have to alternate across the field, so keep the four accents down.
+for m in (98.25, 98.5, 98.75, 99): e.air(m, 8, '')
+# The O at 25, the X at 27 and 103.25 and the helix at 85.25-86.75
+# follow the original paths, as do the shakes at 38, 53 and 122-126.
 save(e, 131, 35)
