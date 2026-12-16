@@ -5,16 +5,18 @@
 Counts, then one line a finding: notes on top of each other, a note under a
 long note's body, more than two hands, a note under the hand that holds an AIR
 line, a leap no hand makes, an AIR line too short to lift for, and AIR CRUSH
-with no hand free; keys struck out of reach between two held long notes, and
-narrow TAPs that creep along (the hand slides there); plates and ACTIONs where
-the scroll stops or leaps, plates that hide the next keys, a FLK on the end of
-a long note. A finding is a place to look at, not always a fault (real
-charts have each of them somewhere).
+with no hand free; a fast run of keys while both hands hold, and narrow TAPs
+that creep along (the hand slides there); plates and ACTIONs where the scroll
+stops or leaps, plates that hide the next keys, a FLK on the end of a long
+note. A finding is a place to look at, not always a fault (real charts have
+each of them somewhere).
 """
 import sys
 from c2s import RES, load_c2s
 
 HAND = 11           # keys one hand covers (official charts ask for that much)
+HALF = 8            # keys a hand plays with its fingers while some of them hold: half the field
+RUN, RUN_SECONDS = 8, 0.09   # so many keys, closer than that, are a run for the fingers of hands that hold
 AIR_SECONDS = 0.2
 HIDE_SECONDS = 0.25  # a stack of plates over a hand's half hides the keys this soon after it
 LEAP = ((0.075, 4), (0.12, 7), (0.17, 10))   # seconds, keys a hand moves
@@ -28,6 +30,16 @@ def hands(spans):
         count += 1
         reach = max(left + HAND, right)   # one wide note is one hand's
     return count
+
+
+def fingers(note, held):
+    """Whether a hand that holds a long note has this one under its other
+    fingers: a key and a half of it clear of what is held, in its half."""
+    a, b = note
+    for x, y in held:
+        left, right = max(a, y - HALF), min(b, x + HALF)
+        if right - left - sum(max(0, min(right, v) - max(left, u)) for u, v in held) >= 1.5: return True
+    return False
 
 
 def scrolled(chart):
@@ -69,24 +81,25 @@ def check(chart):
         # Lines off one note, or off one hand's notes, are one hand.
         rising = {s for s in {(a, max(0, c // 8)) for a, b, c, d in up if a < t < b}}
         # A plate where a hand goes up or down an AIR anyway is cut by that.
-        need = hands(row + held) + len(rising) + (1 if t in plates and not rising and t not in moved else 0)
+        need = hands([n for n in row if not fingers(n, held)] + held) + len(rising) + (1 if t in plates and not rising and t not in moved else 0)
         if need > 2: say(t, f'{need} hands: notes {row} held {[(round(a, 1), round(b, 1)) for a, b in held]} lines {len(rising)} plate {t in plates}')
-    # Both hands hold, and keys come that neither reaches with a finger: three
-    # or more in a row are 2 % of such places in the game's charts.
-    run = []
+    # A hand that holds plays on with its other fingers. A long fast run is too
+    # much where it goes to keys that do not lie against what is held.
+    run, off = [], 0
     for t in sorted(heads):
         held = []
         for a, b in sorted((l.at(t)[0], sum(l.at(t))) for l in chart.longs if l.tick + 4 < t < l.last - 4):
             if held and a < held[-1][1] + 0.1: held[-1] = (held[-1][0], max(b, held[-1][1]))
             else: held.append((a, b))
-        both = len(held) >= 2 and held[-1][1] - held[0][0] > 8
+        both = len(held) >= 2 and held[-1][1] - held[0][0] > HALF
         free = [(a, b) for a, b, _ in heads[t] if not any(x - 0.6 <= a and b <= y + 0.6 for x, y in held)]
         if both and len(held) >= 3 and free: say(t, f'{len(held)} long notes apart are held and {free} struck')
-        if run and (not both or S(t) - S(run[-1]) > 0.2):
-            if len(run) >= 3: say(run[0], f'{len(run)} keys out of reach while both hands hold')
-            run = []
-        if both and any(all(a > y + 1.1 or b < x - 1.1 for x, y in held) for a, b in free): run.append(t)
-    if len(run) >= 3: say(run[0], f'{len(run)} keys out of reach while both hands hold')
+        if run and (not both or S(t) - S(run[-1]) > RUN_SECONDS):
+            if len(run) >= RUN and off * 4 >= len(run): say(run[0], f'a run of {len(run)} keys while both hands hold, {off} of them away from what is held')
+            run, off = [], 0
+        if both and free:
+            run.append(t); off += any(all(a > y + 1.1 or b < x - 1.1 for x, y in held) for a, b in free)
+    if len(run) >= RUN and off * 4 >= len(run): say(run[0], f'a run of {len(run)} keys while both hands hold, {off} of them away from what is held')
     # Narrow TAPs a key or two on from each other, closer than a hand taps. (Under
     # 0.05 s apart they are a sweep over the whole field, which the game has.)
     narrow, seen = sorted((n for n in chart.notes if n.kind in ('TAP', 'CHR') and n.width <= 2), key=lambda n: n.tick), set()

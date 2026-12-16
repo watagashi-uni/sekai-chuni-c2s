@@ -13,16 +13,28 @@ e.line(43.875, 12, 47.75, via=[(44.25+i/2, 10, 6, 5.0, True) for i in range(7)])
 for i, n in enumerate(sorted((n for n in e.c.notes if e.t(47.87)<=n.tick<=e.t(49.42) and n.cell == 13), key=lambda n:n.tick)):
     n.cell, n.width = (12, 4) if i%2 == 0 else (5, 4)
     if i%6 == 0: n.kind = 'CHR'
-# 50 54 58 62: two holds under a melody in three places -> left and right take turns
-for m in (50, 54, 58, 62):
-    held = [l for l in e.c.longs if e.t(m+.1)<=l.tick<=e.t(m+.26) and l.last-l.tick>384]
+# 51 55 59 63: two narrow holds with a melody between. One hand covers half the field: its outer
+# fingers hold the two, the middle one plays the key that lies across the gap (the game's 1100
+# MASTER, 2-4; there the two are broad and touch). Nothing goes. The other hand plays the beats.
+for m, key in ((51, 2), (55, 10), (59, 6), (63, 6)):
+    held = sorted((l for l in e.c.longs if e.t(m-.9)<=l.tick<=e.t(m-.74) and l.last-l.tick>384), key=lambda l: l.at(e.t(m))[0])
     assert len(held) == 2, (m, len(held))
+    beat = next(l for l in e.c.longs if e.t(m+.43)<=l.tick<=e.t(m+.45))
+    # up together: the flicks that sweep over the field at the end, 0.02 s apart, are in that
     for l in held:
-        e.c.longs.remove(l); e.c.notes.append(Note('TAP', l.tick, *l.points[0][1:3]))
-    e.c.notes = [n for n in e.c.notes if not (n.kind == 'FLK' and e.t(m+1.49)<=n.tick<=e.t(m+1.56))]
-    h = [l for l in e.c.longs if e.t(m+1.43)<=l.tick<=e.t(m+1.45)][0]
-    if h.points[0][1]>8: h.air = 'AUR'; e.add('CHR', m+1.5, 0, 8, 'AUL')
-    else: h.air = 'AUL'; e.add('CHR', m+1.5, 8, 8, 'AUR')
+        l.points = [q for q in l.points if q[0]<e.t(m+.5)]
+        l.points.append((e.t(m+.5), *l.points[-1][1:3], True))
+        if len({q[1:3] for q in l.points}) == 1: l.kind, l.points = 'HLD', [l.points[0], l.points[-1]]
+    e.c.notes = [n for n in e.c.notes if not (n.kind == 'FLK' and e.t(m+.49)<=n.tick<=e.t(m+.56))]
+    for l in (*held, beat): l.air = 'AUL' if l.at(e.t(m+.5))[0]<8 else 'AUR'
+    for q in (-.375, -.125, .125, .25, .375): n = e.note(m+q, key+2, ('TAP',)); n.cell, n.width = key, 4
+    if key == 6:
+        # These two lie in the middle with beats on either side (PJSK's IMAWANOKIWA APPEND, 34): a
+        # hand has one each, the beats are for its outer finger. It cannot lift, so no AIR there;
+        # a beat around a held key shows two keys free beside it.
+        for q in (-.3125, -.0625): next(n for n in e.c.notes if n.tick == e.t(m+q) and n.air).air = ''
+        for q in (.1875, .3125): n = next(n for n in e.c.notes if n.tick == e.t(m+q)); n.cell, n.width = 2 if n.cell<8 else 8, 6
+        beat.points = [(t, 12 if a>8 else 0, 4, *shown) for t, a, w, *shown in beat.points]
 for m in (67.875, 80.75):
     for k, a in ((2, 'AUL'), (12, 'AUR')): e.kind(m, k, 'CHR'); e.air(m, k, a)
     e.burst(m)

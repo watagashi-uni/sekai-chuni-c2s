@@ -12,10 +12,10 @@
 
 每张图左边是 PJSK 原谱，右边是转换结果，两边时间对齐。
 
-| 抬手：AIR HOLD | 连续上划：AIR 线挂 AIR CRUSH | 同时三处：左右交替 |
+| 抬手：AIR HOLD | 连续上划：AIR 线挂 AIR CRUSH | 两条长条加主旋律：照样能打 |
 | --- | --- | --- |
-| ![folern 65～66 小节](docs/examples/air-hold.webp) | ![いかないで 20～21 小节](docs/examples/air-crush.webp) | ![Sage 50～51 小节](docs/examples/three-places.webp) |
-| **folern**。一边上划的重拍，手抬着直到这一侧的下一个键；另一只手打中间的小键。 | **いかないで**。长条末尾上划后原地一直划，改成一条 AIR 线，每次划的位置一块板；另一只手跟 SLIDE。 | **Sage**。两条长条中间还要打主旋律，两只手不够。去掉长条，主旋律变成左右交替。 |
+| ![folern 65～66 小节](docs/examples/air-hold.webp) | ![いかないで 20～21 小节](docs/examples/air-crush.webp) | ![Sage 49～50 小节](docs/examples/one-hand.webp) |
+| **folern**。一边上划的重拍，手抬着直到这一侧的下一个键；另一只手打中间的小键。 | **いかないで**。长条末尾上划后原地一直划，改成一条 AIR 线，每次划的位置一块板；另一只手跟 SLIDE。 | **Sage**。左手摊开盖住左半边，两侧手指按住两条，中指打中间；右手打重拍。看着像要三只手，其实不用，一个都不删。 |
 
 | Trace 拼的字：写在 HOLD 上 | 小键大滑：键加宽 | 装饰长条：能按的按，其余画出来 |
 | --- | --- | --- |

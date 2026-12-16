@@ -122,6 +122,15 @@ class Check(Charts):
         s.tap(1.5, 0); s.tap(1.5, 10)
         self.assertIn('3 hands', self.found(s))
 
+    def test_a_hand_that_holds_plays_on(self):
+        s = Score(); s.chain((1, 0, 2), (2, 0, 2)); s.chain((1, 4, 2), (2, 4, 2))   # both the left hand's, its middle finger between
+        for i in range(4): s.tap(1.125 + i / 4, 1, 4); s.tap(1.1875 + i / 4, 8, 4)
+        self.assertNotIn('hands', self.found(s))
+        for cells, many in (((2, 8), False), ((4, 6), True)):   # against what is held, and away from it
+            s = Score(); s.chain((1, 0, 2), (2.5, 0, 2)); s.chain((1, 10, 2), (2.5, 10, 2))
+            for i in range(12): s.tap(1.5 + i / 24, cells[i % 2], 2)
+            self.assertNotIn('3 hands', self.found(s)); self.assertEqual(many, 'a run of 12 keys' in self.found(s), self.found(s))
+
     def test_a_plate_that_stands_for_nothing(self):
         p = self.pjsk(self.beats()); c = draft(p)[0]
         c.crushes.append(Crush(round(2.1 * RES), 4, 8, 5, 1, 4, 8, 5, 38400, 'NON'))

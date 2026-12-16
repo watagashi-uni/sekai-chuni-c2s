@@ -8,16 +8,9 @@ e.c.crushes = [z for z in e.c.crushes if not e.t(32)<=z.tick<e.t(33.6)]
 # 33.25: the same flick up five times -> one AIR and the plates above it
 e.clear(33.25, 33.51, ('FLK',))
 e.add('CHR', 33.25, 8, 8, 'AIR'); e.crush(33.3125, 33.5, 8, 8, height=3, height2=6, every=1/16)
-# 34-40: both hands held under a run in the middle: the holds go, the run is left and right
-for m, k in ((34, 1), (34, 13), (38, 1), (38, 13)): e.unhold(m, k, 'CHR')
-rows = {}
-for n in e.c.notes:
-    if e.t(34.1)<=n.tick<e.t(39.99) and n.kind == 'TAP': rows.setdefault(n.tick, []).append(n)
-ticks = sorted(rows); hand = 0
-for i, t in enumerate(ticks):
-    wide = len(rows[t]) == 1 and rows[t][0].width>=8
-    if not wide: hand = 0; continue
-    n = rows[t][0]; n.cell, n.width = ((2, 6), (8, 6))[hand]; hand^=1
+# 34-40: a hold at either edge and a run between. All of it stays: a hand covers half the field,
+# and the keys between lie against the note it holds, for the thumb. The wide ones in the middle:
+for m, cell, w in ((38.875, 4, 8), (38.9375, 5, 6), (39.0625, 5, 6), (39.125, 4, 8)): e.place(m, 8, cell, w)
 # 64: a big hit; the bar after it is empty in PJSK and stays so
 e.long(64, 12, end=True).air = 'AUR'; e.note(64, 1).air = 'AUL'; e.note(64, 1).width = 8
 e.burst(64)
