@@ -183,15 +183,9 @@ mid.points = [(t, c, 2 if t >= e.t(104.25) else w, s) for t, c, w, s in mid.poin
 # 106-108: three slides that open out until they lie over each other, with the keys between struck on
 # them: each hand holds its edge and the middle slide under it, and plays its half (check.py's
 # three hands at 106.25 and 107.5).
-# 117: two slides that start a side each, both go to the left at once, flash over the field at 117.375
-# and are both on the right after it, where one of them jumps back left at its last tick. What is played:
-# the left hand holds the left until the flash while the right strikes, then the other way round. A
-# slide for each of those halves; the second slide's head is where the hold is taken over. Both
-# flick up at the end, under the right hand: one AIR.
-e.drop(117, 1); e.drop(117, 10)
-e.slide((117, 0, 7), (117.375, 0, 3))
-e.add('CHR', 117, 8, 7)
-e.slide((117.4375, 13, 3), (117.75, 9, 7), air='AIR')
+# 117: both slides jump left, flash across the field and jump right.
+# The free hand plays the taps, switching sides at the flash. Keep both paths
+# and both outward ends so the transfer needs no extra head halfway through.
 # 123: critical TAPs with critical traces flicking up from the same keys: a CHR and AIR each.
 for k in (4, 10):
     n = e.note(123, k, ('FLK',)); n.kind, n.flick, n.air = 'CHR', '', 'AIR'
