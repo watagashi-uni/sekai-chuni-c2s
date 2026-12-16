@@ -114,6 +114,18 @@ class Draft(Charts):
         s.tap(2, 8)
         self.assertEqual(draft(self.pjsk(s))[0].longs, [])
 
+    def test_repeated_traces_start_separate_yellow_holds(self):
+        s = Score()
+        for m, critical in ((1, False), (1.25, True)):
+            s.trace(m, 3, 3, crit=critical)
+            s.trace(m + 1 / 32, 3, 3, crit=critical)
+        s.tap(1.5, 3, 3)
+        s.trace(1.5 + 1 / 32, 3, 3)
+        s.tap(2, 8)
+        c = self.again(draft(self.pjsk(s))[0])
+        self.assertEqual([(l.kind, l.tick, l.last, l.ex) for l in c.longs],
+                         [('HLD', t, t + 12, ex) for t, ex in ((384, True), (480, True), (576, False))])
+
     def test_air_does_not_end_rushing_into_the_face(self):
         # folern 64: an AIR line off a CHR ends in the air as the scroll speeds up to 5x
         c = Chart(bpms=[(0, 120.0)], mets=[(0, 4, 4)], sfl=[(int(1.6 * RES), int(.4 * RES), 5.0)])
