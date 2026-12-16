@@ -230,6 +230,39 @@ class Check(Charts):
         for i in range(16): s.tap(i / 4, 8 if i % 2 else 2)
         return s
 
+    def test_overlaid_stair_and_hold(self):
+        s = Score()
+        s.chain((1, 0, 3), (1.125, 6, 3), (1.5, 6, 3))
+        s.chain((1.25, 6, 3), (1.375, 6, 3))
+        s.tap(2, 8)
+        def stair(c):
+            for i in range(1, 4): c.notes.append(Note('TAP', RES + i * 12, 2 * i + 1, 2))
+        self.assertIn('HOLD repeats', self.found(s))
+        self.assertIn('stairs follow', self.found(s, stair))
+        self.assertNotIn('stairs follow', self.found(s))
+
+    def test_gesture_count_includes_short_charts(self):
+        from stats import gestures
+        s = Score()
+        for m in (1, 2):
+            s.flick(m, 0, 6)
+            for i in range(1, 4): s.tap(m + i / 24, i, 2)
+        path = self.dir / 'short.c2s'
+        save_c2s(draft(self.pjsk(s))[0], path)
+        self.assertEqual(sum(gestures(path).values()), 2)
+        c = draft(self.pjsk(s))[0]
+        c.longs.extend([Long('SLD', [(0, 0, 4, True), (96, x, 4, True)]) for x in (0, 4)])
+        save_c2s(c, path)
+        self.assertEqual(gestures(path)['same keys at the same tick: SLD+SLD'], 1)
+
+    def test_lift_into_a_fast_roll(self):
+        s = Score()
+        s.flick(1, 0, 6)
+        for i in range(1, 4): s.tap(1 + i / 24, i, 2)
+        s.tap(2, 8)
+        self.assertIn('three rapid taps', self.found(s))
+        self.assertNotIn('three rapid taps', self.found(s, lambda c: setattr(c.notes[2], 'cell', 12)))
+
     def test_nothing_to_say(self): self.assertEqual(self.found(self.beats()), '')
 
     def test_plates(self):

@@ -1,6 +1,7 @@
 """What charts are made of: counts over a folder of c2s, or one chart beside them.
 
   stats.py DIR [--kind 03,04] [--chart ours.c2s ...]
+  stats.py DIR --gestures [--kind 03,04]
 
 The numbers in docs/charting.md come from this. The charts counted are not
 part of this repository. With --chart each line also shows where that chart
@@ -12,6 +13,7 @@ from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
 from c2s import RES, load_c2s
+from check import HOLD_ON_SLIDE, RAPID_LIFT, STAIR_ON_SLIDE, doubled, rapid_lifts
 
 
 def over(a, w, b, v): return min(a + w, b + v) - max(a, b) > 0
@@ -87,6 +89,33 @@ def measure(path):
     return n, k
 
 
+def gestures(path):
+    """Keep short charts in the denominator and surface any parse error."""
+    c = load_c2s(path)
+    counts = Counter(what for _, what in doubled(c))
+    # Compare with ordinary shared heads. Count each span once, and only
+    # exact pairs so that a larger fan of slides does not inflate the count.
+    pairs = {}
+    for t, x, w, kind in c.heads():
+        pairs.setdefault((t, x, w), []).append(kind)
+    for kinds in pairs.values():
+        if len(kinds) == 2 and 'SLD' in kinds and ('CHR' in kinds or kinds.count('SLD') == 2):
+            counts['same keys at the same tick: ' + '+'.join(sorted(kinds))] += 1
+    counts.update(RAPID_LIFT for _ in rapid_lifts(c))
+    return counts
+
+
+def gesture_counts(files):
+    charts, places = Counter(), Counter()
+    with Pool(min(8, len(files) or 1)) as pool:
+        for counts in pool.imap_unordered(gestures, files, 8):
+            charts.update(counts.keys())
+            places.update(counts)
+    print(len(files), 'charts')
+    for what in sorted(set(places) | {HOLD_ON_SLIDE, RAPID_LIFT, STAIR_ON_SLIDE}):
+        print(f'{what}: charts {charts[what]}, places {places[what]}')
+
+
 def safe(path):
     try: return measure(path)
     except Exception: return None
@@ -95,8 +124,12 @@ def safe(path):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('folder'); ap.add_argument('--kind', default='03,04'); ap.add_argument('--chart', nargs='*', default=[])
+    ap.add_argument('--gestures', action='store_true', help='count rare combinations in the folder, including short charts')
     a = ap.parse_args()
     files = [str(f) for k in a.kind.split(',') for f in sorted(Path(a.folder).rglob(f'*_{k}.c2s'))]
+    if a.gestures:
+        gesture_counts(files)
+        raise SystemExit
     with Pool() as pool: found = [r for r in pool.imap_unordered(safe, files, 8) if r]
     ours = [(Path(f).stem, measure(f)) for f in a.chart]
     print(len(found), 'charts')
