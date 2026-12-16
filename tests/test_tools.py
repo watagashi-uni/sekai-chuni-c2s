@@ -81,6 +81,15 @@ class Draft(Charts):
         self.assertEqual({n.cell: n.kind for n in c.notes}[0], 'TAP')
         self.assertEqual({n.cell: n.kind for n in c.notes if n.cell}.popitem()[1], 'CHR')
 
+    def test_a_note_in_the_middle_stays_there(self):
+        # 2, 4, 8 and 10 lanes in the middle would round to an odd width, half a key off: one key wider
+        for lanes, keys in ((2, (6, 4)), (4, (5, 6)), (6, (4, 8)), (8, (2, 12)), (10, (1, 14))):
+            s = Score(); s.tap(1, 6 - lanes // 2, lanes)
+            n, = draft(self.pjsk(s))[0].notes
+            self.assertEqual((n.cell, n.width), keys, lanes)
+        s = Score(); s.tap(1, 0); s.tap(1, 10)   # off the middle: as before, the outer edge kept
+        self.assertEqual(sorted((n.cell, n.width) for n in draft(self.pjsk(s))[0].notes), [(0, 3), (13, 3)])
+
     def test_a_long_note_shaken_many_times_a_tick(self):
         s = Score(); s.chain((1, 2, 4), *((1.5 + i / 2000, 2 + i % 2 * 4, 4) for i in range(900)), (2, 4, 2))
         l, = draft(self.pjsk(s))[0].longs
