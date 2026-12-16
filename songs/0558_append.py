@@ -22,13 +22,10 @@ for t, key in ((276, 10), (288, 13)):   # (the first may be the end of a piece d
     e.c.notes = [n for n in e.c.notes if not (abs(n.tick - e.t(23 + t/384)) <= 2 and n.cell <= key < n.cell + n.width)]
 for t, cell, w in ((252, 4, 3), (264, 7, 2), (276, 9, 3), (288, 12, 3)): e.add('CHR' if w > 2 else 'TAP', 23 + t/384, cell, w)
 e.long(23.875, 11).ex = True
-# 24-24.5: a note in the middle that stays held and grows twice, each time with a hit on either side of it: a
-# third hand. A hold a beat, as wide as it is then, with a hand a side.
-for m, key in ((24, 8), (24.1875, 4), (24.375, 12)): e.drop(m, key)
-e.cut(24.1875, 10); e.cut(24.375, 3)
-e.hold(24, 24.1667, 5, 6)
-for cell in (3, 8): e.hold(24.1875, 24.3542, cell, 5)
-for cell in (0, 8): e.hold(24.375, 24.5, cell, 8, ex=True, air='AIR')
+# 24-24.5: the middle slide grows twice. Each new pair lies over it and
+# the hands can stay on their own halves. Keep the widening paths and
+# give the overlapping heads yellow starts so the thumbs can join in.
+for m, key in ((24.1875, 4), (24.375, 12)): e.long(m, key).ex = True
 # 26.5, 67: four slides side by side on the way to one place (two places): one a hand, over the keys of both.
 for key in (1, 5, 9, 13): e.drop(26.5, key); e.drop(67, key)
 e.slide((26.5, 0, 8), (26.75, 5, 3), air='AIR'); e.slide((26.5, 8, 8), (26.75, 8, 3), air='AIR')
@@ -58,10 +55,12 @@ for m in (43.125, 43.25, 43.375): e.drop(m, 8)
 column = [l for l in pjsk.longs if e.t(43.1) < l.tick < e.t(43.99) and not l.head]
 e.c.crushes += drawing(column, 'GRY', e.c.seconds(48) / 48)
 e.long(44, 8).ex = True
-# 51.75: two slides without heads, under critical taps, that grow a step a trace to the whole width: half each.
-e.drop(51.75, 1); e.drop(51.75, 14); e.cut(51.75, 1); e.cut(51.75, 14)
-widths = (3, 4, 5, 7, 8, 8, 8, 8, 8)
-for right in (False, True): e.slide(*((51.75 + i / 32, 16 - w if right else 0, w) for i, w in enumerate(widths)), (52.0625, 8 if right else 6, 2), ex=True)
+# 51.75: the two headless slides grow from critical taps to full width.
+# Use the taps as yellow heads. The hands can follow the overlapping
+# steps and meet in the centre without clipping the slides to half width.
+for key in (1, 14):
+    e.cut(51.75, key)
+    e.long(51.75, key).ex = True
 # Slides and holds that start on a trace, at the end of a swipe: ExTAPs.
 for m, key in ((29.75, 13), (30, 2), (33.75, 13)): e.long(m, key).ex = True
 save(e, 558, 33)
