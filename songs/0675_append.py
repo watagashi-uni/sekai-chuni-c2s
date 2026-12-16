@@ -3,11 +3,10 @@ from song import *
 e = start()
 
 
-def still(m, key, m2=None):
-    """The long note at (m, key) shakes in place, an effect: a hold where it starts, up to m2 (else its end)."""
-    l = e.long(m, key); e.c.longs.remove(l)
-    t, cell, w = l.points[0][:3]
-    e.c.longs.append(Long('HLD', [(t, cell, w, True), (e.t(m2) if m2 else l.last, cell, w, True)], ex=l.ex, air='' if m2 else l.air))
+def until(m, key, m2):
+    """The long note at (m, key), let go of at m2, as it is up to there."""
+    l = e.long(m, key); t = e.t(m2)
+    l.points = [q for q in l.points if q[0] < t] + [(t, *(round(v) for v in l.at(t)), True)]; l.air = ''
 
 
 # 68, 75.75-77, 115.6, 279.75: AIRs of one hand closer than 0.25 s that the draft keeps because another
@@ -30,25 +29,13 @@ e.plates(*((m, 0, 9, 5.0) for m in (75.875, 76.125, 76.375, 76.625, 76.75, 76.87
 l = e.long(88.5, 0); l.points = [(q[0], 0, 8, q[3]) for q in l.points]
 for m in (88.5, 88.625, 88.75, 88.875): e.place(m, 12, 8, 8)
 e.bounce(88.5, 12, 88.9)
-# 122-128: slides at the edges and in the middle that shake by a key and a half every few ticks, an effect: holds.
-for m, keys in ((122, (1, 13)), (122.375, (1, 13)), (125.375, (1, 13)), (126, (1, 14)), (126.25, (6, 9)), (126.5, (3, 12))):
-    for key in keys: still(m, key)
+# 122-128, 137, 139.5, 148, 259.6-260: slides that shake by a key and a half, or from full width to less,
+# every few ticks: effects, kept as PJSK draws them.
 # 126.75-128: two holds at the edges while a 1/16 stair runs between them for a whole measure, half of
 # its keys far from either: two hands that hold cannot play it (MarbleBlue. 93). The holds let go
 # where the stair starts.
-for key in (1, 14): still(126.75, key, 127)
-# 137: a slide that narrows from the whole field to the middle, shaking from full width to less every 6 ticks: its outline.
-l = e.long(137, 8); l.points = [l.points[0], (l.last, 7, 3, True)]
-# 139.5: the middle slide's width shakes every few ticks: a hold, its flick up at the end kept.
-still(139.5, 8)
-# 148: two slides side by side that shake: holds.
-for key in (6, 9): still(148, key)
-# 259.6-260: the zigzag slide shakes from 2 to 10 every 6 ticks for a third of a measure: one more
-# zag like the others (the left hand's tap at 259.75 stays clear of it).
-l = e.long(256.75, 8)
-l.points = [q for q in l.points if not e.t(259.625) < q[0] < e.t(260)]
-l.points.insert(next(i for i, q in enumerate(l.points) if q[0] >= e.t(260)), (e.t(259.8125), 6, 5, False))
-# 49.35: rounded to whole keys, the slide's head would share a key with the tap just before it, which PJSK's does not: a key further left.
+for key in (1, 14): until(126.75, key, 127)
+# 49.35: the slide's head would share a key with the tap just before it, which PJSK's does not: a key further left.
 l = e.long(49.354, 4); l.points[0] = (l.tick, 3, 2, True)
 # Left as PJSK has them (check.py lists them):
 # 14-16.75: a slide at one edge that swells and shrinks every 3/8, the other hand's notes run over it.
