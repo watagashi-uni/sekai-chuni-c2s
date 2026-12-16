@@ -106,6 +106,11 @@ class Draft(Charts):
         # Moved on, or long after: keys of their own
         s = Score(); s.tap(1, 3, 3); s.trace(1.25, 3, 3); s.trace(1.5, 6, 3); s.tap(2, 8)
         self.assertEqual(draft(self.pjsk(s))[0].longs, [])
+        # Rubbed to and fro between two places that overlap: no HOLD
+        s = Score()
+        for i in range(8): s.trace(1 + i / 48, 2 if i % 2 else 0, 4)
+        s.tap(2, 8)
+        self.assertEqual(draft(self.pjsk(s))[0].longs, [])
 
     def test_a_trace_on_a_long_note_that_leaps(self):
         # A slide that jumps from edge to edge every few ticks: a trace where it was a moment ago is on it
