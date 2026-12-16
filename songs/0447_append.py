@@ -20,11 +20,9 @@ for a, x, y in [(81.5, 0, 14), (81.75, 0, 14), (97.5, 0, 14), (97.75, 0, 14), (1
 e.add('TAP', 97.5, 12, 4)
 # the song ends on a hand in the air beside the hold
 e.line(114.90625, 14, 117)
-# a wide trace beside a held long note: as much as the free hand covers
-e.place(10.25, 5, 3, 8); e.place(10.625, 8, 5, 8)
-# the rolls on the held keys
-for m, k, cell in [(50.25, 12, 10), (50.375, 12, 10)]: e.place(m, k, cell, 3)
-for m in (50.3125, 50.4375): e.place(m, 3, 3, 2)
+# 10.25, 10.625 and 50.25-50.44 (PJSK 8 and 48): the wide traces
+# and rolls already fit beside the held notes at their mapped widths.
+# Keep those edges so the right and left rolls are mirror images.
 # 66: PJSK's bar before the drop is empty; the beats are there to strike, as in the official chart
 for m, cell in ((66.25, 3), (66.5, 6), (66.75, 2), (66.75, 8)): e.add('TAP', m, cell, 3)
 save(e, 447, 35)
