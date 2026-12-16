@@ -5,7 +5,7 @@
 Counts, then one line a finding: notes on top of each other, a note under a
 long note's body, more than two hands, a note under the hand that holds an AIR
 line, a leap no hand makes, an AIR line too short to lift for, and AIR CRUSH
-with no hand free; a fast run of keys while both hands hold, and narrow TAPs
+with no hand free; an AIR, or a fast run of keys, while both hands hold; TAPs
 that creep along (the hand slides there); plates and ACTIONs where the scroll
 stops or leaps, plates that hide the next keys, a FLK on the end of a long
 note. A finding is a place to look at, not always a fault (real charts have
@@ -40,6 +40,16 @@ def fingers(note, held):
         left, right = max(a, y - HALF), min(b, x + HALF)
         if right - left - sum(max(0, min(right, v) - max(left, u)) for u, v in held) >= 1.5: return True
     return False
+
+
+def pinned(chart, t):
+    """The two narrow long notes that keep a hand each down at t, where they
+    start, or on; None if a hand is free to lift. Two in one hand's reach are
+    one hand's, and over a broad one the game does write AIRs."""
+    S = chart.seconds
+    held = sorted((l.at(max(t, l.tick))[0], sum(l.at(max(t, l.tick)))) for l in chart.longs if l.tick <= t < l.last and S(l.last) - S(t) > 0.15)
+    if not held or any(b - a > 6 for a, b in held): return None
+    return (held[0], held[-1]) if held[-1][1] - held[0][0] > HAND else None
 
 
 def scrolled(chart):
@@ -112,6 +122,9 @@ def check(chart):
             creep.append(b)
         moved_by = sum(abs(q.cell - p.cell) for p, q in zip(creep, creep[1:]))
         if len(creep) >= 5 and len(creep) - 1 <= moved_by <= 2.4 * (len(creep) - 1): say(n.tick, f'{len(creep)} narrow TAPs creep along: a SLIDE?'); seen |= {id(q) for q in creep}
+    for t in sorted({n.tick for n in chart.notes if n.air} | {l.last for l in chart.longs if l.air}):
+        down = pinned(chart, t)
+        if down: say(t, f'AIR while both hands are held down at {down[0][0]:.0f}-{down[0][1]:.0f} and {down[1][0]:.0f}-{down[1][1]:.0f}')
     # TAP stairs under a line ask for both hands (2 % of the official lines have any).
     for a, b, c, d in up:
         ts = [t for t in sorted(heads) if a < t < b and any(x[2] != 'FLK' for x in heads[t])]

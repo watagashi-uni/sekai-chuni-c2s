@@ -10,6 +10,7 @@ check.py.
 import argparse
 from math import ceil
 from c2s import RES, Chart, Crush, Line, Long, Note, load_pjsk, save_c2s
+from check import pinned
 
 SLACK = 4            # ticks: PJSK puts a trace or a guide a moment off its note
 APART = 6            # ticks between two SLIDEs on the same keys
@@ -266,6 +267,13 @@ def thin_airs(chart):
             if b > a and chart.seconds(b) - chart.seconds(a) < AIR_GAP: n.air = ''
 
 
+def held_down(chart):
+    """No AIR where both hands have to stay down: PJSK flicks with a finger there
+    (Sage 9: two holds begin at the edges under two flicks between)."""
+    for n in chart.notes + chart.longs:
+        if n.air and pinned(chart, n.tick if isinstance(n, Note) else n.last): n.air = ''
+
+
 def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
     """trace, crit_trace: what a trace on its own becomes."""
     c = Chart(bpms=list(p.bpms), mets=list(p.mets), sfl=list(p.sfl))
@@ -390,6 +398,7 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
     tab = lambda d: flash(d) and (not any(x.tick - 48 <= d.last and d.tick <= x.last + 48 for x in strokes)
                                   or any(q[3] and d.tick - 8 <= q[0] <= d.last + 8 for l in c.longs for q in l.points[1:-1]))
     if trails: c.crushes += [z for g in pictures(left, c) for z in trail(g)] + drawing([l for l in drawn if not tab(l)], seconds=c.seconds(48) / 48)
+    held_down(c)
     thin_airs(c)
     untangle(c, steps)
     return c.sort(), left
