@@ -1,0 +1,207 @@
+"""python3 -m unittest discover -s tests     (no game data: charts made up here)"""
+import contextlib
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import types
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
+import build, marks, publish, settings   # noqa: E401,E402
+from c2s import RES, Crush, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
+from check import check   # noqa: E402
+from compare import made_up, missing   # noqa: E402
+from demo import Score, demo   # noqa: E402
+from draft import draft, guard   # noqa: E402
+from edit import Edit   # noqa: E402
+
+
+class Charts(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory(); self.addCleanup(folder.cleanup)
+        self.dir = Path(folder.name)
+
+    def pjsk(self, score):
+        path = self.dir / 'score.json'
+        path.write_text(json.dumps(score if isinstance(score, dict) else score.json()))
+        return load_pjsk(path)
+
+    def again(self, chart):
+        """The chart as it is after a file."""
+        save_c2s(chart, self.dir / 'chart.c2s')
+        return load_c2s(self.dir / 'chart.c2s')
+
+
+class Draft(Charts):
+    def test_demo(self):
+        p = self.pjsk(demo())
+        c, left = draft(p); guard(c); c = self.again(c)
+        self.assertEqual(missing(p, c), [])
+        self.assertEqual(len(left), 1)
+        line, = c.lines   # off the flick at 1.5, down on the tap at 2
+        self.assertEqual((line.points[0][0], line.points[-1][0]), (1.5 * RES, 2 * RES))
+        stair = [n for n in c.notes if 2.2 * RES < n.tick < 2.5 * RES]
+        self.assertEqual([n.kind for n in stair], ['FLK'] * 6)
+        self.assertTrue(all(b.cell + b.width == a.cell for a, b in zip(stair, stair[1:])), 'side by side')
+
+    def test_the_file_keeps_everything(self):
+        c, _ = draft(self.pjsk(demo()))
+        once = self.again(c); text = (self.dir / 'chart.c2s').read_text()
+        self.again(once)
+        self.assertEqual((self.dir / 'chart.c2s').read_text(), text)
+
+    def test_a_plain_trace_on_the_end_of_a_hold_is_the_end(self):
+        for more, kinds in (({}, []), ({'width': 6}, ['FLK'])):
+            s = Score(); s.chain((1, 1, 3), (1.5, 1, 3)); s.trace(1.5, 1, **{'width': 3, **more}); s.tap(2, 8)
+            # An end nobody judges is where a trace is a note of its own, if it is another one.
+            s.notes[1]['noteBaseType'] = 12
+            c, _ = draft(self.pjsk(s))
+            self.assertEqual([n.kind for n in c.notes if n.tick == 1.5 * RES], kinds, more)
+
+    def test_a_tap_a_slide_is_swept_into_is_an_extap(self):
+        s = Score(); s.chain((1, 0, 3), (1.25, 8, 3)); s.tap(1.25, 8, 3); s.tap(1.25, 0)
+        c, _ = draft(self.pjsk(s)); guard(c)
+        self.assertEqual({n.cell: n.kind for n in c.notes}[0], 'TAP')
+        self.assertEqual({n.cell: n.kind for n in c.notes if n.cell}.popitem()[1], 'CHR')
+
+    def test_speed(self):
+        c, _ = draft(self.pjsk(Score(speeds=((1, 0.5), (2, 1)))))
+        self.assertEqual(c.sfl, [(RES, RES, 0.5)])
+
+
+class Edits(Charts):
+    def chart(self, score=None):
+        return draft(self.pjsk(score or demo()))[0]
+
+    def test_bounce(self):
+        e = Edit(self.chart()); self.assertEqual(e.bounce(4.75, 1, 5.5), 6)
+        self.assertEqual([z.tick for z in e.c.crushes if z.interval], [round((4.75 + i / 8) * RES) for i in range(1, 7)])
+        self.assertEqual(made_up(self.pjsk(demo()), self.again(e.c)), [])
+
+    def test_a_note_that_is_not_there(self):
+        with self.assertRaises(LookupError): Edit(self.chart()).kind(0.1, 3, 'CHR')
+
+    def test_off_the_keys(self):
+        for wrong in (Note('TAP', 0, 14, 4), Long('HLD', [(0, 0, 4, True), (0, 0, 4, True)])):
+            c = self.chart(); (c.notes if isinstance(wrong, Note) else c.longs).append(wrong)
+            with self.assertRaises(ValueError): self.again(c)
+
+
+class Check(Charts):
+    def found(self, score, *edits):
+        c = draft(self.pjsk(score))[0]
+        for edit in edits: edit(c)
+        return ' / '.join(text for _, text in check(c))
+
+    def beats(self, **more):
+        s = Score(**more)
+        for i in range(16): s.tap(i / 4, 8 if i % 2 else 2)
+        return s
+
+    def test_nothing_to_say(self): self.assertEqual(self.found(self.beats()), '')
+
+    def test_plates(self):
+        plate = lambda m: lambda c: c.crushes.append(Crush(round(m * RES), 4, 8, 5, 4, 4, 8, 1, 1, 'NON'))
+        self.assertIn('cannot be seen', self.found(self.beats(), plate(2.1)))
+        self.assertNotIn('scroll', self.found(self.beats(), plate(2.1)))
+        self.assertIn('a plate where the scroll', self.found(self.beats(speeds=((2, 0), (2.5, 1))), plate(2.4)))
+
+    def test_a_flick_on_the_end_of_a_hold(self):
+        s = Score(); s.chain((1, 1, 3), (1.5, 1, 3))
+        end = lambda c: c.notes.append(Note('FLK', round(1.5 * RES), *c.longs[0].points[-1][1:3], flick='L'))
+        self.assertIn('on the end of a long note', self.found(s, end))
+
+    def test_three_hands(self):
+        s = Score(); s.flick(1, 5, 3); s.chain((1, 5, 3), (2, 5, 3), guide=True); s.tap(2, 5, 3)   # a hand is in the air
+        s.tap(1.5, 0); s.tap(1.5, 10)
+        self.assertIn('3 hands', self.found(s))
+
+    def test_a_plate_that_stands_for_nothing(self):
+        p = self.pjsk(self.beats()); c = draft(p)[0]
+        c.crushes.append(Crush(round(2.1 * RES), 4, 8, 5, 1, 4, 8, 5, 38400, 'NON'))
+        self.assertEqual(made_up(p, c), [round(2.1 * RES)])
+
+
+class Build(Charts):
+    def test_a_song(self):
+        (self.dir / 'songs').mkdir(); (self.dir / 'scores').mkdir()
+        (self.dir / 'songs/9999_append.py').write_text((ROOT / 'examples/demo_song.py').read_text())
+        (self.dir / 'scores/9999_append.json').write_text(json.dumps(demo()))
+        places = {'SONGS': self.dir / 'songs', 'SCORES': self.dir / 'scores', 'CHARTS': self.dir / 'charts', 'VERSIONS': self.dir / 'versions'}
+        said = io.StringIO()
+        with mock.patch.multiple(build, **places), contextlib.redirect_stdout(said):
+            build.build('9999_append'); build.build('9999_append')
+            chart = self.dir / 'charts/9999_append.c2s'; old = chart.read_bytes()
+            chart.write_bytes(old.replace(b'TAP\t0\t0\t', b'TAP\t0\t1\t', 1)); build.build('9999_append')
+        self.assertRegex(said.getvalue(), r'\w{16} new\n9999_append \w{16} unchanged\n9999_append \w{16} changed\n  measure 0: 1 records gone, 1 new\n$')
+        self.assertEqual(len(load_c2s(chart).lines), 2)
+        # The mark list of the web player, on this very version and on one nobody has.
+        for version, remark in ((settings.digest(old), ''), ('0' * 16, 'not known here')):
+            said = io.StringIO()
+            with mock.patch.multiple(marks, CHARTS=places['CHARTS'], VERSIONS=places['VERSIONS'], local=dict), contextlib.redirect_stdout(said):
+                marks.main(f'中二谱面标记 2 处\n\n[9999 APPEND demo] 专写谱 {version}\nM1.500 0:02.00 暂停 没法打\nM5.600 0:07.46 边打边按\n')
+            self.assertIn('M1.500 0:02.00 暂停 没法打\n    1.000 CHR', said.getvalue())
+            self.assertIn('AIR CRUSH', said.getvalue().split('M5.600')[1])
+            self.assertIn(remark, said.getvalue())
+
+
+class Bucket:
+    """As much of an S3 client as publish.py asks for."""
+    class exceptions:
+        class ClientError(Exception):
+            response = {'Error': {'Code': '404'}}
+        class NoSuchKey(ClientError): pass
+
+    def __init__(self): self.files, self.order = {}, []
+    def get_object(self, Bucket, Key):
+        if Key not in self.files: raise self.exceptions.NoSuchKey
+        return {'Body': io.BytesIO(self.files[Key]), 'ContentEncoding': 'br'}
+    def head_object(self, Bucket, Key):
+        if Key not in self.files: raise self.exceptions.ClientError
+    def put_object(self, Bucket, Key, Body, **_): self.files[Key] = Body; self.order.append(Key)
+
+
+class Publish(Charts):
+    def run_it(self, **options):
+        said = io.StringIO()
+        args = types.SimpleNamespace(**{'release': False, 'only': None, 'allow_remove': False, 'dry_run': False, **options})
+        with mock.patch.object(publish, 'connect', lambda conf: (self.bucket, 'bucket')), contextlib.redirect_stdout(said):
+            publish.publish({'test': 'try/', 'production': 'live/'}, args, self.dir)
+        return json.loads(said.getvalue())
+
+    def test_to_the_test_folder_and_then_to_production(self):
+        try: import brotli   # noqa: F401
+        except ImportError: self.skipTest('needs brotli')
+        self.bucket = Bucket()
+        (self.dir / '0001_append.c2s').write_text('one'); (self.dir / '0002_master.c2s').write_text('two')
+        self.assertEqual(self.run_it(dry_run=True)['changed'], ['0001_append', '0002_master']); self.assertEqual(self.bucket.files, {})
+        with self.assertRaisesRegex(SystemExit, 'not on the test site'): self.run_it(release=True)
+        self.assertEqual(self.run_it()['uploaded'], 2)
+        self.assertEqual(self.bucket.order[-1], 'try/version.json')
+        self.assertEqual(self.run_it()['changed'], [])
+        self.assertEqual(self.run_it(release=True, only='0001_append')['target'], 1)
+        (self.dir / '0002_master.c2s').unlink()
+        with self.assertRaisesRegex(SystemExit, 'live but not here: 0002_master'): self.run_it()
+        self.assertEqual(self.run_it(allow_remove=True)['dropped'], ['0002_master'])
+
+
+class Repository(unittest.TestCase):
+    def test_no_game_data_is_committed(self):
+        listed = subprocess.run(['git', '-C', str(ROOT), 'ls-files'], capture_output=True, text=True)
+        if listed.returncode: self.skipTest('not a git checkout')
+        files = listed.stdout.split('\n')
+        self.assertEqual([f for f in files if f.endswith(('.c2s', '.sus')) or f.startswith(('charts/', '.cache/')) or f == 'local.json'], [])
+
+    def test_every_script_has_a_name_build_knows(self):
+        self.assertEqual([p.name for p in (ROOT / 'songs').glob('*.py') if not settings.NAME.fullmatch(p.stem)], [])
+        listed = (ROOT / 'docs/songs.md').read_text(encoding='utf-8')
+        self.assertEqual([p.stem for p in (ROOT / 'songs').glob('*.py') if f'`{p.stem}`' not in listed], [])
+
+
+if __name__ == '__main__': unittest.main()

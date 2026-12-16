@@ -1,0 +1,94 @@
+# sekai-chuni-c2s
+
+把 Project SEKAI（PJSK）谱面转成中二节奏 c2s 谱面的工具和规矩，以及一批歌曲的手写修改。
+
+自动转换先出草稿，再由人逐首改成两只手打得了、也好打的谱面。成品用在 [WebSekai 在线谱面预览](https://chartview.unipjsk.com) 的「中二忠实」模式里。
+
+![自制示例谱：每组左边是 PJSK 原谱，右边是转出来的 c2s](docs/demo.png)
+
+上图是自制的示例谱（`examples/`）。每组左边是原谱，右边是转换结果：上划后面的引导线变成 AIR HOLD，斜着扫过的 Trace 变成首尾相接的 FLICK，长条末尾的 Trace 就是正常的尾，原地连续上划变成一条挂着 AIR CRUSH 的 AIR 线。
+
+## 仓库里有什么
+
+```text
+tools/      转换、修改、检查、对照、出图、发布的脚本
+songs/      每首歌一份，写明在草稿上改了哪里、为什么
+docs/       转谱规矩、c2s 写法、谱面列表
+examples/   自制的示例谱和对应的修改脚本
+tests/      单元测试，只用自制谱面
+```
+
+- [转谱规矩](docs/charting.md)：什么时候写 AIR 线、AIR CRUSH 为什么默认不加、哪些配置要改。想写中二谱的人可以只看这一篇。
+- [c2s 写法](docs/format.md)：用到的记录，和这里的小数格扩展。
+- [谱面列表](docs/songs.md)：转了哪些歌，试打到哪一步。
+
+**仓库不包含游戏谱面。** PJSK 原谱、生成的 c2s 和官方中二谱都不提交；生成时需要自己准备 PJSK 的 `.sus`。
+
+## 使用
+
+需要 Python 3.10 以上。出图要 Pillow，发布要 brotli：
+
+```sh
+pip install -r requirements.txt
+```
+
+先用示例谱试一遍，不需要任何游戏文件：
+
+```sh
+python3 examples/demo.py demo.json
+python3 tools/draft.py demo.json demo.c2s                 # 自动草稿
+PYTHONPATH=tools python3 examples/demo_song.py demo.json demo.c2s   # 草稿加手工修改
+python3 tools/check.py demo.c2s                           # 找可疑的地方
+python3 tools/render.py demo.png demo.json demo.c2s       # 并排画图
+```
+
+### 准备 PJSK 谱面
+
+工具读的是 [Sekai-SUS-Parser](https://github.com/watagashi-uni/Sekai-SUS-Parser) 转出的 JSON。编译一次它的 C++ 版：
+
+```sh
+git clone https://github.com/watagashi-uni/Sekai-SUS-Parser.git .cache/sus-parser
+cd .cache/sus-parser/SusToJsonCpp
+g++ -std=c++17 -O1 -I include src/main.cpp src/SusToJson.cpp -o ../../sus_to_json
+```
+
+然后把 `.sus` 放成 `.cache/scores/<ID>_<难度>.sus`，例如 `0447_append.sus`。
+
+### 生成和修改
+
+```sh
+python3 tools/build.py                       # 全部重新生成到 charts/
+python3 tools/build.py --diff 0447_append    # 只生成一张，并列出变了哪些记录
+python3 tools/check.py charts/*.c2s
+python3 tools/compare.py .cache/scores/0447_append.json charts/0447_append.c2s    # 漏掉的键、凭空加的板
+python3 tools/render.py out.png --from 60 --to 68 --cell 9 .cache/scores/0447_append.json charts/0447_append.c2s
+```
+
+加一首新歌：
+
+1. `python3 tools/build.py <ID>_<难度>`，没有脚本时只准备好 JSON。
+2. 用 `draft.py` 出草稿，用 `render.py` 和原谱并排从头看到尾。
+3. 照 `songs/` 里现有的写一份 `songs/<ID>_<难度>.py`。常用动作在 `tools/edit.py`，找不到指定的键会直接报错。
+4. 再运行 `build.py`，按 [规矩里的检查](docs/charting.md#8-检查) 过一遍，最后在 [谱面列表](docs/songs.md) 里加一行。
+
+不要直接改 `charts/` 里的 c2s，下次生成会丢。
+
+### 其他工具
+
+- `stats.py`：统计一批 c2s 的写法，也可以看某张谱处在什么位置。
+- `marks.py`：读取网页播放器「标记」按钮复制出来的清单，列出每个位置附近的键。
+- `publish.py`：把 `charts/` 发布到 S3 兼容的桶，先测试文件夹、再正式文件夹。地址写在 `local.json`（照 `local.example.json` 填，不提交）。
+
+整张谱的预览图推荐用 [chuni-chart-rs](https://github.com/watagashi-uni/chuni-chart-rs)。
+
+## 测试
+
+```sh
+python3 -m unittest discover -s tests
+```
+
+## 许可与声明
+
+代码、修改脚本和文档使用 [MIT 许可证](LICENSE)。
+
+本项目是爱好者作品，与 SEGA、Colorful Palette、Crypton Future Media 等权利方无关，也没有得到它们的认可。歌曲、谱面和名称的权利归各自的权利方所有，MIT 许可证不涉及这些内容。请不要在 Issue 或 PR 里上传官方谱面、音频或其他游戏文件。

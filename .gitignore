@@ -1,0 +1,12 @@
+# The game's charts, and what is made from them: never committed
+/charts/
+/.cache/
+*.sus
+*.c2s
+
+# Where this machine publishes to
+/local.json
+
+__pycache__/
+*.pyc
+/.venv/

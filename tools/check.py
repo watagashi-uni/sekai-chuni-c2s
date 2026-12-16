@@ -1,0 +1,145 @@
+"""Looks over a hand-written c2s: what a player cannot do, and slips.
+
+  check.py chart.c2s ...
+
+Counts, then one line a finding: notes on top of each other, a note under a
+long note's body, more than two hands, a note under the hand that holds an AIR
+line, a leap no hand makes, an AIR line too short to lift for, and AIR CRUSH
+with no hand free; keys struck out of reach between two held long notes, and
+narrow TAPs that creep along (the hand slides there); plates and ACTIONs where
+the scroll stops or leaps, plates that hide the next keys, a FLK on the end of
+a long note. A finding is a place to look at, not always a fault (real
+charts have each of them somewhere).
+"""
+import sys
+from c2s import RES, load_c2s
+
+HAND = 11           # keys one hand covers (official charts ask for that much)
+AIR_SECONDS = 0.2
+HIDE_SECONDS = 0.25  # a stack of plates over a hand's half hides the keys this soon after it
+LEAP = ((0.075, 4), (0.12, 7), (0.17, 10))   # seconds, keys a hand moves
+
+
+def hands(spans):
+    """The fewest hands that cover these (left, right) spans."""
+    count, reach = 0, -1
+    for left, right in sorted(spans):
+        if right <= reach: continue
+        count += 1
+        reach = max(left + HAND, right)   # one wide note is one hand's
+    return count
+
+
+def scrolled(chart):
+    """How far the scroll has gone at a time, both in seconds."""
+    parts = [(chart.seconds(t), chart.seconds(t + d), v) for t, d, v in chart.sfl]
+    return lambda s: s + sum((min(s, b) - a) * (v - 1) for a, b, v in parts if a < s)
+
+
+def check(chart):
+    found = []
+    at = lambda t: f'{t // RES}:{t % RES:03d}'
+    S = chart.seconds
+    def say(t, text): found.append((t, f'{at(t)} {text}'))
+    heads = {}
+    for n in chart.notes:
+        if n.kind != 'AIR': heads.setdefault(n.tick, []).append((n.cell, n.cell + n.width, n.kind))
+    for l in chart.longs: heads.setdefault(l.tick, []).append((l.points[0][1], sum(l.points[0][1:3]), l.kind))
+    ends = {}
+    for l in chart.longs: ends.setdefault(l.last, []).append((l.points[-1][1], sum(l.points[-1][1:3])))
+    for t, row in heads.items():
+        row.sort()
+        for a, b in zip(row, row[1:]):
+            if min(a[1], b[1]) > max(a[0], b[0]) and not ({a[2], b[2]} & {'HLD', 'SLD'}): say(t, f'{a[2]} {a[0]}-{a[1]} over {b[2]} {b[0]}-{b[1]}')
+    for line in chart.lines:
+        for a, b in zip(line.points, line.points[1:]):
+            if b[4] and S(b[0]) - S(line.points[0][0]) < AIR_SECONDS: say(a[0], f'AIR line of {S(b[0]) - S(line.points[0][0]):.2f}s')
+    up = [(l.points[0][0], l.points[-1][0], l.points[0][1], sum(l.points[0][1:3])) for l in chart.lines]
+    moved = {n.tick + k for n in chart.notes if n.air for k in range(-2, 8)} | {l.last + k for l in chart.longs if l.air for k in range(-2, 8)}
+    moved |= {q[0] + k for l in chart.lines for q in l.points if q[4] for k in range(-2, 8)}
+    plates = [z.tick + k for z in chart.crushes if z.interval for k in ([0] if z.interval >= 38400 else range(0, z.duration + 1, z.interval))]
+    for t in sorted(set(heads) | set(plates)):
+        row = [(a, b) for a, b, _ in heads.get(t, [])]
+        held = []
+        for l in chart.longs:
+            if l.tick < t < l.last:
+                cell, w = l.at(t); held.append((cell, cell + w))
+                for a, b, kind in heads.get(t, []):
+                    if kind != 'FLK' and min(b, cell + w) - max(a, cell) > 0.5: say(t, f'note {a}-{b} on a long note at {cell:.1f}-{cell + w:.1f}')
+        # Lines off one note, or off one hand's notes, are one hand.
+        rising = {s for s in {(a, max(0, c // 8)) for a, b, c, d in up if a < t < b}}
+        # A plate where a hand goes up or down an AIR anyway is cut by that.
+        need = hands(row + held) + len(rising) + (1 if t in plates and not rising and t not in moved else 0)
+        if need > 2: say(t, f'{need} hands: notes {row} held {[(round(a, 1), round(b, 1)) for a, b in held]} lines {len(rising)} plate {t in plates}')
+    # Both hands hold, and keys come that neither reaches with a finger: three
+    # or more in a row are 2 % of such places in the game's charts.
+    run = []
+    for t in sorted(heads):
+        held = []
+        for a, b in sorted((l.at(t)[0], sum(l.at(t))) for l in chart.longs if l.tick + 4 < t < l.last - 4):
+            if held and a < held[-1][1] + 0.1: held[-1] = (held[-1][0], max(b, held[-1][1]))
+            else: held.append((a, b))
+        both = len(held) >= 2 and held[-1][1] - held[0][0] > 8
+        free = [(a, b) for a, b, _ in heads[t] if not any(x - 0.6 <= a and b <= y + 0.6 for x, y in held)]
+        if both and len(held) >= 3 and free: say(t, f'{len(held)} long notes apart are held and {free} struck')
+        if run and (not both or S(t) - S(run[-1]) > 0.2):
+            if len(run) >= 3: say(run[0], f'{len(run)} keys out of reach while both hands hold')
+            run = []
+        if both and any(all(a > y + 1.1 or b < x - 1.1 for x, y in held) for a, b in free): run.append(t)
+    if len(run) >= 3: say(run[0], f'{len(run)} keys out of reach while both hands hold')
+    # Narrow TAPs a key or two on from each other, closer than a hand taps. (Under
+    # 0.05 s apart they are a sweep over the whole field, which the game has.)
+    narrow, seen = sorted((n for n in chart.notes if n.kind in ('TAP', 'CHR') and n.width <= 2), key=lambda n: n.tick), set()
+    for n in narrow:
+        if id(n) in seen: continue
+        creep = [n]
+        while True:
+            b = next((q for q in narrow if 0.05 < S(q.tick) - S(creep[-1].tick) < 0.11 and abs(q.cell - creep[-1].cell) <= 3), None)
+            if not b: break
+            creep.append(b)
+        moved_by = sum(abs(q.cell - p.cell) for p, q in zip(creep, creep[1:]))
+        if len(creep) >= 5 and len(creep) - 1 <= moved_by <= 2.4 * (len(creep) - 1): say(n.tick, f'{len(creep)} narrow TAPs creep along: a SLIDE?'); seen |= {id(q) for q in creep}
+    # TAP stairs under a line ask for both hands (2 % of the official lines have any).
+    for a, b, c, d in up:
+        ts = [t for t in sorted(heads) if a < t < b and any(x[2] != 'FLK' for x in heads[t])]
+        if any(S(q) - S(p) < 0.085 and S(r) - S(q) < 0.085 for p, q, r in zip(ts, ts[1:], ts[2:])): say(a, 'TAP stairs under an AIR line')
+    # Green trails look like AIR.
+    for z in chart.crushes:
+        if not z.interval and z.color == 'GRN': say(z.tick, 'a green trail')
+    # Plates on one trail are a tick to 1/16 apart; on the beats each stands alone.
+    for z in chart.crushes:
+        if 48 <= z.interval <= z.duration: say(z.tick, f'plates {z.interval} ticks apart on one trail: write them one by one')
+    # What is done in the air is timed by seeing it come: not while the scroll
+    # stands still or leaps, nor hanging there because it stops right after.
+    way = scrolled(chart)
+    def comes(t):
+        s = S(t); return 0.6 < (way(s) - way(s - 0.4)) / 0.4 < 1.6 and (way(s + 0.2) - way(s)) / 0.2 > 0.4
+    for t in sorted({z.tick for z in chart.crushes if z.interval}):
+        if not comes(t): say(t, 'a plate where the scroll stops, slows or leaps')
+    for l in chart.lines:
+        for q in l.points:
+            if q[4] and S(q[0]) < S(max(heads)) and not comes(q[0]): say(q[0], "an AIR line's ACTION where the scroll stops, slows or leaps")
+    for z in chart.crushes:
+        after = [t for t in heads if t > z.tick + z.duration]
+        if 0 < z.interval < 38400 and z.width >= 8 and after and S(min(after)) - S(z.tick + z.duration) < HIDE_SECONDS: say(z.tick, 'a stack of plates before the keys that follow: they cannot be seen')
+    # The end of a long note is only held. A FLK on those very keys has to be rubbed as well.
+    for n in chart.notes:
+        if n.kind == 'FLK' and any(-4 <= n.tick - l.last <= 10 and tuple(l.points[-1][1:3]) == (n.cell, n.width) for l in chart.longs): say(n.tick, f'FLK {n.cell}-{n.cell + n.width} on the end of a long note')
+    # One hand alone under a line: how far it has to leap.
+    for a, b, c, d in up:
+        rows = [(t, min(x[0] for x in heads[t]), max(x[1] for x in heads[t])) for t in sorted(heads) if a < t < b]
+        for p, q in zip(rows, rows[1:]):
+            gap = max(q[1] - p[2], p[1] - q[2], 0)
+            for seconds, keys in LEAP:
+                if S(q[0]) - S(p[0]) < seconds and gap > keys: say(q[0], f'one hand leaps {gap} keys in {S(q[0]) - S(p[0]):.3f}s under an AIR line'); break
+    return sorted(set(found))
+
+
+if __name__ == '__main__':
+    for path in sys.argv[1:]:
+        c = load_c2s(path)
+        n = lambda k: sum(x.kind == k for x in c.notes)
+        plates = sum(1 if z.interval >= 38400 else z.duration // z.interval + 1 for z in c.crushes if z.interval)
+        airs = sum(bool(x.air) for x in c.notes) + sum(bool(l.air) for l in c.longs)
+        print(f'{path}: TAP {n("TAP")} CHR {n("CHR")} FLK {n("FLK")} HLD {sum(l.kind == "HLD" for l in c.longs)} SLD {sum(l.kind == "SLD" for l in c.longs)} AIR {airs} lines {len(c.lines)} plates {plates}')
+        for _, text in check(c): print('  ' + text)

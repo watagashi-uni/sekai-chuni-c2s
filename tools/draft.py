@@ -1,0 +1,503 @@
+"""A first c2s of a PJSK chart, to write the 中二 chart from.
+
+  draft.py in.json out.c2s [--music ID] [--creator NAME] [--level L] [--hxd]
+
+in.json is what sus_to_json makes of the .sus. It applies the note-for-note
+rules of docs/charting.md and nothing that takes a judgement: read it
+next to the original (render.py), edit it (edit.py, or the c2s itself), run
+check.py.
+"""
+import argparse
+from math import ceil
+from c2s import RES, Chart, Crush, Line, Long, Note, load_pjsk, save_c2s
+
+SLACK = 4            # ticks: PJSK puts a trace or a guide a moment off its note
+APART = 6            # ticks between two SLIDEs on the same keys
+STEP = 2             # ticks a long note takes to jump aside
+CURVE = 0.03         # keys a curve in straight pieces may be off
+RUN_SECONDS = 0.09   # traces closer than this are one swipe: FLK, never CHR
+RUN_STEP = 0.04      # traces along a guide closer than this are a sweep of the floor, not a lift
+FLK_SECONDS = 0.035  # and no closer than this
+LINE_SECONDS = 0.23  # shorter, and no hand is lifted
+SWEPT_SECONDS = 0.12 # a press this much ahead of a note counts as it (ATTACK from 5 frames), and a little
+THIN = 0.1           # seconds: a stroke no longer than this that is wide goes across
+AIR_GAP = 0.25       # seconds between two AIRs of one hand
+AIRS = {'U': 'AIR', 'L': 'AUL', 'R': 'AUR'}
+
+
+def span(cell, width):
+    """The keys of a PJSK note: 2 lanes are 3 keys, 3 are 4, 6 are 8."""
+    w = max(1, min(16, int(width + 0.5)))
+    if abs(width - 4 / 3) < 0.01: w = 2
+    left = cell + (width - w) / 2
+    lean = -0.001 if cell + width / 2 < 8 else 0.001   # a tie goes outwards
+    return max(0, min(16 - w, int(left + lean + 0.5))), w
+
+
+def tiles(notes):
+    """Keys for the notes of a stair whose steps lie side by side: {id: (cell, width)}.
+    Rounded by their edges, so that they still do: six of 2 lanes over the field
+    are 3 2 3 3 2 3, as the game's charts write them. Each rounded on its own
+    would be 3 wide and lean on the next, now by one key and now by none."""
+    out = {}
+    rows = {}
+    for n in notes:
+        if n.width >= 2: rows.setdefault(n.tick, []).append(n)
+    ticks = sorted(rows)
+    beside = lambda a, b, way: abs(b.width - a.width) < 0.1 and abs(b.cell - a.cell - way * a.width) < 0.1
+    for way in (1, -1):
+        for i, t in enumerate(ticks):
+            for n in rows[t]:
+                run = [n]
+                for u in ticks[i + 1:]:
+                    gap = u - run[-1].tick
+                    if gap > 48 or len(run) > 1 and gap > run[1].tick - run[0].tick + 1: break
+                    b = next((x for x in rows[u] if beside(run[-1], x, way)), None)
+                    if b and (len(run) < 2 or abs(gap - run[1].tick + run[0].tick) <= 1): run.append(b)
+                if len(run) < 3: continue
+                for x in run:
+                    left, right = int(x.cell + 0.5), int(x.cell + x.width + 0.5)
+                    out[id(x)] = (left, right - left)
+    return out
+
+
+def over(a, w, b, v): return min(a + w, b + v) - max(a, b) > 0.3
+
+
+def stairs(notes, longs):
+    """The traces of a stair: notes that go across the field one way at an even
+    pace, four or more with at most the ends struck (TAP, FLICK), over a long
+    note that the other hand holds. They are keys of their own, where they lie
+    on the long note too; not steps of it."""
+    traces = [n for n in notes if n.trace and not n.flick]
+    rest = sorted(traces, key=lambda n: n.tick)
+    def on(n):
+        for l in longs:
+            if not l.tick - SLACK <= n.tick <= l.last + SLACK: continue
+            cell, w = l.at(min(max(n.tick, l.tick), l.last))
+            if min(n.cell + n.width, cell + w) - max(n.cell, cell) >= 0.6 * min(n.width, w): return True
+        return False
+    step = lambda a, b: 8 < b.tick - a.tick <= 24 and abs(b.width - a.width) < 0.1 and 1 < abs(b.cell - a.cell) <= 1.5 * a.width
+    out = []
+    while rest:
+        run = [rest.pop(0)]
+        after = lambda n: len(run) < 2 or (abs(n.tick - 2 * run[-1].tick + run[-2].tick) <= 1 and (n.cell - run[-1].cell) * (run[-1].cell - run[-2].cell) > 0)
+        while True:
+            b = next((n for n in rest if step(run[-1], n) and after(n)), None)
+            if not b: break
+            run.append(b); rest = [n for n in rest if n is not b]
+        if len(run) < 2: continue
+        way, beat = run[1].cell - run[0].cell, run[1].tick - run[0].tick
+        struck = [n for n in notes if not n.trace]
+        first = next((n for n in struck if step(n, run[0]) and abs(run[0].tick - n.tick - beat) <= 1 and (run[0].cell - n.cell) * way > 0), None)
+        last = next((n for n in struck if step(run[-1], n) and abs(n.tick - run[-1].tick - beat) <= 1 and (n.cell - run[-1].cell) * way > 0), None)
+        whole = [n for n in [first, *run, last] if n]
+        lying = [on(n) for n in whole]
+        if len(whole) >= 4 and any(lying) and lying.count(False) >= 2: out += run
+    return out
+
+
+def untangle(chart, stair=()):
+    """Two notes struck together that rounding made overlap: the wider gives way."""
+    ticks = {}
+    for n in chart.notes: ticks.setdefault(n.tick, []).append(n)
+    for row in ticks.values():
+        row.sort(key=lambda n: n.cell)
+        for a, b in zip(row, row[1:]):
+            both = a.cell + a.width - b.cell
+            if both <= 0: continue
+            if a.width >= b.width: a.width = max(1, a.width - both)
+            else: b.cell, b.width = b.cell + both, max(1, b.width - both)
+    # And a note beside a long note, over it by the key that rounding gave.
+    for n in chart.notes:
+        for l in chart.longs:
+            if not l.tick < n.tick < l.last or n.width < 3 or n.kind == 'FLK' or any(n is s for s in stair): continue
+            cell, w = l.at(n.tick)
+            both = min(n.cell + n.width, cell + w) - max(n.cell, cell)
+            if not 0.3 < both <= 1.4 or n.cell >= cell and n.cell + n.width <= cell + w: continue
+            if n.cell + n.width / 2 > cell + w / 2: n.cell += 1
+            n.width -= 1
+
+
+def joined(longs):
+    """Long notes as the hand plays them. PJSK cuts one in two to change its
+    colour or shape on the way: a piece nobody judges the end of, the next
+    going on from there with no head. In c2s each would have a head to hit, so
+    they are one again, with a node where they meet."""
+    heads = sorted((l for l in longs if not l.head), key=lambda l: l.tick)
+    used = set()
+    out = []
+    for l in sorted(longs, key=lambda l: l.tick):
+        if id(l) in used: continue
+        while not l.end:
+            a = l.points[-1]
+            # The way to the end may be cut narrower just before it (a notch
+            # for the mark drawn there): it is as wide as it was.
+            for k in range(len(l.points) - 1, 0, -1):
+                p, q = l.points[k - 1], l.points[k]
+                if a[0] - q[0] > 12: break
+                if p[0] == q[0] and p[2] > q[2] + 0.1:
+                    a = (a[0], p[1], p[2], a[3]); notch = k; break
+            else: notch = None
+            if a is l.points[-1]: notch = None
+            fit = lambda m: min(m.points[0][1] + m.points[0][2], a[1] + a[2]) - max(m.points[0][1], a[1])
+            near = [m for m in heads if id(m) not in used and m is not l and abs(m.tick - l.last) <= 1 and m.last > l.last
+                    and fit(m) > 0.6 * max(a[2], m.points[0][2]) and m.last - m.tick > 8 and l.last - l.tick > 8]
+            if not near: break
+            m = max(near, key=fit)
+            used.add(id(m))
+            pts = list(l.points[:notch - 1] if notch else l.points[:-1])
+            ease = (list(l.ease) + [0] * len(l.points))[:len(pts)]
+            l = Long('SLD', pts + [(m.tick, *m.points[0][1:3], True)] + list(m.points[1:]), ex=l.ex, head=l.head, end=m.end, flick=m.flick,
+                     ease=ease + (list(m.ease) + [0] * len(m.points))[:len(m.points)])
+        out.append(l)
+    return out
+
+
+def marks(longs):
+    """(long notes to play, marks drawn on them). A long note with neither head
+    nor end that lies on those to play is a drawing: PJSK has nothing else to
+    draw with. Left in c2s it would be a third hand."""
+    deco = [l for l in longs if not l.head and not l.end]
+    play = [l for l in longs if l.head or l.end]
+    def on(l):
+        inside = 0
+        for k in range(5):
+            t = l.tick + (l.last - l.tick) * k / 4
+            a, w = l.at(t)
+            under = [m.at(min(max(t, m.tick), m.last)) for m in play if m.tick - SLACK <= t <= m.last + SLACK and m.last - m.tick > l.last - l.tick]
+            inside += sum(max(0, min(a + w, b + v) - max(a, b)) for b, v in under) >= 0.8 * w
+        return inside >= 4
+    drawn = [l for l in deco if on(l)]
+    return [l for l in longs if not any(l is d for d in drawn)], drawn
+
+
+def guard(chart):
+    """ExTAPs for the notes a SLIDE is swept into just before they are struck:
+    the hand on it presses their keys early, which CHUNITHM takes for the note
+    (a FAST ATTACK; PJSK waits for a better one). An ExTAP has no early."""
+    swept = 0
+    slides = [l for l in chart.longs if l.kind == 'SLD']
+    for n in chart.notes + [l for l in chart.longs if not l.ex]:
+        long = isinstance(n, Long)
+        if not long and n.kind != 'TAP': continue
+        cell, w = n.points[0][1:3] if long else (n.cell, n.width)
+        for l in slides:
+            if l is n or not l.tick < n.tick <= l.last + SLACK: continue
+            way = [l.at(t) for t in range(l.tick, min(l.last, n.tick) + 1) if chart.seconds(n.tick) - chart.seconds(t) <= SWEPT_SECONDS]
+            lefts = [a for a, _ in way]
+            if not way or max(lefts) - min(lefts) < 0.8 or max(min(a + v, cell + w) - max(a, cell) for a, v in way) < 0.8: continue
+            if long: n.ex = True
+            else: n.kind = 'CHR'
+            swept += 1
+            break
+    return swept
+
+
+def bend(a, b, g, was=None):
+    """The control points between a and b (tick, cell, width on the keys) along
+    g, PJSK's path: a point in each of its corners, and in a curve as many as
+    it takes to be one (within CURVE keys). They lie between the keys; the ends
+    do not, and what the rounding moved those by wears off along the way. was:
+    the (cell, width) of the ends in PJSK, where it jumps at one and g has two."""
+    off = []
+    for (t, cell, w), (c, v) in zip((a, b), was or (g.at(a[0]), g.at(min(b[0], g.last)))):
+        off.append((cell - c, w - v))
+    ts = set()
+    for k, (p, q) in enumerate(zip(g.points, g.points[1:])):
+        if q[0] <= a[0] or p[0] >= b[0]: continue
+        n = 1
+        if k < len(g.ease) and g.ease[k] in (1, 2):
+            most = max(abs(q[1] - p[1]), abs(q[1] + q[2] - p[1] - p[2]))
+            n = max(1, min((q[0] - p[0]) // 2, ceil((most / 4 / CURVE) ** 0.5)))
+        ts |= {p[0] + round((q[0] - p[0]) * i / n) for i in range(n + 1)}
+    out = []
+    for t in sorted(ts):
+        if not a[0] + 2 <= t <= b[0] - 2 or out and t - out[-1][0] < 2: continue
+        u = (t - a[0]) / (b[0] - a[0]); c, v = g.at(t)
+        left = max(0, c + off[0][0] + (off[1][0] - off[0][0]) * u)
+        out.append((t, round(left, 3), round(min(16 - left, v + off[0][1] + (off[1][1] - off[0][1]) * u), 3), False))
+    return out
+
+
+def path(l):
+    """A long note's nodes: judged ones, and those where it stands still or
+    jumps, on the keys; between them as PJSK draws it (bend)."""
+    P, keep = l.points, {0, len(l.points) - 1}
+    for k in range(1, len(P)):
+        if P[k][3]: keep.add(k)
+        still = P[k][1:3] == P[k - 1][1:3] and P[k][0] - P[k - 1][0] >= 8
+        if still or P[k][0] - P[k - 1][0] <= 2 and P[k][1:3] != P[k - 1][1:3]: keep |= {k - 1, k}
+    keep = sorted(keep)
+    pts = [(P[0][0], *span(*P[0][1:3]), True)]
+    for i, j in zip(keep, keep[1:]):
+        a, b = P[i], P[j]
+        eased = any(k < len(l.ease) and l.ease[k] in (1, 2) for k in range(i, j))
+        if b[0] - a[0] >= 6 and (eased or j > i + 1): pts += bend((a[0], *span(*a[1:3])), (b[0], *span(*b[1:3])), l, (a[1:3], b[1:3]))
+        pts.append((b[0], *span(*b[1:3]), b[3]))
+    # PJSK jumps aside within a tick; here the jump takes STEP ticks.
+    out = [pts[0]]
+    for q in pts[1:]:
+        t = q[0]
+        if t <= out[-1][0]:
+            if q[1:3] == out[-1][1:3]: continue
+            t = out[-1][0] + STEP
+        out.append((t, *q[1:]))
+    if out[-1][0] > l.last:   # none past the end
+        end = out.pop()
+        if out[-1][0] >= l.last: out[-1] = (l.last - STEP, *out[-1][1:])
+        out.append((l.last, *end[1:]))
+    return out
+
+
+def thin_airs(chart):
+    """Of AIRs one hand cannot make one by one, the last is kept."""
+    rows = [[], []]
+    for n in chart.notes + chart.longs:
+        if not n.air: continue
+        t, cell, w = (n.tick, n.cell, n.width) if isinstance(n, Note) else n.points[-1][:3]
+        rows[cell + w / 2 >= 8].append((t, n))
+    for row in rows:
+        row.sort(key=lambda x: x[0])
+        for (a, n), (b, _) in zip(row, row[1:]):
+            if b > a and chart.seconds(b) - chart.seconds(a) < AIR_GAP: n.air = ''
+
+
+def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
+    """trace, crit_trace: what a trace on its own becomes."""
+    c = Chart(bpms=list(p.bpms), mets=list(p.mets), sfl=list(p.sfl))
+    # Without a head and an end it is held all the same; a flash of it is not.
+    # A long note of no length is one to strike, if it has a head.
+    for l in [l for l in p.longs if l.kind != 'GUIDE' and l.last - l.tick < 2 and l.head]:
+        if not any(abs(n.tick - l.tick) <= SLACK and over(n.cell, n.width, *l.points[0][1:3]) and not n.trace for n in p.notes): p.notes.append(Note('TAP', l.tick, *l.points[0][1:3], flick=l.flick, crit=l.ex))
+    # What is drawn on the held notes is taken out first: its strokes meet too.
+    longs, drawn = marks([l for l in p.longs if l.kind != 'GUIDE' and l.last - l.tick >= 2])
+    longs = [l for l in longs if (l.head or l.end or c.seconds(l.last) - c.seconds(l.tick) >= 0.1)]
+    for l in longs:
+        under = None if l.head else next((n for n in p.notes if 0 < l.tick - n.tick <= SLACK and over(n.cell, n.width, *l.points[0][1:3])), None)
+        if under: l.points[0] = (under.tick, *l.points[0][1:])
+    longs, more = marks(joined(longs))
+    drawn += more
+    guides = [l for l in p.longs if l.kind == 'GUIDE']
+    stair, steps = stairs(p.notes, longs), []
+    # A trace laid on a long note is a step of it.
+    on_long = set()
+    for i, n in enumerate(p.notes):
+        if not n.trace or n.flick or any(n is s for s in stair): continue
+        for l in longs:
+            if not l.tick - SLACK <= n.tick <= l.last + SLACK: continue
+            cell, w = l.at(min(max(n.tick, l.tick), l.last))
+            if min(n.cell + n.width, cell + w) - max(n.cell, cell) < min(n.width, w) * 0.6: continue
+            # At an end nobody judges it is the swipe off it: a note of its own.
+            if not l.end and n.tick >= l.last - SLACK: continue
+            on_long.add(i)
+            if l.tick + SLACK < n.tick < l.last - SLACK and not any(abs(q[0] - n.tick) <= SLACK and q[3] for q in l.points):
+                at = next((k for k, q in enumerate(l.points) if abs(q[0] - n.tick) <= SLACK), None)
+                if at is not None: l.points[at] = (*l.points[at][:3], True)   # a node of its own is there
+                else:
+                    at = next(k for k, q in enumerate(l.points) if q[0] > n.tick)
+                    if len(l.ease) >= at: l.ease.insert(at, l.ease[at - 1])
+                    l.points.insert(at, (n.tick, cell, w, True))
+                if l.kind == 'HLD': l.kind = 'SLD'
+            break
+    taps = [n for n in p.notes if not n.trace]
+    flicked = []
+    for l in longs:
+        pts = path(l)
+        kind = 'HLD' if all(q[1:3] == pts[0][1:3] for q in pts) and len(pts) == 2 else 'SLD'
+        c.longs.append(Long(kind, pts, ex=hxd and l.ex, air=AIRS.get(l.flick, '')))
+        if l.flick: flicked.append(c.longs[-1])
+    # In c2s a SLIDE that starts where another ends, on the same keys, is the
+    # same one, and its head is gone: the first lets go a moment before.
+    for l in c.longs:
+        t, *keys = l.points[-1][:3]
+        if l.kind == 'SLD' and t - l.points[-2][0] >= 12 and any(m is not l and m.kind == 'SLD' and m.points[0][:3] == (t, *keys) for m in c.longs): l.points[-1] = (t - APART, *l.points[-1][1:])
+    tiled = tiles(p.notes)
+    for i, n in enumerate(p.notes):
+        if i in on_long: continue
+        cell, w = tiled.get(id(n)) or span(n.cell, n.width)
+        if not n.trace:
+            c.notes.append(Note('CHR' if n.crit else 'TAP', n.tick, cell, w, air=AIRS.get(n.flick, '')))
+            continue
+        if any(n is s for s in stair):
+            steps.append(Note('FLK' if not n.crit else 'CHR' if w > 2 else 'TAP', n.tick, cell, w, flick='' if n.crit else 'L' if cell + w / 2 < 8 else 'R')); c.notes.append(steps[-1])
+            continue
+        # One laid on a note just struck is that note's, and so is one in the
+        # same place just after a flick; one inside another is the same swipe.
+        # One that has moved on is a key of a sweep, however close: it stays.
+        # And a plain one with just the keys a long note ends on is that end: PJSK
+        # gives it to the hand that is there. As a FLK it would have to be rubbed.
+        if not n.flick and not n.crit and any(-SLACK <= n.tick - l.last <= SLACK + APART and (*l.points[-1][1:3],) == (cell, w) for l in c.longs): continue
+        near = [m for m in taps if 0 <= n.tick - m.tick <= SLACK]
+        if not n.flick and any(over(n.cell, n.width, m.cell, m.width) for m in near): continue
+        if any(m.flick and 0 < n.tick - m.tick <= (24 if n.flick else 6) and m.cell - 0.5 <= n.cell and n.cell + n.width <= m.cell + m.width + 0.5 for m in taps): continue
+        if any(m is not n and m.trace and abs(n.tick - m.tick) <= SLACK and m.cell <= n.cell + 0.1 and n.cell + n.width <= m.cell + m.width + 0.1
+               and (m.width > n.width + 0.1 or j < i) for j, m in enumerate(p.notes)): continue
+        kind = 'FLK' if n.flick else crit_trace if n.crit else trace
+        if kind != 'FLK' and w > 2 and any(m is not n and m.trace and over(m.cell - 2, m.width + 4, n.cell, n.width) and 0 < abs(c.seconds(m.tick) - c.seconds(n.tick)) < RUN_SECONDS for m in p.notes): kind = 'FLK'
+        if kind == 'CHR' and w <= 2: kind = 'TAP'   # a run of one-lane ones
+        c.notes.append(Note(kind, n.tick, cell, w, flick='' if kind != 'FLK' else n.flick if n.flick in ('L', 'R') else 'L' if cell + w / 2 < 8 else 'R'))
+    last = None
+    for n in sorted((n for n in c.notes if n.kind == 'FLK'), key=lambda n: n.tick):
+        if last and 0 < c.seconds(n.tick) - c.seconds(last.tick) < FLK_SECONDS and abs(2 * last.cell + last.width - 2 * n.cell - n.width) <= 1: c.notes.remove(n)
+        else: last = n
+    starts = [(n.tick, n.cell, n.width, n) for n in c.notes if n.air or n.kind == 'FLK'] + [(l.last, *l.points[-1][1:3], l) for l in flicked]
+    lands = [(n.tick, n.cell, n.width, n) for n in c.notes] + [(l.tick, *l.points[0][1:3], l) for l in c.longs]
+    left, seen = [], set()
+    for g in guides:
+        key = tuple((q[0], round(q[1], 1), round(q[2], 1)) for q in g.points)
+        if key in seen: continue
+        seen.add(key)
+        a, b = g.points[0], g.points[-1]
+        near = lambda group, at: min((x for x in group if abs(x[0] - at[0]) <= SLACK and over(x[1], x[2], at[1], at[2])), key=lambda x: abs(x[0] - at[0]), default=None)
+        # Traces all along it: the hand follows it in the air.
+        # Closer than RUN_STEP they are swept on the floor: no line, and all stay.
+        marked = [n for n in p.notes if n.trace and g.tick <= n.tick <= g.last and over(n.cell, n.width, *g.at(n.tick))]
+        if len(marked) >= 6 and c.seconds(marked[-1].tick) - c.seconds(marked[0].tick) < RUN_STEP * (len(marked) - 1): left.append(g); continue
+        along = [n for n in c.notes if n.kind in ('FLK', 'CHR', 'TAP') and not n.air and g.tick - SLACK <= n.tick <= g.last + SLACK and over(n.cell, n.width, *g.at(n.tick))]
+        follow = len(along) >= 4 and max(q[2] for q in g.points) <= 6 and c.seconds(g.last) - c.seconds(g.tick) < 2.5
+        s, e = near(lands if follow else starts, a), near(lands, b)
+        if not s or s[3] is (e and e[3]) or not e or c.seconds(e[0]) - c.seconds(s[0]) < LINE_SECONDS or max(q[2] for q in g.points) > 7:
+            left.append(g); continue
+        if e[2] > 8: e = (e[0], *span(*b[1:3]), e[3])   # over a note of the whole width it stays its own
+        pts = [(s[0], s[1], s[2], 5.0, False)]
+        last = s[0]
+        for t, cell, w, _ in g.points[1:-1]:
+            if not pts[-1][0] < t < e[0]: continue
+            turn = follow and c.seconds(t) - c.seconds(last) > 0.2 and c.seconds(e[0]) - c.seconds(t) > 0.2
+            if turn: last = t
+            pts.append((t, *span(cell, w), 5.0, bool(turn)))
+        pts.append((e[0], e[1], e[2], 5.0, True))
+        middle = s[1] + s[2] / 2
+        if all(abs(q[1] + q[2] / 2 - middle) <= 1.5 for q in pts): pts = [pts[0], (e[0], s[1], s[2], 5.0, True)]
+        else:   # between its ACTIONs it goes as the guide does
+            stops = [q for q in pts if q[4]]; pts = pts[:1]
+            for q in stops: pts += [(*x[:3], 5.0, False) for x in bend(pts[-1][:3], q[:3], g)] + [q]
+        if follow: c.notes = [n for n in c.notes if n is s[3] or n is e[3] or not any(n is m for m in along)]
+        # The hand leaves an ExTAP and comes down on one.
+        for note in (s[3], e[3]):
+            if isinstance(note, Note): note.kind, note.flick = 'CHR', ''
+        s[3].air = ''
+        c.lines.append(Line(s[3].kind, pts))
+    # The others are drawings: trails on the floor, nothing to judge.
+    # A flash (0.06 s) at a node is the tab of a jigsaw piece, and the node says
+    # it; one alone is nothing to read. Among longer strokes it is one of them.
+    flash = lambda d: c.seconds(d.last) - c.seconds(d.tick) < 0.06
+    strokes = [d for d in drawn if not flash(d)]
+    tab = lambda d: flash(d) and (not any(x.tick - 48 <= d.last and d.tick <= x.last + 48 for x in strokes)
+                                  or any(q[3] and d.tick - 8 <= q[0] <= d.last + 8 for l in c.longs for q in l.points[1:-1]))
+    if trails: c.crushes += [z for g in pictures(left, c) for z in trail(g)] + drawing([l for l in drawn if not tab(l)], seconds=c.seconds(48) / 48)
+    thin_airs(c)
+    untangle(c, steps)
+    return c.sort(), left
+
+
+def pictures(guides, c):
+    """The guides worth drawing. One that starts on a note only leads a hand on
+    from it: as a trail it is a grey stroke after a note that means nothing,
+    and the game's charts have none. It stays as part of a picture: beside one
+    that starts on nothing."""
+    led = lambda g: any(abs(h[0] - g.tick) <= SLACK and over(h[1], h[2], *g.points[0][1:3]) for h in c.heads())
+    shown = [g for g in guides if not covered(g, c)]
+    free = [g for g in shown if not led(g)]
+    beside = lambda g: any(abs(f.tick - g.tick) <= SLACK and over(f.points[0][1] - 1, f.points[0][2] + 2, *g.points[0][1:3]) for f in free)
+    return [g for g in shown if any(g is f for f in free) or beside(g)]
+
+
+def covered(g, c):
+    """Not worth drawing: along a long note, beside an AIR line from its note,
+    too short to see, or with more to play under it than a hand or two."""
+    if any(abs(l.points[0][0] - g.tick) <= SLACK and over(l.points[0][1], l.points[0][2], *g.points[0][1:3]) for l in c.lines): return True
+    if g.last - g.tick < 16: return True
+    if sum(g.tick + SLACK < h[0] < g.last - SLACK for h in c.heads()) > 2: return True
+    ts = [g.tick + (g.last - g.tick) * k / 4 for k in range(5)]
+    return sum(any(l.tick - SLACK <= t <= l.last + SLACK and over(*l.at(min(max(t, l.tick), l.last)), *g.at(t)) for l in c.longs) for t in ts) >= 3
+
+
+def trail(g, height=1.0, color=None):
+    """A guide as the game's charts draw: AIR CRUSH trails, which are thin lines
+    (a quarter of a key shows, whatever the record's width); a wide one by its
+    two edges. Never green, which reads as AIR."""
+    color = color or ('YEL' if g.ex else 'GRY')
+    pts = path(g)
+    out = []
+    for a, b in zip(pts, pts[1:]):
+        if b[0] <= a[0]: continue
+        wide = max(a[2], b[2]) >= 4
+        for side in (0, 1) if wide else (0.5,):
+            at = lambda q: round(q[1] + (q[2] - 1) * side, 3)
+            out.append(Crush(a[0], at(a), 1, height, b[0] - a[0], at(b), 1, height, 0, color))
+    return out
+
+
+def stroke(t, x, t2, x2, color='BLK', height=1.0):
+    """A line from x to x2, places on the keys (16 is the right edge), going on
+    from t to t2; across the field at one time if they are the same."""
+    # A trail is flat and broad across the field: one that runs across would be
+    # a hair, so it lies along it (AxisZ) when it goes more than a key a tick.
+    across = abs(x2 - x) > max(0.3, abs(t2 - t))
+    return Crush(t, *line_at(x), height, max(1, t2 - t), *line_at(x2), height, 0, color, 'AxisZ' if across else 'DEF')
+
+
+def line_at(x): return (round(min(15.0, max(0, x - 0.5)), 3), 1)
+
+
+def mark(l, seconds=None):
+    """A drawing on a long note, in black, as the game's charts draw on a HOLD.
+    PJSK's strokes are broad, a trail is a thin line: so each stroke is the line
+    down its middle, along the field or across it, whichever way it is longer.
+    One broad both ways is its outline. seconds: of a tick."""
+    seconds = seconds or 240 / RES / 180
+    inset = 2 / 3   # half a lane: where the middle of a narrow stroke is
+    across, along = [], []
+    for k, (p, q) in enumerate(zip(l.points, l.points[1:])):
+        if q[0] <= p[0]: continue
+        tall, wide = (q[0] - p[0]) * seconds, (p[2] + q[2]) / 2
+        eased = k < len(l.ease) and l.ease[k] in (1, 2) and p[1:3] != q[1:3]
+        parts = max(1, min(6, (q[0] - p[0]) // 3)) if eased else 1
+        ts = [p[0] + round((q[0] - p[0]) * n / parts) for n in range(parts + 1)]
+        at = lambda t: p[1:3] if t == p[0] else q[1:3] if t == q[0] else l.at(t)
+        if wide < 3.5 and (tall > THIN or wide < 1.5):
+            along += [[a, at(a)[0] + at(a)[1] / 2, b, at(b)[0] + at(b)[1] / 2] for a, b in zip(ts, ts[1:])]
+        elif tall <= THIN:
+            t = round((p[0] + q[0]) / 2); c, w = l.at(t) if q[0] - p[0] > 1 else p[1:3]
+            across.append((t, c + inset, c + w - inset, p[0], q[0]))
+        else:
+            for side in (0, 1):
+                edge = lambda t: at(t)[0] + (at(t)[1] - inset if side else inset)
+                along += [[a, edge(a), b, edge(b)] for a, b in zip(ts, ts[1:])]
+            for t, (_, c, w, _) in ((p[0], p), (q[0], q)): across.append((t, c + inset, c + w - inset, t, t))
+    return along, across
+
+
+def drawing(longs, color='BLK', seconds=None):
+    """The trails of strokes that make a picture together: lines along the field
+    go on to the middle of the strokes across that they touch."""
+    along, across = [], []
+    for l in longs:
+        a, b = mark(l, seconds); along += a; across += b
+    for s in along:
+        for t, x, x2, lo, hi in across:
+            if abs(s[0] - hi) <= 2 or lo <= s[0] <= hi:
+                if x - 0.8 <= s[1] <= x2 + 0.8 and t < s[2]: s[0] = t
+            if abs(s[2] - lo) <= 2 or lo <= s[2] <= hi:
+                if x - 0.8 <= s[3] <= x2 + 0.8 and t > s[0]: s[2] = t
+    out = [stroke(a, x, b, y, color) for a, x, b, y in along if b > a]
+    last = []   # one a hair above another is the same
+    for t, x, x2, _, _ in sorted(across):
+        if x2 - x <= 0.3 or any(t - u <= 4 and abs(x - y) < 0.8 and abs(x2 - y2) < 0.8 for u, y, y2 in last): continue
+        last.append((t, x, x2)); out.append(stroke(t, x, t, x2, color))
+    return out
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('source'); ap.add_argument('out')
+    ap.add_argument('--music', type=int, default=0); ap.add_argument('--creator', default=''); ap.add_argument('--level', type=float, default=0)
+    ap.add_argument('--hxd', action='store_true', help='critical holds start with an ExTAP')
+    a = ap.parse_args()
+    chart, left = draft(load_pjsk(a.source), a.hxd)
+    guard(chart)
+    save_c2s(chart, a.out, a.music, a.creator, a.level)
+    print(f'{len(chart.notes)} notes, {len(chart.longs)} long notes, {len(chart.lines)} AIR lines')
+    for g in left: print(f'guide drawn only: {g.tick / RES:.3f} .. {g.last / RES:.3f} cells {g.points[0][1]:.1f}+{g.points[0][2]:.1f} -> {g.points[-1][1]:.1f}+{g.points[-1][2]:.1f}')

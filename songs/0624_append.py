@@ -1,0 +1,45 @@
+"""チルノのパーフェクトさんすう学園 APPEND: writing on the held notes.
+
+draft.py draws it (Let's Go! Go! Go!, a face, ゆっくりしていってね, バカ and ⑨) as
+black ribbons. The rest is here."""
+from song import *
+e = start()
+# 7: the head is as wide as the note is right after it, and as the traces on it.
+l = e.long(7, 7); l.points[:2] = [(l.tick, 0, 16, True)]; l.ex = True
+# 17: "Let's Go! Go! Go!" in broad letters that swell and taper: a line down their middle is no letter. By hand.
+BANG = [[(14, 1), (14, .32)], [(14, .12), (14, 0)]]
+GO = [arc(3.6, .5, 2.9, .5, .3, 1.8, 14) + [(6.2, .5), (4, .5)], arc(9.6, .27, 2, .27, 0, 2, 14)] + BANG
+LETS = [[(.8, 1), (.8, 0), (3.4, 0)], [(4.9, .28), (7.5, .28)] + arc(6.2, .28, 1.3, .25, 0, 1.75, 12), [(10, 1), (10, 0)], [(8.7, .72), (11.3, .72)],
+        [(12.6, 1), (12.6, .85)], [(15.3, .42), (14, .52), (12.8, .4), (15.2, .14), (14, 0), (12.7, .1)]]
+e.c.crushes = [z for z in e.c.crushes if not e.t(17) <= z.tick < e.t(18)]
+for m, lines in ((17.016, GO), (17.141, GO), (17.391, GO), (17.516, LETS)): write(e, m, 36/384, lines)
+# 43.5: the right hand holds the note beside this one, and lifts with it at 44.
+e.air(43.5, 13, '')
+# 48.75-50: stairs over the whole field, 1/16, past the note held in the middle: both hands are in them.
+e.drop(48.75, 7); e.hold(48.75, 48.9375, 6, 5)
+# 50-54: five SLIDEs one over the other, the widest over the whole field, that weave together and part
+# at the end. One hand follows the first of them; the other strikes where the next ones start, and
+# takes its own half of the last bar.
+weave = e.long(50, 1)
+e.drop(51, 1); e.drop(52, 12); e.drop(53, 1)
+weave.points = [q for q in weave.points if q[0] <= e.t(53)] + [(e.t(53.5), 8, 5, False), (e.t(54), 8, 8, True)]
+weave.ex, weave.air = True, 'AUR'
+for m, cell, w in ((51, 0, 4), (52, 11, 5)): e.add('CHR', m, cell, w)
+e.slide((53, 0, 5), (53.5, 3, 5, False), (54, 0, 8), ex=True, air='AUL')
+# 56, 56.5, 57: ① ② ⑨ out of critical traces, 6 to 12 ticks a row and up to four in one: a picture to
+# rub over. Here they are held, and drawn on the note like everything else in this chart.
+ROW = 12
+for m, m2, figure in ((56, 56.25, 1), (56.5, 56.75, 2), (57, 57.5, 9)):
+    e.clear(m, m2 + .01)
+    e.hold(m, m2 + ROW / 384, 0, 16, ex=True)
+    high = m2 - m + ROW / 384
+    write(e, m, high, [arc(8, .5, 6.6, .44, 0, 2, 32)])
+    write(e, m + .2 * high, .6 * high, FIGURES[figure], 8, 2.2)
+# 65.25-65.5: four guides, two a hand, out and in again: a hand a side, lifted from one wide note to the next.
+e.c.lines = [l for l in e.c.lines if l.points[0][0] != e.t(65.25)]
+e.clear(65.25, 65.26); e.clear(65.5, 65.51)
+for cell in (0, 8):
+    l = e.long(65.5, cell + (4 if cell == 0 else 0)); l.points[:2] = [(l.tick, cell, 8, True)]; l.ex = True
+    e.add('CHR', 65.25, cell, 8)
+    e.line(65.25, cell, 65.5, cell)
+save(e, 624, 30)

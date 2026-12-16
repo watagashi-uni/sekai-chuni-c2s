@@ -1,0 +1,13 @@
+{
+  "scores": "https://example.com/music_score/{id}_01/{difficulty}.txt",
+  "sus_to_json": ".cache/sus_to_json",
+  "published": "https://example.com/chuni-c2s-test/",
+  "publish": {
+    "host": "server",
+    "python": "/path/to/venv/bin/python",
+    "path": "/path/to/a/package",
+    "client": "package.module:function",
+    "test": "chuni-c2s-test/",
+    "production": "chuni-c2s/"
+  }
+}
