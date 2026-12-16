@@ -4,8 +4,7 @@ e = start()
 def drop(m, *cells):
     """The long notes that start at m, by the cell they start on."""
     for cell in cells: e.c.longs.remove(next(l for l in e.c.longs if l.tick == e.t(m) and l.points[0][1] == cell))
-# 17.625, 17.75: two long notes side by side that change places every 8 ticks, an effect: one HOLD over both
-for m, m2, cells in ((17.625, 17.75, (11, 13)), (17.75, 18, (0, 2))): drop(m, *cells); e.hold(m, m2, cells[0], 5)
+# 17.625, 17.75: two long notes side by side that change places every 8 ticks: an effect, kept.
 # 32.125-32.8125: a key every 0.08 s, twelve of them, most away from the notes held at the edges
 # (MarbleBlue. 93): those let go before it
 for key in (1, 14): l = e.long(31.375, key); l.points[-1] = (e.t(32.0625), *l.points[-1][1:]); l.air = ''
