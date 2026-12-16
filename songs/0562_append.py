@@ -9,8 +9,9 @@ e.place(28.5, 0, 0, 4)
 # tick where an arm is. It is held, and the cross is drawn on the note. (The draft had two heads there.)
 for a in (43, 83):
     for i, cell in enumerate((5, 4, 2, 1)):
-        m, x = a + i/4, cell + 3.5
-        e.cut(m, cell); e.drop(m, cell); e.hold(m, m + 1/8, cell, 7, ex=True)
+        m = a + i/4
+        n = e.note(m, cell + 3); c, w = n.cell, n.width; x = c + w / 2   # where the ExTAP lies
+        e.c.notes.remove(n); e.drop(m, cell + 3); e.hold(m, m + 1/8, c, w, ex=True)
         for line in (((.012, 0), (.12, 0)), ((.05, -1.8), (.05, 1.8)), ((.094, -3), (.094, 3)), ((.068, -3.2), (.094, -2.4))):
             e.draw(*((m + up, x + over) for up, over in line), color='BLK')
 # 52-59: the whole width struck, a guide over it for a quarter bar and traces at its end: the hands stay
@@ -37,6 +38,6 @@ for m, m2, cell in ((60, 62, 12), (62, 64, 0), (64, 66, 12), (66, 67.875, 0)):
     e.slide((m, cell, 4), *((t, cell, 4) for t in on), (m2, cell, 4), air='AIR')
 # 92.25: the same for a quarter bar.
 e.c.lines = []
-e.cut(92.25, 8); e.cut(92.5, 8)
-e.slide(*((92.25 + t, 7, 3) for t in (0, 1/16, 1/8, 1/4)))
+e.drop(92.25, 8); e.c.notes.remove(e.note(92.5, 8, ('FLK',)))
+e.slide(*((92.25 + t, 7, 2) for t in (0, 1/16, 1/8, 1/4)))
 save(e, 562, 33)
