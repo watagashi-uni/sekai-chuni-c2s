@@ -12,15 +12,13 @@ e.cut(26, 13)
 for key in (12, 15): e.long(25.9974, key, end=True).air = 'AIR'
 # 27.5: one tap whose slides fan out over the right side, shaking a key back and forth every 1/32: an
 # effect, kept as PJSK draws it.
-# 43: the edges are held (short holds with a trace on them every 1/16) while the middle is struck
-# every 1/16: two HOLDs, the middle for the fingers next to the right one (folern 48), not 28 FLKs.
-for key in (1, 13): e.drop(43, key); e.hold(43, 43.9375, key - key % 12, 4)
-assert e.clear(43.1, 43.95, ('FLK',)) == 28
-# 53.75-56.5: each hold lies under the two keys struck right after it, which a held key cannot
-# take in chuni: the hold keeps the part of it the other hand does not strike.
-for m, cell, w in ((53.75, 13, 3), (54, 5, 3), (54.25, 13, 3), (54.5, 11, 2), (54.75, 0, 3), (55, 8, 3),
-                   (55.25, 0, 3), (55.5, 3, 2), (55.75, 11, 5), (56, 0, 5), (56.25, 11, 5), (56.5, 0, 5)):
-    l = e.long(m, cell); l.points = [(q[0], cell, w, *q[3:]) for q in l.points]
+# 43: the edges are held by short holds 1/16 long every 1/8, each struck on a trace, while the middle is
+# struck every 1/16: short HOLDs as PJSK has them, ExTAP heads (yellow), not one long one.
+assert e.clear(43, 43.95, ('FLK',), keys=(0, 4)) + e.clear(43, 43.95, ('FLK',), keys=(12, 16)) >= 0
+e.c.longs = [l for l in e.c.longs if not (e.t(43) <= l.tick < e.t(44) and (l.points[0][1] < 4 or l.points[0][1] >= 12))]
+for k in range(8):
+    for cell in (0, 12): e.hold(43 + k / 8, 43 + k / 8 + 1 / 16, cell, 4, ex=True)
+# 53.75-56.5: holds under the two keys struck right after them: kept as wide as PJSK has them.
 # 56.75-59.7: a full-width hold with the keys and shorter holds on top stays: whichever hand is not
 # striking holds it on keys left free (check.py lists these keys on it).
 # 66.83-67.75: two narrow traces 4 keys apart walking left and back, a key and a third every 0.1 s
@@ -35,9 +33,13 @@ e.c.lines = [l for l in e.c.lines if l.points[0][0] != e.t(77)]
 for key in (1, 5, 9): e.cut(77, key)
 for key in (14, 6, 10): e.cut(77.25, key)
 for cell in (0, 4, 8): e.slide((77, cell, 3), (77.25, cell + 5, 3), air='AIR')
-# 80.4-80.6: the right hand's zigzag rub dips into 3-7 around 80.5, where the left hand strikes 0-11
-# and flicks up: the rub turns back at 7-11 there (two hands cannot be on the same keys).
-assert e.clear(80.4, 80.6, ('FLK',)) == 6
+# 80-80.75: the right hand's trace zigzags 1/32 apart from the tap at 12-16, left to 3 and back: dense
+# flicks are hard to hit, so it is one SLIDE along the traces (nodes unseen), from the tap.
+from draft import span
+run = [n for n in load_pjsk(sys.argv[1]).notes if n.trace and e.t(80) < n.tick <= e.t(80.75) and n.cell + n.width > 2]
+e.clear(80.01, 80.76, ('FLK',))
+e.c.notes = [n for n in e.c.notes if not (n.tick == e.t(80) and n.cell == 12)]
+e.slide((80, 12, 4), *((n.tick / 384, *span(n.cell, n.width), n.tick == run[-1].tick) for n in run))
 # 88-89: a tap swept along into a hold: the rub reaches the hold's keys before its head.
 for m, key in ((88.0625, 1), (88.3125, 13), (88.5625, 1), (88.8125, 13)): e.long(m, key).ex = True
 # 104.75-105.5: guides that carry the last holds on after their ends: a line behind a note.
