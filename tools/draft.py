@@ -29,13 +29,22 @@ NEAR_TICKS = 12      # a long note that leaps is under a trace that falls where 
 AIRS = {'U': 'AIR', 'L': 'AUL', 'R': 'AUR'}
 
 
+def edge(x):
+    """A PJSK lane edge as a key edge: the nearest one, mirrored about the middle. Every
+    3 lanes are 4 keys; the 13 edges of the 12 lanes are 0 1 3 4 5 7 8 9 11 12 13 15 16."""
+    return int(x + 0.5) if x < 8 else 16 - int(16 - x + 0.5)
+
+
 def span(cell, width):
-    """The keys of a PJSK note: 2 lanes are 3 keys, 3 are 4, 6 are 8."""
-    w = max(1, min(16, int(width + 0.5)))
-    if abs(width - 4 / 3) < 0.01: w = 2
-    # A note in the very middle stays there, as the player draws it: an odd width cannot, so one
-    # key wider (2 lanes are 4 keys, 4 are 6, 8 are 12, 10 are 14)
-    if abs(cell + width / 2 - 8) < 0.01 and w % 2: return 8 - (w + 1) // 2, w + 1
+    """The keys of a PJSK note: each of its edges at the nearest key edge (edge()). So what lies
+    side by side in PJSK does here, and what does not overlap does not; what is mirrored stays
+    mirrored, a note in the middle stays there, and none moves by more than 1/3 key. A note of
+    2 lanes is 2 or 3 keys, by where it lies; of 4 lanes 5 or 6. A note of one lane is 2 keys
+    (one is too small to strike), as near its place as it goes."""
+    if width > 1.5:
+        a, b = edge(cell), edge(cell + width)
+        return min(a, 15), max(1, b - a)
+    w = 2
     left = cell + (width - w) / 2
     lean = -0.001 if cell + width / 2 < 8 else 0.001   # a tie goes outwards
     return max(0, min(16 - w, int(left + lean + 0.5))), w
@@ -63,7 +72,7 @@ def tiles(notes):
                     if b and (len(run) < 2 or abs(gap - run[1].tick + run[0].tick) <= 1): run.append(b)
                 if len(run) < 3: continue
                 for x in run:
-                    left, right = int(x.cell + 0.5), int(x.cell + x.width + 0.5)
+                    left, right = edge(x.cell), edge(x.cell + x.width)
                     out[id(x)] = (left, right - left)
     return out
 
@@ -88,8 +97,7 @@ def apart(p, longs, keys):
         for x in part:
             g = group(x)
             home[g] = x[1:3]
-            centred = not x[4] and abs(x[1] + x[2] / 2 - 8) < 0.01
-            now.setdefault(g, span(*x[1:3]) if centred else out.get(id(x[3])) or span(*x[1:3]))
+            now.setdefault(g, out.get(id(x[3])) or span(*x[1:3]))
             if x[4] and not still(x[4]): fixed.add(g)
         def rule(g, h): rules.setdefault(g, set()).add(h); rules.setdefault(h, set()).add(g)
         for i, x in enumerate(part):
@@ -104,25 +112,14 @@ def apart(p, longs, keys):
                 if g not in now: now[g] = out.get(id(l)) or span(cell, w); home[g] = (cell, w); fixed.add(g)
                 rule(group(x), g)
         touch = lambda a, b: min(a[0] + a[1], b[0] + b[1]) > max(a[0], b[0])
-        # a note in the very middle stays there (span() made it so): the others make room
-        middle = lambda g: g[0] != 'long' and abs(home[g][0] + home[g][1] / 2 - 8) < 0.01
         def ways(g):
             if g in fixed: return [now[g]]
-            if middle(g): return [now[g]] + [(now[g][0] + 1, now[g][1] - 2)] * (now[g][1] >= 4)   # narrower on both sides, if it must
             (cell, width), w = home[g], span(*home[g])[1]
-            # one key narrower; two where span() made a note in the middle a key wider than it rounds to
-            return [(c, v) for v in ([w, w - 1] + [w - 2] * (w > 3) if w > 2 else [w]) for c in range(0, 17 - v) if abs(c + v / 2 - cell - width / 2) <= 1]
-        def cost(g, way): return abs(way[0] + way[1] / 2 - home[g][0] - home[g][1] / 2) + (10 if middle(g) else 1.1) * (span(*home[g])[1] - way[1])
+            return [(c, v) for v in ([w, w - 1] if w > 2 else [w]) for c in range(0, 17 - v) if abs(c + v / 2 - cell - width / 2) <= 1]
+        def cost(g, way): return abs(way[0] + way[1] / 2 - home[g][0] - home[g][1] / 2) + 1.1 * (span(*home[g])[1] - way[1])
         def price(new):
             at = lambda g: new.get(g, now[g])
             return sum(cost(g, w) - cost(g, now[g]) for g, w in new.items()) + 50 * sum(touch(at(g), at(h)) / (2 if h in new else 1) for g in new for h in rules[g])
-        # Make room for the ones in the middle first: one pair at a time it is always cheaper to narrow
-        # them than to move the keys on both sides of them (怪獣になりたい 70.17).
-        for g in [g for g in rules if middle(g)]:
-            for h in rules[g]:
-                if h in fixed or middle(h) or not touch(now[g], now[h]): continue
-                room = [w for w in ways(h) if not touch(now[g], w) and not any(touch(w, now[k]) for k in rules[h] if k != g)]
-                if room: now[h] = min(room, key=lambda w: cost(h, w))
         for _ in range(200):
             bad = next(((g, h) for g in rules for h in rules[g] if touch(now[g], now[h]) and (g, h) not in fixed), None)
             if not bad: break
@@ -189,7 +186,6 @@ def untangle(chart, stair=()):
             cell, w = l.at(n.tick)
             both = min(n.cell + n.width, cell + w) - max(n.cell, cell)
             if not 0.3 < both <= 1.4 or n.cell >= cell and n.cell + n.width <= cell + w: continue
-            if n.cell + n.width / 2 == 8 and n.width >= 4: n.cell, n.width = n.cell + 1, n.width - 2; continue   # stays in the middle
             if n.cell + n.width / 2 > cell + w / 2: n.cell += 1
             n.width -= 1
 

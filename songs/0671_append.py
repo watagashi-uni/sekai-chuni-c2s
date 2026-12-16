@@ -58,13 +58,6 @@ for m, flip in ((65, 0), (66, 1), (67, 0), (68, 1)):
         if n.cell < on[0] + on[1] and on[0] < n.cell + n.width: e.c.notes.remove(n)
     e.add('CHR', m + .375, *up)
 
-# 98.33-99: holds two lanes or four wide by turns, each after the next: kept side by side (0-3 3-5
-# 5-11 11-13 13-16) so that no two after each other share a key, which they do not in PJSK.
-for l in e.c.longs:
-    if T(98.3) <= l.tick <= T(98.9):
-        cell, w = {0: (0, 3), 2: (3, 2), 5: (5, 6), 11: (11, 2), 13: (13, 3)}[l.points[0][1]]
-        l.points = [(t, cell, w, s) for t, *_, s in l.points]
-        for n in notes(l.tick / 384): e.c.notes.remove(n); l.ex = True   # the critical tap on it is its head
 # 107.75-108: a full-width slide narrows into the middle while critical traces close in from both
 # edges onto it and go out again, 1/64 apart, then flick up off both halves. The traces run
 # along the slide under the same two flat hands: the slide is them, and its end the flick up. (As

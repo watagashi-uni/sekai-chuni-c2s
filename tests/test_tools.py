@@ -81,14 +81,19 @@ class Draft(Charts):
         self.assertEqual({n.cell: n.kind for n in c.notes}[0], 'TAP')
         self.assertEqual({n.cell: n.kind for n in c.notes if n.cell}.popitem()[1], 'CHR')
 
-    def test_a_note_in_the_middle_stays_there(self):
-        # 2, 4, 8 and 10 lanes in the middle would round to an odd width, half a key off: one key wider
-        for lanes, keys in ((2, (6, 4)), (4, (5, 6)), (6, (4, 8)), (8, (2, 12)), (10, (1, 14))):
+    def test_lane_edges_are_fixed_keys(self):
+        # Each lane edge at the nearest key edge, mirrored: every 3 lanes are 4 keys
+        s = Score()
+        for lane in range(0, 12, 2): s.tap(1 + lane / 12, lane, 2)
+        notes = draft(self.pjsk(s))[0].notes
+        self.assertEqual([(n.cell, n.cell + n.width) for n in notes], [(0, 3), (3, 5), (5, 8), (8, 11), (11, 13), (13, 16)])
+        # In the middle it stays there, mirrored pairs stay mirrored
+        for lanes, keys in ((2, (7, 2)), (4, (5, 6)), (6, (4, 8)), (8, (3, 10)), (10, (1, 14))):
             s = Score(); s.tap(1, 6 - lanes // 2, lanes)
             n, = draft(self.pjsk(s))[0].notes
             self.assertEqual((n.cell, n.width), keys, lanes)
-        s = Score(); s.tap(1, 0); s.tap(1, 10)   # off the middle: as before, the outer edge kept
-        self.assertEqual(sorted((n.cell, n.width) for n in draft(self.pjsk(s))[0].notes), [(0, 3), (13, 3)])
+        s = Score(); s.tap(1, 1, 3); s.tap(1, 8, 3)
+        self.assertEqual(sorted((n.cell, n.width) for n in draft(self.pjsk(s))[0].notes), [(1, 4), (11, 4)])
 
     def test_traces_on_the_keys_just_struck_are_held(self):
         # A tap, then traces in the same place every 1/24: PJSK passes them with the finger down. One HOLD
