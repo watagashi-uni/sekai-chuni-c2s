@@ -211,4 +211,13 @@ for m, cell, w, air in ((127, 9, 4, 'AUR'), (127.25, 11, 4, ''), (127.5, 12, 4, 
 for k, path, air in ((3, ((134, 0, 8), (134.625, 13, 3, False), (135.5, 1, 15, False), (136, 8, 8)), 'AUR'),
                      (12, ((134, 8, 8), (134.625, 0, 3, False), (135.5, 0, 15, False), (136, 0, 8)), 'AUL')):
     l = head(e.long(134, k)); l.air = air
+# 109.47-109.5: the scroll stands nearly still for half a measure and then leaps at 16x; in the leap two
+# long notes with neither head nor end flash across the field. Nothing to play, so the draft drops them:
+# drawn as trails, so the flash still comes with the leap.
+flash = [l for l in load_pjsk(sys.argv[1]).longs if e.t(109.47) <= l.tick <= e.t(109.49) and not l.head and not l.end]
+assert len(flash) == 2
+for l in flash:   # a narrow one by its middle, the one that sweeps the field by both edges
+    if max(q[2] for q in l.points) <= 2: e.draw(*((q[0] / RES, q[1] + q[2] / 2) for q in l.points))
+    else:
+        for side in (0, 1): e.draw(*((q[0] / RES, q[1] + side * q[2]) for q in l.points))
 save(e, 755, 37)
