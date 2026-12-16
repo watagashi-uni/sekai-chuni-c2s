@@ -24,21 +24,26 @@ from collections import Counter
 from settings import CHARTS, NAME, PICTURES, ROOT, SCORES, SONGS, VERSIONS, digest, local
 
 
+def original(name):
+    """The path of PJSK's .sus."""
+    out, conf = SCORES / f'{name}.sus', local()
+    if out.exists(): return out
+    if 'scores' not in conf: sys.exit(f'no {out.relative_to(ROOT)}; put it there, or set "scores" in local.json')
+    music, difficulty = NAME.fullmatch(name).groups()
+    with urllib.request.urlopen(conf['scores'].format(id=music, difficulty=difficulty), timeout=60) as found: data = found.read()
+    if b'#' not in data[:4096]: sys.exit(f'{name}: what came is no .sus')
+    SCORES.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(data)
+    return out
+
+
 def score(name):
     """The path of PJSK's chart as JSON."""
-    out, sus = SCORES / f'{name}.json', SCORES / f'{name}.sus'
+    out = SCORES / f'{name}.json'
     if out.exists(): return out
-    conf = local()
-    SCORES.mkdir(parents=True, exist_ok=True)
-    if not sus.exists():
-        if 'scores' not in conf: sys.exit(f'no {out.relative_to(ROOT)} or .sus; put one there, or set "scores" in local.json')
-        music, difficulty = NAME.fullmatch(name).groups()
-        with urllib.request.urlopen(conf['scores'].format(id=music, difficulty=difficulty), timeout=60) as found: data = found.read()
-        if b'#' not in data[:4096]: sys.exit(f'{name}: what came is no .sus')
-        sus.write_bytes(data)
-    tool = ROOT / conf.get('sus_to_json', '.cache/sus_to_json')
+    tool = ROOT / local().get('sus_to_json', '.cache/sus_to_json')
     if not tool.exists(): sys.exit(f'no {tool}: build sus_to_json (README) or set "sus_to_json" in local.json')
-    subprocess.run([str(tool), str(sus), '-o', str(out)], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([str(tool), str(original(name)), '-o', str(out)], check=True, stdout=subprocess.DEVNULL)
     return out
 
 

@@ -8,18 +8,21 @@
 
 *转换结果的一段：チルノのパーフェクトさんすう学園 APPEND，每列是 48～73 小节里的两小节。10 张谱的整谱图在[谱面列表](docs/songs.md#预览图)。*
 
-## 转了什么
+## 典型对照
 
-![自制示例谱：每组左边是原谱逐键照搬，右边是转换结果](docs/rules.webp)
+每张图左边是 PJSK 原谱，右边是转换结果，两边时间对齐。
 
-上图是自制的示例谱（`examples/`）。每组左边把 PJSK 的键原样搬成 c2s，右边是转换结果：
+| 抬手：AIR HOLD | 连续上划：AIR 线挂 AIR CRUSH | 同时三处：左右交替 |
+| --- | --- | --- |
+| ![folern 65～66 小节](docs/examples/air-hold.webp) | ![いかないで 20～21 小节](docs/examples/air-crush.webp) | ![Sage 50～51 小节](docs/examples/three-places.webp) |
+| **folern**。一边上划的重拍，手抬着直到这一侧的下一个键；另一只手打中间的小键。 | **いかないで**。长条末尾上划后原地一直划，改成一条 AIR 线，每次划的位置一块板；另一只手跟 SLIDE。 | **Sage**。两条长条中间还要打主旋律，两只手不够。去掉长条，主旋律变成左右交替。 |
 
-- **左组**，从下往上：上划后面的引导线变成 AIR HOLD，手抬着直到下一个键；斜着扫过的 Trace 变成首尾相接的 FLICK；长条末尾的 Trace 就是正常的尾，不用再搓一下。
-- **右组**：长条末尾上划、之后原地连续上划，变成一条 AIR 线，每次上划的位置挂一块 AIR CRUSH。
+| Trace 拼的字：写在 HOLD 上 | 小键大滑：键加宽 | 装饰长条：能按的按，其余画出来 |
+| --- | --- | --- |
+| ![さんすう学園 56～57 小节](docs/examples/drawing.webp) | ![folern 112 小节](docs/examples/small-keys.webp) | ![ジグソーパズル 34 小节](docs/examples/heart.webp) |
+| **さんすう学園**。①②⑨ 原本是一大片 Trace，改成按住一条宽 HOLD，字用黑色彩带画在上面。 | **folern**。2 轨宽的键以 0.04～0.05 秒一步扫过全场，很难打准。加宽到 4 格，每步走 2 格，一个键都不少。 | **ジグソーパズル**。横过去的那一笔和爱心的裂缝只画不判；爱心一手半边。 |
 
-左组由 `draft.py` 自动完成；右组是手工写的一行 `e.bounce(4.75, 1, 5.5)`。哪里该抬手、哪里打不了要改，由人逐首判断。
-
-图都由 [chuni-chart-rs](https://github.com/watagashi-uni/chuni-chart-rs) 渲染。
+原谱由 [Uni-PJSK-Viewer-Frontend](https://github.com/watagashi-uni/Uni-PJSK-Viewer-Frontend) 的 SUS 渲染器绘制，转换结果由 [chuni-chart-rs](https://github.com/watagashi-uni/chuni-chart-rs) 渲染。每种改法的理由见[转谱规矩](docs/charting.md)。
 
 ## 仓库里有什么
 
@@ -35,7 +38,7 @@ tests/      单元测试，只用自制谱面
 - [c2s 写法](docs/format.md)：用到的记录，和这里的小数格扩展。
 - [谱面列表](docs/songs.md)：转了哪些歌、试打到哪一步，以及每张谱的[整谱预览图](docs/songs.md#预览图)。
 
-**仓库不包含谱面文件。** PJSK 原谱、生成的 c2s 和官方中二谱都不提交，转换结果只放预览图；生成时需要自己准备 PJSK 的 `.sus`。
+**仓库不包含谱面文件。** PJSK 原谱、生成的 c2s 和官方中二谱都不提交，只放转换结果的预览图和上面几小段对照；生成时需要自己准备 PJSK 的 `.sus`。
 
 ## 使用
 
@@ -94,7 +97,9 @@ python3 tools/render.py out.png --from 60 --to 68 --cell 9 .cache/scores/0447_ap
 
 ### 整谱预览图
 
-`docs/charts/` 里的图由 [chuni-chart-rs](https://github.com/watagashi-uni/chuni-chart-rs) 渲染。从它的 Releases 下载一份，把程序放到 `.cache/chuni-chart-rs`，`build.py` 就会在谱面变化后自动重画。没有它也能生成谱面，只是不更新图。本页的两张图用 `PYTHONPATH=tools python3 examples/pictures.py` 重画。
+`docs/charts/` 里的图由 [chuni-chart-rs](https://github.com/watagashi-uni/chuni-chart-rs) 渲染。从它的 Releases 下载一份，把程序放到 `.cache/chuni-chart-rs`，`build.py` 就会在谱面变化后自动重画。没有它也能生成谱面，只是不更新图。
+
+本页的图用 `PYTHONPATH=tools python3 examples/pictures.py` 重画，另外需要 Node.js 和装好依赖的 Uni-PJSK-Viewer-Frontend（位置写在 `local.json` 的 `viewer`）。
 
 ## 测试
 

@@ -7,7 +7,7 @@
 - 游戏谱面：PJSK 的 `.sus` / JSON、官方 c2s、生成的 `charts/*.c2s`。`.gitignore` 和测试会拦，不要用 `git add -f` 绕过。
 - `local.json`，以及其中的服务器、路径、桶。文档、注释、提交说明里也不要写这些，示例用 `local.example.json` 里的占位写法。
 - 凭据。`publish.py` 不读取也不输出凭据，由 `local.json` 指定的 `client` 自己处理。
-- AGPL / GPL 代码。chuni-chart-rs 只当外部工具用。
+- AGPL / GPL 代码。chuni-chart-rs 和 Viewer 的 SUS 渲染器只当外部工具用。
 
 ## 改谱流程
 
