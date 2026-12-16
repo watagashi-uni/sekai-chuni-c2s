@@ -23,6 +23,8 @@ import urllib.request
 from collections import Counter
 from settings import CHARTS, NAME, PICTURES, ROOT, SCORES, SONGS, VERSIONS, digest, local
 
+WEBP_MAX = 16383   # pixels a side
+
 
 def original(name):
     """The path of PJSK's .sus."""
@@ -72,7 +74,13 @@ def picture(name):
     PICTURES.mkdir(parents=True, exist_ok=True)
     part = CHARTS / f'{name}.png'
     subprocess.run([str(tool), 'render', str(chart), '-o', str(part)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    with Image.open(part) as image: image.convert('RGB').save(out, 'WEBP', lossless=True, method=6)
+    with Image.open(part) as image:
+        image = image.convert('RGB')
+        # WebP holds at most 16383 pixels a side: a long medley is drawn wider, so it is made smaller
+        if max(image.size) > WEBP_MAX:
+            k = WEBP_MAX / max(image.size)
+            image = image.resize((min(WEBP_MAX, round(image.width * k)), min(WEBP_MAX, round(image.height * k))), Image.LANCZOS)
+        image.save(out, 'WEBP', lossless=True, method=6)
     part.unlink()
     index.write_text(json.dumps(dict(sorted({**drawn, name: version}.items())), indent=2) + '\n')
     print(f'  drew {out.relative_to(ROOT)}')
