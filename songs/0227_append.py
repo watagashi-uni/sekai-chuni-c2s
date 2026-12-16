@@ -6,8 +6,8 @@ YES = [[(.7, 1), (2.4, .5), (2.4, 0)], [(4.1, 1), (2.4, .5)], [(6.4, .32), (8.4,
        [(10.6, .52), (9.8, .64), (9, .5), (10.6, .16), (9.8, 0), (8.9, .12)]]
 NO = [[(6.8, 0), (6.8, 1), (9.8, 0), (9.8, 1)], arc(13.2, .34, 1.7, .34, 0, 2, 14)]
 for m, lines in ((11.0625, YES), (11.3125, NO)): write(e, m, .125, lines)
-# 34.625: a critical trace like those around it, rounded to 2 keys: 3 as well
-e.kind(34.625, 11, 'CHR'); e.place(34.625, 11, 11, 3)
+# 34.625: the critical trace maps to keys 11-13. Keep the two-key TAP
+# so the right edge stays aligned with its PJSK lane.
 # 41-42 (a slide that jumps from side to side every 1/16, a trace over both at each jump) and 68 (the two
 # long slides shake on their way): effects, kept as PJSK draws them. At 41-42 the trace flicks over
 # both sides at each jump are a scrub, left and right, over keys that narrow.
