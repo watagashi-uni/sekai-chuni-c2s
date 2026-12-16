@@ -62,7 +62,9 @@ e.clear(80.2, 80.95, ('TAP',))
 for a in (0, 8): e.slide(*((80+t/384, a+c, 2, t in (96, 192, 288, 352)) for t, c in ((96, 5), (192, 1), (288, 5), (352, 2))))
 e.clear(81.2, 81.55, ('TAP',), (4, 12)); e.slide((81.25, 5, 2), (81.5, 9, 2))
 e.place(81+264/384, 6, 5, 2); e.place(81+336/384, 8, 9, 2)
-# 86: an arc of narrow traces under a hand that stays: a slide
+# 86: two pairs of stationary traces are already the pauses of the arc.
+# Play the arc once, without new HOLD heads under the same fingers.
+for m, key in ((86.5, 9), (86.875, 0)): e.drop(m, key)
 e.clear(86.2, 86.95, ('TAP',), (0, 12))
 e.slide((86.25, 1, 2), (86+144/384, 6, 2, False), (86.5, 9, 2), (86+216/384, 9, 2), (86+264/384, 6, 2, False), (86+312/384, 1, 2, False), (86+336/384, 0, 2, False), (86+360/384, 0, 2))
 # 92: four slides from one place; the two at the edges would hold both hands while 93 is played
@@ -80,8 +82,14 @@ e.burst(103)
 for m, right in ((91.5, False), (91.6875, True), (91.875, False)):
     e.c.notes = [n for n in e.c.notes if not (n.tick == e.t(m) and n.width == 16)]
     e.slide((m, 0, 16), *((m + (i+1)*4/384, 16 - w if right else 0, w, w == 3) for i, w in enumerate((13, 11, 8, 5, 3))))
-# 107: a drawing grows from the hit to the next one: both arms up
-e.split(107, 1); e.line(107, 1, 107.75); e.line(107, 14, 107.75)
+# 107: both arms follow the drawing. Six rows of critical traces pulse
+# under them in 5 ticks. Land on two yellow keys once, without rubbing
+# before the lines end or striking again two ticks later.
+e.clear(107.74, 107.76)
+e.split(107, 1)
+for key, cell in ((1, 5), (14, 8)):
+    e.add('CHR', 107.75, cell, 3)
+    e.line(107, key, 107.75, cell)
 # 108-114: five guides open from the middle and stand between the six columns that are
 # played: a line each, and three for the broad one in the middle.
 for x, x2 in ((7.33, 2), (7.33, 4.5), (7.1, 7.1), (8, 8), (8.9, 8.9), (8.67, 11.5), (8.67, 14)):
