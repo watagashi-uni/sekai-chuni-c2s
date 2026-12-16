@@ -1,26 +1,23 @@
 """腐れ外道とチョコレゐト MASTER"""
 from song import *
+from draft import edge
 e = start()
 # PJSK's MASTER has no traces and no guides. What it draws with judged long notes (the arcs, the X and
 # the S curves, the two letters at 41.75, the stairs of slides at 132-135 with keys on both sides, the
 # rain of short holds at 84-99) is held as it is, and so is what shakes, flickers, wobbles or jags (0.5,
 # 3.75, 11.75, 27 the lens and its crack, 34, 35, 37.5, 40, 43, 55.375, 72.5, 103.375, 140): effects.
-# 62.5-62.875, 111-111.75: two slides from the edges meet on the same three keys (6.7-9.3) and part
-# again (at 111 wobbling by 2.7 keys every 12 ticks on the way out). Two slides on the same keys are
-# saved ambiguously, and two hands on three keys do not fit: they meet side by side, a half each, and
-# go back out straight.
-for key, cell, w, mid, out in ((2, 0, 5, 5, 0), (13, 11, 5, 8, 13)):
-    l = e.long(62.5, key)
-    l.points = [(l.tick, cell, w, True), (e.t(62.5625), mid, 3, False), (e.t(62.75), mid, 3, cell > 8), (e.t(62.8125), out, 3, False), (l.last, out, 3, True)]
-for key, cell, mid in ((1, 0, 4), (13, 12, 8)):
-    l = e.long(111, key)
-    l.points = [(l.tick, cell, 4, True), (e.t(111.0625), mid, 4, False), (e.t(111.375), mid, 4, cell > 8), (e.t(111.4375), cell, 4, False), (l.last, cell, 4, True)]
-# 83.25-84, 99-99.625: a stair of one-lane critical keys 1/8 apart, one lane a step, beside the slide
-# that widens (narrows) at the left edge; at 83 it goes on into the hold at 84 on the edge. Rounded one
-# by one, two neighbours shared a key (10-11, 14-15). As charting.md's stairs: 2 keys wide, 2 a step,
-# up to the hold at 84 (2-4 ... 12-14, the hold 14-16) and down from the edge at 99 (14-16 ... 4-6).
-for i, key in enumerate((6, 8, 10, 10, 12, 14)): e.place(83.25 + i / 8, key, 2 + 2 * i, 2)
-for i, key in enumerate((14, 14, 12, 10, 10, 8)): e.place(99 + i / 8, key, 14 - 2 * i, 2)
+# 62.5 and 111: both slides meet on the centre keys and part again.
+# Keep the shared middle and every wobble. The two distinct heads and
+# the split tails survive a round trip even where the hands meet.
+# 83.25 and 99: six one-lane critical hits walk along the edge of a
+# moving slide. Follow the actual lane boundaries. At 83.875 leave
+# key 14 for the hold immediately after the stair.
+for m, lanes in ((83.25, range(5, 11)), (99, range(11, 5, -1))):
+    for i, lane in enumerate(lanes):
+        t = m + i / 8
+        left, right = edge(lane * 4 / 3), edge((lane + 1) * 4 / 3)
+        n, = [n for n in e.c.notes if n.tick == e.t(t)]
+        n.cell, n.width = left, (14 if t == 83.875 else right) - left
 # AIRs the draft took off because it splits hands at key 8 (a key across the middle):
 # 12: the right hand flicks 4-16 out while the left one lets go of its slide; the full-width flick at
 # 12.25 is the left hand's. 17.75: 4-12 is the left hand's (the right one ends its slide on 12-16 then),
