@@ -17,11 +17,15 @@ for m, first, to in ((42.75, (0, 7), 8), (44.75, (9, 7), 0)):
     for t in (0, .125, .25):
         for n in [n for n in e.c.notes if n.tick == e.t(m + t) and n.kind in ('CHR', 'FLK')]: e.c.notes.remove(n)
     e.slide((m, *first), (m + .125, 8 - to, 8), (m + .25, to, 8), ex=True, air='AUR' if to else 'AUL')
-# 74.95-75.5: two held notes that swell and swap a key or two, in the middle between the taps: one a hand, still.
-for m, key, cell in ((74.953125, 6, 5), (75, 9, 8)): e.drop(m, key); e.hold(m, 75.5, cell, 3)
-# 75.5-75.83: two sweeps from right to left, eleven traces 0.02 s apart that are as wide as the field half way:
-# as many keys, each 4 wide and in a place of its own.
-e.clear(75.5, 75.84, ('FLK',))
-for m in (75.5, 75 + 43/64):
-    for i in range(11): e.add('FLK', m + i / 64, round(12 * (1 - i / 10)), 4, flick='L')
+# 74.95-75.5: two held notes that swell and swap a key or two between the taps: an effect, kept.
+# 49.75-50, 75.5-75.83: sweeps of traces 0.02-0.05 s apart from right to left, as wide as the field half
+# way (a wave along a guide): dense flicks are hard to hit, so each is one SLIDE through the traces, as
+# wide as they are. 50: the full-width flick up after it stays.
+from draft import span
+pjsk = load_pjsk(sys.argv[1])
+for m, m2 in ((49.75, 49.96), (75.5, 75.66), (75.6719, 75.83)):
+    traces = [n for n in pjsk.notes if n.trace and e.t(m) <= n.tick <= e.t(m2)]
+    run = [max((n for n in traces if n.tick == t), key=lambda n: n.cell) for t in sorted({n.tick for n in traces})]
+    e.clear(m, m2 + .001, ('FLK', 'CHR', 'TAP'), keys=(0, 16))
+    e.slide(*((n.tick / 384, *span(n.cell, n.width), n is run[0] or n is run[-1]) for n in run))
 save(e, 745, 36)
