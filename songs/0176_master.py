@@ -9,4 +9,9 @@ e = start()
 e.air(76.5, 8, 'AIR')
 # 59.625-59.875 and 124.5-124.75: both sides flick up three times 1/8 apart: each hand keeps only its
 # last AIR (draft).
+# 92, 100: four wide flicks alternate sides with three taps inside each
+# one, 68 ms apart. Keep every accent and lift only on the last of each
+# group so the hands can alternate on the roll.
+for m in (92, 100):
+    for i in range(3): e.air(m + i / 4, 8, '')
 save(e, 176, 36)
