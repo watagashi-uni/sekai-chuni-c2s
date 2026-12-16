@@ -4,9 +4,22 @@
 
 自动转换先出草稿，再由人逐首改成两只手打得了、也好打的谱面。成品用在 [WebSekai 在线谱面预览](https://chartview.unipjsk.com) 的「中二忠实」模式里。
 
-![自制示例谱：每组左边是 PJSK 原谱，右边是转出来的 c2s](docs/demo.png)
+![チルノのパーフェクトさんすう学園 APPEND 转换结果的一段](docs/showcase.webp)
 
-上图是自制的示例谱（`examples/`）。每组左边是原谱，右边是转换结果：上划后面的引导线变成 AIR HOLD，斜着扫过的 Trace 变成首尾相接的 FLICK，长条末尾的 Trace 就是正常的尾，原地连续上划变成一条挂着 AIR CRUSH 的 AIR 线。
+*转换结果的一段：チルノのパーフェクトさんすう学園 APPEND，48～75 小节。10 张谱的整谱图在[谱面列表](docs/songs.md#预览图)。*
+
+## 转了什么
+
+![自制示例谱：每组左边是原谱逐键照搬，右边是转换结果](docs/rules.webp)
+
+上图是自制的示例谱（`examples/`）。每组左边把 PJSK 的键原样搬成 c2s，右边是转换结果：
+
+- **左组**，从下往上：上划后面的引导线变成 AIR HOLD，手抬着直到下一个键；斜着扫过的 Trace 变成首尾相接的 FLICK；长条末尾的 Trace 就是正常的尾，不用再搓一下。
+- **右组**：长条末尾上划、之后原地连续上划，变成一条 AIR 线，每次上划的位置挂一块 AIR CRUSH。
+
+这些由脚本自动完成。哪里该抬手、哪里打不了要改，由人逐首判断。
+
+图都由 [chuni-chart-rs](https://github.com/watagashi-uni/chuni-chart-rs) 渲染。
 
 ## 仓库里有什么
 
@@ -81,7 +94,7 @@ python3 tools/render.py out.png --from 60 --to 68 --cell 9 .cache/scores/0447_ap
 
 ### 整谱预览图
 
-`docs/charts/` 里的图由 [chuni-chart-rs](https://github.com/watagashi-uni/chuni-chart-rs) 渲染。从它的 Releases 下载一份，把程序放到 `.cache/chuni-chart-rs`，`build.py` 就会在谱面变化后自动重画。没有它也能生成谱面，只是不更新图。
+`docs/charts/` 里的图由 [chuni-chart-rs](https://github.com/watagashi-uni/chuni-chart-rs) 渲染。从它的 Releases 下载一份，把程序放到 `.cache/chuni-chart-rs`，`build.py` 就会在谱面变化后自动重画。没有它也能生成谱面，只是不更新图。本页的两张图用 `PYTHONPATH=tools python3 examples/pictures.py` 重画。
 
 ## 测试
 
