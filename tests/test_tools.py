@@ -14,7 +14,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
 import build, marks, publish, settings   # noqa: E401,E402
-from c2s import RES, Crush, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
+from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
 from check import check   # noqa: E402
 from compare import forgiven, made_up, missing   # noqa: E402
 from demo import Score, demo   # noqa: E402
@@ -113,6 +113,18 @@ class Draft(Charts):
         for i in range(8): s.trace(1 + i / 48, 2 if i % 2 else 0, 4)
         s.tap(2, 8)
         self.assertEqual(draft(self.pjsk(s))[0].longs, [])
+
+    def test_air_does_not_end_rushing_into_the_face(self):
+        # folern 64: an AIR line off a CHR ends in the air as the scroll speeds up to 5x
+        c = Chart(bpms=[(0, 120.0)], mets=[(0, 4, 4)], sfl=[(int(1.6 * RES), int(.4 * RES), 5.0)])
+        c.notes = [Note('CHR', int(1.5 * RES), 4, 4)]
+        c.lines = [Line('CHR', [(int(1.5 * RES), 4, 4, 5.0, False), (2 * RES, 4, 4, 5.0, False)])]
+        c.crushes = [Crush(RES, 0, 8, 2.0, RES, 0, 2, 7.0, 1, 'NON')]
+        guard(c)
+        self.assertEqual((c.lines, c.notes[0].air), ([], 'AIR'))   # too short before the speed-up: an AIR
+        z, = c.crushes
+        self.assertLessEqual(z.tick + z.duration, int(1.6 * RES))   # the plates end before it
+        self.assertEqual(check(c), [])
 
     def test_a_guide_from_a_tap_to_a_trace_is_a_slide(self):
         # CHAOS 34: a plain TAP, a guide off it, a plain trace where it ends: the hand slides there
