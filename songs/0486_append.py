@@ -2,15 +2,6 @@
 from song import *
 e = start()
 
-
-def straight(m, key, end=None, air=None):
-    """A long note that shakes every few ticks, an effect: a HOLD on its head's keys (to `end`)."""
-    l = e.long(m, key)
-    l.kind, l.points = 'HLD', [l.points[0], (e.t(end) if end else l.last, *l.points[0][1:3], True)]
-    if air is not None: l.air = air
-    return l
-
-
 # 1: each hand strikes a critical note at the edge and the head of the slide beside it at once, then
 # follows the slide: it cannot lift, so the side flicks on the edge notes are ExTAPs alone (as at 3).
 e.air(1, 1, ''); e.air(1, 14, '')
@@ -30,11 +21,10 @@ for cell in (0, 4, 8, 12): e.hold(8.25, 9, cell, 4, air='AIR')
 # up: both hands lift off the HOLDs. A FLK there would be rubbed while letting go.
 e.long(45.25, 1).air = 'AUL'; e.long(45.25, 14).air = 'AUR'
 e.cut(45.5, 8)
-# 49.5-50.25: shaking slides over each half, and a third over the middle half (4-12) at 50, on both of
-# them. Straight, and as wide as they end: a hand holds each side, the one in the middle lies
-# between them for the thumbs (an ExTAP: the hands are there), and all three lift together.
-for m, key in ((49.5, 1), (49.75, 14), (50, 8)): e.drop(m, key)
-e.hold(49.5, 50.25, 0, 6, air='AUL'); e.hold(49.75, 50.25, 10, 6, air='AUR'); e.hold(50, 50.25, 6, 4, ex=True, air='AIR')
+# 49.5-50.25: the two sides pulse under the palms and the middle pulses under the thumbs.
+# Keep all three paths. The thumbs are already there, so give their head an ExTAP and lift together.
+middle = e.long(50, 8)
+middle.ex, middle.air = True, 'AIR'
 # 56.5-57.25: the field in four critical notes that flick, a hand on each half. Thinning one hand's
 # AIRs (0.25 s apart) left one of the two notes it strikes together with an AIR and not the other:
 # both or neither. Left: 56.5, 56.875, 57.25; right: 56.75, 57.25.

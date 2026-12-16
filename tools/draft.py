@@ -429,6 +429,9 @@ def held(p):
     them with the finger left down. One HOLD from the note to the last trace, not a FLK each
     (怪獣になりたい 19.375: a critical tap, then a critical trace there every 1/24; 54: a tap and
     a trace 1/32 after it). Not where a long note holds those keys already: there they are its steps."""
+    # Keep the origin separate from PJSK's critical flag. A hand already
+    # resting on a trace needs an ExTAP even when the trace is ordinary.
+    trace_heads = set()
     notes, gone = sorted(p.notes, key=lambda n: n.tick), set()
     holding = lambda n: any(l.kind != 'GUIDE' and l.tick - SLACK <= n.tick <= l.last + SLACK and over(n.cell, n.width, *l.at(min(max(n.tick, l.tick), l.last))) for l in p.longs)
     for i, n in enumerate(notes):
@@ -441,15 +444,17 @@ def held(p):
             elif m.trace and m.tick > n.tick and over(m.cell, m.width, n.cell, n.width): rub = True; break
         if len(run) < 2 or rub: continue
         gone.update(id(m) for m in run)
+        if n.trace: trace_heads.add((n.tick, n.cell, n.width))
         p.longs.append(Long('HLD', [(n.tick, n.cell, n.width, True), (run[-1].tick, n.cell, n.width, True)], ex=n.crit, ease=[0, 0]))
     p.notes = [n for n in p.notes if id(n) not in gone]
     p.longs.sort(key=lambda l: l.tick)
+    return trace_heads
 
 
 def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
     """trace, crit_trace: what a trace on its own becomes."""
     c = Chart(bpms=list(p.bpms), mets=list(p.mets), sfl=list(p.sfl))
-    held(p)
+    trace_heads = held(p)
     # Without a head and an end it is held all the same; a flash of it is not.
     # A long note of no length is one to strike, if it has a head.
     for l in [l for l in p.longs if l.kind != 'GUIDE' and l.last - l.tick < 2 and l.head]:
@@ -494,7 +499,8 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
         pts = path(l)
         if id(l) in placed and all(q[1:3] == pts[0][1:3] for q in pts): pts = [(q[0], *placed[id(l)], q[3]) for q in pts]
         kind = 'HLD' if all(q[1:3] == pts[0][1:3] for q in pts) and len(pts) == 2 else 'SLD'
-        c.longs.append(Long(kind, pts, ex=hxd and l.ex, air=AIRS.get(l.flick, '')))
+        ex = (hxd and l.ex) or l.points[0][:3] in trace_heads
+        c.longs.append(Long(kind, pts, ex=ex, air=AIRS.get(l.flick, '')))
         if l.flick: flicked.append(c.longs[-1])
     # In c2s a SLIDE that starts where another ends, on the same keys, is the
     # same one, and its head is gone: the first lets go a moment before.
