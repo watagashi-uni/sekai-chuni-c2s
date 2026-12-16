@@ -10,10 +10,7 @@ for key, way in ((0, -1), (11, 1)):
     l.ex = True
 # 45: the scroll stops on a word, made of long notes nobody judges a tick or two long. Not drawn: a row is
 # one tick there, at 16 times the speed, and a ribbon across is never less than a tick, so it would lean
-# 56: eighths that only narrow in their last tick, for the look: HOLDs
-for i in range(8):
-    if i % 3 == 2: continue
-    l = e.long(56+i/8, 12); l.kind, l.points = 'HLD', [l.points[0], (l.last, *l.points[0][1:])]
+# 56: eighths that only narrow in their last tick, for the look: an effect, kept.
 # 87: critical traces a lane or two apart along a guide from the hit: the hand stays down and goes
 # with them, a narrow SLIDE, no AIR line (nothing is flicked)
 e.c.lines = []; e.cut(87, 5); e.cut(87.75, 8)
