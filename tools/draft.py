@@ -353,11 +353,13 @@ def held(p):
     holding = lambda n: any(l.kind != 'GUIDE' and l.tick - SLACK <= n.tick <= l.last + SLACK and over(n.cell, n.width, *l.at(min(max(n.tick, l.tick), l.last))) for l in p.longs)
     for i, n in enumerate(notes):
         if id(n) in gone or n.flick or holding(n): continue
-        run = [n]
+        run, rub = [n], False
         for m in notes[i + 1:]:
             if p.seconds(m.tick) - p.seconds(run[-1].tick) > HELD_SECONDS: break
             if m.trace and not m.flick and m.tick > run[-1].tick and abs(m.cell - n.cell) < 0.01 and abs(m.width - n.width) < 0.01: run.append(m)
-        if len(run) < 2: continue
+            # one between them over part of the same keys: a rub to and fro (地球最後の告白を 53.5), not a finger held
+            elif m.trace and m.tick > n.tick and over(m.cell, m.width, n.cell, n.width): rub = True; break
+        if len(run) < 2 or rub: continue
         gone.update(id(m) for m in run)
         p.longs.append(Long('HLD', [(n.tick, n.cell, n.width, True), (run[-1].tick, n.cell, n.width, True)], ex=n.crit, ease=[0, 0]))
     p.notes = [n for n in p.notes if id(n) not in gone]
