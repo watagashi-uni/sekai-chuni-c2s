@@ -8,16 +8,12 @@ T = e.t
 # holds the slides there (from 10.6 any touch is on all four) and strikes the taps with its free fingers,
 # the heads at 10 with its thumb. check.py counts 3 hands at 10.6-10.9; they are two.
 
-# 22-22.5: a slide a hand that shakes its inner edge every 6 ticks (an effect): two holds.
-e.drop(22, 9); e.hold(22, 22.25, 9, 7, air='AIR')
-e.drop(22.25, 0); e.hold(22.25, 22.5, 0, 7)
+# 22-22.5, 33.875, 69-69.5, 69.875-70.125, 70.5-70.75, 90.5: slides that shake, or cross every 2 ticks:
+# effects, kept as PJSK draws them.
 # 22.625-22.75: four taps on the same keys 1/32 apart: the two halves of it by turns, a hand each.
 for i, m in enumerate((22.625, 22.6667, 22.7083, 22.75)): e.place(m, 6, 4 if i % 2 == 0 else 8, 4)
 # 23.75, 24.75: the same hand flicks up again 0.16 s later (23.875, 24.875): only the last is an AIR.
 e.air(23.75, 9, ''); e.air(24.75, 0, '')
-
-# 33.875: a slide whose left edge shakes 4 keys every 6 ticks: a hold.
-e.drop(33.875, 12); e.hold(33.875, 34.125, 11, 5)
 
 # 42.78-43: the right hand leaves its hold and sweeps 8 critical traces to the left edge, 0.04 s
 # apart: one sweep, all FLK (draft wrote the two-key ones TAP). The left hand, up at 42.75, takes the
@@ -46,22 +42,12 @@ for l in [l for l in e.c.longs if l.tick == T(59.875)]:
     l.points = [(t, c, min(c + w, 8) - c, s) if left else (t, max(c, 8), c + w - max(c, 8), s) for t, c, w, s in l.points]
     l.ex = True
 
-# 69-69.5: two slides that shake over half the field every 4 ticks (an effect), each ending in a
-# flick off its own side: straight, each on its side (compare.py: PJSK's shake leaves that line 42% of
-# the time, which is the effect taken out).
-e.drop(69, 3); e.slide((69, 3, 4), (69.25, 0, 7), air='AUL')
-e.drop(69.25, 9); e.slide((69.25, 9, 4), (69.5, 9, 7), air='AUR')
 # 69.5, 69.625: a tap and two critical traces 0.016 s after it, one swipe: the second as a FLK
 # (draft wrote the first one pointing the wrong way); the swipe at 69.625 goes to the left.
 e.cut(69.515625, 4); e.cut(69.640625, 10)
 e.note(69.65625, 8, ('FLK',)).flick = 'L'
-# 69.875-70.125: two slides at the edges whose inner edges shake: holds.
-for key, cell in ((1, 0), (13, 12)): e.drop(69.875, key); e.hold(69.875, 70.125, cell, 4)
-# 70.5-70.75: two slides from the edges that cross every 2 ticks on the way to the middle, where
-# one flicks right and a critical trace flicks left: a hand each, they meet in the middle and go up
-# outwards. The trace is that flick (a FLK on the slide ends would have to be rubbed while lifting).
-for key in (1, 13): e.drop(70.5, key)
-e.slide((70.5, 0, 4), (70.75, 4, 4), air='AUL'); e.slide((70.5, 12, 4), (70.75, 8, 4), air='AUR')
+# 70.75: the two meet in the middle and go up outwards; the critical trace there is that flick.
+for l in [l for l in e.c.longs if l.tick == T(70.5)]: l.air = 'AUL' if l.points[-1][1] + l.points[-1][2] / 2 < 8 else 'AUR'
 e.cut(70.75, 8)
 
 # 78.5-78.75: the hands hold the edges and a disc of critical traces 1/64 apart fills the middle
@@ -72,9 +58,6 @@ e.clear(78.51, 78.74, ('FLK',)); e.cut(78.5, 8)
 e.hold(78.5, 78.75, 6, 4, ex=True, air='AIR')
 for key in (1, 14): e.long(78.75, key, end=True).air = 'AIR'
 write(e, 78.5156, 78.7344 - 78.5156, [arc(8, .5, 5.2, .5, 0, 2, 24)])
-
-# 90.5: a slide that shakes a key every 6 ticks: a hold.
-e.drop(90.5, 13); e.hold(90.5, 91, 12, 4)
 
 # 97-99: two slides cross from edge to edge and come back to the middle with two more. Kept: at the
 # crossing they lie over each other, and each hand takes the one on its side (any touch holds one).
