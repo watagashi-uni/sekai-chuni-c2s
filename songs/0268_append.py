@@ -6,11 +6,8 @@ def cat(m, x, high=.12):
     either side. The draft kept a dash for each ear. Black lines, a little larger than there."""
     e.draw((m, x + 4), (m + high / 2, x + .6), (m + high, x + 1.8), (m + high / 2, x + 4), (m + high, x + 6.2), (m + high / 2, x + 7.4), (m, x + 4), color='BLK')
 # 3: the wide note shakes at its edges, slower and slower. Its middle stands still, so it stays as it is.
-# 20.5, 21.75, 22.5, 23.75: the narrow note in the middle is thrown about the field every three ticks
-# while the other hand has a slide or a swipe beside it. As a SLIDE that is a tangle: it stays in its place.
-for m, m2, key in ((20.5, 20.75, 7), (21.75, 22, 8), (22.5, 22.75, 5), (23.75, 24, 7)):
-    l = next(l for l in e.c.longs if l.tick <= e.t(m) and l.last >= e.t(m2) and l.at(e.t(m))[0] == key)
-    l.points = [q for q in l.points if q[3] or not e.t(m) < q[0] < e.t(m2)]
+# 20.5, 21.75, 22.5, 23.75: the narrow note in the middle is thrown about the field every three ticks:
+# an effect, kept as PJSK draws it.
 # 40: the cut in the note is the cat's chin: the whole note, and the cat on it.
 e.c.crushes = []
 l = e.long(40, 0); l.points = [l.points[0]] + [q for q in l.points if q[0] >= e.t(40.125)]
