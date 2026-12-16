@@ -3,45 +3,8 @@ from song import *
 e = start()
 # PJSK's MASTER has no traces and no guides. What it draws with judged long notes (the arcs, the X and
 # the S curves, the two letters at 41.75, the stairs of slides at 132-135 with keys on both sides, the
-# rain of short holds at 84-99) is held as it is. What shakes is straightened:
-
-
-def straight(m, key, cell, w):
-    """A slide that shakes in place as a HOLD where it starts and ends."""
-    l = e.long(m, key); l.kind, l.points = 'HLD', [(l.tick, cell, w, True), (l.last, cell, w, True)]
-
-
-# 0.5, 3.75, 11.75, 43, 43.25, 72.5, 72.75: a slide that jumps by 1-3 keys and back every 6-12 ticks
-# (0.015-0.03 s) under the other hand's keys: an effect. A HOLD where it starts and ends.
-for m, key, cell in ((0.5, 5, 4), (3.75, 5, 4), (11.75, 1, 0), (43, 13, 12), (43.25, 1, 0), (72.5, 5, 4), (72.75, 9, 8)):
-    straight(m, key, cell, 4)
-# 34-34.75: two slides from the edges that wobble by 1.3-2.7 keys every 12 ticks while they drift in,
-# cross over (the left one ends up on 8-12, the right one on 4-8) and drift back out to the edges,
-# flicked out. No hand follows a wobble of 0.03 s: each goes straight in to meet the other in the middle
-# and straight back out (one a hand, so they no longer cross); the flicks out stay.
-for key, cell, mid in ((1, 0, 4), (13, 12, 8)):
-    l = e.long(34, key); l.points = [(l.tick, cell, 4, True), (e.t(34.375), mid, 4, False), (l.last, cell, 4, True)]
-# 35-35.75: the two halves flicker in place and width every 8 ticks; 37.5-37.875: the two halves swell
-# out over each other and back every 1/8. Effects: a HOLD a half.
-for m in (35, 37.5):
-    for key, cell in ((1, 0), (14, 8)): straight(m, key, cell, 8)
-# 40-41: a slide on each side that wobbles by 5 keys every 12 ticks (a 0.03 s zigzag), while the other
-# hand plays the keys beside it: a HOLD at its middle.
-straight(40, 10, 9, 4); straight(40.5, 4, 3, 4)
-# 55.375-55.75, 103.375-103.75: the arc on the right is kept, then it shakes by 2.7 keys every 12 ticks,
-# as does the slide struck on the left meanwhile: straight from where the arc ends; the left one a HOLD.
-for m, key, mid, cell, w in ((55, 13, 55.375, 12, 4), (103, 13, 103.375, 11, 5)):
-    l = e.long(m, key); l.points = [q for q in l.points if q[0] <= e.t(mid)] + [(l.last, cell, w, True)]
-straight(55.375, 1, 0, 4); straight(103.375, 1, 0, 5)
-# 140-140.25: the last slide, held still from 136, shakes in its last 1/4: a HOLD.
-straight(136, 8, 7, 3)
-# 27-27.5: two slides swell into a lens and close again; the seam between them jags by 1.3 keys every
-# 16 ticks (a crack). The hands hold a half each: the seam straight on key 8, the crack drawn on it.
-for key in (5, 9):
-    l = e.long(27, key)
-    keep = [q for q in l.points if q[0] not in (e.t(27.2135), e.t(27.2917))]
-    l.points = [(q[0], q[1], 8 - q[1], q[3]) for q in keep[:-1]] + keep[-1:] if key < 8 else [(q[0], 8, q[1] + q[2] - 8, q[3]) for q in keep]
-e.draw((27.0365, 8), (27.0938, 9.33), (27.1719, 6.67), (27.2135, 9.33), (27.25, 6.67), (27.2917, 9.33), (27.375, 6.67), (27.4297, 8), color='BLK')
+# rain of short holds at 84-99) is held as it is, and so is what shakes, flickers, wobbles or jags (0.5,
+# 3.75, 11.75, 27 the lens and its crack, 34, 35, 37.5, 40, 43, 55.375, 72.5, 103.375, 140): effects.
 # 62.5-62.875, 111-111.75: two slides from the edges meet on the same three keys (6.7-9.3) and part
 # again (at 111 wobbling by 2.7 keys every 12 ticks on the way out). Two slides on the same keys are
 # saved ambiguously, and two hands on three keys do not fit: they meet side by side, a half each, and
