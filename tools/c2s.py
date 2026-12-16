@@ -247,7 +247,8 @@ def speeds(events, notes=()):
     out = []
     ks = sorted(k for k in marks if k >= 0)
     for a, b in zip(ks, ks[1:]): out.append((a, b - a, round((marks[b] - marks[a]) / per / (b - a), 6)))
-    out.append((ks[-1], 400 * RES - ks[-1], events[-1][1]))
+    end = max([ks[-1]] + [round(t / per) for t in notes]) + 2 * RES
+    out.append((ks[-1], end - ks[-1], events[-1][1]))
     joined = []
     for a, d, v in out:
         if joined and joined[-1][2] == v: joined[-1] = (joined[-1][0], joined[-1][1] + d, v)

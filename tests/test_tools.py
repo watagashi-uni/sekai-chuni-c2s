@@ -90,6 +90,9 @@ class Draft(Charts):
     def test_speed(self):
         c, _ = draft(self.pjsk(Score(speeds=((1, 0.5), (2, 1)))))
         self.assertEqual(c.sfl, [(RES, RES, 0.5)])
+        s = Score(speeds=((1, 0.5),)); s.tap(3, 4)
+        c, _ = draft(self.pjsk(s))
+        self.assertEqual(c.sfl, [(RES, 4 * RES, 0.5)])
 
 
 class Edits(Charts):
