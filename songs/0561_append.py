@@ -4,8 +4,10 @@ from draft import AIRS, span
 e = start()
 # 3.125-3.5: three taps, each with a guide that stays over it and a trace at its end: they are
 # held for 1/8, one hand after the other
-for m, cell in ((3.125, 11), (3.25, 7), (3.375, 2)): e.cut(m, cell + 1); e.hold(m, m + .125, cell, 3)
-for m, key in ((3.25, 12), (3.375, 8)): e.cut(m, key)
+for m, cell in ((3.125, 11), (3.25, 7), (3.375, 2)):
+    if not any(l.tick == e.t(m) for l in e.c.longs):   # (the draft's own where it has one)
+        n = e.note(m, cell + 1); e.c.notes.remove(n); e.hold(m, m + .125, n.cell, n.width)
+for m, key in ((3.25, 12), (3.375, 8)): e.c.notes = [n for n in e.c.notes if not (n.tick == e.t(m) and n.cell <= key < n.cell + n.width and n.kind == 'FLK')]
 # 24.708, 25.708, 28.708: a hold of 1/24 and a trace of the same keys on its end: one touch, not two
 for m, cell, crit in ((24.75, 7, False), (25.75, 5, False), (28.75, 11, True)):
     for t in (m, m - 1/24): e.cut(t, cell + 1)

@@ -20,6 +20,7 @@ for a in (43, 83):
 # middle for an arm in the air and lost the ExTAP on the right.)
 for m in range(52, 60):
     e.c.lines = [l for l in e.c.lines if l.points[0][0] != e.t(m)]
+    e.c.longs = [l for l in e.c.longs if l.tick != e.t(m)]   # (the draft holds each TAP along its guide)
     if m < 56:
         e.clear(m, m+.01); e.clear(m+.25, m+.26)
         for cell in (0, 8): e.hold(m, m+.25, cell, 8, ex=True)

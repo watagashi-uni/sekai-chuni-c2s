@@ -26,7 +26,7 @@ for m, key in ((83, 9), (83.125, 1), (83.25, 5), (83.375, 13)): e.unhold(m, key,
 # The rest is a rub too fast to read: 1/16 FLKs, the first four where the short slides start and the way
 # they go, then a half at a time.
 for m, key in ((83.5, 5), (83.5625, 13), (83.625, 9), (83.6875, 1)): e.drop(m, key)
-e.clear(83.5, 84, ('FLK',))
+e.clear(83.5, 84, ('FLK',)); e.c.longs = [l for l in e.c.longs if not (e.t(83.5) < l.tick < e.t(84) and l.kind == 'SLD')]
 for i, (cell, w, way) in enumerate(((4, 4, 'L'), (12, 4, 'L'), (8, 4, 'R'), (0, 4, 'R'), (0, 8, 'L'), (8, 8, 'R'), (0, 8, 'L'), (8, 8, 'R'))):
     e.add('FLK', 83.5 + i / 16, cell, w, flick=way)
 # 84: the full-width hold right after that rub: an ExTAP head, the hands are on its keys already.

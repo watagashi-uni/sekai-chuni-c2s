@@ -158,4 +158,6 @@ e.cut(76.5, 8)
 for key in (8, 8): e.drop(76.5, key)
 e.slide((76.5, 7, 1), (77, 0, 3), ex=True, air='AIR')
 e.slide((76.5, 8, 1), (77, 13, 3), ex=True, air='AIR')
+# 54.5: the right hand comes down 0.025 s after its flick up, on the jittering run (a SLIDE): no lift.
+e.long(54.5, 13, end=True).air = ''
 save(e, 744, 35)
