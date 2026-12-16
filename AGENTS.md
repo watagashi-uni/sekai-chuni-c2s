@@ -16,10 +16,10 @@
 3. 只有这一处不对，改 `songs/<名字>.py`；是规则不对，改 `tools/draft.py`。不要直接改 c2s。
 4. 能自动发现的问题加进 `check.py` 或 `compare.py`，**再用它把其他谱扫一遍**：同样的问题别处多半也有。
 5. 新规矩写进 `docs/charting.md`，这张谱的情况写进 `docs/songs.md`。
-6. 重新生成并检查：
+6. 重新生成并检查，把 `docs/charts/` 里变了的图和 `versions.json` 一起提交：
 
 ```sh
-python3 tools/build.py                # 只应该有想改的谱和小节在变；加 --diff 看具体记录
+python3 tools/build.py                # 只应该有想改的谱和小节在变；加 --diff 看具体记录。预览图一起重画
 python3 tools/check.py charts/*.c2s
 python3 -m unittest discover -s tests
 python3 tools/publish.py --dry-run    # 再去掉 --dry-run，发布到测试文件夹

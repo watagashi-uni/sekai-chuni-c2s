@@ -135,7 +135,7 @@ class Build(Charts):
         (self.dir / 'scores/9999_append.json').write_text(json.dumps(demo()))
         places = {'SONGS': self.dir / 'songs', 'SCORES': self.dir / 'scores', 'CHARTS': self.dir / 'charts', 'VERSIONS': self.dir / 'versions'}
         said = io.StringIO()
-        with mock.patch.multiple(build, **places), contextlib.redirect_stdout(said):
+        with mock.patch.multiple(build, **places, picture=lambda name: None), contextlib.redirect_stdout(said):
             build.build('9999_append'); build.build('9999_append')
             chart = self.dir / 'charts/9999_append.c2s'; old = chart.read_bytes()
             chart.write_bytes(old.replace(b'TAP\t0\t0\t', b'TAP\t0\t1\t', 1)); build.build('9999_append')
@@ -201,6 +201,10 @@ class Repository(unittest.TestCase):
     def test_every_script_has_a_name_build_knows(self):
         self.assertEqual([p.name for p in (ROOT / 'songs').glob('*.py') if not settings.NAME.fullmatch(p.stem)], [])
         listed = (ROOT / 'docs/songs.md').read_text(encoding='utf-8')
+        drawn = json.loads((settings.PICTURES / 'versions.json').read_text())
+        for p in (ROOT / 'songs').glob('*.py'):
+            self.assertTrue((settings.PICTURES / f'{p.stem}.webp').exists() and p.stem in drawn, f'{p.stem} has no picture')
+            self.assertIn(f'](charts/{p.stem}.webp)', listed)
         self.assertEqual([p.stem for p in (ROOT / 'songs').glob('*.py') if f'`{p.stem}`' not in listed], [])
 
 

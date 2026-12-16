@@ -1,6 +1,7 @@
 {
   "scores": "https://example.com/music_score/{id}_01/{difficulty}.txt",
   "sus_to_json": ".cache/sus_to_json",
+  "chuni_chart_rs": ".cache/chuni-chart-rs",
   "published": "https://example.com/chuni-c2s-test/",
   "publish": {
     "host": "server",
