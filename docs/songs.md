@@ -6,16 +6,51 @@
 
 | 名字 | 歌曲 | 多几节 | 手写的重点 |
 | --- | --- | ---: | --- |
+| `0064_append` | ステラ | 0 | Trace 起头的长条写 ExTAP；交叉长条上的 Trace 改归到后一条 SLIDE |
+| `0093_append` | 青く駆けろ！ | 0 | 边缘抖动的长条拉直成 HOLD；67 小节贴地滑向下一个长条去掉 AIR、写 FLK，落点长条写 ExTAP |
+| `0101_append` | RAD DOGS | 0 | 57～59 小节抖动长条拉直成全宽 HOLD、关键 Trace 写成节点并画上楼梯；结尾缓移引导线改成 SLIDE |
+| `0110_append` | 千本桜 | 0 | 反复换边的抖动长条改成各按各的 HOLD；快速交错段拉顺；44.5 小节全宽划键加两侧散开的彩带 |
 | `0120_append` | いかないで | 0 | 长条末尾原地连续上划的 7 段改成 AIR 线，线上挂 AIR CRUSH，其余照自动草稿 |
+| `0128_append` | Brand New Day | 0 | 抖动长条拉直成轮廓；52、92 小节连划只在最后抬手；65～67 小节沿引导线缓移的窄 Trace 改成 SLIDE |
 | `0135_append` | 六兆年と一夜物語 | 0 | 重拍拆成左右手；33 小节双手抬起、落在楼梯第一个键上 |
+| `0154_append` | 地球最後の告白を | 0 | 53～55 小节 1/48 来回 Trace 改成 1/16 左右连刷；90 小节连划只在最后抬手 |
+| `0160_append` | ショウタイム・ルーラー | 0 | 9、11 小节无头长条由上方关键 TAP 起头；重叠起头再分叉的多条 SLIDE 改成一手按住、另一手依次划出 |
+| `0224_append` | 88☆彡 | 0 | 22 小节单格连移 Trace 改成 SLIDE；88 小节全宽大星手画成彩带 |
+| `0227_append` | ONESELF | 0 | 11 小节长条上用彩带写「Yes」「No」；41～42 小节跳边长条改成左右连刷；54 小节叠开五条长条交替起头；68 小节抖动长条拉直 |
+| `0235_append` | Journey | 0 | 24、67 小节换边抖动长条改成 HOLD；39～40、53 小节抖动长条拉直；贴地外划的关键 Trace 不重复击打 |
+| `0248_append` | バグ | 0 | 21.5 小节补回另一只手的 AIR；32.75 小节贴地来回 Trace 改成 FLK、不加 AIR 线 |
+| `0257_append` | てらてら | 0 | 21、23 小节高频互换的长条改成并排 HOLD；42～51、89 小节重叠双长条合并成一手一条；去掉划键旁多余 Trace |
+| `0268_append` | ノンブレス・オブリージュ | 0 | 20～23 小节剧烈抖动的中路长条拉直；40、71 小节长条上保留猫形彩带；68～72 小节重叠长条分成一手一条 |
+| `0304_append` | Iなんです | 0 | 17 小节互换长条合并成 HOLD；32 小节连打前两侧长条提前松手；41 小节括号长条合并；66 小节全宽 HOLD 上手画「愛」 |
+| `0310_append` | Flyway | 0 | 35.5 小节补全左侧对称宽 SLIDE 并与终点一起抬手；49～50、59 小节抖动长条拉直；去掉无意义的引导线 |
+| `0366_append` | NEO | 0 | 20.5 小节叠按的长条前一段提前松手；53、55 小节边缘抖动长条改成 HOLD；修正 71 小节取整重叠 |
+| `0396_append` | 東京テディベア | 0 | 5、13 小节锯齿抖动长条拉直；46.5 小节修直「I D K」里的 D；52、53、92、93 小节中路旋律写 4 格跨缝；58 小节五连划键补回双手交替 AIR |
+| `0439_append` | 一千光年 | 0 | 贯通全曲的中路长条去掉瞬时毛刺、写 HOLD；2 小节锯齿长条拉直；14～16 小节贴地侧划去掉 AIR |
 | `0447_append` | folern | 2 | 照中二 MASTER 的思路把“一边重拍、另一边三连 FLICK”改成 AIR HOLD；单键 Trace 楼梯改成两格 TAP 楼梯；结尾举手 |
 | `0448_append` | Sage | 1 | 一手按两条、中指打中间的四段照原样留着，两条在正中时一手一条；单键 1/32 连打改成两手两处；长 SLIDE 改成一条带 8 次 ACTION 的 AIR 线 |
 | `0449_append` | MarbleBlue. | 0 | 沿引导线走的 Trace 改成 AIR SLIDE；全宽重拍拆成左右手，一手停在空中、另一手打小键；结尾画 7 条引导线 |
+| `0450_append` | オペラ！スペースオペラ！ | 0 | 75～78 小节摆动引导线改成 SLIDE（拐点换手用 ExTAP）；99.5 小节贴地引导线改成 SLIDE、不抬手 |
+| `0456_append` | 幾望の月 | 0 | 11.5、41.75 小节原地连续上划改成 AIR 线挂板；43、45 小节缓移窄 Trace 改成 SLIDE |
 | `0488_append` | メモリア | 0 | 大重拍拆成左右手；变速停住和闪现的地方只留原谱的键 |
+| `0501_append` | Bad Apple!! feat.SEKAI | 0 | 4～7、47 小节抖动长条拉直成 HOLD/SLIDE；结尾全宽上划改双手抬起 |
+| `0502_append` | Help me, ERINNNNNN!! | 0 | 10～11 小节无头长条由关键 TAP 起头；多处抖动长条拉直；41、90～91 小节 1/32 全宽 Trace 改成 1/16 左右连刷 |
 | `0503_append` | 超最終鬼畜妹フランドール・Ｓ | 2 | 两手按住两边、拇指打中间的两段照原样留着；连续上划的 Trace 改成一次 AIR 加一排 AIR CRUSH；结尾举起再落下 |
+| `0543_append` | 生命性シンドロウム | 0 | 30～36 小节横扫全宽长条的 Trace 全出 FLK；40～42 小节长条上密集 Trace 改画彩带；62～65 小节引导线改画分隔线、不转 AIR 线 |
+| `0558_append` | のだ | 0 | 装饰细线改画彩带；抖动长条拉直；23～24 小节中路长条与横扫分离并拆分三手拍；26、34～36、51、67 小节重叠多条长条按左右手合并与收尾 |
+| `0561_append` | プロトディスコ | 0 | 3 小节引导线改短 HOLD；32～34、48～50 小节长条尾关键 Trace 归为尾判；44～72 小节大键带半边划键拆成左右两半 |
+| `0562_append` | アンヘル | 0 | 43、83 小节 ExTAP 上的十字改画彩带；52～59 小节全宽引导线改成两侧 HOLD；60～68、92 小节原地引导线改成带节点的长条 |
+| `0583_append` | アクセラレイト | 0 | 29、57 小节抖动长条拉直并保留原头尾与 AIR；去掉 29.375 小节多余引导线 |
+| `0623_append` | とうほう☆ワンダーランド | 0 | 7 小节接进中路长条的 Trace 合成一条 SLIDE；45 小节停顿处文字不画彩带；56 小节拉成 HOLD；87 小节贴地引导线改窄 SLIDE |
 | `0624_append` | チルノのパーフェクトさんすう学園 | 0 | 长条上写字：「Let's Go!」、脸、「ゆっくりしていってね」、「バカ⑨」都用黑色彩带；Trace 拼的 ①②⑨ 改成按住一条宽 HOLD、数字写在上面；50～54 小节叠在一起的五条长条改成一手一条 |
+| `0644_append` | 生きる | 0 | 去掉 16、40、83.5 小节无意义的尾随灰线；86 小节结尾长音一手举着 |
 | `0647_append` | SAN値直葬 | 0 | 左右交替的引导线改成单手 AIR SLIDE；空小节一手举着 |
+| `0668_append` | ネクラチューンサーカス | 0 | 21～33 小节全宽键带半边划键拆成左右；34～42、67～75 小节全宽背景板改 HOLD 并手画猫头轮廓；65、75、82、113 小节密集全宽 Trace 改 1/16 左右连刷 |
+| `0707_append` | さいたま2000 | 0 | 34 小节滞后半边普通 Trace 去掉；42～49 小节滞后半边划键分到两侧；50～52 小节宽键对齐两条长条 |
+| `0708_append` | 幽玄ノ乱 | 0 | 保留原谱 2 格窄楼梯；50、98 小节重叠头并入长条；56 小节五条长条一起抬手，去掉尾端多余 Trace |
+| `0745_append` | ANiMA | 0 | 10 小节三头错开不重叠；17 小节无头长条由关键 TAP 起头；35～44 小节交叉引导线改 SLIDE；74～75 小节抖动长条拉直、全宽横扫拆成 4 格独立键 |
+| `0782_append` | プシ | 0 | 9、13、81～83 小节抖动长条拉直；11.875 小节长条尾 Trace 去掉、不写成 FLK |
 | `0796_master` | ジグソーパズル | 0 | 装饰长条：拼图块接回一条 SLIDE，按住的长条上用黑色彩带画 1、2、3；十字和碎掉的爱心手改 |
+| `0813_append` | at | 0 | 去掉 5～9、52 小节纯特效装饰线；长条尾关键 Trace 去掉、不写 ExTAP；19、34 小节抖动长条拉直；44、85、86 小节让出另一只手的空间 |
 
 ## 试打情况
 
@@ -28,6 +63,7 @@
 | `0120_append` `0624_append` | 还没试。0624 重点看 50～54 小节和 56、57 小节 |
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
+| 其余 35 首新增 APPEND | 还没试 |
 
 还没定的小事：
 
@@ -41,13 +77,85 @@
 
 用 [chuni-chart-rs](https://github.com/watagashi-uni/chuni-chart-rs) 画的转换结果，从左往右、从下往上看，绿色的 `#` 是 PJSK 的小节数（从 0 数）。点开看原尺寸。谱面变了，`build.py` 会重画；`charts/versions.json` 记着每张图对应的谱面版本。
 
+### ステラ（0064_append）
+
+[![ステラ](charts/0064_append.webp)](charts/0064_append.webp)
+
+### 青く駆けろ！（0093_append）
+
+[![青く駆けろ！](charts/0093_append.webp)](charts/0093_append.webp)
+
+### RAD DOGS（0101_append）
+
+[![RAD DOGS](charts/0101_append.webp)](charts/0101_append.webp)
+
+### 千本桜（0110_append）
+
+[![千本桜](charts/0110_append.webp)](charts/0110_append.webp)
+
 ### いかないで（0120_append）
 
 [![いかないで](charts/0120_append.webp)](charts/0120_append.webp)
 
+### Brand New Day（0128_append）
+
+[![Brand New Day](charts/0128_append.webp)](charts/0128_append.webp)
+
 ### 六兆年と一夜物語（0135_append）
 
 [![六兆年と一夜物語](charts/0135_append.webp)](charts/0135_append.webp)
+
+### 地球最後の告白を（0154_append）
+
+[![地球最後の告白を](charts/0154_append.webp)](charts/0154_append.webp)
+
+### ショウタイム・ルーラー（0160_append）
+
+[![ショウタイム・ルーラー](charts/0160_append.webp)](charts/0160_append.webp)
+
+### 88☆彡（0224_append）
+
+[![88☆彡](charts/0224_append.webp)](charts/0224_append.webp)
+
+### ONESELF（0227_append）
+
+[![ONESELF](charts/0227_append.webp)](charts/0227_append.webp)
+
+### Journey（0235_append）
+
+[![Journey](charts/0235_append.webp)](charts/0235_append.webp)
+
+### バグ（0248_append）
+
+[![バグ](charts/0248_append.webp)](charts/0248_append.webp)
+
+### てらてら（0257_append）
+
+[![てらてら](charts/0257_append.webp)](charts/0257_append.webp)
+
+### ノンブレス・オブリージュ（0268_append）
+
+[![ノンブレス・オブリージュ](charts/0268_append.webp)](charts/0268_append.webp)
+
+### Iなんです（0304_append）
+
+[![Iなんです](charts/0304_append.webp)](charts/0304_append.webp)
+
+### Flyway（0310_append）
+
+[![Flyway](charts/0310_append.webp)](charts/0310_append.webp)
+
+### NEO（0366_append）
+
+[![NEO](charts/0366_append.webp)](charts/0366_append.webp)
+
+### 東京テディベア（0396_append）
+
+[![東京テディベア](charts/0396_append.webp)](charts/0396_append.webp)
+
+### 一千光年（0439_append）
+
+[![一千光年](charts/0439_append.webp)](charts/0439_append.webp)
 
 ### folern（0447_append）
 
@@ -61,22 +169,90 @@
 
 [![MarbleBlue.](charts/0449_append.webp)](charts/0449_append.webp)
 
+### オペラ！スペースオペラ！（0450_append）
+
+[![オペラ！スペースオペラ！](charts/0450_append.webp)](charts/0450_append.webp)
+
+### 幾望の月（0456_append）
+
+[![幾望の月](charts/0456_append.webp)](charts/0456_append.webp)
+
 ### メモリア（0488_append）
 
 [![メモリア](charts/0488_append.webp)](charts/0488_append.webp)
+
+### Bad Apple!! feat.SEKAI（0501_append）
+
+[![Bad Apple!! feat.SEKAI](charts/0501_append.webp)](charts/0501_append.webp)
+
+### Help me, ERINNNNNN!!（0502_append）
+
+[![Help me, ERINNNNNN!!](charts/0502_append.webp)](charts/0502_append.webp)
 
 ### 超最終鬼畜妹フランドール・Ｓ（0503_append）
 
 [![超最終鬼畜妹フランドール・Ｓ](charts/0503_append.webp)](charts/0503_append.webp)
 
+### 生命性シンドロウム（0543_append）
+
+[![生命性シンドロウム](charts/0543_append.webp)](charts/0543_append.webp)
+
+### のだ（0558_append）
+
+[![のだ](charts/0558_append.webp)](charts/0558_append.webp)
+
+### プロトディスコ（0561_append）
+
+[![プロトディスコ](charts/0561_append.webp)](charts/0561_append.webp)
+
+### アンヘル（0562_append）
+
+[![アンヘル](charts/0562_append.webp)](charts/0562_append.webp)
+
+### アクセラレイト（0583_append）
+
+[![アクセラレイト](charts/0583_append.webp)](charts/0583_append.webp)
+
+### とうほう☆ワンダーランド（0623_append）
+
+[![とうほう☆ワンダーランド](charts/0623_append.webp)](charts/0623_append.webp)
+
 ### チルノのパーフェクトさんすう学園（0624_append）
 
 [![チルノのパーフェクトさんすう学園](charts/0624_append.webp)](charts/0624_append.webp)
+
+### 生きる（0644_append）
+
+[![生きる](charts/0644_append.webp)](charts/0644_append.webp)
 
 ### SAN値直葬（0647_append）
 
 [![SAN値直葬](charts/0647_append.webp)](charts/0647_append.webp)
 
+### ネクラチューンサーカス（0668_append）
+
+[![ネクラチューンサーカス](charts/0668_append.webp)](charts/0668_append.webp)
+
+### さいたま2000（0707_append）
+
+[![さいたま2000](charts/0707_append.webp)](charts/0707_append.webp)
+
+### 幽玄ノ乱（0708_append）
+
+[![幽玄ノ乱](charts/0708_append.webp)](charts/0708_append.webp)
+
+### ANiMA（0745_append）
+
+[![ANiMA](charts/0745_append.webp)](charts/0745_append.webp)
+
+### プシ（0782_append）
+
+[![プシ](charts/0782_append.webp)](charts/0782_append.webp)
+
 ### ジグソーパズル（0796_master）
 
 [![ジグソーパズル](charts/0796_master.webp)](charts/0796_master.webp)
+
+### at（0813_append）
+
+[![at](charts/0813_append.webp)](charts/0813_append.webp)

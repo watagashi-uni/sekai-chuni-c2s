@@ -1,0 +1,29 @@
+"""生命性シンドロウム APPEND"""
+from song import *
+e = start()
+# 30.25-36.25: one hand holds a slide that opens over the whole field, the other goes to and fro
+# along a guide, a trace every 1/8, out over the slide and back. The draft made those on the slide
+# steps of it and broke the wave: every one is a FLK of the hand that goes.
+l = e.long(30.25, 8); l.points = [q for q in l.points if q[0] <= e.t(30.75)] + [(e.t(33.5), 0, 16, False), (e.t(36.25), 11, 5, True)]
+e.clear(30.8, 33.4, ('FLK',)); e.clear(33.6, 36.2, ('FLK',))
+for m, cells in ((30.875, (8, 6, 8, 11)), (33.625, (3, 6, 3, 0))):
+    for i in range(21): e.add('FLK', m + i/8, cells[i % 4], 5)
+e.add('FLK', 33.5, 6, 5)
+# 40.69-42.25: a slide that narrows, with traces all the way up it, 1/32 apart: a picture on what is
+# held. One smooth slide, and the traces drawn on it.
+l = e.long(40.6875, 8); l.points = [l.points[0], (l.tick + 2, 0, 16, False), l.points[-1]]
+for a, n, half in ((15636, 9, 16/3), (15744, 13, 4), (15900, 12, 8/3), (16044, 15, 4/3)):
+    for i in range(n): e.draw(((a + 12*i)/384, 8 - half), ((a + 12*i)/384, 8 + half), color='BLK')
+# 62.25-65.75: the guides over the whole field are its lanes, not four arms in the air: the stairs under
+# them, 0.09 s a key, ask for both hands. Flicks as they are, and lines between the lanes.
+e.c.lines = [l for l in e.c.lines if l.points[0][0] != e.t(62.25)]
+for key, air in ((1, 'AUL'), (5, 'AIR'), (9, 'AIR'), (14, 'AUR')): e.air(62.25, key, air)
+for key in (5, 9): e.kind(62.25, key, 'TAP')
+for x in (3, 5, 8, 11, 13): e.draw((62.25, x), (65.75, x))
+# 106.75, 108.75, 110.75: two holds a beat, and each time the critical one goes on where one of the two
+# was: struck again (PJSK has a critical tap on the seam). The draft joined it to the one before.
+for m in (106.75, 108.75, 110.75):
+    e.drop(m, 4); e.drop(m + .25, 8)
+    e.hold(m, m + .25, 4, 4); e.hold(m + .25, m + .5, 8, 4)
+    for a, cell in ((.25, 4), (.5, 8), (.75, 8)): e.cut(m + a, cell); e.hold(m + a, m + a + .25, cell, 4, ex=True)
+save(e, 543, 37)
