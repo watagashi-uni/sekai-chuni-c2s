@@ -14,12 +14,10 @@ def head(l, cell, w, ex=True):
 
 
 # 1: one tap starts four slides on the same keys that shake from side to side every few ticks and
-# then fan out to the four quarters, each flicking up at 1.75. An effect: a hand a half, a straight
-# slide each from the middle to its half, with an AIR.
+# then fan out to the four quarters, each flicking up at 1.75: an effect, kept (a hand a half, two
+# slides each). The tap is their heads.
 e.cut(1, 8)
-for l in heads(1): e.c.longs.remove(l)
-e.slide((1, 6, 2), (1.75, 0, 8), air='AIR')
-e.slide((1, 8, 2), (1.75, 8, 8), air='AIR')
+for l in heads(1): l.ex = True
 # 9.8125: one critical TAP on two headless slides that part to both sides: a head each, half of it.
 e.cut(9.8125, 6)
 for l, cell in zip(heads(9.8125), (4, 8)): head(l, cell, 4)
@@ -35,11 +33,10 @@ for m, key in ((18, 12), (18.1875, 11), (20, 12), (20.1875, 11), (20.75, 12), (2
 # 88.125: the two middle slides start on zero-length holds under TAPs: those are their heads.
 for key in (5, 9): e.cut(88.125, key)
 # 22.875-23.125: a critical TAP and four slides from it, two to each edge and back, heads and ends not
-# judged: an eye, held with a hand a side. One slide a hand, the critical trace at 23.125 is their end.
+# judged: an eye, kept as PJSK draws it, a hand a side. The TAP is their heads, the critical trace at
+# 23.125 their end.
 e.cut(22.875, 8); e.cut(23.125, 8)
-for l in heads(22.875, 22.88): e.c.longs.remove(l)
-e.slide((22.875, 5, 3), (23, 0, 6, False), (23.125, 5, 3), ex=True)
-e.slide((22.875, 8, 3), (23, 10, 6, False), (23.125, 8, 3), ex=True)
+for l in heads(22.875, 22.88): l.ex = True
 # 32.375: a TAP on a zero-length hold that starts two slides parting to both sides: a head each.
 e.cut(32.375, 8)
 for l, cell in zip(heads(32.375), (6, 8)): head(l, cell, 2, ex=False)
@@ -64,7 +61,8 @@ for m, key in ((40, 4), (78, 4)):
             for k in (4, 12): e.cut(78 + q, k)
     a.air, b.air = 'AUL', 'AUR'
 # A trace on the end of a hold or slide (a stair of them, or the next one starting there): the end.
-for m, key in ((24.1667, 3), (33.75, 6), (71.625, 4), (71.625, 12), (72, 12)): e.cut(m, key)
+for m, key in ((24.1667, 3), (33.75, 6), (71.625, 4), (71.625, 12), (72, 12)):
+    e.c.notes = [n for n in e.c.notes if not (abs(n.tick - e.t(m)) <= 1 and n.cell <= key < n.cell + n.width)]
 # 63.75: both edge holds end with a flick up; the trace flicking up between them is that same lift.
 e.cut(63.75, 8)
 # 55.5: the right hand flicks up again 1/8 later (0.2 s): only the last AIR (its twin had lost it).
