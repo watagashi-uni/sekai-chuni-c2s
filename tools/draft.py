@@ -24,6 +24,8 @@ SWEPT_SECONDS = 0.12 # a press this much ahead of a note counts as it (ATTACK fr
 NEXT_SECONDS = 0.15  # notes this close: where they share no key in PJSK, they share none here
 THIN = 0.1           # seconds: a stroke no longer than this that is wide goes across
 AIR_GAP = 0.25       # seconds between two AIRs of one hand
+HELD_SECONDS = 0.1   # traces on the same keys this soon after a note: the finger stays down
+NEAR_TICKS = 12      # a long note that leaps is under a trace that falls where it is this close by
 AIRS = {'U': 'AIR', 'L': 'AUL', 'R': 'AUR'}
 
 
@@ -86,7 +88,8 @@ def apart(p, longs, keys):
         for x in part:
             g = group(x)
             home[g] = x[1:3]
-            now.setdefault(g, out.get(id(x[3])) or span(*x[1:3]))
+            centred = not x[4] and abs(x[1] + x[2] / 2 - 8) < 0.01
+            now.setdefault(g, span(*x[1:3]) if centred else out.get(id(x[3])) or span(*x[1:3]))
             if x[4] and not still(x[4]): fixed.add(g)
         def rule(g, h): rules.setdefault(g, set()).add(h); rules.setdefault(h, set()).add(g)
         for i, x in enumerate(part):
@@ -101,15 +104,25 @@ def apart(p, longs, keys):
                 if g not in now: now[g] = out.get(id(l)) or span(cell, w); home[g] = (cell, w); fixed.add(g)
                 rule(group(x), g)
         touch = lambda a, b: min(a[0] + a[1], b[0] + b[1]) > max(a[0], b[0])
+        # a note in the very middle stays there (span() made it so): the others make room
+        middle = lambda g: g[0] != 'long' and abs(home[g][0] + home[g][1] / 2 - 8) < 0.01
         def ways(g):
             if g in fixed: return [now[g]]
+            if middle(g): return [now[g]] + [(now[g][0] + 1, now[g][1] - 2)] * (now[g][1] >= 4)   # narrower on both sides, if it must
             (cell, width), w = home[g], span(*home[g])[1]
             # one key narrower; two where span() made a note in the middle a key wider than it rounds to
             return [(c, v) for v in ([w, w - 1] + [w - 2] * (w > 3) if w > 2 else [w]) for c in range(0, 17 - v) if abs(c + v / 2 - cell - width / 2) <= 1]
-        def cost(g, way): return abs(way[0] + way[1] / 2 - home[g][0] - home[g][1] / 2) + 1.1 * (span(*home[g])[1] - way[1])
+        def cost(g, way): return abs(way[0] + way[1] / 2 - home[g][0] - home[g][1] / 2) + (10 if middle(g) else 1.1) * (span(*home[g])[1] - way[1])
         def price(new):
             at = lambda g: new.get(g, now[g])
             return sum(cost(g, w) - cost(g, now[g]) for g, w in new.items()) + 50 * sum(touch(at(g), at(h)) / (2 if h in new else 1) for g in new for h in rules[g])
+        # Make room for the ones in the middle first: one pair at a time it is always cheaper to narrow
+        # them than to move the keys on both sides of them (怪獣になりたい 70.17).
+        for g in [g for g in rules if middle(g)]:
+            for h in rules[g]:
+                if h in fixed or middle(h) or not touch(now[g], now[h]): continue
+                room = [w for w in ways(h) if not touch(now[g], w) and not any(touch(w, now[k]) for k in rules[h] if k != g)]
+                if room: now[h] = min(room, key=lambda w: cost(h, w))
         for _ in range(200):
             bad = next(((g, h) for g in rules for h in rules[g] if touch(now[g], now[h]) and (g, h) not in fixed), None)
             if not bad: break
@@ -176,6 +189,7 @@ def untangle(chart, stair=()):
             cell, w = l.at(n.tick)
             both = min(n.cell + n.width, cell + w) - max(n.cell, cell)
             if not 0.3 < both <= 1.4 or n.cell >= cell and n.cell + n.width <= cell + w: continue
+            if n.cell + n.width / 2 == 8 and n.width >= 4: n.cell, n.width = n.cell + 1, n.width - 2; continue   # stays in the middle
             if n.cell + n.width / 2 > cell + w / 2: n.cell += 1
             n.width -= 1
 
@@ -334,9 +348,30 @@ def held_down(chart):
         if n.air and pinned(chart, n.tick if isinstance(n, Note) else n.last): n.air = ''
 
 
+def held(p):
+    """A note, then traces on the very same keys, each soon after the one before: PJSK passes
+    them with the finger left down. One HOLD from the note to the last trace, not a FLK each
+    (怪獣になりたい 19.375: a critical tap, then a critical trace there every 1/24; 54: a tap and
+    a trace 1/32 after it). Not where a long note holds those keys already: there they are its steps."""
+    notes, gone = sorted(p.notes, key=lambda n: n.tick), set()
+    holding = lambda n: any(l.kind != 'GUIDE' and l.tick - SLACK <= n.tick <= l.last + SLACK and over(n.cell, n.width, *l.at(min(max(n.tick, l.tick), l.last))) for l in p.longs)
+    for i, n in enumerate(notes):
+        if id(n) in gone or n.flick or holding(n): continue
+        run = [n]
+        for m in notes[i + 1:]:
+            if p.seconds(m.tick) - p.seconds(run[-1].tick) > HELD_SECONDS: break
+            if m.trace and not m.flick and m.tick > run[-1].tick and abs(m.cell - n.cell) < 0.01 and abs(m.width - n.width) < 0.01: run.append(m)
+        if len(run) < 2: continue
+        gone.update(id(m) for m in run)
+        p.longs.append(Long('HLD', [(n.tick, n.cell, n.width, True), (run[-1].tick, n.cell, n.width, True)], ex=n.crit, ease=[0, 0]))
+    p.notes = [n for n in p.notes if id(n) not in gone]
+    p.longs.sort(key=lambda l: l.tick)
+
+
 def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
     """trace, crit_trace: what a trace on its own becomes."""
     c = Chart(bpms=list(p.bpms), mets=list(p.mets), sfl=list(p.sfl))
+    held(p)
     # Without a head and an end it is held all the same; a flash of it is not.
     # A long note of no length is one to strike, if it has a head.
     for l in [l for l in p.longs if l.kind != 'GUIDE' and l.last - l.tick < 2 and l.head]:
@@ -358,7 +393,10 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
         for l in longs:
             if not l.tick - SLACK <= n.tick <= l.last + SLACK: continue
             cell, w = l.at(min(max(n.tick, l.tick), l.last))
-            if min(n.cell + n.width, cell + w) - max(n.cell, cell) < min(n.width, w) * 0.6: continue
+            # one that leaps about (an effect) is under the trace if it is there a moment before or after
+            near = [(cell, w)] + [q[1:3] for q in l.points if abs(q[0] - n.tick) <= NEAR_TICKS]
+            a, b = min(q[0] for q in near), max(q[0] + q[1] for q in near)
+            if min(n.cell + n.width, b) - max(n.cell, a) < min(n.width, b - a) * 0.6: continue
             # At an end nobody judges it is the swipe off it: a note of its own.
             if not l.end and n.tick >= l.last - SLACK: continue
             on_long.add(i)
@@ -426,7 +464,9 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
         # Closer than RUN_STEP they are swept on the floor: no line, and all stay.
         marked = [n for n in p.notes if n.trace and g.tick <= n.tick <= g.last and over(n.cell, n.width, *g.at(n.tick))]
         if len(marked) >= 6 and c.seconds(marked[-1].tick) - c.seconds(marked[0].tick) < RUN_STEP * (len(marked) - 1): left.append(g); continue
-        along = [n for n in c.notes if n.kind in ('FLK', 'CHR', 'TAP') and not n.air and g.tick - SLACK <= n.tick <= g.last + SLACK and over(n.cell, n.width, *g.at(n.tick))]
+        # (by most of a key: rounded keys of a note beside it reach into it by up to 2/3 of one)
+        along = [n for n in c.notes if n.kind in ('FLK', 'CHR', 'TAP') and not n.air and g.tick - SLACK <= n.tick <= g.last + SLACK
+                 and min(n.cell + n.width, sum(g.at(n.tick))) - max(n.cell, g.at(n.tick)[0]) > 0.7]
         follow = len(along) >= 4 and max(q[2] for q in g.points) <= 6 and c.seconds(g.last) - c.seconds(g.tick) < 2.5
         s, e = near(lands if follow else starts, a), near(lands, b)
         if not s or s[3] is (e and e[3]) or not e or c.seconds(e[0]) - c.seconds(s[0]) < LINE_SECONDS or max(q[2] for q in g.points) > 7:

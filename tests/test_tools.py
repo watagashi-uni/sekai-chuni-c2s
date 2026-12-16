@@ -90,6 +90,25 @@ class Draft(Charts):
         s = Score(); s.tap(1, 0); s.tap(1, 10)   # off the middle: as before, the outer edge kept
         self.assertEqual(sorted((n.cell, n.width) for n in draft(self.pjsk(s))[0].notes), [(0, 3), (13, 3)])
 
+    def test_traces_on_the_keys_just_struck_are_held(self):
+        # A tap, then traces in the same place every 1/24: PJSK passes them with the finger down. One HOLD
+        s = Score(); s.tap(1, 3, 3, crit=True)
+        for i in range(1, 6): s.trace(1 + i / 24, 3, 3, crit=True)
+        s.tap(2, 8)
+        c, _ = draft(self.pjsk(s))
+        self.assertEqual([(l.kind, l.points[0][0], l.points[-1][0]) for l in c.longs], [('HLD', RES, RES + round(5 * RES / 24))])
+        self.assertEqual([n.tick for n in c.notes], [2 * RES])
+        # Moved on, or long after: keys of their own
+        s = Score(); s.tap(1, 3, 3); s.trace(1.25, 3, 3); s.trace(1.5, 6, 3); s.tap(2, 8)
+        self.assertEqual(draft(self.pjsk(s))[0].longs, [])
+
+    def test_a_trace_on_a_long_note_that_leaps(self):
+        # A slide that jumps from edge to edge every few ticks: a trace where it was a moment ago is on it
+        s = Score(); s.chain((1, 0, 4), *((1 + i / 96, 0 if i % 2 else 8, 4) for i in range(1, 24)), (1.25, 0, 4))
+        s.trace(1 + 1 / 96 + 1 / 384, 8, 4, crit=True); s.tap(2, 8)
+        c, _ = draft(self.pjsk(s))
+        self.assertEqual([n.tick for n in c.notes], [2 * RES])
+
     def test_a_long_note_shaken_many_times_a_tick(self):
         s = Score(); s.chain((1, 2, 4), *((1.5 + i / 2000, 2 + i % 2 * 4, 4) for i in range(900)), (2, 4, 2))
         l, = draft(self.pjsk(s))[0].longs
