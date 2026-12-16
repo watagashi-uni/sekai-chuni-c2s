@@ -65,6 +65,7 @@ e.clear(86.2, 86.95, ('TAP',), (0, 12))
 e.slide((86.25, 1, 2), (86+144/384, 6, 2, False), (86.5, 9, 2), (86+216/384, 9, 2), (86+264/384, 6, 2, False), (86+312/384, 1, 2, False), (86+336/384, 0, 2, False), (86+360/384, 0, 2))
 # 92: four slides from one place; the two at the edges would hold both hands while 93 is played
 e.drop(94, 14, end=True); e.drop(94, 1, end=True)
+for k in (4, 11): e.long(92.75, k, end=True).air = 'AIR'   # without those two the hands are free to lift
 # 87, 103: everything ends and it is quiet
 n = e.note(87, 1); n.kind, n.flick, n.air, n.cell, n.width = 'CHR', '', 'AUL', 0, 4
 e.air(87, 14, 'AUR'); e.burst(87)

@@ -137,6 +137,13 @@ class Check(Charts):
             for i in range(12): s.tap(1.5 + i / 24, cells[i % 2], 2)
             self.assertNotIn('3 hands', self.found(s)); self.assertEqual(many, 'a run of 12 keys' in self.found(s), self.found(s))
 
+    def test_no_air_while_both_hands_are_down(self):
+        s = Score(); s.chain((1, 0, 3), (1.5, 0, 3)); s.chain((1, 9, 3), (1.5, 9, 3)); s.flick(1, 3, 3); s.flick(1, 6, 3)
+        self.assertEqual([n.air for n in draft(self.pjsk(s))[0].notes], ['', ''])
+        self.assertIn('both hands are held down', self.found(s, lambda c: setattr(c.notes[0], 'air', 'AIR')))
+        s = Score(); s.chain((1, 0, 3), (1.5, 0, 3)); s.flick(1, 6, 3)   # one hand is free
+        self.assertEqual([n.air for n in draft(self.pjsk(s))[0].notes], ['AIR'])
+
     def test_a_plate_that_stands_for_nothing(self):
         p = self.pjsk(self.beats()); c = draft(p)[0]
         c.crushes.append(Crush(round(2.1 * RES), 4, 8, 5, 1, 4, 8, 5, 38400, 'NON'))
