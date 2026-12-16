@@ -27,8 +27,8 @@ def head(m, key):
 # them passes them in PJSK. As a CHR it would have to strike keys it still holds. Plain tails.
 for m, key in ((14.25, 10), (14.75, 8), (15.75, 8), (25.4375, 2), (27.4375, 13), (43.875, 2), (44.125, 2), (44.125, 5), (53.75, 9)):
     e.c.notes = [n for n in e.c.notes if not (n.tick == e.t(m) and n.cell <= key < n.cell + n.width)]
-# 10: the beat 5.3-10.7 lies beside the hold that starts with it (10.7-13.3); rounding made them share key 10
-e.place(10, 7, 5, 5)
+# 10: the beat and hold meet at key 11. The mapped edges already
+# separate the two hands without taking a key off the beat.
 
 # 19.875-21: the glitch: two halves that shake every tick from one critical tap, then a middle slide and
 # pairs that cross back and forth every tick: effects, kept. The critical tap is the halves' heads.
@@ -40,7 +40,8 @@ for key in (5, 9): e.long(19.875, key).ex = True
 for m, cell, keys in ((25, 0, (9, 13)), (27, 8, (1, 5))):
     n = e.note(m, 8); n.air = ''; n.cell, n.width = cell, 8
     for key in keys: e.long(m, key).ex = True
-# A stair of critical taps, each the head of a slide that wobbles for a moment after it: holds.
+# 25.25-27.81: the critical taps start slides that wobble just after each hit.
+# Merge the taps into yellow heads and keep the wobble on both outer slides too.
 head(25.25, 13); reshape(25.25, 13, (25.25, 12, 4), (26.9375, 12, 4))
 head(25.4375, 9); reshape(25.4375, 9, (25.4375, 8, 4), (25.625, 8, 4))
 head(25.625, 5); reshape(25.625, 5, (25.625, 4, 4), (25.8125, 4, 4))
@@ -48,10 +49,10 @@ head(25.8125, 1); reshape(25.8125, 1, (25.8125, 0, 4), (26.75, 0, 4))
 head(26.5625, 5); reshape(26.5625, 5, (26.5625, 4, 4), (26.8125, 4, 4))
 # 26.75-26.94: the four ends flick right 0.1 s apart; one AIR a hand (26.81, then 27 for the right one)
 head(26.625, 9); reshape(26.625, 9, (26.625, 8, 4), (26.875, 8, 4))
-head(27.25, 1); l = e.long(27.25, 1); l.points = l.points[:1] + [q for q in l.points if q[0] > e.t(27.33)]
+head(27.25, 1)
 head(27.4375, 5); reshape(27.4375, 5, (27.4375, 4, 4), (27.625, 4, 4))
 head(27.625, 9); reshape(27.625, 9, (27.625, 8, 4), (27.8125, 8, 4))
-head(27.8125, 13); l = e.long(27.8125, 13); l.points = l.points[:1] + [q for q in l.points if q[0] > e.t(27.9)]
+head(27.8125, 13)
 # 28.94: both hands hold the edges, the critical tap between them is the thumbs': the keys of the gap
 e.place(28.9375, 8, 6, 4)
 # 29: critical trace flicks inwards on the ends of those two slides: AIRs that way, not FLKs on the tails
@@ -119,6 +120,11 @@ reshape(49.1719, 13, (49.1719, 12, 4), (49.375, 12, 4))
 # 49.5-50.375: full-width critical traces that slow down from 1/32 to 1/8 under a rain of guides. A rub
 # over the whole field: FLKs from side to side, the 1/32 at 1/16 (draft.py made the middle an AIR
 # line and left two out). The rain is not drawn over it: keys under every drop.
+# 49.53: these traces already form the alternating scrub below. Drop
+# the extra hold inferred from them so the same gesture is counted once.
+# The traces at ticks 204, 228, 252, 276 of 49 and 24 of 50 lie between
+# strokes of that full-width rub. They need no separate hits.
+e.drop(49.53125, 8)
 e.clear(49.52, 50.01, ('FLK', 'CHR'))
 e.c.lines = [l for l in e.c.lines if l.points[0][0] != e.t(49.9167)]
 e.c.crushes = [z for z in e.c.crushes if not e.t(49.5) <= z.tick < e.t(50.4)]
