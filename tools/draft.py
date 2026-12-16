@@ -196,7 +196,8 @@ def sweeps(c):
     SWEEP_SECONDS of the last) are a hand sliding over the floor: as flicks
     they are very hard to hit. One SLIDE through them, as wide as each, nodes
     unseen, from the TAP it starts from if there is one. A rub to and fro (a
-    turn at nearly every step) stays: that is the play."""
+    turn at nearly every step) over most of the field or in one place stays:
+    that is the play. One that jitters on its way across goes."""
     mid = lambda n: n.cell + n.width / 2
     runs = []
     for n in sorted((n for n in c.notes if n.kind == 'FLK'), key=lambda n: (n.tick, n.cell)):
@@ -207,7 +208,9 @@ def sweeps(c):
         if len(run) < 4 or len({(n.cell, n.width) for n in run}) < 2: continue
         steps = [mid(b) - mid(a) for a, b in zip(run, run[1:]) if mid(b) != mid(a)]
         turns = sum(x * y < 0 for x, y in zip(steps, steps[1:]))
-        if turns >= 0.6 * max(1, len(steps) - 1): continue
+        half = len(run) // 2
+        drift = abs(sum(map(mid, run[half:])) / (len(run) - half) - sum(map(mid, run[:half])) / half)   # of the two halves
+        if turns >= 0.6 * max(1, len(steps) - 1) and (sum(n.width for n in run) / len(run) >= 8 or drift <= 2): continue
         first = run[0]
         head = max((n for n in c.notes if n.kind in ('TAP', 'CHR') and not n.air and 0 < c.seconds(first.tick) - c.seconds(n.tick) <= SWEEP_SECONDS
                     and min(n.cell + n.width, first.cell + first.width) - max(n.cell, first.cell) > -1),
@@ -484,6 +487,22 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
         key = tuple((q[0], round(q[1], 1), round(q[2], 1)) for q in g.points)
         if key in seen: continue
         seen.add(key)
+        # From a plain TAP, with a plain trace at its end and none on the way: the hand slides along it.
+        inside = lambda n: over(n.cell, n.width, *g.at(min(max(n.tick, g.tick), g.last)))
+        tail = next((n for n in p.notes if n.trace and not n.flick and abs(n.tick - g.last) <= SLACK and inside(n)), None)
+        if tail and any(not n.trace and abs(n.tick - tail.tick) <= SLACK and over(n.cell, n.width, tail.cell, tail.width) for n in p.notes): tail = None   # a TAP's own
+        if tail and not any(not n.trace and abs(n.tick - g.tick) <= SLACK and over(n.cell, n.width, *g.points[0][1:3]) for n in p.notes): tail = None   # from a TAP only
+        # (Quicker than a sweep step it is a swipe: the TAP and a FLK.)
+        if tail and c.seconds(g.last) - c.seconds(g.tick) > SWEEP_SECONDS and not any(n.trace and g.tick + SLACK < n.tick < g.last - SLACK and inside(n) for n in p.notes):
+            keys = lambda at: span(*at[1:3])
+            s0 = next((n for n in c.notes if n.kind in ('TAP', 'CHR') and not n.air and abs(n.tick - g.tick) <= SLACK and over(n.cell, n.width, *keys(g.points[0]))), None)
+            e0 = next((n for n in c.notes if not n.air and n.tick == tail.tick and over(n.cell, n.width, *span(tail.cell, tail.width))), None)
+            if s0 and e0 and s0 is not e0:
+                pts = path(g); pts[0] = (s0.tick, s0.cell, s0.width, True); pts[-1] = (e0.tick, e0.cell, e0.width, True)
+                c.notes = [n for n in c.notes if n is not s0 and n is not e0]
+                still = all(q[1:3] == pts[0][1:3] for q in pts)
+                c.longs.append(Long('HLD' if still else 'SLD', [pts[0], pts[-1]] if still else pts))
+                continue
         a, b = g.points[0], g.points[-1]
         near = lambda group, at: min((x for x in group if abs(x[0] - at[0]) <= SLACK and over(x[1], x[2], at[1], at[2])), key=lambda x: abs(x[0] - at[0]), default=None)
         # Traces all along it: the hand follows it in the air.

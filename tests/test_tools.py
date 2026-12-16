@@ -114,6 +114,23 @@ class Draft(Charts):
         s.tap(2, 8)
         self.assertEqual(draft(self.pjsk(s))[0].longs, [])
 
+    def test_a_guide_from_a_tap_to_a_trace_is_a_slide(self):
+        # CHAOS 34: a plain TAP, a guide off it, a plain trace where it ends: the hand slides there
+        s = Score(); s.tap(1, 4, 4); s.chain((1, 4, 4), (1.125, 8, 4), guide=True); s.trace(1.125, 8, 4); s.tap(2, 0)
+        c, _ = draft(self.pjsk(s))
+        slide, = c.longs
+        self.assertEqual((slide.kind, slide.tick, slide.last, slide.points[-1][1:3]), ('SLD', RES, RES + RES // 8, (11, 5)))
+        self.assertEqual([n.tick for n in c.notes], [2 * RES])
+
+    def test_flicks_that_jitter_on_their_way_are_a_slide(self):
+        # CHAOS 54.5: traces 1/64 apart that jump to and fro but go right to left on the whole
+        s = Score(bpm=150)
+        for i, lane in enumerate((8, 11, 7, 10, 6, 9, 5, 8, 4, 7, 3, 6, 2, 5, 1, 4)): s.trace(1 + i / 64, lane, 3)
+        s.tap(2, 0)
+        c, _ = draft(self.pjsk(s))
+        self.assertEqual([l.kind for l in c.longs], ['SLD'])
+        self.assertEqual([n.kind for n in c.notes], ['TAP'])
+
     def test_a_trace_on_a_long_note_that_leaps(self):
         # A slide that jumps from edge to edge every few ticks: a trace where it was a moment ago is on it
         s = Score(); s.chain((1, 0, 4), *((1 + i / 96, 0 if i % 2 else 8, 4) for i in range(1, 24)), (1.25, 0, 4))
