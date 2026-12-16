@@ -21,6 +21,7 @@ RUN_STEP = 0.04      # traces along a guide closer than this are a sweep of the 
 FLK_SECONDS = 0.035  # and no closer than this
 LINE_SECONDS = 0.23  # shorter, and no hand is lifted
 SWEPT_SECONDS = 0.12 # a press this much ahead of a note counts as it (ATTACK from 5 frames), and a little
+NEXT_SECONDS = 0.15  # notes this close: where they share no key in PJSK, they share none here
 THIN = 0.1           # seconds: a stroke no longer than this that is wide goes across
 AIR_GAP = 0.25       # seconds between two AIRs of one hand
 AIRS = {'U': 'AIR', 'L': 'AUL', 'R': 'AUR'}
@@ -59,6 +60,61 @@ def tiles(notes):
                 for x in run:
                     left, right = int(x.cell + 0.5), int(x.cell + x.width + 0.5)
                     out[id(x)] = (left, right - left)
+    return out
+
+
+def apart(p, longs, keys):
+    """keys, {id: (cell, width)}, so that notes one after the other that share no
+    key in PJSK share none here. A shared key forgives: struck for the one, it
+    is good for the other, and a hard sweep is none any more. span() makes them
+    lean on each other by a key now and then. First a note moves over by one,
+    where that is not enough it gets narrower; what lies in one place keeps to
+    one place as long as it goes on. Returns the keys of notes and of HOLDs."""
+    out = dict(keys)
+    still = lambda l: all(q[1:3] == l.points[0][1:3] for q in l.points)
+    events = sorted([(n.tick, n.cell, n.width, n, None) for n in p.notes if not n.trace] + [(l.tick, *l.points[0][1:3], l, l) for l in longs if l.head], key=lambda x: x[0])
+    parts = []
+    for x in events:
+        if not parts or p.seconds(x[0]) - p.seconds(parts[-1][-1][0]) > NEXT_SECONDS: parts.append([])
+        parts[-1].append(x)
+    for part in parts:
+        group = lambda x: ('long', id(x[3])) if x[4] else (round(x[1], 2), round(x[2], 2))
+        home, now, fixed, rules = {}, {}, set(), {}
+        for x in part:
+            g = group(x)
+            home[g] = x[1:3]
+            now.setdefault(g, out.get(id(x[3])) or span(*x[1:3]))
+            if x[4] and not still(x[4]): fixed.add(g)
+        def rule(g, h): rules.setdefault(g, set()).add(h); rules.setdefault(h, set()).add(g)
+        for i, x in enumerate(part):
+            for y in part[i + 1:]:
+                if p.seconds(y[0]) - p.seconds(x[0]) > NEXT_SECONDS: break
+                if min(x[1] + x[2], y[1] + y[2]) - max(x[1], y[1]) < 0.1: rule(group(x), group(y))
+            for l in longs:   # and what is struck beside a long note that is held
+                if not l.tick < x[0] < l.last or l is x[3] or not still(l): continue
+                cell, w = l.points[0][1:3]
+                if min(x[1] + x[2], cell + w) - max(x[1], cell) >= 0.1: continue
+                g = ('long', id(l))
+                if g not in now: now[g] = out.get(id(l)) or span(cell, w); home[g] = (cell, w); fixed.add(g)
+                rule(group(x), g)
+        touch = lambda a, b: min(a[0] + a[1], b[0] + b[1]) > max(a[0], b[0])
+        def ways(g):
+            if g in fixed: return [now[g]]
+            (cell, width), w = home[g], span(*home[g])[1]
+            return [(c, v) for v in ([w, w - 1] if w > 2 else [w]) for c in range(0, 17 - v) if abs(c + v / 2 - cell - width / 2) <= 1]
+        def cost(g, way): return abs(way[0] + way[1] / 2 - home[g][0] - home[g][1] / 2) + 1.1 * (span(*home[g])[1] - way[1])
+        def price(new):
+            at = lambda g: new.get(g, now[g])
+            return sum(cost(g, w) - cost(g, now[g]) for g, w in new.items()) + 50 * sum(touch(at(g), at(h)) / (2 if h in new else 1) for g in new for h in rules[g])
+        for _ in range(200):
+            bad = next(((g, h) for g in rules for h in rules[g] if touch(now[g], now[h]) and (g, h) not in fixed), None)
+            if not bad: break
+            g, h = bad
+            before = price({g: now[g], h: now[h]})
+            best = min(({g: a, h: b} for a in ways(g) for b in ways(h)), key=lambda new: (round(price(new), 6), sorted(new.values())))
+            if price(best) >= before - 1e-6: fixed.add((g, h)); fixed.add((h, g)); continue   # no room
+            now.update(best)
+        for x in part: out[id(x[3])] = now[group(x)]
     return out
 
 
@@ -313,8 +369,10 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
             break
     taps = [n for n in p.notes if not n.trace]
     flicked = []
+    placed = apart(p, longs, tiles(p.notes))
     for l in longs:
         pts = path(l)
+        if id(l) in placed and all(q[1:3] == pts[0][1:3] for q in pts): pts = [(q[0], *placed[id(l)], q[3]) for q in pts]
         kind = 'HLD' if all(q[1:3] == pts[0][1:3] for q in pts) and len(pts) == 2 else 'SLD'
         c.longs.append(Long(kind, pts, ex=hxd and l.ex, air=AIRS.get(l.flick, '')))
         if l.flick: flicked.append(c.longs[-1])
@@ -323,10 +381,9 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
     for l in c.longs:
         t, *keys = l.points[-1][:3]
         if l.kind == 'SLD' and t - l.points[-2][0] >= 12 and any(m is not l and m.kind == 'SLD' and m.points[0][:3] == (t, *keys) for m in c.longs): l.points[-1] = (t - APART, *l.points[-1][1:])
-    tiled = tiles(p.notes)
     for i, n in enumerate(p.notes):
         if i in on_long: continue
-        cell, w = tiled.get(id(n)) or span(n.cell, n.width)
+        cell, w = placed.get(id(n)) or span(n.cell, n.width)
         if not n.trace:
             c.notes.append(Note('CHR' if n.crit else 'TAP', n.tick, cell, w, air=AIRS.get(n.flick, '')))
             continue
