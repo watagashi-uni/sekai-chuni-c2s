@@ -18,12 +18,6 @@ e.kind(65.5, 5, 'CHR'); e.line(65.5, 5, 66)
 for a, x, y in [(81.5, 0, 14), (81.75, 0, 14), (97.5, 0, 14), (97.75, 0, 14), (106.5, 14, 0), (106.75, 14, 0)]:
     e.clear(a, a+.249); e.stairs('TAP', a, a+.25, 8, x, y, 2); e.kind(a, x, 'CHR')
 e.add('TAP', 97.5, 12, 4)
-# 114: five stairs of 2-lane keys, 0.05 s and 0.04 s a step, each starting a little further
-# over: 4 keys wide and 2 a step, the starts as far apart as they were
-def ramp(tick, beat, count, cell):
-    row = lambda t: sorted((n for n in e.c.notes if n.tick == e.t(114) + t), key=lambda n: n.cell)
-    e.ramp([(114 + (tick + beat * i) / 384, row(tick + beat * i)[0 if i == 0 else -1].cell) for i in range(count)], cell)
-ramp(128, 16, 5, 3); ramp(0, 16, 4, 1); ramp(64, 16, 4, 2); ramp(192, 16, 6, 1); ramp(288, 12, 6, 1)
 # the song ends on a hand in the air beside the hold
 e.line(114.90625, 14, 117)
 # a wide trace beside a held long note: as much as the free hand covers

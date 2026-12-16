@@ -17,10 +17,10 @@
 | ![folern 65～66 小节](docs/examples/air-hold.webp) | ![いかないで 20～21 小节](docs/examples/air-crush.webp) | ![Sage 49～50 小节](docs/examples/one-hand.webp) |
 | **folern**。一边上划的重拍，手抬着直到这一侧的下一个键；另一只手打中间的小键。 | **いかないで**。长条末尾上划后原地一直划，改成一条 AIR 线，每次划的位置一块板；另一只手跟 SLIDE。 | **Sage**。左手摊开盖住左半边，两侧手指按住两条，中指打中间；右手打重拍。看着像要三只手，其实不用，一个都不删。 |
 
-| Trace 拼的字：写在 HOLD 上 | 小键大滑：键加宽 | 装饰长条：能按的按，其余画出来 |
+| Trace 拼的字：写在 HOLD 上 | 小键大滑：首尾相接，不重叠 | 装饰长条：能按的按，其余画出来 |
 | --- | --- | --- |
 | ![さんすう学園 56～57 小节](docs/examples/drawing.webp) | ![folern 112 小节](docs/examples/small-keys.webp) | ![ジグソーパズル 34 小节](docs/examples/heart.webp) |
-| **さんすう学園**。①②⑨ 原本是一大片 Trace，改成按住一条宽 HOLD，字用黑色彩带画在上面。 | **folern**。2 轨宽的键以 0.04～0.05 秒一步扫过全场，很难打准。加宽到 4 格，每步走 2 格，一个键都不少。 | **ジグソーパズル**。横过去的那一笔和爱心的裂缝只画不判；爱心一手半边。 |
+| **さんすう学園**。①②⑨ 原本是一大片 Trace，改成按住一条宽 HOLD，字用黑色彩带画在上面。 | **folern**。原谱前后两个键正好相接、一格不叠，转过来也一样。叠上一格就等于送判定保护，难度就变了。 | **ジグソーパズル**。横过去的那一笔和爱心的裂缝只画不判；爱心一手半边。 |
 
 原谱由 [Uni-PJSK-Viewer-Frontend](https://github.com/watagashi-uni/Uni-PJSK-Viewer-Frontend) 的 SUS 渲染器绘制，转换结果由 [chuni-chart-rs](https://github.com/watagashi-uni/chuni-chart-rs) 渲染。每种改法的理由见[转谱规矩](docs/charting.md)。
 

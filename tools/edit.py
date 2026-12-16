@@ -78,12 +78,6 @@ class Edit:
         for i in range(steps):
             self.add(last if last and i == steps - 1 else kind, m + (m2 - m) * i / steps, round(cell + (cell2 - cell) * i / (steps - 1)), w)
 
-    def ramp(self, at, cell, step=2, w=4):
-        """A fast stair of small keys as larger ones that go up evenly. at: (measure,
-        key) of each of its notes; the first goes to cell, each next step further.
-        Small TAPs swept over the whole field are very hard to hit."""
-        for i, n in enumerate([self.note(m, key) for m, key in at]): n.cell, n.width = cell + step * i, w
-
     def hold(self, m, m2, cell, w, ex=False, air=''):
         self.c.longs.append(Long('HLD', [(self.t(m), cell, w, True), (self.t(m2), cell, w, True)], ex=ex, air=air))
 

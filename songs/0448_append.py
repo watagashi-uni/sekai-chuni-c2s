@@ -38,12 +38,6 @@ for m, key in ((51, 2), (55, 10), (59, 6), (63, 6)):
 for m in (67.875, 80.75):
     for k, a in ((2, 'AUL'), (12, 'AUR')): e.kind(m, k, 'CHR'); e.air(m, k, a)
     e.burst(m)
-# 80: five stairs of 2-lane keys, 0.05 s a step, each a note longer than the one before:
-# 4 keys wide and 2 a step, so that they open evenly from the middle
-i = 4
-for count in (2, 3, 4, 5, 6):
-    at = [80+(i+k)/32 for k in range(count)]; i += count
-    e.ramp([(m, next(n for n in e.c.notes if n.tick == e.t(m)).cell) for m in at], 5+count, -2)
 # the end: the left hand runs up and stays up over the slide
 n = e.note(86.96875, 9); n.kind = 'CHR'; n.flick = ''; n.width = 2
 e.line(86.96875, 9, 89, via=[(87.5, 11, 2, 5), (88.2, 13, 3, 6)])

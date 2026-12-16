@@ -86,8 +86,6 @@ for x, x2 in ((7.33, 2), (7.33, 4.5), (7.1, 7.1), (8, 8), (8.9, 8.9), (8.67, 11.
 # 110, 112: the holds at the edges let go before the stairs between them
 for a, k in ((109.75, 14), (110, 0), (112, 0), (112, 14)):
     l = e.long(a, k); l.points[-1] = (e.t(int(a+.5)+72/384), *l.points[-1][1:])
-# 113.5: the last two stairs go over the whole field at 0.05 s a step: 4 keys wide and 2 a step
-for a in (113.5, 113.75): e.ramp([(a+i/24, key) for i, key in enumerate((14, 12, 9, 5, 2, 0))], 11, -2)
 # 114: full-width hits with a pair on one side between: the other hand stays up
 for m, side, b in [(114, 1, 114.375), (114.375, 14, 114.75), (114.75, 1, 115.125), (115.125, 1, 115.5), (115.5, 14, 115.75)]:
     e.split(m, 1)

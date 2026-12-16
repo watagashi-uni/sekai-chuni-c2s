@@ -16,7 +16,7 @@ sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
 import build, marks, publish, settings   # noqa: E401,E402
 from c2s import RES, Crush, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
 from check import check   # noqa: E402
-from compare import made_up, missing   # noqa: E402
+from compare import forgiven, made_up, missing   # noqa: E402
 from demo import Score, demo   # noqa: E402
 from draft import draft, guard   # noqa: E402
 from edit import Edit   # noqa: E402
@@ -63,6 +63,17 @@ class Draft(Charts):
             s.notes[1]['noteBaseType'] = 12
             c, _ = draft(self.pjsk(s))
             self.assertEqual([n.kind for n in c.notes if n.tick == 1.5 * RES], kinds, more)
+
+    def test_keys_side_by_side_stay_so(self):
+        for lanes in ((5, 7), (0, 2, 4, 6, 8, 10), (1, 3, 5, 7), (4, 6, 4, 6, 8)):
+            s = Score()
+            for i, lane in enumerate(lanes): s.tap(1 + i / 24, lane)
+            notes = draft(self.pjsk(s))[0].notes
+            for a, b in zip(notes, notes[1:]): self.assertLessEqual(min(a.cell + a.width, b.cell + b.width), max(a.cell, b.cell), lanes)
+        p, c = self.pjsk(s), draft(self.pjsk(s))[0]
+        self.assertEqual(forgiven(p, c), [])
+        c.notes[0].width += 1
+        self.assertEqual(len(forgiven(p, c)), 1)
 
     def test_a_tap_a_slide_is_swept_into_is_an_extap(self):
         s = Score(); s.chain((1, 0, 3), (1.25, 8, 3)); s.tap(1.25, 8, 3); s.tap(1.25, 0)

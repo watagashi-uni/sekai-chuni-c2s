@@ -6,7 +6,9 @@ chart of the song.
 First every PJSK note nothing in ours is hit for: a key that went missing, or
 one changed on purpose (say so in songs/<name>.py). Every long note that ours
 does not hold: a hand holds one or two and plays on (docs/charting.md), so it is
-seldom right to let go. And every AIR CRUSH plate where PJSK has nothing at all:
+seldom right to let go. Notes one after the other that share a key here and
+none in PJSK: struck for the one it is good for the other, which makes a hard
+sweep easy. And every AIR CRUSH plate where PJSK has nothing at all:
 made up, so it goes. Then, with the official
 chart, what each measure is made of in both. --offset: official measure minus
 PJSK measure. Measures are PJSK's, from 0, which is also what ours count.
@@ -55,6 +57,22 @@ def let_go(p, c):
     return out
 
 
+def forgiven(p, c, seconds=0.15):
+    """[(tick, tick, keys, keys)] of notes this close, one after the other, that
+    share a key in c and share none in PJSK. Traces are not struck there."""
+    real = sorted([(n.tick, n.cell, n.cell + n.width) for n in p.notes if not n.trace] + [(l.tick, l.points[0][1], sum(l.points[0][1:3])) for l in p.longs if l.kind != 'GUIDE' and l.head])
+    at, common = {}, lambda a, b: min(a[1], b[1]) - max(a[0], b[0])
+    for t, cell, w, _ in c.heads(): at.setdefault(t, []).append((cell, cell + w))
+    ours = [max((o for o in at.get(t, ()) if common(o, (a, b)) > 0.3), key=lambda o: common(o, (a, b)), default=None) for t, a, b in real]
+    out = []
+    for i, x in enumerate(real):
+        for k in range(i + 1, len(real)):
+            y = real[k]
+            if p.seconds(y[0]) - p.seconds(x[0]) > seconds: break
+            if y[0] > x[0] and ours[i] and ours[k] and common(x[1:], y[1:]) < 0.1 < common(ours[i], ours[k]): out.append((x[0], y[0], ours[i], ours[k]))
+    return out
+
+
 def made_up(p, c, slack=5):
     """The ticks of plates that stand for nothing in PJSK's chart: no note, and
     no long note that ends on a flick."""
@@ -93,6 +111,9 @@ if __name__ == '__main__':
     loose = [(l, held) for l, held in let_go(load_pjsk(a.source), ours) if inside(l.tick / RES)]
     print(len(loose), 'PJSK long notes ours lets go of')
     for l, held in loose: print(f'  {l.tick / RES:8.3f}-{l.last / RES:.3f}  keys {l.points[0][1]:.0f}-{sum(l.points[0][1:3]) - 1:.0f}  held {held:.0%}')
+    free = [x for x in forgiven(load_pjsk(a.source), ours) if inside(x[0] / RES)]
+    print(len(free), 'times two notes share a key that share none in PJSK')
+    for t, u, x, y in free: print(f'  {t / RES:8.3f}  keys {x[0]}-{x[1] - 1}, then {u / RES:.3f}  keys {y[0]}-{y[1] - 1}')
     extra = [t for t in made_up(load_pjsk(a.source), ours) if inside(t // RES)]
     if extra: print(f'{len(extra)} plates where PJSK has nothing: ' + ' '.join(f'{t / RES:.3f}' for t in extra))
     if a.official:
