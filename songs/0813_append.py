@@ -15,8 +15,8 @@ for m, *keys in ((9, 1, 4, 6, 12), (14.6875, 14), (16.125, 3), (19.125, 14), (21
 # 35.75: four keys, and four traces on them 0.07 s later, where what hangs on them ends: one hit
 for key in (1, 5, 10, 14): e.cut(35.7995, key)
 # 19, 34.75: slides that shake every tick: an effect, kept.
-# 44.69: one hand flicks off the slide that has grown over the whole field, the other is on the next one
-l = e.long(44.6875, 1, end=True); l.points[-1] = (l.last, 0, 7, True)
+# 44.69: the left slide flashes full width as the right hand starts the next one.
+# Keep the whole flash. The two slides have distinct ends and heads.
 # 85, 86: a key across the two slides that one hand holds, for the other hand: two keys of it clear of them
 e.place(85, 11, 5, 10); e.place(86, 5, 1, 11)
 save(e, 813, 36)
