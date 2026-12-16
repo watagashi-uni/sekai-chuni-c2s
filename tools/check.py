@@ -59,11 +59,61 @@ def scrolled(chart):
     return lambda s: s + sum((min(s, b) - a) * (v - 1) for a, b, v in parts if a < s)
 
 
+STAIR_ON_SLIDE = 'narrow TAP stairs follow the same SLIDE'
+HOLD_ON_SLIDE = 'HOLD repeats a stationary part of a SLIDE'
+RAPID_LIFT = 'AIR followed by three rapid taps within its span'
+
+
+def doubled(chart):
+    """Possible leftovers of a sweep already rewritten by hand."""
+    taps = sorted((n for n in chart.notes if n.kind in ('TAP', 'CHR')), key=lambda n: n.tick)
+    holds = [l for l in chart.longs if l.kind == 'HLD']
+    for slide in chart.longs:
+        if slide.kind != 'SLD': continue
+        for h in holds:
+            if not slide.tick < h.tick < h.last <= slide.last: continue
+            span = h.points[0][1:3]
+            if slide.at(h.tick) == slide.at(h.last) == span and all(
+                    p[1:3] == span for p in slide.points if h.tick < p[0] < h.last):
+                yield h.tick, HOLD_ON_SLIDE
+        on = []
+        for n in taps:
+            if not slide.tick < n.tick < slide.last: continue
+            x, w = slide.at(n.tick)
+            if min(x + w, n.cell + n.width) - max(x, n.cell) >= 1 and abs(x + w / 2 - n.cell - n.width / 2) <= 1.2:
+                on.append(n)
+        for a, b, c in zip(on, on[1:], on[2:]):
+            if not a.tick < b.tick < c.tick or max(a.width, b.width, c.width) > 3: continue
+            if abs(a.cell - c.cell) < 3: continue
+            s, t, u = map(chart.seconds, (a.tick, b.tick, c.tick))
+            if max(t - s, u - t) < .06:
+                yield slide.tick, STAIR_ON_SLIDE
+                break
+
+
+def rapid_lifts(chart):
+    """A single AIR followed by three fast single taps within its span."""
+    rows = {}
+    for n in chart.notes:
+        if n.kind in ('TAP', 'CHR'): rows.setdefault(n.tick, []).append(n)
+    ticks = sorted(rows)
+    for i, t in enumerate(ticks[:-3]):
+        if len(rows[t]) != 1 or not rows[t][0].air: continue
+        first = rows[t][0]
+        run = ticks[i:i + 4]
+        if any(len(rows[u]) != 1 for u in run): continue
+        if any(chart.seconds(b) - chart.seconds(a) >= .085 for a, b in zip(run, run[1:])): continue
+        if all(first.cell <= rows[u][0].cell and rows[u][0].cell + rows[u][0].width <= first.cell + first.width for u in run):
+            yield t
+
+
 def check(chart):
     found = []
     at = lambda t: f'{t // RES}:{t % RES:03d}'
     S = chart.seconds
     def say(t, text): found.append((t, f'{at(t)} {text}'))
+    for t, what in doubled(chart): say(t, what)
+    for t in rapid_lifts(chart): say(t, RAPID_LIFT)
     heads = {}
     for n in chart.notes:
         if n.kind != 'AIR': heads.setdefault(n.tick, []).append((n.cell, n.cell + n.width, n.kind))

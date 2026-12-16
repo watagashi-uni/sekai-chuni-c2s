@@ -1,9 +1,12 @@
 """folern APPEND"""
 from song import *
 e = start(2)
-# 67-74: the right/left CHR + flick beside a run of FLK is an AIR HOLD to that side's next note
-for a, k, b in [(67, 13, 67.375), (67.375, 1, 67.75), (68, 1, 68.375), (68.375, 13, 68.75), (69, 1, 69.375), (69.375, 13, 69.75),
-              (71, 1, 71.375), (71.375, 13, 71.75), (72, 13, 72.375), (72.375, 1, 72.75), (73, 13, 73.375), (73.375, 1, 73.75)]: e.line(a, k, b, k)
+# 67-74 (PJSK 65-72): the flick hand stays up through pairs of taps.
+# PJSK adds a third tap in 69 and 73, only 75 ms apart. Both hands
+# alternate there, so keep the original lift without a line over the run.
+for m, first, second in ((67, 13, 1), (68, 1, 13), (71, 1, 13), (72, 13, 1)):
+    e.line(m, first, m + .375, first)
+    e.line(m + .375, second, m + .75, second)
 e.line(75.6875, 13, 76)                      # over the hold that follows
 e.line(76.6875, 1, 77, 1)
 e.line(85, 1, 85.375, 1); e.line(85.375, 13, 85.75, 13)
@@ -13,11 +16,15 @@ e.add('FLK', 43.25, 0, 8); e.kind(43, 1, 'CHR'); e.line(43, 1, 43.25, 1)
 # 65.5: the last of the hand-offs before the drop ends in the air
 e.kind(65.5, 5, 'CHR'); e.line(65.5, 5, 66)
 # 89, 105: no lines. The stairs under them are TAPs (the official chart has FLKs there): they need both hands
-# one-lane trace stairs -> TAP stairs, the first an ExTAP. Eight of two keys side by side, which
-# is what the game's charts have most; the official chart's sixteen of one key are too small to hit
+# 81, 97, 106 (PJSK 79, 95, 104): each swipe is already played as eight
+# stairs. Remove the slide inferred from the very same traces, or the hand
+# must hold down the keys it strikes. Keep the opposite taps at 97.5 and 106.5.
 for a, x, y in [(81.5, 0, 14), (81.75, 0, 14), (97.5, 0, 14), (97.75, 0, 14), (106.5, 14, 0), (106.75, 14, 0)]:
+    sweep, = [l for l in e.c.longs if e.t(a) < l.tick < l.last < e.t(a + .25) and l.kind == 'SLD']
+    e.c.longs.remove(sweep)
     e.clear(a, a+.249); e.stairs('TAP', a, a+.25, 8, x, y, 2); e.kind(a, x, 'CHR')
 e.add('TAP', 97.5, 12, 4)
+e.add('TAP', 106.5, 0, 4)
 # the song ends on a hand in the air beside the hold
 e.line(114.90625, 14, 117)
 # 10.25, 10.625 and 50.25-50.44 (PJSK 8 and 48): the wide traces
