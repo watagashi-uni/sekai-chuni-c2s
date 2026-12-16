@@ -10,4 +10,8 @@ e.long(35.75, 3).ex = True
 # 102.25, 102.5: three flicks at once twice, 0.21 s apart. The draft kept the middle one's AIR at 102.25,
 # but the hand that strikes it lifts again with its side at 102.5: only the last is kept.
 e.air(102.25, 8, '')
+# 67.25: the left hand is on 0-3. The right has to strike 4-7 again
+# 65 ms after the wide flick, so keep its accent on the ground.
+e.air(67.25, 8, '')
+e.kind(67.25, 8, 'CHR')
 save(e, 329, 37)
