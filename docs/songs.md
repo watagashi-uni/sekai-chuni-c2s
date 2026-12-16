@@ -2,6 +2,8 @@
 
 名字是 `<PJSK 歌曲 ID，四位>_<难度>`，脚本在 `songs/` 下。脚本里的小节数按“多几节”一栏错开：有官方中二谱的歌跟官方谱数，方便对照，写在脚本开头的 `start(2)` 里。
 
+每张谱的整谱预览图在[下面](#预览图)。
+
 | 名字 | 歌曲 | 多几节 | 手写的重点 |
 | --- | --- | ---: | --- |
 | `0120_append` | いかないで | 0 | 长条末尾原地连续上划的 7 段改成 AIR 线，线上挂 AIR CRUSH，其余照自动草稿 |
@@ -33,3 +35,47 @@
 - メモリア 有 36 条短于 0.1 秒的长条，官方谱里这么短的很少，要不要写成 TAP。
 - SAN値直葬 第 8 小节有一处 `check.py` 仍报“三条长条加一个键”。
 - MarbleBlue. 27、29 小节斜划后面没有引导线，保留了 AIR。
+
+## 预览图
+
+用 [chuni-chart-rs](https://github.com/watagashi-uni/chuni-chart-rs) 画的转换结果，从左往右、从下往上看，绿色的 `#` 是 PJSK 的小节数（从 0 数）。点开看原尺寸。谱面变了，`build.py` 会重画；`charts/versions.json` 记着每张图对应的谱面版本。
+
+### いかないで（0120_append）
+
+[![いかないで](charts/0120_append.webp)](charts/0120_append.webp)
+
+### 六兆年と一夜物語（0135_append）
+
+[![六兆年と一夜物語](charts/0135_append.webp)](charts/0135_append.webp)
+
+### folern（0447_append）
+
+[![folern](charts/0447_append.webp)](charts/0447_append.webp)
+
+### Sage（0448_append）
+
+[![Sage](charts/0448_append.webp)](charts/0448_append.webp)
+
+### MarbleBlue.（0449_append）
+
+[![MarbleBlue.](charts/0449_append.webp)](charts/0449_append.webp)
+
+### メモリア（0488_append）
+
+[![メモリア](charts/0488_append.webp)](charts/0488_append.webp)
+
+### 超最終鬼畜妹フランドール・Ｓ（0503_append）
+
+[![超最終鬼畜妹フランドール・Ｓ](charts/0503_append.webp)](charts/0503_append.webp)
+
+### チルノのパーフェクトさんすう学園（0624_append）
+
+[![チルノのパーフェクトさんすう学園](charts/0624_append.webp)](charts/0624_append.webp)
+
+### SAN値直葬（0647_append）
+
+[![SAN値直葬](charts/0647_append.webp)](charts/0647_append.webp)
+
+### ジグソーパズル（0796_master）
+
+[![ジグソーパズル](charts/0796_master.webp)](charts/0796_master.webp)

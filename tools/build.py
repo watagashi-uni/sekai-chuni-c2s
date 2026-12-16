@@ -9,14 +9,19 @@ A name is <music id, 4 digits>_<difficulty>. PJSK's chart is read from
 with sus_to_json (https://github.com/watagashi-uni/Sekai-SUS-Parser), and the
 .sus is asked for at `scores` in local.json, if that is set. Neither is
 committed, and the charts are not: they hold the game's content.
+
+With chuni-chart-rs (https://github.com/watagashi-uni/chuni-chart-rs) at
+.cache/chuni-chart-rs, or where `chuni_chart_rs` in local.json says, each chart
+is drawn into docs/charts as well, which is committed.
 """
 import argparse
+import json
 import os
 import subprocess
 import sys
 import urllib.request
 from collections import Counter
-from settings import CHARTS, NAME, ROOT, SCORES, SONGS, VERSIONS, digest, local
+from settings import CHARTS, NAME, PICTURES, ROOT, SCORES, SONGS, VERSIONS, digest, local
 
 
 def score(name):
@@ -48,6 +53,24 @@ def changes(old, new):
     return [(m, *out[m]) for m in sorted(out)]
 
 
+def picture(name):
+    """Draws charts/<name>.c2s whole, unless the picture is of this version already."""
+    chart, index = CHARTS / f'{name}.c2s', PICTURES / 'versions.json'
+    drawn = json.loads(index.read_text()) if index.exists() else {}
+    version, out = digest(chart.read_bytes()), PICTURES / f'{name}.webp'
+    if drawn.get(name) == version and out.exists(): return
+    tool = ROOT / local().get('chuni_chart_rs', '.cache/chuni-chart-rs')
+    if not tool.exists(): print(f'  its picture is of another version: no {tool} to draw it with (README)'); return
+    from PIL import Image
+    PICTURES.mkdir(parents=True, exist_ok=True)
+    part = CHARTS / f'{name}.png'
+    subprocess.run([str(tool), 'render', str(chart), '-o', str(part)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    with Image.open(part) as image: image.convert('RGB').save(out, 'WEBP', lossless=True, method=6)
+    part.unlink()
+    index.write_text(json.dumps(dict(sorted({**drawn, name: version}.items())), indent=2) + '\n')
+    print(f'  drew {out.relative_to(ROOT)}')
+
+
 def build(name, show=False):
     script, out = SONGS / f'{name}.py', CHARTS / f'{name}.c2s'
     source = score(name)
@@ -61,11 +84,11 @@ def build(name, show=False):
     part.replace(out)
     new = out.read_bytes()
     (VERSIONS / f'{name}.{digest(new)}.c2s').write_bytes(new)
-    if old == new: print(f'{name} {digest(new)} unchanged'); return
-    print(f'{name} {digest(new)} ' + ('changed' if old else 'new'))
+    print(f'{name} {digest(new)} ' + ('new' if not old else 'unchanged' if old == new else 'changed'))
     for m, gone, come in changes(old.decode(), new.decode()) if old else ():
         print(f'  measure {m}: {len(gone)} records gone, {len(come)} new' if m >= 0 else '  header')
         if show: print('\n'.join([f'    - {r}' for r in gone] + [f'    + {r}' for r in come]).replace('\t', ' '))
+    picture(name)
 
 
 if __name__ == '__main__':
