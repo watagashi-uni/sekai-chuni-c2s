@@ -3,11 +3,6 @@ from song import *
 e = start()
 
 
-def straight(l, m, m2):
-    """A long note's glitch between m and m2 (it jumps or swells every few ticks, an effect) taken out."""
-    l.points = [q for q in l.points if not e.t(m) < q[0] < e.t(m2)]
-
-
 def struck_again(m, key):
     """PJSK cuts a hold here (the end of the first piece and the head of the next judge nothing) and
     puts a critical TAP on the cut: the note is let go of and struck again, by the hand that comes in
@@ -26,14 +21,8 @@ def struck_again(m, key):
     e.c.longs.append(new)
 
 
-# 28.5: a slide that wiggles one key every 1/12, an effect: a hold over both places.
-e.drop(28.5, 13); e.hold(28.5, 28.75, 12, 4)
-# 34-34.5: the two halves swell and shrink every 1/32 before they cross: straight until they move.
-for key in (1, 9): straight(e.long(34, key), 34, 34.5)
-# 46.375-46.875: the slide flashes out to each critical TAP for a tick: an effect.
-straight(e.long(46.375, 6), 46.5, 46.875)
-# 67-70: the slides at the edges glitch over the field every few ticks: held straight until they close in at 70.
-for key in (1, 12): straight(e.long(67, key), 67, 70)
+# 28.5, 34-34.5, 46.375-46.875, 67-70, 200.25: slides that wiggle, swell, flash out or glitch every few
+# ticks: effects, kept as PJSK draws them.
 # 70-73.5: a critical hold in the middle starts while both hands hold the slides at the edges, and
 # those cross over it at the end (73-73.5): a third hand. The two slides and their crossing stay;
 # the middle one is struck by a thumb (an ExTAP) and not held. All three lift at 73.5 in PJSK; the
@@ -84,11 +73,14 @@ for m, m2, key, side in ((155.125, 156.875, 12, (0, 8)), (157.125, 158.875, 3, (
 e.clear(160.63, 161.12, ('FLK',))
 for i in range(1, 8): e.add('FLK', 160.625 + i / 16, 8 + (0 if i % 2 else 2), 6, flick='L' if i % 2 else 'R')
 # 163.125, 163.625: a sweep of traces 1/32 ends on a guide that stays where it is for 1/4, then sweeps
-# back. The hand rests on the floor there (the draft lifted it in an AIR line): a hold, ExTAP head.
-for m, key, cell in ((163.125, 1, 0), (163.625, 13, 11)):
+# back. The hand rests on the floor there: the sweeps are SLIDEs (draft), so one SLIDE on through the
+# rest and the sweep back, no trail.
+for m in (163.125, 163.625):
     e.c.lines = [l for l in e.c.lines if l.points[0][0] != e.t(m)]
-    e.cut(m, key); e.cut(m + .25, key)
-    e.hold(m, m + .25, cell, 5, ex=True)
+    e.c.crushes = [z for z in e.c.crushes if not e.t(m) <= z.tick < e.t(m + .25)]
+    a = next(l for l in e.c.longs if l.kind == 'SLD' and l.last == e.t(m))
+    b = next(l for l in e.c.longs if l.kind == 'SLD' and l.tick == e.t(m + .25) and l.points[0][1:3] == a.points[-1][1:3])
+    a.points = a.points + [(*b.points[0][:3], False)] + b.points[1:]; a.air = b.air; e.c.longs.remove(b)
 # 165.875-170.375, 188.75, 190.75: holds struck again where they go on (see struck_again); the last first.
 for m, key in reversed(((165.875, 5), (166.125, 9), (166.375, 9), (167.875, 5), (168.125, 9), (168.375, 9),
                (169.875, 5), (170.125, 9), (170.375, 9), (188.75, 8), (190.75, 8))):
@@ -99,7 +91,7 @@ for i in range(1, 4): e.add('FLK', 180.25 + i / 16, 0 if i % 2 else 5, 11, flick
 # 186.5-187: a critical flick up over the whole field, then twelve wide traces that flick up 0.04 s
 # apart in about the same place: the same flick up again and again. Both hands up in two AIR lines to
 # the last one, a plate where each flick was (the scroll slows a little here, to 0.75).
-e.clear(186.51, 187.01, ('FLK',))
+e.clear(186.51, 187.01, ('FLK',)); e.c.longs = [l for l in e.c.longs if not (e.t(186.5) < l.tick < e.t(187) and l.kind == 'SLD')]   # (flicks up, not a sweep)
 e.split(186.5, 8)
 for key in (1, 14): e.line(186.5, key, 187)
 e.plates(*((m, cell, w, 5.0) for m, cell, w in ((186.5417, 3, 13), (186.5833, 5, 11), (186.625, 8, 8), (186.6667, 4, 9), (186.7083, 0, 11),
@@ -108,9 +100,6 @@ e.plates(*((m, cell, w, 5.0) for m, cell, w in ((186.5417, 3, 13), (186.5833, 5,
 # left hand flicks up, the right one holds.
 e.note(192.5, 4).width = 8
 for key in (10, 13): e.long(192.5, key).ex = True
-# 200.25: the critical slide swells and shrinks every few ticks on its way to the right: straight.
-l = e.long(200.25, 9)
-l.points = [l.points[0], (e.t(200.359375), 8, 4, False), (e.t(200.421875), 12, 4, False), l.points[-1]]
 # 218-218.5: a critical hold over the whole field, and on it traces that flick up every 1/64. One hand
 # holds the left half and lifts at the end; the other strikes the right half and is up in an AIR line
 # to the end, a plate for each critical flick (0487's 125); the plain ones between are the same movement.
