@@ -40,11 +40,11 @@ for tap in [n for n in pjsk.notes if not n.trace]:
     e.add(kind, m, a, b - a, air)
     if a > left: e.add('TAP', m, left, a - left)
     if right > b: e.add('TAP', m, b, right - b)
-e.place(71.5, 11, 11, 2)   # beside the next one
+# 71.5: the flicked part (5-11) and what is left of the broad tap on either side of it, 2 keys each
+e.c.notes = [n for n in e.c.notes if not (n.tick == e.t(71.5) and 3 <= n.cell < 13)]
+e.add('CHR', 71.5, 5, 6, 'AIR'); e.add('TAP', 71.5, 3, 2); e.add('TAP', 71.5, 11, 2)
 # 72: the same on the head of a slide that is as broad as the field for a moment, like 7 the other way round
 l = e.long(72, 8); l.points = [(l.tick, 6, 5, True)] + [q for q in l.points[1:] if q[0] > l.tick + 4]
 e.cut(72, 1); e.add('CHR', 72, 0, 6, 'AIR'); e.add('TAP', 72, 11, 5)
-# 60.25, 61.25: two held notes whose edges shake: held
-for m in (60.25, 61.25):
-    for key in (5, 9): l = e.long(m, key); l.kind, l.points = 'HLD', [l.points[0], l.points[-1]]
+# 60.25, 61.25: two held notes whose edges shake: an effect, kept as PJSK draws it.
 save(e, 561, 34)
