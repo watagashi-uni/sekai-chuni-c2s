@@ -17,9 +17,8 @@ e.c.lines = [x for x in e.c.lines if x.points[0][0] not in (e.t(97.5), e.t(101))
 e.kind(97.5, 12, 'FLK'); e.note(97.5, 12).flick = 'R'
 for i, cell in enumerate((8, 5, 3), 1): e.add('FLK', 97.5 + i / 16, cell, 4)
 e.kind(97.75, 1, 'FLK'); e.note(97.75, 1).flick = 'L'
-# 101 is 1/24 a step: dense, a SLIDE (as the draft makes the one at 101.25).
-e.c.notes = [n for n in e.c.notes if not (n.tick == e.t(101) and n.cell >= 11 or n.tick == e.t(101.25) and n.cell == 4)]
-e.slide((101, 12, 3), *((101 + i / 24, cell, 3, False) for i, cell in enumerate((11, 9, 8, 7, 5), 1)), (101.25, 4, 3))
+# 101: keep the draft slide through the critical traces, including both
+# two-key steps. Adding a second slide here would double the sweep.
 # 145, 145.25: each slide has a headless twin on it in PJSK that ends a lane further in: the same note twice.
 e.drop(148, 3, end=True); e.drop(148, 12, end=True)
 save(e, 691, 37)
