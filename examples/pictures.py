@@ -23,7 +23,7 @@ OUT = ROOT / 'docs/examples'
 PIECES = [
     ('air-hold', '0447_append', 64.9, 66.65),
     ('air-crush', '0120_append', 20.1, 21.9),
-    ('three-places', '0448_append', 49.9, 51.7),
+    ('one-hand', '0448_append', 49.05, 50.8),
     ('drawing', '0624_append', 55.95, 57.7),
     ('small-keys', '0447_append', 111.95, 113.05),
     ('heart', '0796_master', 33.9, 35.2),

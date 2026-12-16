@@ -30,7 +30,9 @@ def original(name):
     if out.exists(): return out
     if 'scores' not in conf: sys.exit(f'no {out.relative_to(ROOT)}; put it there, or set "scores" in local.json')
     music, difficulty = NAME.fullmatch(name).groups()
-    with urllib.request.urlopen(conf['scores'].format(id=music, difficulty=difficulty), timeout=60) as found: data = found.read()
+    # (Python's own name is turned away by some sites.)
+    ask = urllib.request.Request(conf['scores'].format(id=music, difficulty=difficulty), headers={'User-Agent': 'c2s-build'})
+    with urllib.request.urlopen(ask, timeout=60) as found: data = found.read()
     if b'#' not in data[:4096]: sys.exit(f'{name}: what came is no .sus')
     SCORES.mkdir(parents=True, exist_ok=True)
     out.write_bytes(data)
