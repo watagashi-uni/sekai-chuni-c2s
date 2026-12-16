@@ -12,11 +12,8 @@ for m, keys in ((10, (3, 12)), (10.5, (3, 12)), (11, (2, 14))):
 for key in (3, 12): e.cut(10, key)
 left = ((10, 0), (10.0312, 1.6), (10.0625, 3), (10.0938, 4.2), (10.125, 5.2), (10.5, 5.2), (10.75, 4), (11, 4), (11.25, 2.67), (11.5, 3))
 for right in (False, True): e.slide(*((m, 8 if right else x, 8 - x, m in (10, 11.5)) for m, x in left), ex=True)
-# 17, 73: one hand has both slides. They end up half on each other: side by side, two halves of the same keys.
-for m, key, cell, w, key2, cell2, w2 in ((17, 2, 4, 3, 6, 7, 4), (73, 10, 5, 4, 14, 9, 3)):
-    for k, c, v in ((key, cell, w), (key2, cell2, w2)):
-        l = e.long(m, k); t, a, b = l.points[0][:3]
-        l.points = [(t, a, b, True), (t + 24, c, v, False), (l.last, c, v, True)]
+# 17, 73: both slides curve into an overlap. One palm can follow both,
+# so keep their full curves and the change of width at the release.
 # 29, 56-56.5, 82-85, 88-89.75, 96-96.75: slides that shake by half their width or from edge to edge,
 # moving or crossing as they do: effects, kept as PJSK draws them.
 # 29.375: no line for the way from one hold to the next: there are FLKs on it.
