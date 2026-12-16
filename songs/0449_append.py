@@ -75,10 +75,11 @@ e.air(87, 14, 'AUR'); e.burst(87)
 e.clear(90.5, 91, ('CHR', 'FLK'))
 for i in range(8): e.add('FLK', 90.5+i/16, 0 if i%2 == 0 else 5, 11)
 e.burst(103)
-# 91.5: three swipes over the whole width, each with traces that narrow the way it goes: all stay, no lift
-e.air(91.5, 1, '')
+# 91.5: three swipes over the whole width, each with traces 0.013 s apart that narrow the way it goes:
+# dense, so a SLIDE from the full-width hit narrowing to that side, no lift
 for m, right in ((91.5, False), (91.6875, True), (91.875, False)):
-    for i, w in enumerate((13, 11, 8, 5, 3)): e.add('FLK', m + (i+1)*4/384, 16 - w if right else 0, w, flick='R' if right else 'L')
+    e.c.notes = [n for n in e.c.notes if not (n.tick == e.t(m) and n.width == 16)]
+    e.slide((m, 0, 16), *((m + (i+1)*4/384, 16 - w if right else 0, w, w == 3) for i, w in enumerate((13, 11, 8, 5, 3))))
 # 107: a drawing grows from the hit to the next one: both arms up
 e.split(107, 1); e.line(107, 1, 107.75); e.line(107, 14, 107.75)
 # 108-114: five guides open from the middle and stand between the six columns that are

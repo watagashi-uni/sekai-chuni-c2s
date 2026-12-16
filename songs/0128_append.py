@@ -2,9 +2,12 @@
 from song import *
 e = start()
 # 0: traces along guides from hits that are not flicked: the hand swipes over the floor, no AIR line
+# and the traces 0.05 s apart are dense: a SLIDE for each, from its hit (the draft ran the two into one).
 e.c.lines = []
-for m, cells in ((0, (9, 8, 7, 5, 4)), (.25, (7, 5, 4, 3, 1))):
-    for i, cell in enumerate(cells): e.add('FLK', m+(i+1)/24, cell, 5, flick='L')
+e.c.longs = [l for l in e.c.longs if l.tick != 0]
+e.c.notes = [n for n in e.c.notes if not (n.tick == e.t(.25) and n.cell >= 7)]
+for m, head, cells, end in ((0, 11, (9, 8, 7, 5, 4), 3), (.25, 8, (7, 5, 4, 3, 1), 0)):
+    e.slide((m, head, 5), *((m + (i + 1) / 24, cell, 5, False) for i, cell in enumerate(cells)), (m + .25, end, 5))
 # 39.25 (the arrow at its end), 40, 80 (shaking over half the field), 98.6 (the four slides jump aside):
 # effects, kept as PJSK draws them.
 # 52, 92: four chords of flicks 0.22 s apart, both hands in each: up with the last

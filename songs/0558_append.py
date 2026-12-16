@@ -14,7 +14,10 @@ e.c.longs = [l for l in e.c.longs if l.kind == 'HLD' or l.tick not in (e.t(0), e
 for m, key in ((23 + 156/384, 10), (23 + 252/384, 5)): e.drop(m, key)
 l = e.long(23.25, 1)
 l.points = [q for q in l.points if q[0] <= e.t(23.35)] + [(e.t(23.875), 4, 8, False), (e.t(23.96875), 0, 4, False), (e.t(24), 0, 4, True)]
-for t, cell, w in ((156, 9, 3), (168, 7, 2), (180, 4, 3)): e.add('FLK', 23 + t/384, cell, w, flick='L')
+# (to the left: dense flicks, a SLIDE from the TAP; back: the stair of keys)
+e.c.notes = [n for n in e.c.notes if not (n.tick == e.t(23.375) and n.cell == 12 or n.tick == e.t(23.5) and n.kind == 'FLK')]
+e.slide((23.375, 12, 3), (23 + 156/384, 9, 3, True),   # (a head in PJSK there: a node shown)
+         (23 + 168/384, 7, 2, False), (23 + 180/384, 4, 3, False), (23.5, 1, 3))
 for t, key in ((276, 10), (288, 13)):   # (the first may be the end of a piece dropped above)
     e.c.notes = [n for n in e.c.notes if not (abs(n.tick - e.t(23 + t/384)) <= 2 and n.cell <= key < n.cell + n.width)]
 for t, cell, w in ((252, 4, 3), (264, 7, 2), (276, 9, 3), (288, 12, 3)): e.add('CHR' if w > 2 else 'TAP', 23 + t/384, cell, w)

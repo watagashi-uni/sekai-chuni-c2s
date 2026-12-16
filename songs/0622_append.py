@@ -16,11 +16,11 @@ for i, m in enumerate((22.625, 22.6667, 22.7083, 22.75)): e.place(m, 6, 4 if i %
 e.air(23.75, 9, ''); e.air(24.75, 0, '')
 
 # 42.78-43: the right hand leaves its hold and sweeps 8 critical traces to the left edge, 0.04 s
-# apart: one sweep, all FLK (draft wrote the two-key ones TAP). The left hand, up at 42.75, takes the
-# last ones and the slide from 8-16 at 43 runs into it while the right hand strikes the head at 43.25.
-for m, key in ((42.78125, 11), (42.875, 7), (42.96875, 3)): e.kind(m, key, 'FLK')
-for n in e.c.notes:
-    if n.kind == 'FLK' and T(42.78) <= n.tick <= T(43): n.flick = 'L'
+# apart: one sweep, dense, so one SLIDE through them (draft wrote the two-key ones TAP, so not its own).
+# The slide from 8-16 at 43 runs into its end while the right hand strikes the head at 43.25.
+run = sorted((n for n in e.c.notes if T(42.78) <= n.tick <= T(43) and n.cell + n.width <= 13 and n.width <= 4), key=lambda n: n.tick)
+e.c.notes = [n for n in e.c.notes if not any(n is x for x in run)]
+e.slide(*((n.tick / 384, n.cell, n.width, n is run[0] or n is run[-1]) for n in run))
 
 # 43.25-47, 44-46: a slide 8 keys wide in the middle with beats on both sides: a hand covers a half,
 # its thumb on the slide, its outer fingers on the beats (charting.md 7). check.py's 3 hands at 44.5,
@@ -54,7 +54,7 @@ e.cut(70.75, 8)
 # (a picture; draft made 8 FLKs of it, half of them dropped). The thumbs hold it: a wide hold, the
 # disc drawn on it. 78.75: a full-width critical trace flicks up off it all, which draft lost (as a
 # FLK after the others): AIRs on the three ends.
-e.clear(78.51, 78.74, ('FLK',)); e.cut(78.5, 8)
+e.clear(78.51, 78.74, ('FLK',)); e.drop(78.5, 8)   # (a SLIDE through the disc in the draft)
 e.hold(78.5, 78.75, 6, 4, ex=True, air='AIR')
 for key in (1, 14): e.long(78.75, key, end=True).air = 'AIR'
 write(e, 78.5156, 78.7344 - 78.5156, [arc(8, .5, 5.2, .5, 0, 2, 24)])

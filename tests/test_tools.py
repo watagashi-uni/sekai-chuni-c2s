@@ -46,9 +46,11 @@ class Draft(Charts):
         self.assertEqual(len(left), 1)
         line, = c.lines   # off the flick at 1.5, down on the tap at 2
         self.assertEqual((line.points[0][0], line.points[-1][0]), (1.5 * RES, 2 * RES))
-        stair = [n for n in c.notes if 2.2 * RES < n.tick < 2.5 * RES]
-        self.assertEqual([n.kind for n in stair], ['FLK'] * 6)
-        self.assertTrue(all(b.cell + b.width == a.cell for a, b in zip(stair, stair[1:])), 'side by side')
+        # the stair of six traces 0.04 s apart: dense flicks, one SLIDE through them
+        self.assertEqual([n for n in c.notes if 2.2 * RES < n.tick < 2.5 * RES], [])
+        sweep, = [l for l in c.longs if 2.2 * RES < l.tick < 2.5 * RES]
+        self.assertEqual((sweep.kind, len(sweep.points)), ('SLD', 6))
+        self.assertTrue(all(b[1] + b[2] == a[1] for a, b in zip(sweep.points, sweep.points[1:])), 'side by side')
 
     def test_the_file_keeps_everything(self):
         c, _ = draft(self.pjsk(demo()))
