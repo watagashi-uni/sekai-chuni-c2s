@@ -1,10 +1,7 @@
 """嬢王 APPEND"""
 from song import *
 e = start()
-# 1.875: two taps, each with a trace on the same keys every 1/32 after it: PJSK's fingers stay there.
-# Rubbed FLKs 0.04 s apart in place are not that: two short HOLDs.
-e.clear(1.9, 2.01, ('FLK',))
-for key, cell in ((1, 0), (10, 9)): e.cut(1.875, key); e.hold(1.875, 2, cell, 3)
+# 1.875: two taps, each with a trace on the same keys every 1/32 after it: short HOLDs (draft).
 # 24-26: the right hand holds the middle for two bars and switches between short holds on either
 # side of it; PJSK puts a trace flick over the middle and the side just let go (1 tick after that
 # hold's end) on each switch. As a FLK it is a rub on held keys and on a tail, at the same instant
@@ -13,12 +10,8 @@ for key, cell in ((1, 0), (10, 9)): e.cut(1.875, key); e.hold(1.875, 2, cell, 3)
 assert e.clear(24.2, 25.9, ('FLK',)) == 11
 e.cut(26, 13)
 for key in (12, 15): e.long(25.9974, key, end=True).air = 'AIR'
-# 27.5: one tap whose slides fan out over the right side, shaking a key back and forth every 1/32
-# (one a headless twin on the head, another starting under the held one), and lift at 28. Left: a
-# slide out of the tap to 4-8. Right: the tap at 12-16 widens over the lanes the other two reach.
-e.drop(27.5, 1); e.drop(27.5, 1); e.drop(27.7526, 1); e.cut(27.5, 13)
-e.slide((27.5, 0, 4), (27.78125, 4, 4), (28, 4, 4), air='AIR')
-e.slide((27.5, 12, 4), (27.78125, 8, 8), (28, 8, 8), air='AIR')
+# 27.5: one tap whose slides fan out over the right side, shaking a key back and forth every 1/32: an
+# effect, kept as PJSK draws it.
 # 43: the edges are held (short holds with a trace on them every 1/16) while the middle is struck
 # every 1/16: two HOLDs, the middle for the fingers next to the right one (folern 48), not 28 FLKs.
 for key in (1, 13): e.drop(43, key); e.hold(43, 43.9375, key - key % 12, 4)
