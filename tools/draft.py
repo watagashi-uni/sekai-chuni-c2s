@@ -31,6 +31,9 @@ def span(cell, width):
     """The keys of a PJSK note: 2 lanes are 3 keys, 3 are 4, 6 are 8."""
     w = max(1, min(16, int(width + 0.5)))
     if abs(width - 4 / 3) < 0.01: w = 2
+    # A note in the very middle stays there, as the player draws it: an odd width cannot, so one
+    # key wider (2 lanes are 4 keys, 4 are 6, 8 are 12, 10 are 14)
+    if abs(cell + width / 2 - 8) < 0.01 and w % 2: return 8 - (w + 1) // 2, w + 1
     left = cell + (width - w) / 2
     lean = -0.001 if cell + width / 2 < 8 else 0.001   # a tie goes outwards
     return max(0, min(16 - w, int(left + lean + 0.5))), w
@@ -101,7 +104,8 @@ def apart(p, longs, keys):
         def ways(g):
             if g in fixed: return [now[g]]
             (cell, width), w = home[g], span(*home[g])[1]
-            return [(c, v) for v in ([w, w - 1] if w > 2 else [w]) for c in range(0, 17 - v) if abs(c + v / 2 - cell - width / 2) <= 1]
+            # one key narrower; two where span() made a note in the middle a key wider than it rounds to
+            return [(c, v) for v in ([w, w - 1] + [w - 2] * (w > 3) if w > 2 else [w]) for c in range(0, 17 - v) if abs(c + v / 2 - cell - width / 2) <= 1]
         def cost(g, way): return abs(way[0] + way[1] / 2 - home[g][0] - home[g][1] / 2) + 1.1 * (span(*home[g])[1] - way[1])
         def price(new):
             at = lambda g: new.get(g, now[g])
