@@ -43,12 +43,12 @@ for m in (30.0104, 38.0104, 64.0104, 72.0104):
 # 34.25-36, 68.25-70: two narrow slides held still in the middle (4-7, 9-12), the critical melody between
 # them and beats at the edges: charting.md 7, "one hand per hold" (this very passage is the example there).
 # A hand holds each, its thumb takes the middle and its outer fingers the beats. The middle key lies
-# across the gap, a key over each hold (draft had it 7-11, two keys over the right one only), an ExTAP as
+# across the gap, a key over each hold (draft has it 5-11, two keys over each), an ExTAP as
 # it is struck on held keys. The hands cannot lift: the flicks up at the edges are ExTAPs without AIR.
 for m in (34.25, 68.25):
     for n in e.c.notes:
         if T(m) <= n.tick < T(m + 1.75):
-            if (n.cell, n.width) == (7, 4): n.cell, n.width, n.kind = 6, 4, 'CHR'
+            if (n.cell, n.width) == (5, 6): n.cell, n.width, n.kind = 6, 4, "CHR"
             elif n.air: n.air, n.kind = '', 'CHR'
 
 # 37.25, 71.25: draft turned the critical node in the middle of the two slides that swerve out (a
@@ -56,13 +56,8 @@ for m in (34.25, 68.25):
 for m in (37, 71):
     for l in e.c.longs:
         if l.tick == T(m): l.points = [q for q in l.points if not (q[3] and T(m + .25) < q[0] < T(m + .26))]
-# 71.25-71.5: two slides at the edges that leap from side to side every 6 ticks (at 37.25 the same two sweep
-# in and out smoothly): an effect. Under two flat hands; held at the edges, each up to its flick.
-for key in (1, 13): straight(e.long(71.25, key))
-
-# 56-59.75: holds whose width flickers between 4 lanes and 1 every 3 ticks (an effect): held still.
-for l in e.c.longs:
-    if T(56) <= l.tick <= T(58) and len(l.points) > 10: straight(l)
+# 71.25-71.5 (two slides at the edges that leap from side to side every 6 ticks) and 56-59.75 (holds whose
+# width flickers every 3 ticks): effects, kept as PJSK draws them.
 
 # 81.69-81.88: one sweep to the left over critical traces 1/32 apart (all FLK): all flick to the left.
 for n in e.c.notes:
