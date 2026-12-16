@@ -4,14 +4,16 @@ chart of the song.
   compare.py append.json ours.c2s [official.c2s --offset 2] [--from 85 --to 110]
 
 First every PJSK note nothing in ours is hit for: a key that went missing, or
-one changed on purpose (say so in songs/<name>.py). And every AIR CRUSH plate
-where PJSK has nothing at all: made up, so it goes. Then, with the official
+one changed on purpose (say so in songs/<name>.py). Every long note that ours
+does not hold: a hand holds one or two and plays on (docs/charting.md), so it is
+seldom right to let go. And every AIR CRUSH plate where PJSK has nothing at all:
+made up, so it goes. Then, with the official
 chart, what each measure is made of in both. --offset: official measure minus
 PJSK measure. Measures are PJSK's, from 0, which is also what ours count.
 """
 import argparse
 from collections import Counter
-from c2s import RES, load_c2s, load_pjsk
+from c2s import RES, Long, load_c2s, load_pjsk
 
 
 def hit(c):
@@ -39,6 +41,18 @@ def missing(p, c, slack=5):
         q = l.points[0]
         if l.kind != 'GUIDE' and l.head and not covered(*q[:3]): out.append((*q[:3], 'head of a long note'))
     return sorted(out)
+
+
+def let_go(p, c):
+    """[(long note of PJSK's, how much of it ours holds or has an AIR line for)]
+    of those of 0.3 s and more that are held for less than 4/5."""
+    out, hands = [], c.longs + [Long('SLD', [(*q[:3], True) for q in l.points]) for l in c.lines]
+    for l in p.longs:
+        if l.kind == 'GUIDE' or p.seconds(l.last) - p.seconds(l.tick) < 0.3: continue
+        ticks = [l.tick + (l.last - l.tick) * (i + .5) / 24 for i in range(24)]
+        held = sum(any(x.points[0][0] <= t <= x.points[-1][0] and min(sum(l.at(t)), sum(x.at(t))) - max(l.at(t)[0], x.at(t)[0]) > 0.3 for x in hands) for t in ticks) / 24
+        if held < 0.8: out.append((l, held))
+    return out
 
 
 def made_up(p, c, slack=5):
@@ -76,6 +90,9 @@ if __name__ == '__main__':
     gone = [m for m in missing(load_pjsk(a.source), ours) if inside(m[0] / RES)]
     print(len(gone), 'PJSK notes nothing is hit for')
     for t, cell, w, what in gone: print(f'  {t / RES:8.3f}  keys {cell:.0f}-{cell + w - 1:.0f}  {what}')
+    loose = [(l, held) for l, held in let_go(load_pjsk(a.source), ours) if inside(l.tick / RES)]
+    print(len(loose), 'PJSK long notes ours lets go of')
+    for l, held in loose: print(f'  {l.tick / RES:8.3f}-{l.last / RES:.3f}  keys {l.points[0][1]:.0f}-{sum(l.points[0][1:3]) - 1:.0f}  held {held:.0%}')
     extra = [t for t in made_up(load_pjsk(a.source), ours) if inside(t // RES)]
     if extra: print(f'{len(extra)} plates where PJSK has nothing: ' + ' '.join(f'{t / RES:.3f}' for t in extra))
     if a.official:

@@ -242,10 +242,13 @@ def path(l):
         if t <= out[-1][0]:
             if q[1:3] == out[-1][1:3]: continue
             t = out[-1][0] + STEP
+            # Shaken to and fro many times a tick, it would fall behind for good.
+            if t > q[0] + 4 * STEP and not q[3]: continue
         out.append((t, *q[1:]))
     if out[-1][0] > l.last:   # none past the end
-        end = out.pop()
-        if out[-1][0] >= l.last: out[-1] = (l.last - STEP, *out[-1][1:])
+        end, late = out.pop(), None
+        while len(out) > 1 and out[-1][0] > l.last - STEP: late = out.pop()
+        if late and out[-1][0] < l.last - STEP: out.append((l.last - STEP, *late[1:]))
         out.append((l.last, *end[1:]))
     return out
 
