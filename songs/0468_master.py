@@ -7,16 +7,16 @@ source = load_pjsk(sys.argv[1])
 # m14, 45, 47: these taps never flick up. The three traces on each
 # guide drift by one lane at a time. Carry the tap along the ground
 # and show the beats, leaving the other hand's taps and ups intact.
+# Use one key per step on both halves, at a constant width.
 e.c.lines.clear()
-for m, x in ((14, 8), (14.25, 4), (14.5, 8), (45, 0), (47, 11)):
+for m, x, start_x, step in ((14, 8, 8, 1), (14.25, 4, 3, -1), (14.5, 8, 8, 1),
+                            (45, 0, 0, 1), (47, 11, 11, -1)):
     a = e.t(m)
-    first = e.note(m, x)
     traces = [n for n in source.notes if a < n.tick <= a + 96 and n.trace]
     tail = span(traces[-1].cell, traces[-1].width)[0]
     e.cut(m, x)
     e.cut(m + .25, tail)
-    e.slide((m, x, first.width), *((n.tick / 384, *span(n.cell, n.width))
-                                   for n in traces), ex=m >= 14.5)
+    e.slide(*((m + i/12, start_x + i*step, 5) for i in range(4)), ex=m >= 14.5)
 
 # m1/5 and m25-99: the short swipes follow the guide even when they
 # run towards the centre. At m28, 55, 59, 63, 67, 90, 91, 95 and 99

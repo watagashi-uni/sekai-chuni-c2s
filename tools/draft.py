@@ -8,6 +8,7 @@ next to the original (render.py), edit it (edit.py, or the c2s itself), run
 check.py.
 """
 import argparse
+from copy import deepcopy
 from math import ceil
 from c2s import RES, Chart, Crush, Line, Long, Note, load_pjsk, save_c2s
 from check import pinned
@@ -194,10 +195,10 @@ def untangle(chart, stair=()):
 
 
 def sweeps(c, narrow=()):
-    """FLKs one close after another that move along (4 or more, each within
-    SWEEP_SECONDS of the last) are a hand sliding over the floor: as flicks
-    they are very hard to hit. One SLIDE through them, as wide as each, nodes
-    unseen, from the TAP it starts from if there is one. A rub to and fro (a
+    """Draft a SLIDE for a moving run of FLKs (4 or more, each within
+    SWEEP_SECONDS of the last). Keep each trace as a hidden point so a
+    song can restore a one-motion swipe before finish() fits the edges.
+    Include the TAP it starts from if there is one. A rub to and fro (a
     turn at nearly every step) over most of the field or in one place stays:
     that is the play. One that jitters on its way across goes."""
     mid = lambda n: n.cell + n.width / 2
@@ -356,23 +357,26 @@ def unrushed(chart):
         z.duration = t - z.tick
 
 
-def bend(a, b, g, was=None):
+def bend(a, b, g, was=None, through=()):
     """The control points between a and b (tick, cell, width on the keys) along
     g, PJSK's path: a point in each of its corners, and in a curve as many as
     it takes to be one (within CURVE keys). They lie between the keys; the ends
     do not, and what the rounding moved those by wears off along the way. was:
-    the (cell, width) of the ends in PJSK, where it jumps at one and g has two."""
+    the (cell, width) of the ends in PJSK, where it jumps at one and g has two.
+    through: keep control points at these trace ticks when sampling a guide."""
     off = []
     for (t, cell, w), (c, v) in zip((a, b), was or (g.at(a[0]), g.at(min(b[0], g.last)))):
         off.append((cell - c, w - v))
-    ts = set()
+    ts = set(through)
     for k, (p, q) in enumerate(zip(g.points, g.points[1:])):
         if q[0] <= a[0] or p[0] >= b[0]: continue
         n = 1
         if k < len(g.ease) and g.ease[k] in (1, 2):
             most = max(abs(q[1] - p[1]), abs(q[1] + q[2] - p[1] - p[2]))
             n = max(1, min((q[0] - p[0]) // 2, ceil((most / 4 / CURVE) ** 0.5)))
-        ts |= {p[0] + round((q[0] - p[0]) * i / n) for i in range(n + 1)}
+        for i in range(n + 1):
+            t = p[0] + round((q[0] - p[0]) * i / n)
+            if not any(abs(t - u) < STEP for u in through): ts.add(t)
     out = []
     for t in sorted(ts):
         if not a[0] + 2 <= t <= b[0] - 2 or out and t - out[-1][0] < 2: continue
@@ -380,6 +384,90 @@ def bend(a, b, g, was=None):
         left = max(0, c + off[0][0] + (off[1][0] - off[0][0]) * u)
         out.append((t, round(left, 3), round(min(16 - left, v + off[0][1] + (off[1][1] - off[0][1]) * u), 3), False))
     return out
+
+
+def sweep_edges(points, notes, guides):
+    """A sweep has two continuous edges. The traces are samples of them,
+    not a succession of independently rounded keys. Keep every node on its
+    tick, with its visibility, and never blend across a change of direction."""
+    mid = lambda n: n.cell + n.width / 2
+    def turn(a, b, c): return (mid(b) - mid(a)) * (mid(c) - mid(b)) < -0.001
+
+    # A zigzag that turns at every sample has no intervening stroke
+    # to reshape. Keep the sharp corners even under an eased guide.
+    if all(turn(*triple) for triple in zip(notes, notes[1:], notes[2:])): return points
+
+    def error(n, path):
+        x, w = path.at(n.tick)
+        return max(abs(x - n.cell), abs(x + w - n.cell - n.width))
+
+    # A matching eased guide describes the curve better than its sparse
+    # traces. Only follow it if it stays within one lane of both edges.
+    if not any(q[3] for q in points[1:-1]) and all(q[0] - p[0] >= STEP for p, q in zip(points, points[1:])):
+        lo, hi = 0, len(points) - 1
+        while lo < hi and points[lo][1:3] == points[lo + 1][1:3]: lo += 1
+        while hi > lo and points[hi][1:3] == points[hi - 1][1:3]: hi -= 1
+        a, b = points[lo], points[hi]
+        for g in guides:
+            if lo >= hi or not any(g.ease) or any(p[0] == q[0] and p[1:3] != q[1:3] for p, q in zip(g.points, g.points[1:])): continue
+            if span(*g.points[0][1:3]) != a[1:3] or span(*g.points[-1][1:3]) != b[1:3]: continue
+            via = bend(a[:3], b[:3], g, through={n.tick for n in notes[lo + 1:hi]})
+            path = Long('SLD', points[:lo + 1] + via + points[hi:])
+            if all(error(n, path) <= 4/3 + CURVE and over(*path.at(n.tick), n.cell, n.width) for n in notes):
+                return path.points
+
+    # Fit both sides in time, splitting at the worst miss until each edge
+    # is within half a PJSK lane. Keep turns, stops and width pulses exact.
+    out = list(points)
+    def fit(i, j):
+        if j <= i + 1: return
+        line = Long('SLD', [points[i], points[j]])
+        miss, k = max((error(notes[k], line), k) for k in range(i + 1, j))
+        if miss > 2/3 + 0.001:
+            fit(i, k)
+            fit(k, j)
+        else:
+            for k in range(i + 1, j):
+                t = points[k][0]
+                x, w = line.at(t)
+                out[k] = (t, round(x, 3), round(w, 3), False)
+
+    i = 0
+    for k, (p, q, r) in enumerate(zip(notes, notes[1:], notes[2:]), 1):
+        pulse = (q.width - p.width) * (r.width - q.width) < -0.001
+        stop = (q.cell, q.width) in ((p.cell, p.width), (r.cell, r.width))
+        if points[k][3] or turn(p, q, r) or pulse or stop:
+            fit(i, k)
+            i = k
+    fit(i, len(points) - 1)
+    return out
+
+
+def sweep_paths(p, c):
+    """Yield (SLIDE, fitted points) for untouched runs of rounded traces.
+    Both sweeps() and hand edits make these. Exclude real long notes, even
+    ones with traces on them, and paths already shaped by hand."""
+    keys = {(n.tick, *span(n.cell, n.width)): n for n in p.notes}
+    heads, guides = {}, {}
+    for g in p.longs:
+        if g.kind == 'GUIDE': guides.setdefault((g.tick, g.last), []).append(g)
+        else: heads.setdefault(g.tick, []).append(g)
+    for l in c.longs:
+        if l.kind != 'SLD' or len(l.points) < 3 or all(q[3] for q in l.points): continue
+        if any(over(*l.points[0][1:3], *g.points[0][1:3]) for g in heads.get(l.tick, ())): continue
+        notes = [keys.get(q[:3]) for q in l.points]
+        if not notes[0] or any(not n or not n.trace for n in notes[1:]): continue
+        points = sweep_edges(l.points, notes, guides.get((l.tick, l.last), ()))
+        if points != l.points: yield l, points
+
+
+def finish(p, c):
+    """Fit merged traces after all hand edits, then protect the keys the
+    finished SLIDEs sweep into."""
+    if p is not None:
+        for l, points in sweep_paths(p, c): l.points = points
+    guard(c)
+    return c.sort()
 
 
 def path(l):
@@ -469,6 +557,9 @@ def held(p):
 
 def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
     """trace, crit_trace: what a trace on its own becomes."""
+    # held() consumes repeated traces and the long-note pass inserts nodes.
+    # Keep the source intact for checking the final sweeps after hand edits.
+    p = deepcopy(p)
     c = Chart(bpms=list(p.bpms), mets=list(p.mets), sfl=list(p.sfl))
     trace_heads = held(p)
     # Without a head and an end it is held all the same; a flash of it is not.
@@ -734,8 +825,9 @@ if __name__ == '__main__':
     ap.add_argument('--music', type=int, default=0); ap.add_argument('--creator', default=''); ap.add_argument('--level', type=float, default=0)
     ap.add_argument('--hxd', action='store_true', help='critical holds start with an ExTAP')
     a = ap.parse_args()
-    chart, left = draft(load_pjsk(a.source), a.hxd)
-    guard(chart)
+    source = load_pjsk(a.source)
+    chart, left = draft(source, a.hxd)
+    finish(source, chart)
     save_c2s(chart, a.out, a.music, a.creator, a.level)
     print(f'{len(chart.notes)} notes, {len(chart.longs)} long notes, {len(chart.lines)} AIR lines')
     for g in left: print(f'guide drawn only: {g.tick / RES:.3f} .. {g.last / RES:.3f} cells {g.points[0][1]:.1f}+{g.points[0][2]:.1f} -> {g.points[-1][1]:.1f}+{g.points[-1][2]:.1f}')

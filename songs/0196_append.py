@@ -18,8 +18,10 @@ assert line.points[0][0] == e.t(24.625)
 e.c.lines.remove(line)
 e.cut(24.625, 4)
 e.cut(24.875, 11)
-e.slide((24.625, 1, 6), (24 + 16/24, 3, 5), (24 + 17/24, 4, 5),
-        (24 + 19/24, 7, 5), (24 + 20/24, 8, 5), (24.875, 9, 6), ex=True)
+# Travel faster through the two-step gap at the crossing. Keep both
+# ends in place and one width through the whole motion.
+e.glide(6, (24.625, 1), (24 + 16/24, 2), (24 + 17/24, 3),
+        (24 + 19/24, 7), (24 + 20/24, 8), (24.875, 9), ex=True)
 # 24.708: show the crossing trace only on the moving strip.
 straight = e.long(24.5, 8)
 straight.points = [q for q in straight.points if q[0] != e.t(24 + 17/24)]

@@ -1,6 +1,5 @@
 """エンパープル APPEND"""
 from song import *
-from draft import span
 e = start()
 pjsk = load_pjsk(sys.argv[1])
 # 3-3.5: the slide whose edges shake every few ticks: an effect, kept as PJSK draws it.
@@ -13,8 +12,10 @@ for a, b in ((25.5, 25.875), (52.5, 52.917)):
     e.c.lines = [l for l in e.c.lines if l.points[0][0] != e.t(a)]
     e.cut(a, 0 if a == 25.5 else 13); e.cut(b, 13)
     run = sorted((n for n in pjsk.notes if n.trace and e.t(a) <= n.tick <= e.t(b) + 1), key=lambda n: n.tick)
-    assert len(run) == 10, run
-    e.slide(*((n.tick / 384, *span(n.cell, n.width)) for n in run), ex=True)
+    # Nine intervals cross twelve keys. Put the faster steps together,
+    # retaining the gap before the V and the sharp turn at its tip.
+    cells = (0, 1, 2, 3, 5, 7, 9, 10, 11, 12) if a == 25.5 else (12, 9, 6, 2, 0, 2, 4, 6, 9, 12)
+    e.glide(4, *((n.tick/384, x) for n, x in zip(run, cells, strict=True)), ex=True)
 # 33.5625-33.8125: three critical slides, each ending (unjudged) on a critical trace of its own keys: that
 # trace is its end, not a second touch on it.
 for m, key in ((33.5625, 1), (33.6875, 13), (33.8125, 1)): e.cut(m, key)

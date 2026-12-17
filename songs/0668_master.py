@@ -39,16 +39,14 @@ for g in source.longs:
             n.kind, n.flick = 'FLK', 'R' if b > a else 'L'
 
 # 21, 25, 29, 55 and 103: four steps in 30 ms on each side, both
-# hands fanning out (in at 29). Keep even the narrow steps as nodes.
+# hands fanning out (in at 29). Space the outward steps evenly and
+# taper the inward pair to the common two-key trace. Mirror both edges.
 for m in (21.75, 25.75, 29.75, 55.75, 103.75):
     e.clear(m, m + .04)
-    head = ((0, 4), (12, 4)) if m == 29.75 else ((5, 3), (8, 3))
+    left = [(0, 4), (2, 4), (4, 3), (6, 2), (7, 2)] if m == 29.75 else [(4 - i, 4) for i in range(5)]
     for side in (0, 1):
-        pts = [(m, *head[side])]
-        for i in range(1, 5):
-            pair = sorted(span(t.cell, t.width) for t in source.notes if t.trace and t.tick == e.t(m) + i * 3)
-            pts.append((m + i / 128, *pair[0 if side == 0 else -1]))
-        e.slide(*pts, ex=True)
+        e.slide(*((m + i/128, 16 - x - w if side else x, w)
+                  for i, (x, w) in enumerate(left)), ex=True)
 
 # 34-39 and 67-72 have genuine stacked heads and swipes. Keep each
 # widening strip at full size so the next finger can join on the outside.

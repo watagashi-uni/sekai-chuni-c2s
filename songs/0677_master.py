@@ -10,15 +10,16 @@ def traces(a, b):
             if e.t(a) <= n.tick <= e.t(b) and n.trace]
 
 
-# m0-7: each narrow staircase walks right in 82 ms steps.
+# m0-7: each narrow staircase walks right in 82 ms steps. The
+# visible nodes are three keys apart on a strip of constant width.
 # Give the two shorter answers their own start, not a jump
 # back through the previous sweep.
 e.clear(0, 8, ('FLK',))
-for i in range(16):
+for i, start_x in enumerate((0, 1, 0, 1, 2, 1, 0, 2)*2):
     m = i/2
-    e.slide(*traces(m, m+.25), ex=True)
+    e.slide(*((m + j/16, start_x + 3*j, 2) for j in range(5)), ex=True)
 for m in (3, 7):
-    e.slide(*traces(m+.8125, m+.9375), ex=True)
+    e.slide(*((m + .8125 + j/16, 4 + 3*j, 3) for j in range(3)), ex=True)
 
 # m8 and 12: the unbroken guides have stationary pulses and
 # no ups. Hold one side while the other plays the rhythm.
@@ -77,7 +78,8 @@ for m in (47, 55, 63):
 # taps with the left, then alternate into the right sweep.
 # m67 and 69: the sweep slows to a stop. m80-87: a tap
 # starts each narrow walk. Follow its four traces on the
-# ground while leaving the other hand's taps in place.
+# ground while leaving the other hand's taps in place. Each walk from
+# the middle to the edge and back advances a key per sixteenth.
 for m, x in ((67.75, 13), (69.75, 1)):
     e.drop(m+3/16, x)
     e.cut(m, 7)
@@ -86,8 +88,11 @@ for m, x in ((67.75, 13), (69.75, 1)):
 for g in source.longs:
     if g.kind == 'GUIDE' and e.t(80) < g.tick < e.t(87):
         m = g.tick/384
-        a, w = span(*g.points[0][1:3])
+        a = span(*g.points[0][1:3])[0]
+        b = span(*g.points[-1][1:3])[0]
         e.cut(m, a)
-        e.cut(m+.25, span(*g.points[-1][1:3])[0])
-        e.slide((m, a, w), *traces(m, m+.25), ex=m >= 84)
+        e.cut(m+.25, b)
+        start_x = {0: 0, 5: 4, 8: 8, 13: 12}[a]
+        step = 1 if b > a else -1
+        e.slide(*((m + i/16, start_x + step*i, 4) for i in range(5)), ex=m >= 84)
 save(e, 677, 31)

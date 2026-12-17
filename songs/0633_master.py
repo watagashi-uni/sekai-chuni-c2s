@@ -17,7 +17,8 @@ e.c.lines.clear()
 e.cut(19 + 7/64, 7)
 e.cut(19 + 26/64, 13)
 g, = [l for l in source.longs if l.kind == 'GUIDE' and l.tick//384 == 19]
-e.slide(*[(t/384, *span(x, w)) for t, x, w, _ in g.points])
+# Keep a single width through the guide's quick last step.
+e.glide(3, *((p[0]/384, x) for p, x in zip(g.points, (7, 8, 9, 11, 12), strict=True)))
 e.note(21 + 53/64, 7).flick = 'L'
 
 # m25 and 55: protect the gold swipes. m33, 78 and 94:

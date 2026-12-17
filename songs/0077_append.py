@@ -7,7 +7,7 @@ pjsk = load_pjsk(sys.argv[1])
 AIRS = {'U': 'AIR', 'L': 'AUL', 'R': 'AUR'}
 
 
-def along(m):
+def along(m, cells, width):
     """The TAP at m and the guide from it, with a trace every 1/8 on it: a SLIDE from the TAP with
     a node on each trace, ending on the last one (with its flick as AIR)."""
     t = e.t(m)
@@ -20,7 +20,8 @@ def along(m):
     for n in on:
         c, v = span(n.cell, n.width)
         e.c.notes = [x for x in e.c.notes if not (abs(x.tick - n.tick) <= 2 and x.cell < c + v and c < x.cell + x.width)]
-    e.slide((m, cell, w), *((n.tick / RES, *span(n.cell, n.width)) for n in on), air=AIRS.get(on[-1].flick, ''))
+    e.slide(*((n.tick / RES, x, width) for n, x in zip([head, *on], cells, strict=True)),
+            air=AIRS.get(on[-1].flick, ''))
 
 
 def sweep(m, key, *flicks):
@@ -38,7 +39,14 @@ def sweep(m, key, *flicks):
 # the hand starts on a plain TAP and is led along the guide, never swiping (as 0450 75-78): a SLIDE
 # from the TAP along each guide, a node on each trace. 8, 8.5, 9: the last trace is a critical
 # sideways flick: AIR on the slide's end, as PJSK has it.
-for m in (1, 3, 5, 6, 7, 8, 8.5): along(m)
+# The eighths sit on straight strokes. Mirror each turn at constant width.
+wave = [0, 1, 2, 3, 4, 3, 2, 1]
+along(1, [8 + x for x in wave*2 + [0]], 4)
+along(3, [4 - x for x in wave*2 + [0]], 4)
+for m in (5, 7): along(m, [12 - x for x in wave + [0]], 4)
+along(6, wave + [0], 4)
+along(8, [0, 3, 6, 3, 0], 4)
+along(8.5, [11, 8, 5, 8, 11], 5)
 # 18.375, 18.625, 18.75, 22.375, 22.625, 22.75, 47: a critical TAP on a hold whose head PJSK does
 # not judge: the TAP is its head (ExTAP), not a CHR on top of it.
 for m, key in ((18.375, 1), (18.625, 5), (18.75, 9), (22.375, 13), (22.625, 9), (22.75, 5), (47, 1), (47, 13)):

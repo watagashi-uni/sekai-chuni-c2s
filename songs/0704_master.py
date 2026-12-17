@@ -56,15 +56,15 @@ for m, x in ((28, 13), (28.25, 9), (28.5, 5)):
     e.air(m, x)
 
 # m61 and 65: three steps at 68 ms intervals head left.
-# Start on the actual tap, not the previous hold's release.
+# Start on the actual tap, keeping the three steps equidistant
+# between the outside edges of the sweep.
 for m in (61.625, 65.125):
     if m == 65.125:
         e.drop(m, 5)
     n = e.note(m, 4 if m < 62 else 13)
     e.c.notes.remove(n)
     e.clear(m, m+.13, ('FLK',))
-    e.slide((m, n.cell, n.width), *[(t.tick/384, *span(t.cell, t.width))
-            for t in source.notes if t.trace and e.t(m) < t.tick <= e.t(m+.125)],
+    e.slide(*((m + i/24, n.cell - 1 - i, 5) for i in range(4)),
             air='AUL' if m < 62 else '')
 
 # m64 and 70-71: the zero-length left tap and same-key
