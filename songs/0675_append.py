@@ -45,4 +45,14 @@ l = e.long(49.354, 4); l.points[0] = (l.tick, 3, 2, True)
 # 81-83, 266.75-268.5: one hand holds a wide slide in the middle while the other plays over it.
 # 268.9-270.25: a count of short slides shaped as digits; 272.25, 280.25: two slides, one a hand, with a
 # lightning bolt between them.
+# m136-137: two real half-width presses enter the skip.
+# Their ends are unjudged. The full-width trace starts the
+# closing zigzag under the same hands. Carry the left hand
+# into it and let the right go, with no fresh attack.
+l = e.long(136, 3)
+tail = e.long(137, 7)
+l.kind = 'SLD'
+l.points[-1] = (tail.tick-1, 0, 8, False)
+l.points.extend(tail.points)
+e.c.longs.remove(tail)
 save(e, 675, 37)
