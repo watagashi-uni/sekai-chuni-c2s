@@ -181,6 +181,17 @@ class Draft(Charts):
         self.assertEqual([l.kind for l in c.longs], ['SLD'])
         self.assertEqual([n.kind for n in c.notes], ['TAP'])
 
+    def test_a_flicked_tap_that_traces_spread_from_is_one_fling(self):
+        # スーサイドパレヱド 72.625: a critical TAP flicked right, four critical traces flicked right 1/128 on
+        s = Score()
+        s.flick(1, 0, 3, direction=2, crit=True)
+        for i, lane in enumerate((1, 2, 3, 4)): s.add(1 + (i + 1) / 128, lane, 3, base=4, category=8, direction=2, crit=True)
+        s.tap(2, 8)
+        c, _ = draft(self.pjsk(s))
+        slide, = c.longs
+        self.assertEqual((slide.kind, slide.tick, bool(slide.air)), ('SLD', RES, True))   # from the TAP, up off its end
+        self.assertEqual([n.tick for n in c.notes], [2 * RES])
+
     def test_a_trace_on_a_long_note_that_leaps(self):
         # A slide that jumps from edge to edge every few ticks: a trace where it was a moment ago is on it
         s = Score(); s.chain((1, 0, 4), *((1 + i / 96, 0 if i % 2 else 8, 4) for i in range(1, 24)), (1.25, 0, 4))

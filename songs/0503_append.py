@@ -39,4 +39,11 @@ for n in load_pjsk(sys.argv[1]).notes:
     if n.trace and e.t(landing) < n.tick <= e.t(105 + 160/384):
         m = n.tick / 384 + e.off
         e.draw((m, n.cell + .2), (m, n.cell + n.width - .2), color='BLK')
+# 31.5 (PJSK 29.5): the left hand lets go of the hold at 0-4 with a flick to the right, into
+# critical traces going right 1/32 on (the slide sweeps() makes of them). Lifted there, it could
+# not be down on them 0.036 s later (hands.py): the hold goes on into that slide, no AIR.
+h, sweep = e.long(31.5, 0, end=True), e.long(31.53125, 1)
+h.kind, h.air = 'SLD', sweep.air
+h.points = h.points[:-1] + [(*h.points[-1][:3], False)] + sweep.points
+e.c.longs.remove(sweep)
 save(e, 503, 35)

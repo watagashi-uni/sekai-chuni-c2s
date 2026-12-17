@@ -20,7 +20,7 @@ e.kind(65.5, 5, 'CHR'); e.line(65.5, 5, 66)
 # stairs. Remove the slide inferred from the very same traces, or the hand
 # must hold down the keys it strikes. Keep the opposite taps at 97.5 and 106.5.
 for a, x, y in [(81.5, 0, 14), (81.75, 0, 14), (97.5, 0, 14), (97.75, 0, 14), (106.5, 14, 0), (106.75, 14, 0)]:
-    sweep, = [l for l in e.c.longs if e.t(a) < l.tick < l.last < e.t(a + .25) and l.kind == 'SLD']
+    sweep, = [l for l in e.c.longs if e.t(a) <= l.tick < l.last < e.t(a + .25) and l.kind == 'SLD']
     e.c.longs.remove(sweep)
     e.clear(a, a+.249); e.stairs('TAP', a, a+.25, 8, x, y, 2); e.kind(a, x, 'CHR')
 e.add('TAP', 97.5, 12, 4)
