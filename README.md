@@ -77,6 +77,7 @@ python3 tools/build.py                       # 全部重新生成到 charts/
 python3 tools/build.py --diff 0447_append    # 只生成一张，并列出变了哪些记录
 python3 tools/check.py charts/*.c2s
 python3 tools/compare.py .cache/scores/0447_append.json charts/0447_append.c2s    # 漏掉的键、松开的长条、凭空加的板
+python3 tools/hands.py charts/*.c2s                    # 用两只手打一遍，列出打不了和很紧的地方
 python3 tools/show.py charts/0447_append.c2s --from 64 --to 66      # 一行一个时刻，列出键位和按着的长条
 python3 tools/render.py out.png --from 60 --to 68 --cell 9 .cache/scores/0447_append.json charts/0447_append.c2s
 ```

@@ -20,6 +20,7 @@ from compare import forgiven, made_up, missing   # noqa: E402
 from demo import Score, demo   # noqa: E402
 from draft import draft, guard   # noqa: E402
 from edit import Edit   # noqa: E402
+from hands import play   # noqa: E402
 
 
 class Charts(unittest.TestCase):
@@ -381,6 +382,44 @@ class Repository(unittest.TestCase):
             self.assertTrue((settings.PICTURES / f'{p.stem}.webp').exists() and p.stem in drawn, f'{p.stem} has no picture')
             self.assertIn(f'](charts/{p.stem}.webp)', listed)
         self.assertEqual([p.stem for p in (ROOT / 'songs').glob('*.py') if f'`{p.stem}`' not in listed], [])
+
+
+class Hands(unittest.TestCase):
+    """tools/hands.py plays a chart with two hands: made-up charts at 120 BPM, a beat 0.5 s."""
+
+    def chart(self, notes=(), longs=(), lines=()):
+        c = Chart(bpms=[(0, 120.0)], mets=[(0, 4, 4)])
+        c.notes, c.longs, c.lines = list(notes), list(longs), list(lines)
+        return c.sort()
+
+    def broken(self, c): return [what for _, what in play(c)[0]]
+
+    def test_two_hands_play_both_sides(self):
+        notes = [Note('TAP', RES + k * RES // 8, 0 if k % 2 else 13, 3) for k in range(16)]
+        self.assertEqual(self.broken(self.chart(notes)), [])
+
+    def test_a_hand_up_on_an_air_line_strikes_nothing(self):
+        held = Long('HLD', [(RES, 0, 4, True), (3 * RES, 0, 4, True)])
+        start = Note('CHR', RES, 12, 4)
+        tap = Note('TAP', RES + RES // 2, 13, 2)
+        self.assertEqual(self.broken(self.chart([start, tap], [held])), [])
+        line = Line('CHR', [(RES, 12, 4, 5.0, False), (2 * RES, 12, 4, 5.0, False)])
+        self.assertEqual(len(self.broken(self.chart([start, tap], [held], [line]))), 1)
+
+    def test_the_hands_that_hold_strike_away_from_it_only_so_fast(self):
+        longs = [Long('HLD', [(RES, c, 2, True), (3 * RES, c, 2, True)]) for c in (0, 14)]
+        slow = [Note('TAP', RES + k * RES // 4, 6, 2) for k in range(1, 6)]   # 0.5 s apart
+        fast = [Note('TAP', RES + k * RES // 32, 6, 2) for k in range(1, 6)]  # 0.0625 s apart: 0.125 s a hand
+        self.assertEqual(self.broken(self.chart(slow, longs)), [])
+        self.assertGreater(len(self.broken(self.chart(fast, longs))), 0)
+
+    def test_an_air_down_does_not_lift_the_hand(self):
+        # the other hand holds 12-16: 2-4 right after is the first hand's
+        held = [Long('HLD', [(RES - RES // 4, 12, 4, True), (2 * RES, 12, 4, True)])]
+        notes = [Note('TAP', RES, 0, 4, air='ADW'), Note('TAP', RES + RES // 32, 2, 2)]
+        self.assertEqual(self.broken(self.chart(notes, held)), [])
+        notes[0].air = 'AIR'
+        self.assertGreater(len(self.broken(self.chart(notes, held))), 0)
 
 
 if __name__ == '__main__': unittest.main()

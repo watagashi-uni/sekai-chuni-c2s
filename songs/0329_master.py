@@ -14,4 +14,8 @@ e.air(102.25, 8, '')
 # 65 ms after the wide flick, so keep its accent on the ground.
 e.air(67.25, 8, '')
 e.kind(67.25, 8, 'CHR')
+# 77.25: both hands hold the two slides at the edges (0-3, 8.3-16) when PJSK's flick comes at 4-6:
+# the hand that strikes it cannot go up without letting its slide go (hands.py). The accent stays.
+e.air(77.25, 4, '')
+e.kind(77.25, 4, 'CHR')
 save(e, 329, 37)
