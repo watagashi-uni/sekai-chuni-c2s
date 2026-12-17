@@ -6,7 +6,7 @@
 
 ![チルノのパーフェクトさんすう学園 APPEND 转换结果的一段](docs/showcase.webp)
 
-*转换结果的一段：チルノのパーフェクトさんすう学園 APPEND，每列是 48～73 小节里的两小节。10 张谱的整谱图在[谱面列表](docs/songs.md#预览图)。*
+*图中是チルノのパーフェクトさんすう学園 APPEND 的第 48～73 小节，每列两小节。所有已转谱面的整谱图见[谱面列表](docs/songs.md#预览图)。*
 
 ## 典型对照
 
@@ -55,6 +55,7 @@ python3 examples/demo.py demo.json
 python3 tools/draft.py demo.json demo.c2s                 # 自动草稿
 PYTHONPATH=tools python3 examples/demo_song.py demo.json demo.c2s   # 草稿加手工修改
 python3 tools/check.py demo.c2s                           # 找可疑的地方
+python3 tools/hands.py demo.c2s --trace 1 1.75            # 看这段怎么分左右手
 python3 tools/render.py demo.png demo.json demo.c2s       # 并排画图
 ```
 
@@ -90,6 +91,41 @@ python3 tools/render.py out.png --from 60 --to 68 --cell 9 .cache/scores/0447_ap
 4. 再运行 `build.py`，按 [规矩里的检查](docs/charting.md#9-检查) 过一遍，最后在 [谱面列表](docs/songs.md) 里加一行。
 
 不要直接改 `charts/` 里的 c2s，下次生成会丢。
+
+### 双手手法分析
+
+[`tools/hands.py`](tools/hands.py) 从头到尾模拟两只手怎么打。每一步都尝试把键分给左右手，考虑手指能跨多远、哪只手正在按长条、能否由另一只手接住长条再抬手。遇到 `check.py` 提示要三只手的位置，可以用它查看具体分工。
+
+```sh
+python3 tools/hands.py --quiet charts/*.c2s               # 每张谱只列一行统计
+python3 tools/hands.py charts/0447_append.c2s              # 列出问题的小节和原因
+python3 tools/hands.py charts/0447_append.c2s --trace 64 66
+```
+
+输出是文本。上面的示例谱会得到 `demo.c2s: 0 not playable, 0 tight, 0 brushed`。看每项前面的数量，脚本正常退出也可能有提示。
+
+| 提示 | 含义 | 复查方法 |
+| --- | --- | --- |
+| `not playable` | 保留下来的分手方案都违反了手法限制 | 往前看一拍，检查抬手后是否马上要落键，长条有没有手接 |
+| `tight` | 找到了打法，但有一次移动接近速度上限 | 看能否提前换手，让空手接下一键 |
+| `brushed` | 滑动中的长条提前扫过普通键或条头，可能出早 ATTACK | 对照原谱确认位置，必要时把受影响的头改成 ExTAP |
+
+`--trace` 的两个参数是从 0 开始的小节数，可以带小数。它仍然分析整张谱，只展开指定范围的过程。比如示例谱里的 `1.000 L:0-8 R:8-16` 表示第 1 小节开头左手打左半边，右手打右半边。`||` 后面是两只手的状态，`up` 表示抬手，`holds [2, 4]` 表示从第 2 格起按住 4 格，格号从 0 开始。
+
+工具只保留一部分候选打法。遇到 `tight` 可以用同一套限制再多找几种分法，例如把每一步保留的方案从默认的 24 个增到 32 个。
+
+```sh
+PYTHONPATH=tools python3 - <<'PY'
+from c2s import load_c2s
+from hands import play, rubbed
+
+chart = load_c2s('charts/0101_append.c2s')
+broken, tight = play(chart, beam=32, trace=(76.8, 77.3))
+print(len(broken), 'not playable,', len(tight), 'tight,', len(rubbed(chart)), 'brushed')
+PY
+```
+
+手法分析不判断变速时能否看清下一键，也不会发现所有多余的重按。还要对照原谱和[整谱预览图](docs/songs.md#预览图)，按[检查步骤](docs/charting.md#9-检查)回放、试打。
 
 ### 其他工具
 
