@@ -1,0 +1,120 @@
+"""0.0000034 MASTER"""
+from song import *
+from draft import span, trail
+e = start()
+source = load_pjsk(sys.argv[1])
+
+# 15-19: each three-note brush runs left, even on the right half.
+# The two longer guides at 18 and 18.375 both double back.
+n = e.note(19.125, 12)
+n.kind = 'FLK'
+for n in e.c.notes:
+    if n.kind != 'FLK': continue
+    m = n.tick / 384
+    if 15.75 < m < 16.5 or 18 < m < 19.5:
+        n.flick = 'R' if 18.1875 < m <= 18.5625 else 'L'
+# 25: the right hand finishes the hold and takes the second lift.
+# Two lifts 167 ms apart on the right do not work. Take the left-right
+# pair, the left at 25.75, then the closing right-left pair.
+e.air(25.25, 1, 'AUL')
+e.air(25.5, 7, '')
+e.air(26, 13, 'AUR')
+
+# 33.75 and 35.25: the one tap opens into two headless curves.
+# Keep one timed attack and give the second branch a gold head.
+for m in (33.75, 35.25):
+    e.cut(m, 7)
+    max((l for l in e.c.longs if l.tick == e.t(m)), key=lambda l: l.last).ex = True
+# 34.5 and 34.75: the trace just after each curve points inwards.
+e.note(34.515625, 6).flick = 'R'
+e.note(34.765625, 9).flick = 'L'
+
+# 57: the old curve already holds the left three keys. The right gold
+# tap starts its twin. Restore the full moving width two ticks later,
+# just as the first curve opens out. The tap needs only one judgement.
+e.cut(57, 9)
+l = e.long(57, 9)
+l.points[:1] = [(e.t(57), 8, 3, True), (e.t(57) + 2, 5, 6, False)]
+l.ex = True
+
+# 64.25: four leftward steps from a plain tap, not a lift. Leave the
+# separate left-hand accent at 64.5 and protect the tap after the sweep.
+e.c.lines.clear()
+e.kind(64.25, 12, 'TAP')
+e.cut(64.5, 5)
+for i, (x, w) in enumerate(((11, 2), (8, 4), (7, 2), (4, 4)), 1):
+    e.add('FLK', 64.25 + i/16, x, w, flick='L')
+e.kind(64 + 7/12, 6, 'CHR')
+# 68.5: start R-L-R after the left accent. The hand need not lift
+# again until the right accent at 69.
+
+# 69.75-74.25: four actual heads. The other holds have no heads and
+# just shift one lane on each trace. Keep the square steps, the sustained
+# gaps between them and the final swelling curve with its lift.
+for m, k, steps in ((69.75, 0, (2, 3, 5)), (70.5, 8, (10, 11, 13)),
+                    (71.25, 3, (5, 6)), (72.75, 5, (6, 7, 9, 10))):
+    l = e.long(m, k)
+    l.kind = 'SLD'
+    for i, key in enumerate(steps, 1):
+        part = e.long(m + i/4, key)
+        e.c.longs.remove(part)
+        l.points[-1] = (part.tick - 1, *l.points[-1][1:3], False)
+        l.points.extend(part.points)
+        l.air = part.air
+# At 73.5 show both adjacent traces on the joint before moving right.
+i = next(i for i, p in enumerate(l.points) if p[0] == e.t(73.5))
+l.points[i:i+1] = [(e.t(73.5), 5, 6, True), (e.t(73.5) + 1, 8, 3, False)]
+e.cut(73.5, 6)
+
+# 78-79: only the left hand can lift. The right has to travel left
+# along the short guide immediately. Restore its first missing endpoint.
+for m in (78.375, 78.75, 79.125, 79.5): e.air(m, 14, '')
+e.add('FLK', 78.40625, 7, 4, flick='L')
+
+# 81-84 and 108-112: a side arrow leads straight into a round trip,
+# not into the air. At 84.375 and 112.125 only the other hand lifts.
+for m, k in ((81, 12), (82.5, 1), (84.375, 12), (108.75, 12),
+             (109.125, 1), (110.25, 1), (110.625, 12), (112.125, 1)):
+    e.air(m, k, '')
+    for n in e.c.notes:
+        if n.kind == 'FLK' and e.t(m + .1875) < n.tick <= e.t(m + .375):
+            n.flick = 'L' if k == 1 else 'R'
+e.long(109.5, 12).ex = True
+
+# 86-88, 102-105 and 114-115: gold taps are the heads of the
+# headless fans. At 86.25 and 114 the side arrows follow the moving
+# edge of the fan, so keep that hand on it.
+for m, k in ((86.25, 7), (87.75, 7), (88.5, 7), (102, 1), (102.75, 12),
+             (103.5, 1), (105, 12), (114, 7), (115.5, 7)):
+    e.cut(m, k)
+    e.long(m, k).ex = True
+# 90-91 and 118-119: the quick side flicks from each gold tap
+# start within 11 ms. Keep the fingers on the surface through them.
+e.long(90.75, 6).ex = True
+for m in (91.125, 91.5, 91.875, 118.5, 118.875, 119.25): e.air(m, 8, '')
+# 98.25: one sweep to the right, four traces just three ticks apart.
+e.clear(98.25, 98.29)
+e.slide((98.25, 0, 7), *((t.tick / 384, *span(t.cell, t.width)) for t in source.notes
+        if e.t(98.25) < t.tick <= e.t(98.28125)), ex=True)
+# 119.5: the first of five parallel yellow strokes between sweeps
+# begins on the same tap as the top edge.
+for g in source.longs:
+    if g.kind == 'GUIDE' and g.tick == e.t(119.5) and g.last == e.t(119 + 19/24):
+        e.c.crushes.extend(trail(g))
+e.long(119.75, 14).ex = True
+
+# 132.875-134.5: a full-width rub with alternating flashes. One hand
+# lifts while the other starts the rub. Keep the short pair at 133.354
+# and 133.375. The moving wedges have no attacks or releases of their own.
+e.add('FLK', 133.375, 0, 16)
+for i, n in enumerate(sorted((n for n in e.c.notes if e.t(132.875) < n.tick <= e.t(134.5)),
+                             key=lambda n: n.tick)):
+    n.flick = 'L' if i % 2 else 'R'
+# 145.25: after the real hold, two unjudged gold curves cross into
+# the final trails. Draw both without two new heads on the release.
+for l in source.longs:
+    if l.kind != 'SLD' or l.head or l.end: continue
+    if l.tick == e.t(145.25): e.drop(145.25, 7)
+    if e.t(132.875) <= l.tick <= e.t(134.5) or l.tick == e.t(145.25):
+        e.c.crushes.extend(trail(l))
+save(e, 691, 34)
