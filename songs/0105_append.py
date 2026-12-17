@@ -1,0 +1,50 @@
+"""ワンスアポンアドリーム APPEND"""
+from song import *
+from draft import drawing
+e = start()
+pjsk = load_pjsk(sys.argv[1])
+# 4-12: the hand free of the expanding full-width slide lifts at 4,
+# then alternates taps and short holds over it. Keep the undulating
+# edges and the entire eight-bar strip.
+# 12.875-15.625, 20-23, 30-33, 36-40: branches depart from a
+# common press to draw loops and crescents. They keep their individual
+# curves and releases. Protect the shared starting positions.
+for l in e.c.longs:
+    if not e.t(12.875) <= l.tick < e.t(41):
+        continue
+    if any(s is not l and s.points[0][:3] == l.points[0][:3] for s in e.c.longs):
+        l.ex = True
+# 16.75, 17.125: a pair of taps and an upward trace frame the same
+# little drawing as at 16. Keep two short holds to lift from, draw
+# the four unjudged strokes on them and remove the duplicate taps.
+for m, keys in ((16.75, (4, 9)), (17.125, (0, 7))):
+    t = e.t(m)
+    art = [g for g in pjsk.longs if t < g.tick < t + 48 and g.kind != 'GUIDE']
+    assert len(art) == 4 and all(not g.head and not g.end for g in art)
+    e.c.crushes.extend(drawing(art))
+    e.c.longs = [l for l in e.c.longs if not t < l.tick < t + 48]
+    for key in keys:
+        e.cut(m, key)
+        e.long(m, key).air = 'AIR'
+    e.cut(m + .125, 7)
+# 26 and 45: one critical tap supplies the narrow head while the
+# full-width strips spread underneath. At 29.25 keep all four
+# distinct taps as the chord that catches the flickering strip.
+for m, key in ((26, 0), (45, 6)):
+    e.cut(m, key)
+for l in e.c.longs:
+    if l.tick in (e.t(26), e.t(29.25), e.t(45)):
+        l.ex = True
+# 42.625: a tap and two traces sit on the centre while both edges
+# are held. Rest a finger in the middle until the next strike at 43.
+assert e.clear(42.625, 43) == 3
+e.hold(42.625, 42.875, 5, 6)
+# 55-57: each wider upward trace introduces another strip on the
+# same centre keys. One hand can hold all the branches until they
+# spread at 57.5. Use the other to lift on each beat and protect
+# the heads already under the first hand.
+for m in (55, 56, 56.5, 57):
+    n = e.note(m, 7, ('FLK',))
+    n.kind, n.flick, n.air = 'CHR', '', 'AIR'
+    e.long(m, 7).ex = True
+save(e, 105, 27)
