@@ -70,8 +70,14 @@ e.draw((40.5234, 7.3), (40.625, 5.3), (40.7266, 3.3), color='BLK')
 e.draw((40.5234, 7.3), (40.6094, 15.3), (40.625, 15.3), (40.6953, 7.3), color='BLK')
 e.draw((40.5234, 8.7), (40.625, 10.7), (40.7266, 12.7), color='BLK')
 e.draw((40.5234, 8.7), (40.6094, 0.7), (40.625, 0.7), (40.6953, 8.7), color='BLK')
-# 40.75: the full-width critical trace flick up on the hold's end is an AIR on it
-e.cut(40.75, 8); e.long(40, 8).air = 'AIR'
+# m39.5-40.75: the two-key tip is a trace end. The wide
+# flash has no attack. Stay down as it opens and lift on the
+# full-width up after the fireworks.
+e.cut(40.75, 8)
+e.drop(40, 8)
+tip = e.long(39.5, 7)
+tip.points.extend([(e.t(40)+1, 0, 16, False), (e.t(40.75), 0, 16, True)])
+tip.air = 'AIR'
 # 41-43: two full-width slides that swap sides every tick and then grow out of the left edge in a
 # sawtooth: effects, kept as PJSK draws them.
 # Both hands strike the full width; the right one lifts at 41.5 with the critical flick in the middle and
