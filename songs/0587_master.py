@@ -23,7 +23,19 @@ e.cut(18, 14)
 e.slide((17.5, 3, 2), *((n.tick/384, *span(n.cell, n.width), n.tick == e.t(18))
                          for n in source.notes if n.trace and e.t(17.5) < n.tick <= e.t(18)))
 
-# m42/67: both strips still open in steps during the skip.
+# m42 and 67: both strips open in steps during the skip.
+# Stay on the two halves as the trace starts narrow back
+# into the shaking paths. Leave one or two ticks for the step
+# so each hand still reaches its own outward flick.
+for m in (42, 67):
+    for x, dt in ((1, 1), (14, 2)):
+        l = e.long(m, x)
+        r = e.long(m+.75, x)
+        l.points[-1] = (r.tick-dt, 0, 16, False)
+        l.points.extend(r.points)
+        l.air = r.air
+        e.c.longs.remove(r)
+
 # m54.5 and 61.25: the wider tap and second head are really on
 # the first slide, so keep the full overlap.
 
