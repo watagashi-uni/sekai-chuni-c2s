@@ -98,6 +98,25 @@ def sweep_landings(p, c):
     return out
 
 
+def long_trace_rubs(p, c):
+    """Flag sustained rubbing made from traces with no flick of their
+    own. A short pause or an accent can fall inside a continuous run.
+    A person still has to distinguish held paths from separate swipes."""
+    traces, attacks = {}, {}
+    for n in p.notes:
+        group = traces if n.trace and not n.flick else attacks
+        group.setdefault(n.tick, []).append(span(n.cell, n.width))
+    runs = []
+    for n in sorted(c.notes, key=lambda n: n.tick):
+        if n.kind != 'FLK' or (n.cell, n.width) in attacks.get(n.tick, ()): continue
+        if not any(over(n.cell, n.width, x, w) for x, w in traces.get(n.tick, ())): continue
+        if not runs or c.seconds(n.tick) - c.seconds(runs[-1][-1]) > .2 + 1e-9:
+            runs.append([])
+        runs[-1].append(n.tick)
+    return [(run[0], run[-1], len(run)) for run in runs
+            if len(set(run)) >= 10 and c.seconds(run[-1]) - c.seconds(run[0]) >= 1.2 - 1e-9]
+
+
 def repeated_sweeps(p, c):
     """A hand-drawn SLIDE and a draft SLIDE may follow the same row
     of traces. Distinct branches sharing only a start are fine."""
@@ -196,6 +215,9 @@ if __name__ == '__main__':
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  trace sweep ends just before a long note head')
     for t, x, w in repeated_sweeps(source, ours):
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  two SLIDEs follow the same traces')
+    for t, u, count in long_trace_rubs(source, ours):
+        if t < a.to * RES and u >= a.first * RES:
+            print(f'  {t / RES:8.3f}-{u / RES:.3f}  {count} FLKs from traces over {ours.seconds(u) - ours.seconds(t):.2f}s: check for a held path')
     for n, _ in tail_traces(source, ours):
         if inside(n.tick / RES): print(f'  {n.tick / RES:8.3f}  keys {n.cell}-{n.cell + n.width - 1}  trace duplicates a long note tail as {n.kind}')
     for l, _ in sweep_paths(source, ours):

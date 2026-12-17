@@ -14,6 +14,54 @@ e.plates(*((33.25 + i / 16, 8, 8, 5) for i in range(1, 5)))
 # 34-40: a hold at either edge and a run between. All of it stays: a hand covers half the field,
 # and the keys between lie against the note it holds, for the thumb. The wide ones in the middle:
 for m, cell, w in ((38.875, 4, 8), (38.9375, 5, 6), (39.0625, 5, 6), (39.125, 4, 8)): e.place(m, 8, cell, w)
+# 49.5-58 (PJSK 47.5-56): the trace ribbon lasts nearly ten
+# seconds. Start on each real gold attack and carry the hand to
+# the next release. Keep the independent keys under the other hand.
+removed = e.clear(49.5, 58 + 1/384, ('FLK',))
+assert removed == 133
+e.cut(49.8125, 7)       # a narrow critical trace inside the fan
+e.drop(49.9375, 7)      # the last two traces already form its tip
+
+# 49.5: the three guides contract onto the same two centre keys.
+# Follow their outline. A finger on the middle can stay there.
+e.cut(49.5, 8)
+e.slide((49.5, 5, 11), (49.53125, 3, 13, False), (49.5625, 0, 16),
+        (49.96875, 7, 2), ex=True)
+
+# 50-51: a sweep out, a quarter bar at rest on the edge and a
+# sweep back. The half-bar accent stays under the opposite hand.
+for m, x in ((50, 0), (51, 11)):
+    e.cut(m, x)
+    e.glide(5, (m, x), (m + .125, 5 if x == 0 else 6),
+            (m + .375, 11 - x), (m + .625, 11 - x),
+            (m + .875, 5 if x == 0 else 6), (m + 1, x), ex=True)
+
+# 52-53: four half-bar sweeps turn on the middle beat.
+# 56: the shorter reach leaves the opposite accent in place.
+for m in (52, 52.5, 53, 53.5, 56, 56.5):
+    x = 0 if m == int(m) else 12
+    step = 5 if m < 56 else 6
+    e.cut(m, x)
+    e.glide(4, *((m + i / 8, y if x == 0 else 12 - y)
+                 for i, y in enumerate((0, step, 8, step, 0))), ex=True)
+
+# 54-55: two narrow straight runs per side. Let go on the last
+# trace, a sixteenth before the next tap on the starting side.
+for m in (54, 54.5, 55, 55.5):
+    left = m < 55
+    e.cut(m, 0 if left else 12)
+    e.slide((m, 0 if left else 12, 4), (m + 1/16, 3 if left else 11, 2, False),
+            (m + .25, 7, 2), (m + 7/16, 11 if left else 3, 2), ex=True)
+
+# 57: four rightward answers. Only the last goes all the way to
+# the right flick at 58, as the left hand starts two real slides.
+for i, (x, end) in enumerate(((4, 13), (3, 12), (1, 11), (0, 9))):
+    m = 57 + i/4
+    e.cut(m, x)
+    pts = [(m, x, 4), (m + 1/16, x + 4, 3, False), (m + 3/16, end, 3, i < 3)]
+    if i == 3: pts.append((58, 12, 4))
+    e.slide(*pts, ex=True, air='AUR' if i == 3 else '')
+
 # 64 (PJSK 62): both sides flick out. Keep the five-key left hit clear
 # of the roll that precedes it, with the original lift on each side.
 e.long(64, 12, end=True).air = 'AUR'
