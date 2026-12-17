@@ -1,0 +1,29 @@
+"""エンパープル APPEND"""
+from song import *
+from draft import span
+e = start()
+pjsk = load_pjsk(sys.argv[1])
+# 3-3.5: the slide whose edges shake every few ticks: an effect, kept as PJSK draws it.
+# 25.5-25.875, 52.5-52.917: critical traces a lane (or two) apart every 1/24 (0.074 s) along a guide, from
+# a trace that is not flicked: 25.5 left to right across the field as the other hand lets go of the two
+# slides it carried there; 52.5 right to left and back in a V, over the other hand's hold. The draft makes
+# AIR lines of them and drops the traces, but nothing is flicked to lift from: the hand stays down and goes
+# with them (0623 87, 0128 65.75), a narrow SLIDE with a node on each, its head an ExTAP (a trace).
+for a, b in ((25.5, 25.875), (52.5, 52.917)):
+    e.c.lines = [l for l in e.c.lines if l.points[0][0] != e.t(a)]
+    e.cut(a, 0 if a == 25.5 else 13); e.cut(b, 13)
+    run = sorted((n for n in pjsk.notes if n.trace and e.t(a) <= n.tick <= e.t(b) + 1), key=lambda n: n.tick)
+    assert len(run) == 10, run
+    e.slide(*((n.tick / 384, *span(n.cell, n.width)) for n in run), ex=True)
+# 33.5625-33.8125: three critical slides, each ending (unjudged) on a critical trace of its own keys: that
+# trace is its end, not a second touch on it.
+for m, key in ((33.5625, 1), (33.6875, 13), (33.8125, 1)): e.cut(m, key)
+# 34.5, 60.5: a slide narrows to two keys and six traces sweep across its end within 0.05 s: a SLIDE (draft
+# sweeps()); the hand on the narrowing slide reaches the start of it and goes on over.
+# 38.53: two traces swipe right 0.028 s apart into the head of the hold on 13-16, 0.028 s after the last:
+# the head is touched early: ExTAP.
+e.long(38.5625, 14).ex = True
+# 59.4375-59.8125: a tap with a guide running beside each slide to the same place, by turns left and right:
+# both are written as slides into one, the hand pressing both and carried over (draft).
+# 60.875: three slides that meet and go on as one (PJSK's own, the two outer ones the same from there on).
+save(e, 507, 30)
