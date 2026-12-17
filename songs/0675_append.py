@@ -8,7 +8,6 @@ def until(m, key, m2):
     l = e.long(m, key); t = e.t(m2)
     l.points = [q for q in l.points if q[0] < t] + [(t, *(round(v) for v in l.at(t)), True)]; l.air = ''
 
-
 # 68, 75.75-77, 115.6, 279.75: AIRs of one hand closer than 0.25 s that the draft keeps because another
 # note of that hand flicks at the same tick (thin_airs only looks at its neighbour). As the rule wants:
 # of a run that close, only the last flick up stays.
@@ -58,4 +57,12 @@ e.c.longs.remove(tail)
 # 214.25: the same fan as 0488 m86.5 starts on a real gold tap.
 # Release the centre slide just before the tap, then spread.
 e.restrike(214.25, 7)
+
+# 44: as in 0487 m80.5, flick left across both rightward slides.
+# 110: as in 0486 m82, flick between the four holds and back.
+for m in (44.03125, 44.28125): e.swipe(m, 10, 'L')
+e.long(44.25, 2).ex = True
+e.swipe(110.28125, 10, 'L')
+e.swipe(110.78125, 2, 'R')
+for x in (1, 5): e.long(110.5, x).ex = True
 save(e, 675, 37)

@@ -37,7 +37,6 @@ def lift(m, key):
     n = e.note(m, key, ('FLK',))
     n.kind, n.flick, n.air = 'CHR', '', 'AIR'
 
-
 # 2-9: the wide taps sit over the contracting and opening strips.
 # 6, 8, 10-11 and 99-102: restore the fans of crossing threads. At 49
 # a gold arc mirrors the slide. The two guides vibrating at 55
@@ -189,6 +188,8 @@ for i in range(16):
 # 74.375: the left quarter lifts and the rest contracts to the right.
 # 74.75: lift from that corner as the left takes over. Follow every
 # trace, including repeated widths, up to the next full-width strike.
+# The left edge never moves. Stay down as the strip contracts,
+# then strike the full key at 75 with the returning hand.
 e.clear(74.375, 75)
 e.drop(74.9375, 1)
 e.add('CHR', 74.375, 0, 4, air='AIR')
@@ -282,7 +283,11 @@ assert e.clear(105, 105.02, ('FLK',)) == 2
 # starts the returning curve. At 108.25 restore the two independent
 # V-shaped guides, mirrored from 107.25, with a separate strike each.
 e.cut(108, 3)
-e.long(108, 13, end=True).air = 'AUR'
+# 107.875: flick in and back out. The final swipe lifts clear
+# of the incoming left curve, on the three keys at the right.
+e.swipe(107.875, 12, 'LLLLRRRR', head='CHR')
+e.place(108, 14, 13, 3)
+e.air(108, 14, 'AUR')
 e.drop(108.25, 12)
 e.cut(108 + 137/384, 2)
 e.cut(108 + 151/384, 12)

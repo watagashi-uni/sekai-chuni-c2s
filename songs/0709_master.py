@@ -8,8 +8,10 @@ e = start()
 # Even at 240 BPM one hand has 333 ms between its lifts.
 e.air(90.5, 10)
 e.air(98 + 2/3, 9)
-# 102.5: both gold sweeps keep their narrow steps. The left pickup
-# and especially the full-width taper come just 42 ms after a moving
-# release. Use the gold heads and preserve the lift at 107.
-for m, k in ((102.5, 12), (102.75, 2), (103, 7)): e.long(m, k).ex = True
+
+# 102.5: swipe in from the right and then the left. Both actual
+# hits stay gold, as does the taper reached just 42 ms later.
+e.swipe(102.5, 12, 'L', head='CHR')
+e.swipe(102.75, 2, 'R', head='CHR')
+e.long(103, 7).ex = True
 save(e, 709, 33)

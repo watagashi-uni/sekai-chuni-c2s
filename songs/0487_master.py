@@ -9,7 +9,6 @@ T = e.t
 def traces(a, b):
     return [n for n in source.notes if n.trace and T(a) < n.tick <= T(b)]
 
-
 # 12-16: each full-width strike leads a grounded sweep. Narrow to
 # the guide at once, follow all the traces, then leave each turning
 # point's opposite-hand strike alone. The taps at 83 and 85 make two
@@ -112,12 +111,11 @@ for m, key, way in ((109.25, 12, 'R'), (109.5, 1, 'L')):
 
 # 125: take the opening right flick before the last left-right pair.
 e.air(125, 8, 'AUR')
-# 127.5: one hand lifts on the right, the other follows the widening
-# zigzag below it into the new head. Plates here would hide that head.
-e.cut(127.5, 1)
-assert e.clear(127.5, 127.75, ('FLK',)) == 5
-ns = traces(127.5, 127.74)
-e.slide((127.5, 0, 8), *((n.tick/384, *span(n.cell, n.width), n is ns[-1]) for n in ns))
+
+# 127.5: the right hand lifts. The left rubs five widening flicks
+# back and forth into the full-width head, one per original upward trace.
+for i, way in enumerate('LRLRL', 1):
+    e.note(127.5 + i/24, 7, ('FLK',)).flick = way
 e.long(127.75, 8).ex = True
 
 # 131.5-132: each 59 ms swipe carries all three traces to the right.

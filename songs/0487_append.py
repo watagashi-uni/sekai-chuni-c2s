@@ -49,4 +49,9 @@ e.drop(125, 0); e.cut(125, 0); e.clear(125.1, 125.4, ('FLK',))
 e.hold(125, 125.5, 0, 8, air='AIR')
 e.add('CHR', 125, 8, 8); e.line(125, 12, 125.375)
 e.plates((125.125, 8, 8, 5.0), (125.25, 8, 8, 5.0))
+
+# 80.5: the left-going traces cross two genuine rightward slides.
+# Rub across each, keeping the next slide head clear of an invented tail.
+for m in (80.53125, 80.78125): e.swipe(m, 10, 'L')
+e.long(80.75, 2).ex = True
 save(e, 487, 37)

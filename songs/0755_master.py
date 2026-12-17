@@ -91,19 +91,22 @@ for m in (62, 62.25, 62.5): e.air(m, 12, '')
 # 65 and 66: moving critical traces from a tap, including every two-key
 # step. The two hands sweep separately at 65.625. At 67 leave the new
 # head on the left intact and keep the other hand's lift.
-for m, end, k in ((65, 65.25, 2), (65.5, 65.625, 13), (65.625, 65.75, 2), (66.25, 67, 13)):
+for m, end, k in ((65, 65.25, 2), (65.5, 65.625, 13), (65.625, 65.75, 2)):
     if m == 65.5: e.drop(65.5, k)
     else: e.cut(m, k)
     if m == 65: e.cut(65.25, 7)
     head = next(n for n in source.notes if n.tick == e.t(m) and not n.trace)
+
     # 65: retain each broad head, narrowing to a three-key stroke.
-    # 66: keep the guide's turns on their original beats. Its two-lane
-    # steps are spaced three keys apart throughout each leg.
     traces = [n for n in source.notes if n.trace and e.t(m) < n.tick <= e.t(end)]
-    cells = {65: (3, 4, 5, 6), 65.5: (10, 9, 8), 65.625: (3, 4, 5),
-             66.25: (9, 6, 3, 0, 3, 6, 9, 6, 3, 6, 9, 12, 9, 6, 3)}
+    cells = {65: (3, 4, 5, 6), 65.5: (10, 9, 8), 65.625: (3, 4, 5)}
     e.slide((m, *span(head.cell, head.width)),
             *((n.tick/384, x, 3) for n, x in zip(traces, cells[m], strict=True)), ex=True)
+# 66.25: the free hand sweeps back and forth across the moving
+# strip. Keep the five legs and all fifteen traces before the new head.
+run = [n for n in source.notes if n.trace and e.t(66.25) < n.tick < e.t(67)]
+for n, way in zip(run, 'LLLLRRRLLRRRLLL', strict=True):
+    e.add('FLK', n.tick/384, *span(n.cell, n.width), flick=way)
 e.long(67, 2).ex = True
 # 69 and 129: brushes arrive just before a real hold or slide head.
 for m, k in ((69.375, 1), (69.625, 13), (69.875, 1), (98, 1), (129.0625, 8)):

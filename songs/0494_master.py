@@ -67,7 +67,9 @@ sweep(74.75, 75, 7, 4, air='AIR')
 # hands meet. Keep all three short holds as separate attacks.
 e.long(82 + 35/64, 13).ex = True
 e.clear(90.25, 90.31)
-sweep(90.25, 90 + 19/64, 0, 5, ex=True)
+for n in source.notes:
+    if n.trace and e.t(90.25) <= n.tick < e.t(90.3125):
+        e.add('FLK', n.tick/384, *span(n.cell, n.width), flick='R')
 for m, x in ((90.3125, 7), (90.5625, 1), (90.5625, 12)):
     e.long(m, x).ex = True
 
