@@ -105,10 +105,39 @@ for bar in (67, 71):
             else:
                 e.c.longs.append(Long('SLD', pts, ex=True, air=direction))
 
-# m74.75: the alternating wide and narrow traces continue the
-# centre strip through the warp. Keep the fresh head at m75.
-run = e.long(74 + 49/64, 7)
-e.long(74.75, 8, end=True).points.extend(run.points)
-e.c.longs.remove(run)
-e.long(75, 6).ex = True
+# m4 and 50: the four short blocks each have trace starts
+# and trace ends. Keep a single contact through all four,
+# showing the colour changes as flat bars on the held slide.
+# m53.5: the trace head widens the left strip without a tap.
+for m in (4, 50):
+    l = e.long(m+.5, 7, end=True)
+    for i in range(4):
+        part = e.long(m+.5+i/16, 7)
+        t, x, w, _ = part.points[0]
+        e.draw((t/384, x+.5), (t/384, x+w-.5), color='BLK')
+        l.points.append(part.points[-1])
+        e.c.longs.remove(part)
+    if m == 50:
+        l.points[-1] = (l.last-1, 4, 8, False)
+        tail = e.long(50.75, 7)
+        l.points.extend(tail.points)
+        e.c.longs.remove(tail)
+left = e.long(53, 1)
+left.points[-1] = (e.t(53.5)-1, 0, 3, False)
+tail = e.long(53.5, 1)
+left.points.extend(tail.points)
+left.air = tail.air
+e.c.longs.remove(tail)
+
+# m4.75 and 74.75: a string of alternating wide and narrow
+# traces connects to a full-width trace head. Keep every
+# wobble and the real lift without a new hit during the warp.
+for m in (4, 74):
+    stem = e.long(m+.75, 8, end=True)
+    run = e.long(m+49/64, 7)
+    tip = e.long(m+1, 6)
+    stem.points.extend(run.points + tip.points)
+    stem.air = tip.air
+    e.c.longs.remove(run)
+    e.c.longs.remove(tip)
 save(e, 509, 31)
