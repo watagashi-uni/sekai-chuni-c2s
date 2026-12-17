@@ -4,8 +4,17 @@ e = start()
 # 12.75, 13.75, 16.75, 17.75, 41.25, 42.25, 45.25, 46.25: a key over the middle while one hand holds a
 # slide on its own half: PJSK's own (check.py's notes on long notes). The holding hand reaches it, or the
 # other hand takes it (41-42, 45-46: the free hand's flicks up, 0.26 s apart).
-# 18.75-19.375, 47.25-47.875: full-width critical holds start on a full-width hold while PJSK's scroll
-# rushes at 1000x: PJSK's own, as PJSK has them (both hands hold, fingers strike the new heads).
+# m18 and 47: both 1000x pulses have trace heads on a full
+# strip already held. Carry the first hold through the last
+# release. Show the two gold flashes as unjudged lines.
+for m in (18.75, 47.25):
+    first = e.long(m+95/384, 8, end=True)
+    pulse = e.long(m, 8)
+    last = e.long(m+.25, 8)
+    first.points[-1] = last.points[-1]
+    for part in (pulse, last):
+        e.draw((part.tick/384, .5), (part.tick/384, 15.5), color='BLK')
+        e.c.longs.remove(part)
 # 21, 25, 49.5, 53.5: holds whose ends flick outwards, guides to the four keys of the next beat: AIR
 # lines, two from each hand's ends (draft), landing on the four keys.
 # 22.4583-23, 26.4583-27, 50.9583-51.5, 54.9583-55.5: four slides start one after another beside the
