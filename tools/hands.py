@@ -39,6 +39,9 @@ WIDE = 8           # a long note this wide can be held by either hand, and chang
 AIR_DOWN = 0.03    # seconds a hand is in the air after it lifts, before it can come down (struck and lifted at once)
 LEAP = ((0.03, 5), (0.06, 10), (0.1, 16))   # under so many seconds, at most so many keys (a hand slides over the keys)
 BEAM = 24
+SLIDE_AREA = 3 / 60  # seconds: a SLIDE is held where it is or was or will be this near in time
+                     # (JudgeTiming.ini [SLIDE.xx] AREA_FAST -3 / AREA_LATE 3 frames): one that
+                     # swings fast is held over the stretch it swings across
 UP = ('AIR', 'AUL', 'AUR')   # ADW ADL ADR bring a hand down: nothing to lift
 TIGHT = 0.85       # a move this close to its limit is tight
 HANDOVER = 0.1     # seconds a hand has been free before it takes over a long note
@@ -118,6 +121,21 @@ def play(chart, beam=BEAM, trace=None):
     sec = lambda t: S.setdefault(t, chart.seconds(t))
     longs = chart.longs
     ev = requirements(chart)
+    import bisect
+    sampled = {}
+    def area(i, t):
+        """(a, b): the keys that hold long note i at t."""
+        l = longs[i]
+        if l.kind != 'SLD':
+            c, w = l.at(t); return c, c + w
+        if i not in sampled:
+            ticks = list(range(l.tick, l.last + 1, 2))
+            sampled[i] = ([sec(u) for u in ticks], [l.at(u) for u in ticks])
+        xs, ps = sampled[i]
+        now = sec(t)
+        lo, hi = bisect.bisect_left(xs, now - SLIDE_AREA), bisect.bisect_right(xs, now + SLIDE_AREA)
+        near = ps[lo:hi] or [l.at(t)]
+        return min(c for c, w in near), max(c + w for c, w in near)
     rising = {l.points[0][0] for l in chart.lines}   # ticks AIR lines go up from: a long note ending there is let go of upwards
     states = [(0.0, (Hand(), Hand()), (), (), None)]   # cost, (left, right), broken, tight, (previous state, tick, way, up)
     for t in sorted(ev):
@@ -151,12 +169,12 @@ def play(chart, beam=BEAM, trace=None):
                 # Or by the other hand's other fingers, holding its own as well, if all of them lie
                 # within one hand (a little finger on one, the thumb on the other): 多指换条.
                 elif h.holds and o.holds and o.air <= s:
-                    spans = [(c, c + w) for c, w in (longs[i].at(t) for i in o.holds + h.holds)]
+                    spans = [area(i, t) for i in o.holds + h.holds]
                     narrow = [x for x in spans if x[1] - x[0] < WIDE] or spans[:1]
                     if max(a for a, b in narrow) - min(b for a, b in narrow) <= HAND - 1:
                         hh, oo = h.copy(), o.copy()
                         oo.holds, hh.holds = o.holds + h.holds, ()
-                        mine_now = [(c, c + w) for c, w in (longs[i].at(t) for i in h.holds)]
+                        mine_now = [area(i, t) for i in h.holds]
                         # it is free anywhere over what it covered: where it struck last, and those long notes
                         if h.span: mine_now.append(h.span)
                         hh.span, hh.last = (min(a for a, b in mine_now), max(b for a, b in mine_now)), s
@@ -166,7 +184,7 @@ def play(chart, beam=BEAM, trace=None):
                 h, o = base[side], base[1 - side]
                 if len(h.holds) < 2 or o.air > s: continue
                 for i in h.holds:
-                    spans = [(c, c + w) for c, w in (longs[k].at(t) for k in o.holds + (i,))]
+                    spans = [area(k, t) for k in o.holds + (i,)]
                     narrow = [x for x in spans if x[1] - x[0] < WIDE] or spans[:1]
                     if max(a for a, b in narrow) - min(b for a, b in narrow) > HAND - 1: continue
                     hh, oo = h.copy(), o.copy()
@@ -195,7 +213,7 @@ def play(chart, beam=BEAM, trace=None):
                             if any(st[2] in UP for st in mine): h.air = max(h.air, s + AIR_DOWN)   # still rising
                             continue
                         else: bad.append('strikes while it is in the air'); continue
-                    held = [(c, c + w) for c, w in (longs[i].at(t) for i in h.holds)]
+                    held = [area(i, t) for i in h.holds]
                     need = [(a, b) for a, b, *_ in mine] + held
                     reach = HOLD_REACH if held or (any(st[3] is not None for st in mine) and len(need) > 1) else HAND
                     narrow = [x for x in need if x[1] - x[0] < WIDE] or need[:1]

@@ -5,36 +5,20 @@ e = start()
 e.burst(13.75)
 # the flick over the whole width and the guide that blooms from it: the arm goes with it
 e.line(16, 12, 17, 15)
-# 25.77-27.1 and its mirror. One hand has a short HOLD that changes sides every quarter (0-3, 7-10)
-# and a SLIDE between them that shifts the other way as it does. Two, not three: the HOLDs, each with
-# an ExTAP head (struck as the hand comes over: no ATTACK), and at each change a FLK from the one let
-# go over the gap toward the next, the way the hand goes. No AIR before the last. The other hand:
-# PJSK's long one with keys beside it, as a hold a beat.
-def pair(m, start, holds, air):
-    """holds: the cell of the HOLD in each of the four parts, 3 wide; start: the tick the first begins."""
-    parts = ((start, 384), (392, 528), (536, 672), (680, 816))
-    for i, ((a, b), cell) in enumerate(zip(parts, holds)):
-        last = i == len(parts) - 1
-        e.hold(m(a), m(b), cell, 3, ex=True, air=air if last else '')
-        if last: break
-        to = holds[i + 1]
-        lo, hi = (cell, to) if to > cell else (to + 3, cell + 3)
-        e.add('FLK', m(b), lo, hi - lo, flick='R' if to > cell else 'L')
-m = lambda t: 25 + t/384
-e.drop(m(216), 3); e.hold(m(216), m(284), 2, 3)
-for t, k in ((296, 1), (392, 8), (536, 1), (680, 8)): e.drop(m(t), k)
-e.drop(m(296), 14)
-pair(m, 296, (0, 7, 0, 7), 'AUL')
-e.hold(m(296), m(456), 13, 3, ex=True)
-for t in (480, 624, 768): e.cut(m(t), 11); e.hold(m(t), m(t+120), 11, 5, ex=True)
-for t in (912, 936, 1008): e.place(m(t), 11, 11, 5)
-m = lambda t: 27 + t/384
-e.drop(m(300), 1); e.drop(m(336), 10)
-for t, k in ((392, 8), (536, 14), (680, 8)): e.drop(m(t), k)
-pair(m, 336, (9, 6, 13, 6), 'AUR')
-e.hold(m(300), m(456), 0, 3)
-for t in (480, 624, 768): e.cut(m(t), 3); e.hold(m(t), m(t+120), 0, 5, ex=True)
-for t in (912, 1008, 1032, 1104): e.place(m(t), 3, 0, 5)
+# 25.77-27.1 and its mirror 27.78-29.1 (playtest 25.732): PJSK's three long notes stay as they are:
+# the SLIDE in the middle that shifts each quarter, the long HOLD on the far side with keys beside it,
+# and the short HOLD that changes sides every quarter. Those short HOLDs get ExTAP heads (the hand
+# comes over onto them: no ATTACK) and a FLK on each end, toward the next, instead of lifting; so do
+# the last ones, whose flick up was an AIR. The long HOLDs' heads come 0.01 s after a slide's end
+# beside them: ExTAP too, and that end flicks over instead of going up (no lift and strike at once).
+for m, cell, side in ((25.770833, 0, 'R'), (26.020833, 7, 'L'), (26.395833, 0, 'R'), (26.770833, 7, 'L'),
+                      (28.020833, 7, 'R'), (28.395833, 13, 'L'), (28.770833, 7, 'R')):
+    h = e.long(m, cell); h.ex = True
+    if h.points[-1][0] == e.t(27.125) or h.points[-1][0] == e.t(29.125): h.air = ''
+    e.add("FLK", h.points[-1][0] / 384 + e.off, h.points[-1][1], h.points[-1][2], flick=side)
+for m, cell in ((25.770833, 13), (27.78125, 0)): e.long(m, cell).ex = True
+end = e.long(25.760417, 9, end=True); end.air = ''
+e.add('FLK', 25.760417, *end.points[-1][1:3], flick='R')
 # the last pair before an empty bar
 for k, a in ((1, 'AUL'), (14, 'AUR')): e.kind(33.25, k, 'CHR'); e.air(33.25, k, a)
 e.burst(33.25)

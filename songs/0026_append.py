@@ -31,4 +31,8 @@ e.long(52.0312, 8).ex = True
 # 60.625-61: the left hand holds its slide and flicks up on it nine times: it cannot lift, so FLKs rubbed
 # on the slide (draft), not an AIR line.
 # 61.75: both slides end in the middle and the hands sweep out to the edges, 1/96 apart (hands.py: tight).
+# The one end flicked up goes on the floor with the rest (playtest): a hand that lifts there cannot
+# strike the FLKs 0.012 s on. All flicks, no lift.
+for l in e.c.longs:
+    if l.last == e.t(61.75) and l.air: l.air = ''
 save(e, 26, 30)

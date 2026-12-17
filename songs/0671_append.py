@@ -85,4 +85,10 @@ for n in [n for n in e.c.notes if n.kind == 'FLK']:
     near = [(l.points[-1][1], l.points[-1][2]) for l in e.c.longs if l.air and abs(l.last - n.tick) <= 8]
     near += [(x.cell, x.width) for x in e.c.notes if x.air and x.kind != 'FLK' and abs(x.tick - n.tick) <= 2]
     if any(min(n.cell + n.width, c + w + 1) - max(n.cell, c - 1) > 0 for c, w in near): e.c.notes.remove(n)
+# 6 (hands.py): two full slides end at 0-8 and 8-16 flicked up while three long notes go on over the
+# whole field (0-3, 13-16 and PJSK's unjudged middle one): no hand is free to go up. They flick over
+# on the floor instead (playtest: 改 flick).
+for cell, side in ((0, 'L'), (8, 'R')):
+    l = e.long(6, cell, end=True); l.air = ''
+    e.add('FLK', 6, *l.points[-1][1:3], flick=side)
 save(e, 671, 38)
