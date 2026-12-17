@@ -73,11 +73,20 @@ for m in (64.125, 70.25, 70.625, 71):
     e.clear(m, m+.01, ('FLK',))
     e.air(m, 1, 'AIR' if m < 65 else 'AUL')
 
-# m74-75: each 16x flash shows a different set of stripes.
+# m74-76: the five gold blocks are one sustained press.
+# Only the last has a judged release. The four flickers
+# during the stops and jumps must not ask for a new strike.
+for m in (74, 75, 75.25, 75.5, 75.75):
+    e.drop(m, 7)
+e.hold(74, 76, 0, 16, ex=True)
+for g in source.longs:
+    if e.t(74) < g.tick < e.t(76) and not g.head:
+        e.c.crushes.extend(trail(g, color='BLK' if g.ex else 'GRY'))
+
 # m92-97: the entire glitch after the final two releases is
 # unjudged. Draw the original edges through the speed jump.
 e.drop(92, 7)
 for g in source.longs:
-    if (e.t(74.9) <= g.tick < e.t(76) and not g.head) or g.tick == e.t(92):
+    if g.tick == e.t(92):
         e.c.crushes.extend(trail(g))
 save(e, 704, 31)
