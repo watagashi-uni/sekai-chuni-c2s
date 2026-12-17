@@ -1,0 +1,108 @@
+"""メモリア MASTER"""
+from song import *
+from draft import path, span, trail
+e = start()
+source = load_pjsk(sys.argv[1])
+# 5, 13, 21, 29, 35 and 44: all nine guides start on ordinary or gold taps,
+# never on lifts. Put their missing traces back under the fingers.
+e.c.lines.clear()
+for g in source.longs:
+    if g.kind != 'GUIDE': continue
+    m, end = g.tick / 384, g.last / 384
+    pts = path(g)
+    if m in (5.5, 5.75, 13.5, 13.75, 44.125):
+        # The 16ths sweep left, 73 ms apart. Keep each stroke and the other
+        # hand's taps, including the new pickup on the right at 5.75 and 13.75.
+        e.cut(end, pts[-1][1])
+        e.kind(m, pts[0][1], 'TAP')
+        for n in source.notes:
+            if n.trace and g.tick < n.tick <= g.last:
+                e.add('FLK', n.tick / 384, *span(n.cell, n.width), flick='L')
+    elif m in (21.125, 29.125):
+        # Out and back into a real HOLD head. Give it room and protect it.
+        e.cut(m, pts[0][1])
+        e.long(end, pts[-1][1]).ex = True
+        pts[-1] = (g.last - 6, *pts[-1][1:3], True)
+        e.c.longs.append(Long('SLD', pts))
+    elif m == 35.5:
+        # Both gold guides weave across and back three times. Return to the
+        # outside traces on each eighth without asking for a new press.
+        e.cut(m, pts[0][1])
+        e.cut(end, pts[-1][1])
+        e.c.longs.append(Long('SLD', pts, ex=True))
+    elif m in (76.75, 78.75, 80.75, 82.75):
+        # 76-83: each lone gold tap splits into two curves in the jump.
+        # Keep the forks visible as trails without a single midair judgement.
+        e.c.crushes.extend(trail(g))
+    elif m in (7.25, 7.5, 23.25, 33, 44.5, 52.75) or 63 <= m < 72:
+        # 7, 23, 33, 44, 52 and 63-71: a short swipe often stays entirely
+        # on one half. Follow its guide, even on the way in towards the centre.
+        direction = 'R' if pts[-1][1] > pts[0][1] else 'L'
+        for n in e.c.notes:
+            if n.kind == 'FLK' and g.tick < n.tick <= g.last: n.flick = direction
+# 7.75 and 53 are round trips, with one reversal each.
+e.note(7 + 5/6, 5).flick = 'R'
+e.note(53 + 1/12, 5).flick = 'R'
+e.note(53 + 1/3, 6).flick = 'L'
+
+# 27: four genuine attacks on successively wider holds. Fingers can stay
+# down on the left as each new hand position opens up to their right.
+# The zero-length full-width up flick belongs to the widest hold's release.
+wide = e.long(27.75, 13)
+wide.points[-1] = (e.t(28), 0, 16, True)
+wide.air = 'AIR'
+
+# 32: gold tap, trace and moving head six ticks apart are a single attack.
+# Keep the other hand's lift on each of the three changes.
+for m, k in ((32, 1), (32.375, 12), (32.75, 1)):
+    l = e.long(m + 1/64, 7)
+    n = e.note(m, k)
+    mid = next(t for t in source.notes if t.trace and t.tick == n.tick + 3)
+    l.points[:0] = [(n.tick, n.cell, n.width, True),
+                    (mid.tick, *span(mid.cell, mid.width), False)]
+    l.ex = True
+    e.c.notes.remove(n)
+
+# 43.75 and 119.75: one gold tap drives both branches. At 58.75 and
+# 75.25 only the right branch has no head. Keep every bend and width.
+for m in (43.75, 119.75): e.cut(m, 7)
+for l in e.c.longs:
+    if l.tick / 384 in (43.75, 119.75) or (l.tick / 384 in (58.75, 75.25) and l.points[-1][1] >= 12):
+        l.ex = True
+
+# 49, 65, 95: the side flicks inside the moving strip really are swipes.
+# 61: the right hand rubs outwards just like 60.75, 61.25 and 61.5,
+# without a second strike 24 ms after the gold tap.
+n = e.note(61 + 1/48, 12)
+n.kind, n.flick = 'FLK', 'R'
+
+# 105.75-107.75: both hands alternate every 73 ms as the accents widen.
+# Keep the opening and final lifts, with all the inner strikes on the floor.
+# At 107.5 start the three remaining taps with the right hand, R-L-R.
+for m in (106.125, 106.5, 106.75, 107, 107.25): e.air(m, 4 if m == 106.125 else 1, '')
+# 107.75 and 108.75: both flashes have neither head nor tail judgement.
+# Trace both outlines through the stop and jump, leaving the real full-width
+# tap and the much wider final trace. Neither flash needs a held hand.
+for g in source.longs:
+    if g.kind == 'SLD' and g.tick / 384 in (107.75, 108.75):
+        e.drop(g.tick / 384, 0)
+        e.c.crushes.extend(trail(g))
+
+# 116.5-117.25: the gold downbeats alternate left and right. Lift on those,
+# keeping the two quick pickups each time as taps for the returning hand.
+for m, k in ((116.6875, 1), (116.9375, 13), (117.1875, 1)): e.air(m, k, '')
+for m, k, side in ((116.5, 1, 'AUL'), (116.75, 13, 'AUR'), (117, 1, 'AUL')):
+    e.air(m, k, side)
+
+# 123 and 127: two rightward runs into the next gold curve. At 127 the
+# three traces are just 37 ms apart, so carry the outgoing slide through
+# them. Leave the new attack intact and safe to brush in both runs.
+e.note(123.34375, 6).flick = 'R'
+e.long(123.46875, 13).ex = True
+l = e.long(127.21875, 4, end=True)
+for m, k in ((127.25, 6), (127.28125, 9), (127.3125, 12)):
+    n = e.note(m, k)
+    l.points.append((n.tick, n.cell, n.width, True))
+    e.c.notes.remove(n)
+e.long(127.34375, 14).ex = True
+save(e, 488, 34)
