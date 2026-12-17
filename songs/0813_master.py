@@ -45,15 +45,18 @@ for line in e.c.lines[:]:
             run(a/384, b/384)
     e.c.lines.remove(line)
 
-# m24.5. The centre trace is the tip. Four ticks later the two
-# outer traces start stationary guides with up flicks at 25.
-# Draw the scattered, unjudged pieces over these two holds. The
-# same one-tick scroll jump at 56.198 has only the left pattern.
+# m24.5: stay down on the left edge of the centre trace.
+# Four ticks later it meets the left rail. Only the right
+# hand needs to join, on gold. Keep the two ups and draw the
+# scattered flashes at their own ticks here and in m56.
 e.cut(24.5, 7)
 for k in (0, 11):
     e.drop(24.5 + 4/384, k)
     e.cut(25, k)
-    e.hold(24.5 + 4/384, 25, k, 5, ex=True, air='AIR')
+left = e.long(24, 7)
+left.points.extend([(e.t(24.5)+4, 0, 5, True), (e.t(25), 0, 5, True)])
+left.air = 'AIR'
+e.hold(24.5+4/384, 25, 11, 5, ex=True, air='AIR')
 for l in source.longs:
     if l.kind != 'GUIDE' and l.tick < l.last and (
             e.t(24.51) <= l.tick < e.t(25) or e.t(56.2) < l.tick < e.t(56.5)):
@@ -119,7 +122,12 @@ e.cut(56.1875, 10)
 e.cut(56 + 76/384, 1)
 rail = e.long(56.5, 1)
 rail.points.insert(0, (e.t(56) + 76, 0, 7, True))
-rail.ex, rail.air = True, 'AUR'
+# The left trace overlaps the previous trace end just four
+# ticks before it. Follow it directly across the speed jump.
+left = e.long(55.6875, 6)
+left.points.extend(rail.points)
+left.air = 'AUR'
+e.c.longs.remove(rail)
 
 # m69. The short mirror is already drawn over the broad bend. Take
 # the last up trace on the bend itself, beside the centre tap.
