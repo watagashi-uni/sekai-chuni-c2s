@@ -298,8 +298,9 @@ def guard(chart):
         for l in slides:
             if l is n or not l.tick < n.tick <= l.last + SLACK: continue
             way = [l.at(t) for t in range(l.tick, min(l.last, n.tick) + 1) if chart.seconds(n.tick) - chart.seconds(t) <= SWEPT_SECONDS]
-            lefts = [a for a, _ in way]
-            if not way or max(lefts) - min(lefts) < 0.8 or max(min(a + v, cell + w) - max(a, cell) for a, v in way) < 0.8: continue
+            # (either edge: a slide that only widens or narrows on one side sweeps those keys too)
+            lefts, rights = [a for a, _ in way], [a + v for a, v in way]
+            if not way or max(max(lefts) - min(lefts), max(rights) - min(rights)) < 0.8 or max(min(a + v, cell + w) - max(a, cell) for a, v in way) < 0.8: continue
             if long: n.ex = True
             else: n.kind = 'CHR'
             swept += 1

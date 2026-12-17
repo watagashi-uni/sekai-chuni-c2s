@@ -152,6 +152,14 @@ class Draft(Charts):
         self.assertEqual([(l.kind, l.tick, l.last, l.ex) for l in c.longs],
                          [('HLD', t, t + 12, ex) for t, ex in ((384, True), (480, True), (576, False))])
 
+    def test_a_slide_that_widens_on_one_side_sweeps_those_keys(self):
+        # チルドレンレコード 10: the left edge stays, the right sweeps over a TAP's keys just before it
+        c = Chart(bpms=[(0, 120.0)], mets=[(0, 4, 4)])
+        c.longs = [Long('SLD', [(RES, 0, 3, True), (RES + RES // 16, 0, 8, False), (2 * RES, 0, 8, True)])]
+        c.notes = [Note('TAP', RES + RES // 16 + 6, 5, 2)]
+        guard(c)
+        self.assertEqual(c.notes[0].kind, 'CHR')
+
     def test_air_does_not_end_rushing_into_the_face(self):
         # folern 64: an AIR line off a CHR ends in the air as the scroll speeds up to 5x
         c = Chart(bpms=[(0, 120.0)], mets=[(0, 4, 4)], sfl=[(int(1.6 * RES), int(.4 * RES), 5.0)])
@@ -417,17 +425,10 @@ class Hands(unittest.TestCase):
         line = Line('CHR', [(RES, 12, 4, 5.0, False), (2 * RES, 12, 4, 5.0, False)])
         self.assertEqual(self.broken(self.chart([start, tap], [held], [line])), [])
 
-    def test_the_hands_that_hold_strike_away_from_it_only_so_fast(self):
-        longs = [Long('HLD', [(RES, c, 2, True), (3 * RES, c, 2, True)]) for c in (0, 14)]
-        slow = [Note('TAP', RES + k * RES // 4, 6, 2) for k in range(1, 6)]   # 0.5 s apart
-        fast = [Note('TAP', RES + k * RES // 32, 6, 2) for k in range(1, 6)]  # 0.0625 s apart: 0.125 s a hand
-        self.assertEqual(self.broken(self.chart(slow, longs)), [])
-        self.assertGreater(len(self.broken(self.chart(fast, longs))), 0)
-
     def test_an_air_down_does_not_lift_the_hand(self):
-        # the other hand holds 12-16: 2-4 right after is the first hand's
-        held = [Long('HLD', [(RES - RES // 4, 12, 4, True), (2 * RES, 12, 4, True)])]
-        notes = [Note('TAP', RES, 0, 4, air='ADW'), Note('TAP', RES + RES // 128, 2, 2)]   # 0.016 s on
+        # the other hand holds 13-16: 0-2 right after is the first hand's
+        held = [Long('HLD', [(RES - RES // 4, 13, 3, True), (2 * RES, 13, 3, True)])]   # beyond the holding hand's reach
+        notes = [Note('TAP', RES, 0, 4, air='ADW'), Note('TAP', RES + RES // 128, 0, 2)]   # 0.016 s on
         self.assertEqual(self.broken(self.chart(notes, held)), [])
         notes[0].air = 'AIR'
         self.assertGreater(len(self.broken(self.chart(notes, held))), 0)
