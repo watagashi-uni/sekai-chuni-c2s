@@ -16,6 +16,7 @@ PJSK measure. Measures are PJSK's, from 0, which is also what ours count.
 import argparse
 from collections import Counter
 from c2s import RES, Long, load_c2s, load_pjsk
+from draft import sweep_paths
 
 
 def hit(c):
@@ -65,7 +66,10 @@ def sweep_restarts(p, c, slack=4):
     for l in c.longs:
         if l.kind != 'SLD' or len(l.points) < 3: continue
         head = l.points[0]
-        if touches(head, ends) and not touches(head, starts) and all(touches(q, traces) for q in l.points):
+        if not touches(head, ends) or touches(head, starts): continue
+        # A fitted arc can have extra control points between the traces.
+        if touches(head, traces) and touches(l.points[-1], traces) and any(
+                touches(q, traces) for q in l.points[1:-1]):
             out.append(head[:3])
     return out
 
@@ -135,6 +139,8 @@ if __name__ == '__main__':
     for t, cell, w, what in gone: print(f'  {t / RES:8.3f}  keys {cell:.0f}-{cell + w - 1:.0f}  {what}')
     for t, x, w in sweep_restarts(source, ours):
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  trace sweep starts on a long note tail')
+    for l, _ in sweep_paths(source, ours):
+        if inside(l.tick / RES): print(f'  {l.tick / RES:8.3f}  SLIDE follows rounded trace edges')
     loose = [(l, held) for l, held in let_go(source, ours) if inside(l.tick / RES)]
     print(len(loose), 'PJSK long notes ours lets go of')
     for l, held in loose: print(f'  {l.tick / RES:8.3f}-{l.last / RES:.3f}  keys {l.points[0][1]:.0f}-{sum(l.points[0][1:3]) - 1:.0f}  held {held:.0%}')

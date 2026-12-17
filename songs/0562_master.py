@@ -22,15 +22,16 @@ for n in source.notes:
 # colour changes and the independent taps at the sides.
 # m56-59: plain taps lead the other hand along ground guides.
 # Follow the return trip and pauses in m56 and keep the later
-# edge taps as new hits. No AIR on the traces.
+# edge taps as new hits. Space the nodes two keys apart so both
+# sides go straight to the edge and back. No AIR on the traces.
 e.c.lines.clear()
 for g in source.longs:
     if g.kind != 'GUIDE' or not e.t(56) <= g.tick < e.t(60):
         continue
-    x, w = span(*g.points[0][1:3])
     e.clear(g.tick/384, (g.last+1)/384)
-    e.slide((g.tick/384, x, w), *((n.tick/384, *span(n.cell, n.width))
-                                 for n in source.notes if g.tick < n.tick <= g.last))
+    cells = {0: 0, 3: 2, 5: 4, 7: 7, 9: 9, 12: 11}
+    e.slide(*((n.tick/384, cells[span(n.cell, n.width)[0]], 5)
+              for n in source.notes if g.tick <= n.tick <= g.last))
 
 # m69.875: take the headless slide on the right gold tap while
 # the left lifts, without a second head.

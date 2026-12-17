@@ -8,14 +8,15 @@ chart: the draft, then the edits a person chose, each with its place.
 import sys
 from math import cos, pi, sin
 from c2s import Crush, Line, Long, Note, load_pjsk, save_c2s  # noqa: F401
-from draft import draft, guard
+from draft import draft, finish
 from edit import Edit
 
 
 def start(offset=0):
     """offset: measures the numbers below are ahead of PJSK's (the official c2s's count)."""
-    chart, _ = draft(load_pjsk(sys.argv[1]))
-    return Edit(chart, offset)
+    source = load_pjsk(sys.argv[1])
+    chart, _ = draft(source)
+    return Edit(chart, offset, source)
 
 
 def arc(x, y, rx, ry, a, b, n):
@@ -36,5 +37,4 @@ def write(e, m, high, lines, x=0, wide=1, color='BLK'):
 
 
 def save(e, music, level):
-    guard(e.c)
-    save_c2s(e.c.sort(), sys.argv[2], music, level=level)
+    save_c2s(finish(e.source, e.c), sys.argv[2], music, level=level)

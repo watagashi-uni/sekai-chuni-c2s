@@ -4,13 +4,14 @@ note it names is not there, so a script cannot silently miss.
   e = Edit(chart, offset=0)      offset: measures to take off the numbers given
   e.line(67, 13, 67.375, 13)     an AIR HOLD / SLIDE from one note to the next
 """
+from math import ceil
 from c2s import RES, Crush, Line, Long, Note
-from draft import stroke
+from draft import CURVE, STEP, stroke
 
 
 class Edit:
-    def __init__(self, chart, offset=0):
-        self.c, self.off = chart, offset
+    def __init__(self, chart, offset=0, source=None):
+        self.c, self.off, self.source = chart, offset, source
 
     def t(self, m): return round((m - self.off) * RES)
 
@@ -86,6 +87,39 @@ class Edit:
     def slide(self, *points, ex=False, air=''):
         """points: (measure, cell, width[, shown])."""
         self.c.longs.append(Long('SLD', [(self.t(p[0]), p[1], p[2], p[3] if len(p) > 3 else True) for p in points], ex=ex, air=air))
+
+    def glide(self, width, *nodes, ex=False, air=''):
+        """A constant-width SLIDE through visible (measure, key) nodes.
+        Blend changes of pace along a stroke. A reversal has two independent
+        tangents so the corner stays sharp."""
+        knots = [(self.t(m), x) for m, x in nodes]
+        if len(knots) < 2 or any(a[0] >= b[0] for a, b in zip(knots, knots[1:])):
+            raise ValueError('a glide needs at least two nodes in time order')
+        # A control point on another SLIDE's tip would splice both paths
+        # together when the player reads the file (オーダーメイド 24.75).
+        taken = {(t, round(x, 3), round(w, 3)) for l in self.c.longs if l.kind == 'SLD' for t, x, w, _ in l.points}
+        speeds = [(y - x) / (b - a) for (a, x), (b, y) in zip(knots, knots[1:])]
+        points = []
+        for i, ((a, x), (b, y)) in enumerate(zip(knots, knots[1:])):
+            points.append((a, x, width, True))
+            v = speeds[i]
+            if not v: continue
+            # Monotone cubic Hermite interpolation. Use the harmonic mean
+            # of like-signed slopes so a slow interval cannot overshoot.
+            def tangent(j):
+                if not 0 <= j < len(speeds) or speeds[j] * v < 0: return v
+                return 2 * speeds[j] * v / (speeds[j] + v)
+            l, r = ((tangent(j) - v) * (b - a) for j in (i - 1, i + 1))
+            curvature = max(abs(4*l + 2*r), abs(2*l + 4*r))
+            n = min((b - a) // STEP, ceil((curvature / (8 * CURVE)) ** .5))
+            for k in range(1, n):
+                t = a + round((b - a) * k / n)
+                u = (t - a) / (b - a)
+                cell = x + u * (y - x) + u * (1 - u) * ((1 - u)*l - u*r)
+                if (t, round(cell, 3), width) not in taken:
+                    points.append((t, round(cell, 3), width, False))
+        points.append((*knots[-1], width, True))
+        self.c.longs.append(Long('SLD', points, ex=ex, air=air))
 
     def swipe(self, m, key, way, head='FLK'):
         """Undo one draft sweep chosen by hand. Keep the original TAP/CHR

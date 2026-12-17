@@ -22,7 +22,8 @@ assert line.points[0][0] == e.t(26)
 e.c.lines.remove(line)
 e.cut(26, 5)
 e.cut(26.125, 2)
-e.slide((26, 4, 4), (26 + 1/24, 3, 4), (26 + 2/24, 1, 4), (26.125, 0, 4))
+# One key per visible step, with the same outside edges as the guide.
+e.slide(*((26 + i/24, 3 - i, 5) for i in range(4)))
 
 # 33: the two critical hits open along curved guides to one full-width
 # up trace. Let the left hand lift while the right sets up for 33.625.

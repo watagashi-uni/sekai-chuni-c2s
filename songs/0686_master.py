@@ -114,14 +114,21 @@ e.long(74.65625, 7).ex = True
 # 77.5: the three moving gold taps over the shaking strip are real.
 # 86: the full trace is already covered by the two outward flicks.
 e.c.notes.remove(e.note(86, 8, ('FLK',)))
-# 97: the first trace fan lifts as the second begins, then the second
-# hand settles on the outside. Keep its stationary last step.
-e.long(97, 7).air = 'AIR'
+# 97: the two trace fans settle on the outside, the first lifting as
+# the second begins. Ease out to the narrow edge trace before the last
+# stationary step, clear of the next head. Keep every sixteenth.
+def fan(m, right):
+    for i in (*range(0, 61, 6), 72, 96):
+        u = max(0, 1 - i/60)**2
+        x, w = 5*u, 5 + u
+        yield (m + i/384, 16 - x - w if right else x, w, i in (0, 96))
+
+e.drop(97, 7)
+e.slide(*fan(97, True), air='AIR')
 e.cut(97.25, 7)
 e.clear(97.25, 97.5, ('FLK',))
 e.drop(97.4375, 1)
-e.slide((97.25, 5, 6), (97.3125, 3, 5, False), (97.375, 1, 4, False),
-        (97.4375, 0, 5, False), (97.5, 0, 5))
+e.slide(*fan(97.25, False))
 
 # 106, 114, 118, 119 and 137: each tap is the head of the curve
 # underneath it. Its sideways motion needs contact throughout. Protect

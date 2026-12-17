@@ -93,9 +93,9 @@ for m, k in ((86.25, 7), (87.75, 7), (88.5, 7), (102, 1), (102.75, 12),
 e.swipe(90.75, 6, 'L')
 for m in (91.125, 91.5, 91.875, 118.5, 118.875, 119.25): e.air(m, 8, '')
 # 98.25: one sweep to the right, four traces just three ticks apart.
+# Use a straight seven-key strip so the middle trace makes no notch.
 e.clear(98.25, 98.29)
-e.slide((98.25, 0, 7), *((t.tick / 384, *span(t.cell, t.width)) for t in source.notes
-        if e.t(98.25) < t.tick <= e.t(98.28125)), ex=True)
+e.slide(*((98.25 + i/128, i, 7) for i in range(5)), ex=True)
 # 119.5: the first of five parallel yellow strokes between sweeps
 # begins on the same tap as the top edge.
 for g in source.longs:

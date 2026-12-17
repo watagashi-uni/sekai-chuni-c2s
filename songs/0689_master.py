@@ -61,7 +61,7 @@ for l in e.c.longs:
 
 # m54-60: strike the gold half while the opposite hand lifts.
 # The strip immediately widens to its original full width.
-# The free hand walks inward through two traces in 167 ms.
+# The free hand walks inward three keys per trace in 167 ms.
 # The later accents at m59 and 61 are over the held strip.
 for m, x in ((54, 1), (56, 13), (58, 1), (60, 13)):
     tap = e.note(m, x)
@@ -72,9 +72,8 @@ for m, x in ((54, 1), (56, 13), (58, 1), (60, 13)):
     x = 14 if x == 1 else 1
     n = e.note(m+.375, x)
     e.clear(m+.375, m+.51)
-    e.slide((m+.375, n.cell, n.width),
-            *[(q.tick/384, *span(q.cell, q.width)) for q in source.notes
-              if q.trace and e.t(m+.375) < q.tick <= e.t(m+.5)])
+    step = 3 if n.cell == 0 else -3
+    e.slide(*((m+.375+i/16, n.cell + step*i, n.width) for i in range(3)))
 
 # m82: two tiny decorative arcs flash above the gold attack.
 for g in source.longs:

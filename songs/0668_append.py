@@ -41,8 +41,11 @@ e.draw(*((m, 8 + s * x) for s, side in ((-1, 1), (1, -1)) for m, x in ((74.6354,
 # 69.5-70.25: the moving slide already forms the cheeks. Keep the taps
 # beside it and draw the eyes over the original face.
 for m, x, w in ((69.578, 2.67, 2), (69.828, 13.33, 2), (103.578, 8, 3.33)): e.draw((m, x), (m + .047, x - w), (m + .094, x), (m + .047, x + w), (m, x), color='BLK')
-# 70.5: traces along a guide from left to right, 1/12 each, off the TAP: the hand goes over with them
-e.cut(70.5, 1); e.c.notes.remove(e.note(71, 14, ('FLK',))); e.slide((70.5, 0, 8), *((70.5 + i / 12, round(i * 4 / 3), 8) for i in range(1, 6)), (71 - 2 / 384, 8, 8), ex=True, air='AUR')
+# 70.5: six steps along the guide. Let the two longer ones cross the
+# centre together so the same hand can lift smoothly at the right edge.
+e.cut(70.5, 1); e.c.notes.remove(e.note(71, 14, ('FLK',)))
+e.glide(8, *((70.5 + i/12, x) for i, x in enumerate((0, 1, 2, 4, 6, 7))),
+        (71 - 2/384, 8), ex=True, air='AUR')
 # 73.375-74: the board and the side slide exchange places under stationary
 # hands. Leave both paths intact and let the side slide lift on the left.
 # 46.75: five critical traces sweep right from the CHR every 0.039 s.

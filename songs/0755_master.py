@@ -92,10 +92,14 @@ for m, end, k in ((65, 65.25, 2), (65.5, 65.625, 13), (65.625, 65.75, 2), (66.25
     else: e.cut(m, k)
     if m == 65: e.cut(65.25, 7)
     head = next(n for n in source.notes if n.tick == e.t(m) and not n.trace)
-    pts = [(m, *span(head.cell, head.width))]
-    pts += [(n.tick / 384, *span(n.cell, n.width)) for n in source.notes
-            if n.trace and e.t(m) < n.tick <= e.t(end)]
-    e.slide(*pts, ex=True)
+    # 65: retain each broad head, narrowing to a three-key stroke.
+    # 66: keep the guide's turns on their original beats. Its two-lane
+    # steps are spaced three keys apart throughout each leg.
+    traces = [n for n in source.notes if n.trace and e.t(m) < n.tick <= e.t(end)]
+    cells = {65: (3, 4, 5, 6), 65.5: (10, 9, 8), 65.625: (3, 4, 5),
+             66.25: (9, 6, 3, 0, 3, 6, 9, 6, 3, 6, 9, 12, 9, 6, 3)}
+    e.slide((m, *span(head.cell, head.width)),
+            *((n.tick/384, x, 3) for n, x in zip(traces, cells[m], strict=True)), ex=True)
 e.long(67, 2).ex = True
 # 69 and 129: brushes arrive just before a real hold or slide head.
 for m, k in ((69.375, 1), (69.625, 13), (69.875, 1), (98, 1), (129.0625, 8)):

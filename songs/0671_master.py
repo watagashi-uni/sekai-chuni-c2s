@@ -93,8 +93,10 @@ assert [l.points[0][0] for l in e.c.lines] == [T(53.5), T(97.625)]
 e.c.lines.clear()
 e.cut(53.5, 14)
 e.cut(54, 9)
-e.slide((53.5, 14, 2), (53.625, 13, 2), (53.75, 12, 2),
-        (54 - 1/6, 11, 1), (54 - 1/12, 9, 2), (54, 8, 2))
+# Let the change from eighths to twelfths set the pace. A one-key
+# notch at the first triplet would interrupt the narrow strip.
+e.glide(2, (53.5, 14), (53.625, 13), (53.75, 11),
+        (54 - 1/6, 10), (54 - 1/12, 9), (54, 8))
 e.cut(97.625, 7)
 e.cut(97.875, 1)
 e.drop(97.75, 4)

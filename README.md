@@ -92,6 +92,8 @@ python3 tools/render.py out.png --from 60 --to 68 --cell 9 .cache/scores/0447_ap
 
 不要直接改 `charts/` 里的 c2s，下次生成会丢。
 
+密集的 Trace 要对照原谱看手怎么走。能一口气横划的，用 `e.swipe()` 把草稿里的短 SLIDE 改回同向 FLK。需要按住的，保存时会按原拍修整滑条两边。可见节点要排在整格上，步速变化时可用 `e.glide()` 补隐藏控制点。具体例子见[转谱规矩](docs/charting.md)第 2 节。
+
 ### 双手手法分析
 
 [`tools/hands.py`](tools/hands.py) 从头到尾模拟两只手怎么打。每一步都尝试把键分给左右手，考虑手指能跨多远、哪只手正在按长条、能否由另一只手接住长条再抬手。遇到 `check.py` 提示要三只手的位置，可以用它查看具体分工。

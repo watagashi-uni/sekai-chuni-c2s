@@ -18,7 +18,7 @@ from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c
 from check import check   # noqa: E402
 from compare import forgiven, made_up, missing, sweep_restarts   # noqa: E402
 from demo import Score, demo   # noqa: E402
-from draft import draft, guard   # noqa: E402
+from draft import draft, finish, guard, sweep_paths   # noqa: E402
 from edit import Edit   # noqa: E402
 from hands import play   # noqa: E402
 
@@ -77,6 +77,75 @@ class Draft(Charts):
         self.assertLess(a.last, b.tick)
         self.assertGreaterEqual(a.last, b.tick - 6)
         self.assertGreater(len(a.points), 2)
+
+    def test_sweep_edges_meet_at_the_turn(self):
+        # Two-key and three-key tiles belong to one even-width stroke.
+        s = Score(bpm=200)
+        s.tap(1, 0, 2)
+        for i, x in enumerate((2, 4, 6, 8, 10, 8, 6, 4, 2, 0), 1):
+            s.trace(1 + i/24, x, 2)
+        s.tap(2, 8)
+        p = self.pjsk(s)
+        c, _ = draft(p)
+        self.assertEqual(len(list(sweep_paths(p, c))), 1)
+        c.longs[0].ex, c.longs[0].air = True, 'AUL'
+        chart = self.again(finish(p, c))
+        l, = chart.longs
+        self.assertEqual(l.points, [(RES + 16*i, round(2.6 * min(i, 10-i), 3), 3, i in (0, 10))
+                                    for i in range(11)])
+        self.assertEqual((l.ex, l.air), (True, 'AUL'))
+        self.assertEqual((missing(p, chart), list(sweep_paths(p, chart))), ([], []))
+
+    def test_sweep_samples_the_guide_without_losing_trace_ticks(self):
+        s = Score(bpm=200)
+        s.chain((1, 0, 3, 1), (1 + 1/6, 8, 3), guide=True)
+        for i, x in enumerate((0, 4, 6, 7, 8)): s.trace(1 + i/24, x, 3)
+        s.tap(2, 8)
+        p = self.pjsk(s)
+        c = self.again(finish(p, draft(p)[0]))
+        l, = c.longs
+        self.assertTrue({n.tick for n in p.notes if n.trace} <= {q[0] for q in l.points})
+        self.assertTrue(all(not q[3] for q in l.points[1:-1]))
+        self.assertEqual(l.at(RES + 16), (4.75, 4))
+        self.assertGreater(len(l.points), 5)
+        self.assertEqual(missing(p, c), [])
+
+    def test_a_turn_at_every_trace_stays_sharp(self):
+        s = Score(bpm=200)
+        run = [(1 + i/24, x, 3, 1) for i, x in enumerate((1, 4, 1, 4, 1))]
+        s.chain(*run, guide=True)
+        for t, x, w, _ in run: s.trace(t, x, w)
+        s.tap(2, 8)
+        p, e = self.pjsk(s), Edit(Chart())
+        e.slide(*((m, 1 if i % 2 == 0 else 5, 4, i in (0, 4))
+                  for i, (m, *_) in enumerate(run)))
+        self.assertEqual(list(sweep_paths(p, e.c)), [])
+
+    def test_sweep_skips_real_slides_and_preserves_visible_nodes(self):
+        s = Score(bpm=200)
+        s.tap(1, 0, 3)
+        for i in range(1, 5): s.trace(1 + i/24, i, 3)
+        s.tap(2, 8)
+        p = self.pjsk(s)
+        c, _ = draft(p)
+        l, = c.longs
+        l.points[2] = (*l.points[2][:3], True)
+        visible = [q for q in l.points if q[3]]
+        fit, = list(sweep_paths(p, c))
+        self.assertEqual([q for q in fit[1] if q[3]], visible)
+        s.chain((1, 0, 3), (1 + 1/6, 4, 3))
+        self.assertEqual(list(sweep_paths(self.pjsk(s), c)), [])
+        l.points[1] = (RES + 16, 1.5, 4, False)
+        self.assertEqual(list(sweep_paths(p, c)), [])  # shaped by hand
+
+    def test_drafting_keeps_repeated_trace_samples_in_the_source(self):
+        s = Score()
+        s.tap(1, 0, 3)
+        s.trace(1 + 1/24, 0, 3)
+        s.tap(2, 8)
+        p = self.pjsk(s)
+        draft(p)
+        self.assertEqual(p, self.pjsk(s))
 
     def test_the_file_keeps_everything(self):
         c, _ = draft(self.pjsk(demo()))
@@ -225,6 +294,31 @@ class Edits(Charts):
     def chart(self, score=None):
         return draft(self.pjsk(score or demo()))[0]
 
+    def test_glide_keeps_visible_beats_and_a_sharp_corner(self):
+        s = Score()
+        s.tap(2, 8)
+        e = Edit(self.chart(s))
+        cells = (0, 1, 3, 5, 3, 1, 0)
+        e.glide(4, *((1 + i/16, x) for i, x in enumerate(cells)), ex=True, air='AIR')
+        l, = self.again(e.c).longs
+        self.assertEqual([(t, x) for t, x, _, v in l.points if v],
+                         [(RES + 24*i, x) for i, x in enumerate(cells)])
+        self.assertGreater(len(l.points), len(cells))
+        self.assertTrue(all(0 <= x <= 5 and w == 4 for _, x, w, _ in l.points))
+        self.assertEqual(l.at(RES + 72 - 12), (4, 4))
+        self.assertEqual(l.at(RES + 72 + 12), (4, 4))
+        self.assertEqual((l.ex, l.air), (True, 'AIR'))
+
+    def test_glide_crossing_does_not_splice_the_other_tail(self):
+        s = Score()
+        s.chain((1, 5, 2), (1.125, 4, 4))
+        s.tap(2, 8)
+        e = Edit(self.chart(s))
+        e.glide(6, *((1 + i/24, x) for i, x in ((0, 1), (1, 2), (2, 3), (4, 7), (5, 8), (6, 9))))
+        c = self.again(e.c.sort())
+        self.assertEqual(sorted((l.points[0][1], l.last) for l in c.longs),
+                         [(1, RES + 96), (7, RES + 48)])
+
     def test_swipe_off_a_hold(self):
         # Four traces start at a release. The new keys of the first
         # are alongside the HOLD, the other hand stays on its own.
@@ -237,6 +331,10 @@ class Edits(Charts):
         s.tap(2, 8)
         p, e = self.pjsk(s), Edit(self.chart(s), offset=2)
         self.assertEqual(sweep_restarts(p, e.c), [(RES, 0, 7)])
+        sweep = e.long(3, 1)
+        sweep.points.insert(1, (RES + 8, 3.5, 5, False))
+        self.assertEqual(sweep_restarts(p, e.c), [(RES, 0, 7)])
+        sweep.points.pop(1)
         e.swipe(3, 1, 'R')
         e.place(3, 5, 4, 3)
         c = self.again(e.c.sort())

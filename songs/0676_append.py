@@ -32,10 +32,11 @@ e.unhold(70, 8, 'CHR')
 # a hand each (narrow traces creeping along): two narrow SLIDEs. The trace over the whole field that
 # flicks up at 93.5 is where both end: they lift there.
 e.clear(92.58, 93.51, ('FLK',))
-for path in (((92.5833, 8), (92.6667, 7), (92.75, 5), (92.8333, 4), (92.9167, 2), (93, 1), (93.0833, 0), (93.1667, 1), (93.25, 2), (93.3333, 4), (93.4167, 5), (93.5, 5)),
-             ((92.625, 12), (92.7083, 11), (92.7917, 9), (92.875, 8), (92.9583, 7), (93.0417, 5), (93.125, 4), (93.2083, 5), (93.2917, 7), (93.375, 8), (93.4583, 9), (93.5, 9))):
-    e.slide(*[(m, cell, 3, i == 0) for i, (m, cell) in enumerate(path)], air='AIR')
-    e.c.longs[-1].points[-1] = (*e.c.longs[-1].points[-1][:3], True)
+# Both turn after six steps, then travel five keys in four steps.
+# Hold still at the end until the two hands lift together.
+for m, x in ((92 + 7/12, 0), (92.625, 4)):
+    e.slide(*((m + i/12, x + (6 - i)*8/6 if i <= 6 else x + (i - 6)*5/4, 3, i == 0)
+              for i in range(11)), (93.5, x + 5, 3), air='AIR')
 # 102.75: three TAPs side by side, three guides from them to the right with traces on them, flicks up
 # at their ends. The draft made three AIR lines of them, but they start on plain TAPs, not flicks: the
 # hands sweep over the floor. The traces as FLKs, the flicks at the end as ExTAPs with AIR.
