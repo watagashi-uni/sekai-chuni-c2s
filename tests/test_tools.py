@@ -16,7 +16,8 @@ sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
 import build, marks, publish, settings   # noqa: E401,E402
 from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
 from check import check   # noqa: E402
-from compare import forgiven, made_up, missing, repeated_sweeps, sweep_landings, sweep_restarts   # noqa: E402
+from compare import (forgiven, long_trace_rubs, made_up, missing, repeated_sweeps,
+                     sweep_landings, sweep_restarts)   # noqa: E402
 from demo import Score, demo   # noqa: E402
 from draft import draft, finish, guard, sweep_paths, tail_traces   # noqa: E402
 from edit import Edit   # noqa: E402
@@ -436,6 +437,29 @@ class Edits(Charts):
         self.assertEqual(repeated_sweeps(p, c), [])
         e.slide((1, 4, 4), (1.09375, 8, 4), (1.125, 9, 4), (1.25, 4, 4))
         self.assertEqual(repeated_sweeps(p, c), [(384, 4, 4)])
+
+    def test_long_trace_rub_is_a_review_hint(self):
+        # 0503 APPEND m48-55: each step is too slow to be grouped
+        # with a fast swipe, but the hand stays down for many bars.
+        s = Score(bpm=210)
+        for i in range(32):
+            if i == 16: s.tap(1 + i/16, 0, 3, crit=True)
+            else: s.trace(1 + i/16, 3 + min(i % 8, 8 - i % 8), 3)
+        p = self.pjsk(s)
+        c, _ = draft(p)
+        self.assertEqual(long_trace_rubs(p, c), [(384, 1128, 31)])
+        e = Edit(c)
+        e.clear(1, 3, ('FLK',))
+        e.glide(4, (1, 4), (1.5, 9), (2, 4), (2.5, 9), (2.9375, 5))
+        self.assertEqual(long_trace_rubs(p, c), [])
+
+    def test_short_passes_and_real_flicks_do_not_make_a_long_rub(self):
+        s = Score(bpm=150)
+        for m in (1, 2, 3):
+            for i in range(6): s.trace(m + i/16, i, 3)
+        for i in range(20): s.add(4 + i/16, 5, 3, base=11, category=8)
+        p = self.pjsk(s)
+        self.assertEqual(long_trace_rubs(p, draft(p)[0]), [])
 
     def test_swipe_off_a_hold(self):
         # Four traces start at a release. The new keys of the first
