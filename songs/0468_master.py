@@ -1,0 +1,57 @@
+"""十六歳の心臓 MASTER"""
+from song import *
+from draft import span
+e = start()
+source = load_pjsk(sys.argv[1])
+
+# m14, 45, 47: these taps never flick up. The three traces on each
+# guide drift by one lane at a time. Carry the tap along the ground
+# and show the beats, leaving the other hand's taps and ups intact.
+e.c.lines.clear()
+for m, x in ((14, 8), (14.25, 4), (14.5, 8), (45, 0), (47, 11)):
+    a = e.t(m)
+    first = e.note(m, x)
+    traces = [n for n in source.notes if a < n.tick <= a + 96 and n.trace]
+    tail = span(traces[-1].cell, traces[-1].width)[0]
+    e.cut(m, x)
+    e.cut(m + .25, tail)
+    e.slide((m, x, first.width), *((n.tick / 384, *span(n.cell, n.width))
+                                   for n in traces), ex=m >= 14.5)
+
+# m1/5 and m25-99: the short swipes follow the guide even when they
+# run towards the centre. At m28, 55, 59, 63, 67, 90, 91, 95 and 99
+# the last trace is only 20 ms from a new head. Swipe straight onto
+# that gold head. The other hand still takes the separate side flick.
+for g in source.longs:
+    if g.kind != 'GUIDE' or g.last - g.tick > 48:
+        continue
+    direction = 'L' if g.points[0][1] > g.points[-1][1] else 'R'
+    if g.last - g.tick == 12 and not any(n.tick == g.last and n.trace for n in source.notes):
+        e.long(g.last / 384, span(*g.points[-1][1:3])[0]).ex = True
+    for n in e.c.notes:
+        if g.tick < n.tick <= g.last and (n.kind == 'FLK' or
+                n.kind == 'CHR' and n.tick == g.tick + 6):
+            n.kind, n.flick = 'FLK', direction
+
+# m65 and 97: restore the first leftward swipe of the fourth pair.
+# It is just outside the moving right strip, like the preceding pair.
+for m in (65.75, 97.75):
+    e.add('FLK', m + 6/384, 4, 4)
+    e.note(m + 6/384, 5).flick = 'L'
+
+# m23/57/72/76 and 101: hits over layered or widening strips are in PJSK.
+# m85: two overlapping arcs spread out from a single gold hit.
+# Give the headless left branch a gold head under the same hand.
+for branch in e.c.longs:
+    if branch.tick == e.t(85):
+        branch.ex = True
+
+# m87: three 53 ms sweeps cross the shrinking strip. Keep the strip
+# and all three sweeps, including the steps it covers in the first two.
+e.clear(87.375, 87.92)
+e.drop(87.875, 0)
+for m in (87.375, 87.625, 87.875):
+    a = e.t(m)
+    e.slide(*[(n.tick / 384, *span(n.cell, n.width), n.tick in (a, a + 16))
+              for n in source.notes if a <= n.tick <= a + 16], ex=True)
+save(e, 468, 31)
