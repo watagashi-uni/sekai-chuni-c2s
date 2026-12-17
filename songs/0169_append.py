@@ -12,16 +12,30 @@ for g in pjsk.longs:
     if e.t(28) < g.tick < e.t(29) and not g.head and not g.end and g.kind != 'GUIDE':
         a, b = g.points
         e.c.crushes.append(stroke(a[0], a[1] + a[2]/2, b[0], b[1] + b[2]/2))
-# 46.25-47: the speed changes split both slides into three headless
-# links each. Keep every judged end as a node without inventing six
-# new presses. The preceding two actual heads at 45.875 stay.
-for key in (2, 13):
-    l = e.long(46.25, key, end=True)
+# m43-47: the centre hold splits into two trace paths. Keep
+# the left hand down and add only the right one on gold.
+# Separate the centre points by one tick to keep both paths.
+# At m45.875 the skip changes neither finger's position.
+# The following three links on each side also need no taps.
+stem = e.long(43, 7)
+stem.kind = 'SLD'
+for key in (3, 11):
+    l = e.long(45.875, key)
+    arm = next(s for s in e.c.longs if s.tick == e.t(44.625)
+               and s.points[-1][1] == key)
+    arm.points[-1:] = l.points
+    e.c.longs.remove(l)
     for m in (46.25, 46.5, 46.75):
         link = e.long(m, key)
-        assert l.points[-1][:3] == link.points[0][:3]
-        l.points.append(link.points[-1])
+        assert arm.points[-1][:3] == link.points[0][:3]
+        arm.points.append(link.points[-1])
         e.c.longs.remove(link)
+    if key == 3:
+        stem.points[-1] = (arm.tick-1, 5, 6, True)
+        stem.points.extend(arm.points[1:])
+        e.c.longs.remove(arm)
+    else:
+        arm.ex = True
 # 47.625, 48.625: the tap crosses the held centre, just as in PJSK.
 # 63.25-63.75: four vertical guides run from the taps to four upward
 # traces. Hold the middle pair, add both edges and lift all together.
