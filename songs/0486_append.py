@@ -55,4 +55,8 @@ l.kind = 'SLD'
 l.points[-1] = (tail.tick-1, 0, 8, False)
 l.points.extend(tail.points)
 e.c.longs.remove(tail)
+# 59-60: swipe from each edge tap towards the opposite side before
+# the next chord. At 71 the two narrow stairs both travel left.
+for m in (59.625, 60.375, 71, 71.25): e.swipe(m, 14, 'L', head='TAP')
+for m in (60, 60.75): e.swipe(m, 1, 'R', head='TAP')
 save(e, 486, 37)

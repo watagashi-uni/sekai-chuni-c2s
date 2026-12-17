@@ -1,8 +1,6 @@
 """世界を照らすテトラッド MASTER"""
 from song import *
-from draft import span
 e = start()
-source = load_pjsk(sys.argv[1])
 
 # m5.5. These eight traces reverse every step in place.
 # Keep all eight flicks and alternate their directions.
@@ -14,12 +12,9 @@ for n in e.c.notes:
 # Keep the two pairs of ground hits and lift on the second.
 
 # m72. Each outer tap starts a sweep through three traces
-# 48 ms apart. Run beyond the guide to the third trace,
-# keeping the eight attacks and the two longer turns at 73.
-e.clear(72, 73)
-for i in range(8):
-    t = e.t(72)+48*i
-    pts = [(n.tick/384, *span(n.cell, n.width), False) for n in source.notes
-           if t <= n.tick < t+48]
-    e.slide(pts[0][:3], *pts[1:-1], pts[-1][:3])
+# 48 ms apart. Swipe straight through all three flicks. Leave
+# the eight taps and the two longer turns at 73 in place.
+for n in e.c.notes:
+    if e.t(72) <= n.tick < e.t(73) and n.kind == 'FLK':
+        n.flick = 'LR'[(n.tick - e.t(72)) // 48 % 2]
 save(e, 411, 31)

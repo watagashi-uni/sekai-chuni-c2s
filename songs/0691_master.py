@@ -90,7 +90,7 @@ for m, k in ((86.25, 7), (87.75, 7), (88.5, 7), (102, 1), (102.75, 12),
     e.long(m, k).ex = True
 # 90-91 and 118-119: the quick side flicks from each gold tap
 # start within 11 ms. Keep the fingers on the surface through them.
-e.long(90.75, 6).ex = True
+e.swipe(90.75, 6, 'L')
 for m in (91.125, 91.5, 91.875, 118.5, 118.875, 119.25): e.air(m, 8, '')
 # 98.25: one sweep to the right, four traces just three ticks apart.
 e.clear(98.25, 98.29)

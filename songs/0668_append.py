@@ -67,4 +67,8 @@ for m, m2 in ((84, 84.5), (86, 86.5)):
 # As ExTAPs they would have to be struck on the keys still held.
 for m, *keys in ((40.5, 5), (64, 1, 5, 9, 13)):
     for key in keys: e.c.notes = [n for n in e.c.notes if not (n.tick == e.t(m) and n.cell <= key < n.cell + n.width)]
+# 46.5: two rightward stairs, the second from a gold tap.
+# Sweep all five traces in each before the full-width lift.
+e.swipe(46.5, 1, 'R', head='TAP')
+e.swipe(46.75, 1, 'R', head='CHR')
 save(e, 668, 37)

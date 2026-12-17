@@ -31,4 +31,8 @@ for key in (5, 9): e.air(23.875, key, 'AUR')
 # 11.125): PJSK's own; the hand on it strikes them.
 # 15-16.375: four slides one a beat close in to the middle and fan out into six, two of them with no head
 # in PJSK (ExTAPs where the hands already hold): PJSK's own (check.py's notes on long notes at 16).
+# 36.75 and 61.75: the three leftward runs cross the whole slider in
+# 82 ms. Strike each outside tap once, then sweep through four flicks.
+e.swipe(36.75, 13, 'L', head='TAP')
+for m in (61.75, 61.875): e.swipe(m, 13, 'L', head='CHR')
 save(e, 134, 31)

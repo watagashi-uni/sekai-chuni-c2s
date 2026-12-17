@@ -10,15 +10,16 @@ l, rest = e.long(38.25, 8), e.long(39.0026, 8)
 e.c.longs.remove(rest); l.points += rest.points; l.air = rest.air or 'AIR'; l.kind = 'SLD'
 # 94.5: a critical tap laid on the head of the critical slide it starts: one ExTAP head.
 e.cut(94.5, 0); e.long(94.5, 0).ex = True
-# 97.5-97.75 and 101-101.25: critical traces down a guide in steps, 1/16 and 1/24 apart, a sweep along
-# the ground from right to left; the same sweep comes right after each (97.25, 101.25) and is FLKs.
-# These were an AIR line off a trace (no flick to lift from) with the traces under it gone: FLKs as well.
+# 97.5 and 101: consecutive groups of narrow critical traces travel
+# right to left. Swipe both groups on the floor, with no AIR line.
 e.c.lines = [x for x in e.c.lines if x.points[0][0] not in (e.t(97.5), e.t(101))]
-e.kind(97.5, 12, 'FLK'); e.note(97.5, 12).flick = 'R'
-for i, cell in enumerate((8, 5, 3), 1): e.add('FLK', 97.5 + i / 16, cell, 4)
+e.kind(97.5, 12, 'FLK'); e.note(97.5, 12).flick = 'L'
+for i, cell in enumerate((8, 5, 3), 1): e.add('FLK', 97.5 + i / 16, cell, 4, flick='L')
 e.kind(97.75, 1, 'FLK'); e.note(97.75, 1).flick = 'L'
-# 101: keep the draft slide through the critical traces, including both
-# two-key steps. Adding a second slide here would double the sweep.
+for m in (101, 101.25): e.swipe(m, 14, 'L')
 # 145, 145.25: each slide has a headless twin on it in PJSK that ends a lane further in: the same note twice.
 e.drop(148, 3, end=True); e.drop(148, 12, end=True)
+# 78-79: all four fans are right flicks in PJSK. Keep the drawn
+# trails and play the four short sweeps in their original direction.
+for m in (78.375, 78.75, 79.125, 79.5): e.swipe(m, 1, 'R')
 save(e, 691, 37)

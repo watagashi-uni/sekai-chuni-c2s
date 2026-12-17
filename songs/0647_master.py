@@ -127,11 +127,14 @@ for base in (99, 115):
         up = next(n for n in source.notes if n.tick == l.tick and n.flick == 'U')
         e.add('CHR', m, *span(up.cell, up.width), air='AIR')
 
-# m91-92 and 107-123. The runs beginning on traces or gold
-# attacks retain separate gold heads beside the outside lifts.
-for l in e.c.longs:
-    if e.t(91) <= l.tick < e.t(93) or e.t(107) <= l.tick < e.t(109) or e.t(123) <= l.tick < e.t(124):
-        l.ex = True
+# m91-92: after the first gold attack, each group starts on a
+# trace beside the outside lift. Swipe through without a new press.
+e.long(91, 7).ex = True
+for m in (91.5, 92, 92.5): e.swipe(m, 1, 'R')
+# m107-108 and 123: the moving hand has its own gold attack.
+# Each short inward rake is one motion on the floor.
+for m in (107, 108, 123, 123.5): e.swipe(m, 12, 'L', head='CHR')
+for m in (107.5, 108.5, 123.25, 123.75): e.swipe(m, 3, 'R', head='CHR')
 
 # m124-129. Each 3-tick staircase reaches its own short hold.
 # Start at the real tap, or at the first trace after a release.

@@ -45,4 +45,7 @@ for m in (67, 69, 71, 75, 77, 79):
         # A full-width flick and a new full-width slide: one hand
         # lifts while the other takes the protected head.
         e.long(m + .875, 8).ex = True
+# 82.953125: four wide flicked traces run across the two held
+# strips. Sweep to the right as they release, without a third hold.
+e.swipe(83 - 3/64, 1, 'R')
 save(e, 267, 28)

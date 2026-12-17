@@ -87,6 +87,22 @@ class Edit:
         """points: (measure, cell, width[, shown])."""
         self.c.longs.append(Long('SLD', [(self.t(p[0]), p[1], p[2], p[3] if len(p) > 3 else True) for p in points], ex=ex, air=air))
 
+    def swipe(self, m, key, way, head='FLK'):
+        """Undo one draft sweep chosen by hand. Keep the original TAP/CHR
+        if specified. way is L or R, or one direction per flick for a return."""
+        l = self.long(m, key)
+        if l.kind != 'SLD' or any(p[3] for p in l.points[1:-1]) or any(
+                x != int(x) or w != int(w) for _, x, w, _ in l.points):
+            raise ValueError(f'not a draft sweep at {m} key {key}')
+        start = int(head != 'FLK')
+        if len(way) == 1: way *= len(l.points) - start
+        if head not in ('TAP', 'CHR', 'FLK') or len(way) != len(l.points) - start or set(way) - {'L', 'R'}:
+            raise ValueError(f'wrong head or flicks at {m} key {key}')
+        self.c.longs.remove(l)
+        if start: self.c.notes.append(Note(head, l.tick, *l.points[0][1:3]))
+        for (t, x, w, _), direction in zip(l.points[start:], way):
+            self.c.notes.append(Note('FLK', t, x, w, flick=direction, air=l.air if t == l.last else ''))
+
     def crush(self, m, m2, cell, w, height=5.0, cell2=None, w2=None, height2=None, every=0, color='NON'):
         """every: measures between plates; 0 a trail alone (give its color); None one at the start.
         NON: plates with nothing between them. The default trail (DEF) is a pink sheet."""

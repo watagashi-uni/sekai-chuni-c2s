@@ -57,4 +57,7 @@ e.c.crushes = [z for z in e.c.crushes if not e.t(102.75) <= z.tick < e.t(104)]
 e.cut(110.875, 8)
 e.place(110.875, 5, 4, 4); e.place(110.875, 10, 8, 4)
 e.c.crushes = [z for z in e.c.crushes if not e.t(110.875) <= z.tick < e.t(111.3)]
+# 110: three consecutive rows of flicked traces step right to
+# left. Each clears the field in one swipe before the next begins.
+for m in (110, 110.1875, 110.3125): e.swipe(m, 14, 'L')
 save(e, 783, 38)

@@ -50,13 +50,13 @@ e.long(36, 10).ex = True
 e.cut(38.25, 13); e.cut(38.75, 9)
 # 38.375: a tap and four traces 1/64 apart sweep from the right edge to the left one, over the critical
 # hold of the other hand. The draft made the two traces over the hold its steps (stairs() takes steps of
-# 9 ticks and more) and FLKs of the rest: one SLIDE from the tap along the traces (dense traces), and the
-# hold plain again.
+# 9 ticks and more). Put all four on the swiping hand, leaving the HOLD plain.
 e.drop(38.25, 9)
 e.hold(38.25, 38.75, 8, 4, ex=True)
 run = [n for n in pjsk.notes if T(38.375) <= n.tick <= T(38.4375) and n.cell + n.width > 4]
 assert len(run) == 5 and e.clear(38.37, 38.44) == 3
-e.slide((38.375, 12, 4), *((n.tick / 384, *span(n.cell, n.width), n is run[-1]) for n in run[1:]))   # (the tap where the draft put it, clear of the hold)
+e.add('TAP', 38.375, 12, 4)
+for n in run[1:]: e.add('FLK', n.tick/384, *span(n.cell, n.width), flick='L')
 # 39.375: three long notes end and traces flicked right go on from the hold at 0-4 to 12-16 in 1/48s:
 # the draft's SLIDE through them. Its head is the end of that hold (the finger stays down): one slide
 # from the hold's head.
@@ -71,6 +71,10 @@ for m in (47.4062, 47.4375): e.note(m, 10, ('FLK',)).flick = 'L'
 # draft gives them heads): ExTAPs, struck with the taps.
 for l in e.c.longs:
     if l.tick == T(52) and l.kind == 'SLD': l.ex = True
+# 54.5 and 55.5: six narrow traces run straight across the tip
+# of the held strip. Keep the two swipes on the free hand.
+e.swipe(54.5 - 9/384, 4, 'R')
+e.swipe(55.5 - 9/384, 12, 'L')
 # 58, 58.375: stars drawn on the holds (draft).
 # 59.04-59.19: after both hands fling up at 59, critical long notes nobody judges burst over the field
 # (with shards of guides): the draft made two SLIDEs with heads of them, to strike 0.08 s after the AIRs.

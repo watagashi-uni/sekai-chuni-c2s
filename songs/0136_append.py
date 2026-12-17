@@ -26,4 +26,9 @@ for head, key in ((8, 4), (12, 9)):
 # 86-91: both hands hold the outer slides throughout and play the middle with their thumbs; check.py
 # counts three long notes apart at 87.25, 90.625, 90.75: they are two hands, each with an outer slide
 # and what is next to it.
+# 32.25 and 36.25: the free hand sweeps past the held strip from
+# the gold tap. At 108 the five traces alone run up the staircase.
+e.swipe(32.25, 1, 'R', head='CHR')
+e.swipe(36.25, 13, 'L', head='CHR')
+e.swipe(108 + 1/32, 4, 'R')
 save(e, 136, 34)

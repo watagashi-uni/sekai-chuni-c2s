@@ -1,6 +1,30 @@
 """folern APPEND"""
 from song import *
 e = start(2)
+# 37-38 and 45-46 (PJSK 35-36 and 43-44): the free hand sweeps
+# straight off a short HOLD while the other stays down. Keep all four
+# flicks 50 ms apart. Only the three keys beyond the HOLD are new on
+# the first beat; a SLIDE head over the release would need another hit.
+for m, ways in ((37, 'LRLR'), (45, 'RLRL')):
+    for i, way in enumerate(ways):
+        at = m + 1/8 + 3*i/8
+        key = 13 if way == 'L' else 1
+        e.swipe(at, key, way)
+        e.place(at, key, 9 if way == 'L' else 4, 3)
+
+# 46.5 (PJSK 44.5): two real taps each send one hand across and back.
+# Turn the flicks at the wide trace, leaving the other hand free to land.
+e.swipe(46.5, 1, 'RRRLLL', head='CHR')
+e.swipe(46.75, 13, 'LLLRRR', head='TAP')
+# 95 and 96 (PJSK 93 and 94): the same tap and swipe as on either
+# side of these bars, with four flicks instead of two.
+e.swipe(95, 13, 'L', head='CHR')
+e.swipe(96, 1, 'R', head='CHR')
+# The moving hand still brushes the next keys on its way past.
+# Keep the protection at the chord and on the two return taps.
+e.long(47, 3).ex = True
+for m, key in ((47, 6), (95.125, 13), (96.125, 1)): e.kind(m, key, 'CHR')
+
 # 67-74 (PJSK 65-72): the flick hand stays up through pairs of taps.
 # PJSK adds a third tap in 69 and 73, only 75 ms apart. Both hands
 # alternate there, so keep the original lift without a line over the run.

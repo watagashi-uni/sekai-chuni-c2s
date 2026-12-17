@@ -46,4 +46,14 @@ l.points = l.points[:-1]; l.points[-1] = (*l.points[-1][:3], True)
 e.add('CHR', 86.96875, 9, 2)
 e.line(86.96875, 9, 89, via=[(87.5, 11, 2, 5), (88.2, 13, 3, 6)])
 e.c.lines[-1].points[-1] = (e.t(89), 14, 2, 7.0, True)
+# 22 and 26 (PJSK 21 and 25): tap once, then sweep out and back.
+# The return starts on a trace beside the other hand's flick. Keep
+# the free-hand crossing at 64 and the one-way stairs at 77 and 83.
+e.swipe(22.5625, 14, 'L', head='TAP')
+e.swipe(22.8125, 1, 'R')
+e.swipe(26.5625, 1, 'R', head='TAP')
+e.swipe(26.8125, 14, 'L')
+e.swipe(64.125, 1, 'R', head='TAP')
+e.swipe(77.75, 13, 'L', head='TAP')
+e.swipe(83.0625, 1, 'R')
 save(e, 448, 36)

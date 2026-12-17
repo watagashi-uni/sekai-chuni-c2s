@@ -52,21 +52,15 @@ e.air(85.5, 1, '')
 # 72-73: lines drawn up the steps of the held slide: along the long note, gone.
 e.c.crushes = [z for z in e.c.crushes if not T(72) <= z.tick < T(73)]
 # 73.5-74: two sweeps over the field, a trace each 0.04 s, the first plain, the second critical, tied
-# together by guides in an X. They start from no flick: no AIR lines; dense: SLIDEs (draft). The guides
-# under them are not drawn.
+# together by guides in an X. The hands take turns sweeping right
+# over six adjacent traces. No lift or new press at either start.
 e.c.lines = [l for l in e.c.lines if not T(73.5) <= l.points[0][0] < T(73.6)]
 e.c.crushes = [z for z in e.c.crushes if not T(73.5) <= z.tick < T(74)]
-# 73.75 and 77.5: the hand follows both guides on the floor. Keep any
-# complete draft sweep (the second half of the X at 73.75). Only build
-# a slide by hand where the guide has too few traces, as at 77.5.
-def sweep(m, m2):
-    if any(l.tick == T(m) and abs(l.last - T(m2)) <= 2 for l in e.c.longs): return
-    run = sorted((n for n in e.c.notes if T(m) <= n.tick <= T(m2) and not n.air and n.width < 8), key=lambda n: n.tick)
-    run = [n for i, n in enumerate(run) if i == 0 or n.tick != run[i - 1].tick]
-    assert len(run) >= 4
-    e.c.notes = [n for n in e.c.notes if not any(n is x for x in run)]
-    e.slide(*((n.tick / 384 + e.off, n.cell, n.width, n is run[0] or n is run[-1]) for n in run))
-sweep(73.75, 73.96); sweep(77.5, 77.69)
+for m in (73.5, 73.75): e.swipe(m, 1, 'R')
+# 77.5: both rightward answers start from actual gold taps.
+for n in e.c.notes:
+    if T(77.5) < n.tick < T(77.75) and n.kind == 'FLK': n.flick = 'R'
+e.swipe(77.75, 1, 'R', head='CHR')
 
 # 90-91.5: one critical tap starts two slides on the same keys that wobble in a mirror over the whole
 # field (an effect, kept), then leap to the right edge (held to 91.25) and the left (to 91.5) under

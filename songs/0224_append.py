@@ -10,4 +10,7 @@ e.air(54.75, 10, '')
 # 88.43: the last star is as wide as the field, its legs too flat for the draft to see as strokes.
 e.c.crushes = [z for z in e.c.crushes if z.tick < e.t(88)]
 e.draw((88.42, 3.5), (88.515, 14.2), (88.515, 1.8), (88.42, 12.5), (88.59, 8), (88.42, 3.5), color='BLK')
+# 21.40625: the six traces travel right across the held centre strip.
+# Play the entire crossing in one swipe with the free hand.
+e.swipe(21 + 13/32, 4, 'R')
 save(e, 224, 32)

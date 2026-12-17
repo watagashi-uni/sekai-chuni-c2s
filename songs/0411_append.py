@@ -77,6 +77,9 @@ for l in e.c.longs:
 # 67: the right hand's slide end flicks right and the critical tap on 4-12 flicks up 1/8 later, the same
 # hand: only the second keeps its AIR (draft).
 # 70.75: the slide that widened to 8-16 swipes back left off its end (critical traces): FLKs (draft).
-# 72-73.5: a wide critical tap swept to one edge by three critical traces, every 1/8 the other way: an
-# ExTAP and three FLKs each, as PJSK has them (draft).
+# 72: the first wide trace follows the previous release by a tick.
+# Swipe to the left from just beside that tail. The following groups
+# have real taps, each followed by its own three flicks.
+e.swipe(72, 7, 'L')
+e.place(72, 7, 4, 4)
 save(e, 411, 30)

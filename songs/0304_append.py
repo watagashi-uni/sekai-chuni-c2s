@@ -26,4 +26,9 @@ for line in ([(13.3, .237), (2.7, .211)], [(4, .211), (5.3, .193)], [(8, .211), 
              [(4, .151), (2.7, .128)], [(5.3, .161), (5.9, .149), (7.3, .139), (10.7, .128)], [(9.3, .177), (8, .156)], [(12, .151), (14.6, .128)],
              [(8, .115), (1.3, .07)], [(5, .09), (14, .09)], [(13.3, .08), (1.3, .013)], [(5.3, .08), (14.6, .013)]):
     e.draw(*((66 + y, x) for x, y in line), color='BLK')
+# 34-38: the hand opposite the HOLD taps at the edge and swipes
+# across it in one direction. At 73 the four narrow traces need no tap.
+for m in (34.625, 36.625): e.swipe(m, 1, 'R', head='TAP')
+for m in (35.625, 38.625): e.swipe(m, 13, 'L', head='TAP')
+e.swipe(73, 12, 'L')
 save(e, 304, 34)

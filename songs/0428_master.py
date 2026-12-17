@@ -21,8 +21,8 @@ for a, b, side in ((44.25, 44.375, 'R'), (44.375, 44.5, 'L'),
             n.flick = side
 
 # m49-50 and 53-54. Each centre hit runs out through four
-# or five traces three ticks apart. Keep every step including
-# the first and leave the other hand's outer flick untouched.
+# or five traces three ticks apart. Sweep outwards in one motion
+# while the opposite hand keeps its own lift at the edge.
 for m in (49, 50, 53, 54):
     for i in range(4):
         a = m+.25+3*i/16
@@ -31,9 +31,12 @@ for m in (49, 50, 53, 54):
             e.clear(a, a+.04, ('FLK',))
         else:
             e.drop(a, 7)
-        pts = [(n.tick/384, *span(n.cell, n.width), False) for n in source.notes
-               if n.tick == e.t(a) and not n.flick or e.t(a) < n.tick <= e.t(a)+15 and n.trace]
-        e.slide(pts[0][:3], *pts[1:-1], pts[-1][:3], ex=m >= 53)
+        way = 'R' if m in (49, 54) else 'L'
+        for n in source.notes:
+            if n.tick == e.t(a) and not n.flick:
+                e.add('CHR' if n.crit else 'TAP', a, *span(n.cell, n.width))
+            elif e.t(a) < n.tick <= e.t(a)+15 and n.trace:
+                e.add('FLK', n.tick/384, *span(n.cell, n.width), flick=way)
 
 # m52, 77 and 85. Keep the gold starts of the returning
 # curves. The double flicks at 76.125 and 76.875 are only

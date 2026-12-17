@@ -125,12 +125,14 @@ e.clear(84, 84.75)
 e.line(83.875, 7, 84.625)
 e.plates(*[(84.125+i/4, 7, 2, 5) for i in range(3)])
 
-# m104-105: each tap leads four traces, only 9 ms apart.
+# m104-105: each tap leads four traces, only 9 ms apart. Each
+# stroke runs straight across, including the first step inside the tap.
 # m109: the same short gesture turns back out of the slide.
 for i in range(8):
     m = 104.25+(i//2)*.375+(i%2)*.125
     e.clear(m, m+.04, ('FLK',))
-    run(e.note(m, 12 if i%2 else 1), steps(m, 12))
+    for t, x, w, _ in steps(m, 12):
+        e.add('FLK', t/384, x, w, flick='L' if i%2 else 'R')
 e.clear(109.375, 109.41, ('FLK',))
 l = e.long(109, 13)
 pts = steps(109.375, 9)
