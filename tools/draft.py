@@ -461,11 +461,39 @@ def sweep_paths(p, c):
         if points != l.points: yield l, points
 
 
+def tail_traces(p, c):
+    """Yield a converted trace on a release and whether the tails cover
+    all its keys. A wider sweep may still need a FLK beside the release."""
+    ends = {}
+    for l in c.longs:
+        t, x, w, _ = l.points[-1]
+        ends.setdefault(t, set()).update(range(round(x), round(x + w)))
+    traces, strikes = {}, {}
+    for n in p.notes:
+        if n.tick in ends:
+            x, w = span(n.cell, n.width)
+            group = traces if n.trace and not n.flick else strikes
+            group.setdefault(n.tick, set()).update(range(x, x + w))
+    # Keep real attacks and AIR line anchors even if a trace shares them.
+    anchors = {l.points[0][:3] for l in c.lines}
+    for n in c.notes:
+        t = n.tick
+        if t not in traces or n.air or (t, n.cell, n.width) in anchors: continue
+        keys = set(range(round(n.cell), round(n.cell + n.width)))
+        if keys.intersection(strikes.get(t, ())): continue
+        if keys & traces[t] & ends[t]:
+            yield n, keys <= traces[t] and keys <= ends[t]
+
+
 def finish(p, c):
-    """Fit merged traces after all hand edits, then protect the keys the
-    finished SLIDEs sweep into."""
+    """Fit merged traces and check releases after hand edits, then protect
+    the keys the finished SLIDEs sweep into."""
     if p is not None:
         for l, points in sweep_paths(p, c): l.points = points
+        # 0135 APPEND m22-25: even a critical trace at an unjudged end
+        # passes under the held hand. An ExTAP would need a fresh press.
+        for n, covered in list(tail_traces(p, c)):
+            if covered: c.notes.remove(n)
     guard(c)
     return c.sort()
 
@@ -587,7 +615,8 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
             near = [(cell, w)] + [q[1:3] for q in l.points if abs(q[0] - n.tick) <= NEAR_TICKS]
             a, b = min(q[0] for q in near), max(q[0] + q[1] for q in near)
             if min(n.cell + n.width, b) - max(n.cell, a) < min(n.width, b - a) * 0.6: continue
-            # At an end nobody judges it is the swipe off it: a note of its own.
+            # At an unjudged end it may start a swipe. Check the final
+            # release after the song script has placed the other hand.
             if not l.end and n.tick >= l.last - SLACK: continue
             on_long.add(i)
             if l.tick + SLACK < n.tick < l.last - SLACK and not any(abs(q[0] - n.tick) <= SLACK and q[3] for q in l.points):

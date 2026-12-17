@@ -3,6 +3,9 @@ from song import *
 from draft import path, span, stroke
 e = start()
 pjsk = load_pjsk(sys.argv[1])
+# 16.75: the wide centre trace spans the inner edges of both
+# opening slides. Both hands are already on it at the release.
+e.cut(16.75, 7)
 # 1.25, 1.75: adjacent narrow traces alternate every 1/48 before
 # flicking up. The draft rubs one column six times beside an invented
 # stationary hold on the other. Follow the actual back-and-forth

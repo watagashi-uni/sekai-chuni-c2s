@@ -101,4 +101,8 @@ e.long(72, 8, end=True).air = 'AIR'
 for i in range(1, 16):
     e.add('FLK', 72+i/16, 0, 16, flick='L' if i%2 else 'R')
 e.add('CHR', 73, 0, 16, air='AIR')
+# 42.75, 43, 60.75: the half- and full-width taps on the
+# unjudged releases are real. Show each new strike on its own.
+for m, key in ((42.75, 0), (43, 8), (60.75, 0)):
+    e.restrike(m, key)
 save(e, 661, 31)

@@ -21,6 +21,9 @@ for head, key in ((8, 4), (12, 9)):
 # 40-47: one hand holds a winding slide while the other flicks up, follows a guide in the air and
 # lands on the next note: AIR lines along the guides (draft). At 41.875 and 43.875 one hand lands as
 # the other lifts: two hands, each line its own hand's.
+# 65.5: the two slides meet on 7-9. The first trace runs out to
+# the left, so only its three new keys precede the next left flick.
+e.place(65.5, 5, 4, 3)
 # 78-79: holds under one hand while the other holds the winding slide; the shaking marks on them are
 # drawn as black trails (draft). check.py lists the heads on the slide: PJSK has them so.
 # 86-91: both hands hold the outer slides throughout and play the middle with their thumbs; check.py

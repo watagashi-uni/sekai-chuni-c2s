@@ -6,7 +6,7 @@ note it names is not there, so a script cannot silently miss.
 """
 from math import ceil
 from c2s import RES, Crush, Line, Long, Note
-from draft import CURVE, STEP, stroke
+from draft import APART, CURVE, STEP, stroke
 
 
 class Edit:
@@ -66,6 +66,15 @@ class Edit:
         self.c.notes.append(Note(kind, self.t(m), cell, w, air=air, flick=flick or ('L' if kind == 'FLK' and cell + w / 2 < 8 else 'R' if kind == 'FLK' else '')))
 
     def cut(self, m, key): self.c.notes.remove(self.note(m, key))
+
+    def restrike(self, m, key):
+        """Leave the actual tap on the beat and release its unjudged
+        predecessor a little earlier, without losing a bend or an AIR."""
+        n = self.note(m, key, ('TAP', 'CHR'), slack=0)
+        l = self.long(m, key, end=True, slack=0)
+        if l.points[-1][1:3] != (n.cell, n.width) or l.air or l.last - l.points[-2][0] < APART + STEP:
+            raise ValueError(f'cannot separate a strike at {m} key {key}')
+        l.points[-1] = (n.tick - APART, *l.points[-1][1:])
 
     def clear(self, m, m2, kinds=('TAP', 'CHR', 'FLK'), keys=(0, 16)):
         """Takes the notes starting in [m, m2) whose middle is in keys away."""

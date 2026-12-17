@@ -18,7 +18,7 @@ from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c
 from check import check   # noqa: E402
 from compare import forgiven, made_up, missing, sweep_restarts   # noqa: E402
 from demo import Score, demo   # noqa: E402
-from draft import draft, finish, guard, sweep_paths   # noqa: E402
+from draft import draft, finish, guard, sweep_paths, tail_traces   # noqa: E402
 from edit import Edit   # noqa: E402
 from hands import play   # noqa: E402
 
@@ -160,6 +160,83 @@ class Draft(Charts):
             s.notes[1]['noteBaseType'] = 12
             c, _ = draft(self.pjsk(s))
             self.assertEqual([n.kind for n in c.notes if n.tick == 1.5 * RES], kinds, more)
+
+    def test_converging_tails_need_no_new_press_for_a_critical_trace(self):
+        # 0135 APPEND m22-25: HOLD + SLIDE, then two SLIDEs, and
+        # a genuine tap beside the shared critical trace each time.
+        for lane, width in ((9, 3), (10, 2)):
+            s = Score()
+            for start in (6, 9):
+                s.chain((1, start, 3), (1.125, lane, width))
+                s.notes[-1]['noteBaseType'] = 12
+            s.trace(1.125, lane, width, crit=True)
+            s.tap(1.125, 3, 3)
+            p = self.pjsk(s)
+            c, _ = draft(p)
+            self.assertEqual([(n.kind, covered) for n, covered in tail_traces(p, c)], [('CHR', True)])
+            ends = [l.points[-1] for l in c.longs]
+            c = self.again(finish(p, c))
+            self.assertEqual([(n.kind, n.cell) for n in c.notes], [('TAP', 4)])
+            self.assertEqual([l.points[-1] for l in c.longs], ends)
+            self.assertEqual(list(tail_traces(p, c)), [])
+            self.assertEqual(missing(p, c), [])
+
+    def test_tail_trace_can_be_narrowed_or_split_across_two_releases(self):
+        # A two-key critical trace becomes a TAP. A wide trace can be
+        # covered by two disjoint hands meeting in the middle.
+        for lane, width in ((5, 2), (3, 6)):
+            s = Score()
+            for x in (3, 6):
+                s.chain((1, x, 3), (1.5, x, 3))
+                s.notes[-1]['noteBaseType'] = 12
+            s.trace(1.5, lane, width, crit=True)
+            p = self.pjsk(s)
+            c, _ = draft(p)
+            self.assertEqual(len(c.notes), 1)
+            if width == 6: c.notes[0].width -= 1
+            self.assertEqual(finish(p, c).notes, [])
+            self.assertEqual(len(c.longs), 2)
+
+    def test_partial_trace_at_release_is_reviewed_and_real_attacks_stay(self):
+        s = Score()
+        s.chain((1, 3, 3), (1.5, 3, 3))
+        s.notes[-1]['noteBaseType'] = 12
+        s.trace(1.5, 0, 6)
+        s.chain((2, 3, 3), (2.5, 3, 3))
+        s.tap(2.5, 3, 3, crit=True)
+        s.trace(2.5, 3, 3, crit=True)
+        s.chain((3, 3, 3), (3.5, 3, 3))
+        s.add(3.5, 3, 3, base=11, category=8, direction=2)
+        p = self.pjsk(s)
+        c = finish(p, draft(p)[0])
+        self.assertEqual([n.kind for n in c.notes], ['FLK', 'CHR', 'FLK'])
+        self.assertEqual(list(tail_traces(p, c)), [(c.notes[0], False)])
+        c.notes[0].width = 4   # folern: the half beyond the held hand
+        self.assertEqual(list(tail_traces(p, c)), [])
+
+    def test_real_restrike_stays_on_the_beat(self):
+        for start, gold in ((3, False), (0, True)):
+            s = Score()
+            s.chain((1, start, 3), (1.5, 3, 3))
+            s.notes[-1]['noteBaseType'] = 12
+            s.tap(1.5, 3, 3, crit=gold)
+            p = self.pjsk(s)
+            c = finish(p, draft(p)[0])
+            clashes = lambda: [t for t, text in check(c) if 'on the end of a long note' in text]
+            self.assertEqual(clashes(), [576])
+            Edit(c).restrike(1.5, 4)
+            self.assertEqual(clashes(), [])
+            self.assertEqual(c.longs[0].last, 570)
+            self.assertEqual([(n.tick, n.kind) for n in c.notes], [(576, 'CHR' if gold else 'TAP')])
+            self.assertEqual(missing(p, c), [])
+
+    def test_restrike_cannot_shorten_past_the_last_bend(self):
+        s = Score()
+        s.chain((1, 0, 3), (1.5 - 4/384, 2, 3), (1.5, 3, 3))
+        s.tap(1.5, 3, 3)
+        c, _ = draft(self.pjsk(s))
+        with self.assertRaises(ValueError): Edit(c).restrike(1.5, 4)
+        self.assertEqual(c.longs[0].last, 576)
 
     def test_keys_side_by_side_stay_so(self):
         for lanes in ((5, 7), (0, 2, 4, 6, 8, 10), (1, 3, 5, 7), (4, 6, 4, 6, 8)):

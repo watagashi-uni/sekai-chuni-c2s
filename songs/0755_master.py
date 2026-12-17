@@ -53,6 +53,10 @@ i = next(i for i, p in enumerate(l.points) if p[0] == e.t(36.25))
 e.cut(36.25, 8)
 e.c.longs.append(Long('SLD', l.points[i:], ex=True))
 l.points[i:] = [(e.t(36.25) - 5, 5, 6, True)]
+# 39.75: the returning curve ends under a real centre tap.
+# Show the gap and keep the ExTAP protection against the moving hand.
+e.restrike(39.75, 7)
+e.kind(39.75, 7, 'CHR')
 # 37.25: a long three-way rub after the release, ending in an up
 # flick at 38. Show every step of the free hand beside the moving strip.
 e.clear(37.25, 38.01, ('FLK',))

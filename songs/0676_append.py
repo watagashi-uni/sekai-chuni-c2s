@@ -69,10 +69,10 @@ for m, m2, key, side in ((155.125, 156.875, 12, (0, 8)), (157.125, 158.875, 3, (
     for n in [n for n in e.c.notes if n.kind == 'FLK' and e.t(m) <= n.tick <= e.t(m2)]:
         if n.width == 16: n.cell, n.width = side; n.flick = 'L' if side[0] == 0 else 'R'
         else: e.c.notes.remove(n)
-# 160.625-161.125: critical traces 1/64 apart that sweep from left to right every 1/8, beside the
-# critical TAPs at the left that start each: one hand strikes, one scrubs the right half 1/16 (0154).
-e.clear(160.63, 161.12, ('FLK',))
-for i in range(1, 8): e.add('FLK', 160.625 + i / 16, 8 + (0 if i % 2 else 2), 6, flick='L' if i % 2 else 'R')
+# 160.625-161.125: four gold taps send fast traces to the right.
+# Play each sweep once, without a second rub over the slide tail.
+for i in range(4):
+    e.swipe(160.625 + i/8, 2, 'R', head='CHR')
 # 163.125, 163.625: a sweep of traces 1/32 ends on a guide that stays where it is for 1/4, then sweeps
 # back. The hand rests on the floor there: the sweeps are SLIDEs (draft), so one SLIDE on through the
 # rest and the sweep back, no trail.
