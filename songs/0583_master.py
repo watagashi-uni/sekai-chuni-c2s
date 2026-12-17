@@ -14,6 +14,15 @@ for m, keys in ((8, (7,)), (10.75, (1, 12)), (50.5, (7,))):
 
 # m26.875: the two-cell critical trace straddles the seam of
 # the original strips. Leave it for a thumb, keeping both widths.
+
+# m42: the 10000x jump brings a full-width trace head on
+# the unjudged end of the same hold. Keep the hand down,
+# mark the change of colour and lift only at m43.
+e.drop(42, 7)
+e.drop(42.5, 7)
+e.hold(42, 43, 0, 16, air='AIR')
+e.draw((42.5, .5), (42.5, 15.5), color='BLK')
+
 # m44-56: the tiny guides are single swipes with a FLK at
 # the tip. m57: keep the steps as the strip opens to full width.
 
