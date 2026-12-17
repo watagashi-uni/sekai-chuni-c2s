@@ -37,12 +37,16 @@ e.line(26.75, 6, 27, 3); e.line(26.75, 9, 27, 12)
 # lets go there, and the hand goes the rest of the way with the second, where the two are together anyway.
 for key, cell in ((2, 5), (13, 8)):
     e.drop(34.0, key); e.slide((34, 0 if key == 2 else 11, 5), (34.0625, cell - 2.7 if key == 2 else cell + .6, 4.2, False), (34.125, cell - .6 if key == 2 else cell, 3.4, False), (34.17, cell, 3), ex=True)
-# 34.8125-36.75: two slides that end under the head of the next, wide one: the end of one is as wide as that, and
-# c2s took the three for one. Each ends in its half; the hands stay down, so no AIR.
-for key, cell in ((2, 5), (13, 8)):
-    l = e.long(34.8125, key); l.air = ''
-    l.points = [q for q in l.points if q[0] < e.t(35) - 8] + [(e.t(35) - 6, cell, 3, True)]
-l = e.long(35, 8); l.ex = True; l.points[-1] = (e.t(36.75), 6, 4, True)
+# m35: the left slide has no release. It catches the
+# full-width trace as the right slide lifts. Keep the step
+# to full width and the narrowing line without a fresh head.
+left = e.long(34.8125, 2)
+right = e.long(34.8125, 13)
+tail = e.long(35, 8)
+left.points[-1] = (e.t(35)-1, 5, 6, False)
+left.points.extend([tail.points[0], (e.t(36.75), 6, 4, True)])
+left.air, right.air = tail.air, 'AIR'
+e.c.longs.remove(tail)
 # 36, 36.5: more slides from either side that run into that one: they end where they are in it. A hand has
 # its half of the wide one and those on its side.
 for m, m2, keys in ((36, 36.47, (2, 13)), (36.5, 36.75, (3, 12))):
