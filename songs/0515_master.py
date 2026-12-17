@@ -54,13 +54,27 @@ for m in (29, 30):
 for m in (31, 31.5, 32, 32.25):
     e.long(m + 1/384, 7).ex = True
 
-# m38/46/71/79: overlapping slide starts are already in PJSK.
-# m39/47/72/80: each full-width link still has a real release
-# 1/8 or 1/4 later, so keep the short intervals. Its headless
-# start can be caught on gold, including at the scroll jumps.
-for l in e.c.longs:
-    if l.kind == 'HLD' and any(e.t(m) < l.tick < e.t(m+1.5) for m in (39, 47, 72, 80)):
-        l.ex = True
+# m38/46/71/79: the overlapping slide attacks are real.
+# m39/47/72/80: only the first block has a tap head. All its
+# joins have trace ends and hidden starts. Hold through the
+# scroll jumps and mark the original pulses with flat lines.
+for m in (39, 47, 72, 80):
+    first = e.long(m, 7)
+    links = [l for l in e.c.longs if first.tick < l.tick < e.t(m+1.5)]
+    assert len(links) == 9
+    for l in links:
+        assert l.kind == 'HLD' and l.points[0][1:3] == (0, 16)
+        e.draw((l.tick/384, .5), (l.tick/384, 15.5), color='BLK')
+        e.c.longs.remove(l)
+    first.points[-1] = (e.t(m+1.5), 0, 16, True)
+
+# m82: the two trace starts come straight out of the shaking
+# halves. Restore the exact join and keep every turn and taper.
+for m, x in ((81.75, 3), (81.875, 12)):
+    stem = e.long(m, x)
+    tail = e.long(82.125, x)
+    stem.points[-1:] = tail.points
+    e.c.longs.remove(tail)
 
 # m57 and 67: the second half of each mirrored shape shares
 # the same attack. Give the extra branch a gold head.
