@@ -1,0 +1,58 @@
+"""生命性シンドロウム MASTER"""
+from song import *
+from draft import span, path
+e = start()
+source = load_pjsk(sys.argv[1])
+# 12.75-13.25 and 66.25-66.75: two successive rightward sweeps
+# and their mirrors. Each starts with a tap, no lift. Keep all the
+# traces 67 ms apart as strokes, with the next pickup on the far side.
+e.c.lines.clear()
+for m, side in ((12.75, 'R'), (13, 'R'), (66.25, 'L'), (66.5, 'L')):
+    e.kind(m, 1 if side == 'R' else 13, 'TAP')
+    e.cut(m + .25, 13 if side == 'R' else 1)
+    for n in source.notes:
+        if n.trace and e.t(m) < n.tick <= e.t(m + .25):
+            e.add('FLK', n.tick / 384, *span(n.cell, n.width), flick=side)
+
+# 29.75-30.25: both hands alternate through the two groups of
+# sixteenths. Lift at the end on the full accent.
+for m in (29.75, 30): e.air(m, 1, '')
+# 31-36: the headless links already join their neighbours. Keep
+# every curve and the separate attacks between the pairs.
+# 37-38: each short sweep starts on a gold tap beside its partner.
+for m, k in ((37.25, 7), (37.5, 8), (38.25, 14)): e.long(m, k).ex = True
+
+# 43.25 and 43.375 need the right hand twice in 133 ms. Keep the
+# second lift. At 58.75 the left can lift before the right at 58.875.
+e.air(58.75, 6)
+# 51-52: the two traces from the outside tap move inwards.
+for m, side in ((51.75, 'L'), (52, 'R'), (52.25, 'L')):
+    for n in e.c.notes:
+        if e.t(m) < n.tick <= e.t(m + 1/32) and n.kind == 'FLK': n.flick = side
+
+# 73.875: take the two centre lifts with alternating hands. At 74
+# the triples repeat on one side and lift on the last strike.
+# 80.75: the right can join the left lift, then stay grounded on
+# 80.9375 until it rises again at 81.125, 400 ms after the pair.
+e.air(80.75, 12)
+# 95: four inward traces just three ticks apart. A single motion
+# from the gold tap on that side. Keep the opposite tap each time.
+for m, k in ((95.25, 1), (95.5, 13), (95.75, 1)):
+    head = e.note(m, k)
+    e.cut(m, k)
+    e.clear(m, m + .04, ('FLK',))
+    e.slide((m, head.cell, head.width), *((n.tick / 384, *span(n.cell, n.width),
+             n.tick == head.tick + 12) for n in source.notes
+             if n.trace and head.tick < n.tick <= head.tick + 12), ex=True)
+
+# 109-112: true taps over the alternating short strips at the tempo
+# changes. Each strip keeps its own head, width and release.
+# 114.5: a real full tap and two headless, tailless flashes through
+# the scroll jump. Draw both into the existing outlines at 120.75.
+# No fresh holds or midair actions after the last tap.
+for l in source.longs:
+    if l.kind == 'SLD' and e.t(114.5) <= l.tick <= e.t(114.5) + 1:
+        e.drop(114.5, 8)
+        for side in (0, 1):
+            e.draw(*((t / 384, x + .5 + side * (w - 1)) for t, x, w, _ in path(l)))
+save(e, 543, 33)
