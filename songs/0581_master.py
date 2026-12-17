@@ -15,7 +15,6 @@ def lead(m, key, dest, middle):
     dest.kind, dest.ex = 'SLD', True
     dest.points[:0] = [(tap.tick, tap.cell, tap.width, True), middle]
 
-
 # m4 and 16. Both sides converge in eight ticks. Release the
 # short hold through its trace, taking the gold tap through the
 # opposite one to the centre hold. One lift at the common tip.
@@ -88,16 +87,21 @@ for m in (38, 81, 85):
         l.points[:0] = [(e.t(m), x, 3, True), (e.t(m) + 6, mid, 5, False)]
 
 # m49.958. Continue the held left keys through the rightward
-# swipe with the side flick on its tip. At 59 the sweep joins
-# two shaking strips. Keep the second gold head at 59.125.
+# swipe with the side flick on its tip. At 59 the next shaking
+# strip has its own attack at 59.125.
 for m, k, end, extra in ((49.958333, 2, 50.041667, 3), (59, 2, 59.104167, 3)):
     l = e.long(m, k, end=True)
     e.drop(m + 8/384, extra)
     l.kind = 'SLD'
-    for n in traces(m, end):
-        l.points.append((n.tick, *span(n.cell, n.width), n.tick == e.t(end)))
     if m < 50:
+        for n in traces(m, end):
+            l.points.append((n.tick, *span(n.cell, n.width), n.tick == e.t(end)))
         l.air = 'AUR'
+    else:
+        # 59: release the first shaking strip on its original beat.
+        # Flick across all five marks into the second yellow head.
+        for n in traces(m, end):
+            e.add('FLK', n.tick/384, *span(n.cell, n.width), flick='R')
 e.long(59.125, 13).ex = True
 for m, k in ((61, 12), (61 + 5/12, 2), (68, 14)):
     e.long(m, k).ex = True

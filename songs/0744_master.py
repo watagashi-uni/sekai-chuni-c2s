@@ -14,27 +14,37 @@ def between(a, b):
     return [n for n in source.notes if e.t(a) <= n.tick <= e.t(b)]
 
 
-# m17-23. Gold markers on the narrowing tips are releases. The two gold
-# taps over each expanding slide sweep the other hand across it in 8 ticks.
+# 17 and 21: play the fast alternating sweeps in the free hand,
+# preserving the gold hits, all four traces and the widening strips.
 for m, key in ((17.5, 2), (19.25, 13), (21.5, 13), (23.25, 2)):
     e.cut(m, key)
-for m in (17.625, 17.75, 21.625, 21.75):
+for m, way in ((17.625, 'R'), (17.75, 'L'), (21.625, 'L'), (21.75, 'R')):
     e.clear(m, m + .03)
-    sweep(between(m, m + 8/384))
+    for n in between(m, m + 8/384):
+        e.add('FLK' if n.trace else 'CHR', n.tick/384, *span(n.cell, n.width),
+              flick=way if n.trace else '')
 for m in (17.875, 21.875):
     e.cut(m, 7)  # The wide trace is already held, opposite the new head.
 
-# m20. The second hand ends its descending sweep on an up flick. After
-# the two left taps the three runs each turn back on themselves. A hold
-# between visits to a narrow key would cut off the outside of the turn.
+# 20: the left and right turns each follow a real tap. Restore the
+# flicks in both directions, keeping every narrow step of the turns.
 e.long(20.125, 8).air = 'AIR'
 e.drop(20.5625, 11)
 e.drop(20.6875, 1)
 e.clear(20.5, 20.8125)
-for a, b in ((20.5, 20.60417), (20.625, 20.79167)):
-    sweep(between(a, b))
-e.long(20.8125, 8).ex = True
+for m, ways in ((20.5, 'RRRRL'), (20.625, 'LLLLRRRR')):
+    head, *steps = between(m, m + len(ways)/48)
+    e.add('CHR' if head.crit else 'TAP', m, *span(head.cell, head.width))
+    for n, way in zip(steps, ways, strict=True):
+        e.add('FLK', n.tick/384, *span(n.cell, n.width), flick=way)
+e.swipe(20.8125, 8, 'RRRLLLLL', head='CHR')
 
+# 24.75: two right swipes, each with a new attack. The last
+# narrow trace also belongs to the sweep before the full lift.
+e.swipe(24.75, 0, 'R', head='TAP')
+e.swipe(24.875, 2, 'R', head='CHR')
+n = e.note(24 + 47/48, 14)
+n.kind, n.flick = 'FLK', 'R'
 # m23.75. Left lifts in the middle while right taps, then they swap.
 # m25.81. The right tap swipes inwards as in the mirrored bar 27.
 e.air(23.75, 7)

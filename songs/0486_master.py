@@ -79,4 +79,9 @@ for n in source.notes:
 e.air(129.25, 13, 'AUR')
 e.air(129.625, 2, '')
 e.air(129.75, 8, 'AUR')
+
+# 107.5: the free hand sweeps four traces into the returning curve.
+# Keep the other hand on its stepped slide all the way through.
+e.swipe(107.5, 1, 'R')
+e.long(107.75, 6).ex = True
 save(e, 486, 34)

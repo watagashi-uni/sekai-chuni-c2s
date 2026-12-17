@@ -40,7 +40,7 @@ for m, end in ((59.75, 59.875), (59.875, 60), (60.5, 60.75)):
 # 58-68: gold pickups on the moving traces and two separate short
 # holds. At 68 the strip begins only 35 ms after the inward sweep.
 for m, k in ((58.5, 13), (58.75, 13), (61.75, 1), (63.75, 12), (64.875, 5),
-             (64.9375, 10), (67.75, 12), (68, 2)):
+             (64.9375, 10), (68, 2)):
     e.long(m, k).ex = True
 
 # 35, 52-56, 97 and 101-103: keep the full moving shapes and
@@ -49,4 +49,8 @@ for m, k in ((58.5, 13), (58.75, 13), (61.75, 1), (63.75, 12), (64.875, 5),
 # with a full-width tap using the free hand at the joint.
 e.cut(97, 8)
 e.long(97, 8).ex = True
+
+# 67.75: the right gold tap opens a single left swipe. Its last two
+# traces narrow at the edge, leading to the protected slide at 68.
+e.swipe(67.75, 12, 'L', head='CHR')
 save(e, 732, 33)

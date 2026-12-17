@@ -59,4 +59,14 @@ e.c.longs.remove(tail)
 # the next chord. At 71 the two narrow stairs both travel left.
 for m in (59.625, 60.375, 71, 71.25): e.swipe(m, 14, 'L', head='TAP')
 for m in (60, 60.75): e.swipe(m, 1, 'R', head='TAP')
+
+# 4.5: the two centre taps lead right and back, then left and back.
+# The last flick ends just before both hands open on the gold heads.
+e.swipe(4.5, 7, 'RRRLL', head='TAP')
+e.swipe(4.75, 7, 'LLLRR', head='TAP')
+# 82: flick left between the four-part holds and back right on the
+# other side. Protect both incoming heads under the moving hand.
+e.swipe(82.28125, 10, 'L')
+e.swipe(82.78125, 2, 'R')
+for x in (1, 5): e.long(82.5, x).ex = True
 save(e, 486, 37)

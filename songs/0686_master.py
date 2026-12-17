@@ -15,7 +15,6 @@ def ink(m, height, x, width, *strokes):
     for stroke in strokes:
         e.draw(*((m + height*y, x + width*u) for u, y in stroke), color='BLK')
 
-
 # 3: one to four from the bottom up, on successive quarters. The
 # crossbars lean slightly so they are visible on a moving field.
 ink(3.025, .125, 6, 4, [(.14, .68), (.5, 1), (.5, 0)])
@@ -90,17 +89,15 @@ for m, k, air in ((14.75, 12, 'AIR'), (15, 7, 'AIR'), (26, 4, 'AUL'),
                   (30.75, 12, 'AUR'), (32, 4, 'AUL'), (34.75, 4, 'AUL')):
     e.air(m, k, air)
 
-# 29.75 and 136.875: a fresh tap starts the second guide beside the
-# last trace of the first. Keep two separate sweeping hands.
-for a, k, b, pickup, end in ((29.5, 14, 29.75, 6, 30), (136.75, 13, 136.875, 1, 136.96875)):
-    e.drop(a, k)
-    e.cut(b, pickup)
-    for m, stop in ((a, b), (b, end)):
-        head = next(n for n in source.notes if n.tick == e.t(m) and not n.trace)
-        run = [n for n in source.notes if n.trace and head.tick < n.tick <= e.t(stop)]
-        e.slide((m, *span(head.cell, head.width)),
-                *((n.tick / 384, *span(n.cell, n.width), n is run[-1]) for n in run))
-
+# 29.75: a fresh tap starts the second guide beside the last
+# trace of the first. Keep two separate sweeping hands.
+e.drop(29.5, 14)
+e.cut(29.75, 6)
+for m in (29.5, 29.75):
+    head = next(n for n in source.notes if n.tick == e.t(m) and not n.trace)
+    run = [n for n in source.notes if n.trace and head.tick < n.tick <= e.t(m + .25)]
+    e.slide((m, *span(head.cell, head.width)),
+            *((n.tick / 384, *span(n.cell, n.width), n is run[-1]) for n in run))
 # 62 and 63: a full tap starts the narrowing strip on one side.
 # Keep the other half for the side lift and restore the full width.
 for m, side in ((62, 0), (63, 8)):
@@ -168,4 +165,17 @@ for g in source.longs:
 # 141.5: the last sweep reaches the left edge 42 ms before the
 # full-width lift. Protect that attack from the sliding hand.
 e.kind(141.5, 7, 'CHR')
+
+# 93.75 and 101.75: swipe from one gold hit into the next double
+# head, reversing the gesture in the repeat. Keep the outside chord.
+for m, x, way in ((93.75, 2, 'R'), (101.75, 13, 'L')):
+    e.swipe(m, x, way, head='CHR')
+    for key in (1, 12): e.long(m + .25, key).ex = True
+# 136.75: two independent taps send three fast traces each towards
+# the centre. Follow them without a release before either new tap.
+e.drop(136.75, 13)
+e.add('TAP', 136.75, 9, 7)
+for n in source.notes:
+    if n.trace and e.t(136.75) < n.tick < e.t(137):
+        e.add('FLK', n.tick/384, *span(n.cell, n.width), flick='L' if n.tick < e.t(136.875) else 'R')
 save(e, 686, 33)

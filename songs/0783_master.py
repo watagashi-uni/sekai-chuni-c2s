@@ -32,7 +32,6 @@ def lift(m, key, way='AIR'):
     n = e.note(m, key, ('FLK',))
     n.kind, n.air, n.flick = 'CHR', way, ''
 
-
 # 0.25, 25.25, 32.625, 34.625, 42.5, 54 and 80.5: each guide
 # starts on a grounded tap, trace or release. The hands move through
 # the actual traces below. Only the separate up flicks initiate lines.
@@ -140,16 +139,22 @@ lift(29, 12)
 # another finger, preserving the original width of both strips.
 e.place(29.625, 1, 0, 8)
 
-# 30: the right-hand critical tap starts the descending sweep. The
-# left flick is on the end of the preceding pair. At 30.5 another
-# sweep crosses a rising strip. Keep both, right through the crossing.
+# 30: take the separate left lift. All three gold taps send four
+# traces left. The second sweep ends just before the real head at
+# 30 + 11/24. Follow the third across the rising strip.
 e.cut(30, 14)
 l, = heads(30)
-l.points[0] = (T(30), 12, 4, True)
+e.c.longs.remove(l)
 e.long(30, 1, end=True).air = 'AUL'
+e.drop(30.25, 12)
+e.long(30 + 11/24, 2).ex = True
 e.clear(30.5, 30.69)
-ground([n for n in taps(30.5, 30.69) if n.crit])
-
+for m in (30, 30.25, 30.5):
+    run = [n for n in taps(m, m + 65/384) if n.crit and (n.tick > T(m) or not n.trace)]
+    assert len(run) == 5
+    for n in run:
+        e.add('FLK' if n.trace else 'CHR', n.tick/384, *span(n.cell, n.width),
+              flick='L' if n.trace else '')
 # 31-34: the little broken strokes around the glitching slides are
 # decoration. Draw each once without new heads. Keep the shaking
 # panels on their critical taps and follow the two sweeps on the floor.

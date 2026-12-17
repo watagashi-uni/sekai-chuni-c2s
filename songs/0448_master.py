@@ -11,7 +11,6 @@ def sweep(a, b, ex=False, air='', final_trace=False):
     e.slide(*((n.tick/384, *span(n.cell, n.width), n in (ns[0], ns[-1]))
               for n in ns), ex=ex or ns[0].crit or ns[0].trace, air=air)
 
-
 # m9 and 13. The outside hand flicks, then starts the short
 # slide. The opposite hand is free for the next centre flick.
 e.air(9.3125, 9)
@@ -106,4 +105,9 @@ for m in (85.75, 85.875):
     e.clear(m, m + .12)
     sweep(m, m + 3/32)
 e.long(86, 2).ex = True
+
+# 36: follow the three turns of the moving traces in one continuous
+# rub. The last left flick runs into the centre hold 52 ms later.
+e.swipe(36, 3, 'RRRLLLLRRRRLL', head='TAP')
+e.long(36.4375, 5).ex = True
 save(e, 448, 32)
