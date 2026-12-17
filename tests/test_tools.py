@@ -16,7 +16,7 @@ sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
 import build, marks, publish, settings   # noqa: E401,E402
 from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
 from check import check   # noqa: E402
-from compare import forgiven, made_up, missing, sweep_restarts   # noqa: E402
+from compare import forgiven, made_up, missing, sweep_landings, sweep_restarts   # noqa: E402
 from demo import Score, demo   # noqa: E402
 from draft import draft, finish, guard, sweep_paths, tail_traces   # noqa: E402
 from edit import Edit   # noqa: E402
@@ -395,6 +395,33 @@ class Edits(Charts):
         c = self.again(e.c.sort())
         self.assertEqual(sorted((l.points[0][1], l.last) for l in c.longs),
                          [(1, RES + 96), (7, RES + 48)])
+
+    def test_trace_sweep_ending_just_before_a_hold(self):
+        # snooze APPEND m41.875: the moving hand reaches a new
+        # HOLD in 25 ms. It should be possible to flick straight in.
+        s = Score(bpm=150)
+        s.tap(1, 0, 3)
+        for i in range(1, 5): s.trace(1 + i/64, i, 3)
+        s.chain((1 + 5/64, 5, 3), (1.5, 5, 3))
+        p = self.pjsk(s)
+        c, _ = draft(p)
+        slide, hold = c.longs
+        self.assertEqual(sweep_landings(p, c), [slide.points[-1][:3]])
+        hold.points[0] = (hold.tick + 12, *hold.points[0][1:])
+        self.assertEqual(sweep_landings(p, c), [])
+        hold.points[0] = (hold.tick - 12, *hold.points[0][1:])
+        Edit(c).swipe(1, 0, 'R', head='TAP')
+        self.assertEqual(sweep_landings(p, c), [])
+        self.assertEqual(missing(p, c), [])
+
+    def test_original_slide_is_not_a_trace_sweep(self):
+        s = Score(bpm=150)
+        s.chain((1, 0, 3), (1.0625, 4, 3))
+        s.trace(1.03125, 2, 3)
+        s.trace(1.0625, 4, 3)
+        s.chain((1 + 5/64, 5, 3), (1.5, 5, 3))
+        p = self.pjsk(s)
+        self.assertEqual(sweep_landings(p, draft(p)[0]), [])
 
     def test_swipe_off_a_hold(self):
         # Four traces start at a release. The new keys of the first
