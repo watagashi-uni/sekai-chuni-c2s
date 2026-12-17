@@ -45,4 +45,14 @@ for key in (1, 14):
 # 109 (a slide over the whole field shaking, closing to the middle) and 111.5 (the middle one shaking
 # between the critical notes, flicked up at its end): effects, kept.
 e.long(111.5, 8).air = 'AIR'
+# m108-109: two real half-width presses enter the skip.
+# Their ends are unjudged. The full-width trace starts the
+# closing zigzag under the same hands. Carry the left hand
+# into it and let the right go, with no fresh attack.
+l = e.long(108, 3)
+tail = e.long(109, 7)
+l.kind = 'SLD'
+l.points[-1] = (tail.tick-1, 0, 8, False)
+l.points.extend(tail.points)
+e.c.longs.remove(tail)
 save(e, 486, 37)
