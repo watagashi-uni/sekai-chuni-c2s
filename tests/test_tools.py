@@ -409,13 +409,13 @@ class Hands(unittest.TestCase):
         notes = [Note('TAP', RES + k * RES // 8, 0 if k % 2 else 13, 3) for k in range(16)]
         self.assertEqual(self.broken(self.chart(notes)), [])
 
-    def test_a_hand_up_on_an_air_line_strikes_nothing(self):
+    def test_an_air_line_leaves_both_hands_to_the_floor(self):
+        # Its hold is not judged strictly: under it both hands play on, taking turns to go up.
         held = Long('HLD', [(RES, 0, 4, True), (3 * RES, 0, 4, True)])
         start = Note('CHR', RES, 12, 4)
         tap = Note('TAP', RES + RES // 2, 13, 2)
-        self.assertEqual(self.broken(self.chart([start, tap], [held])), [])
         line = Line('CHR', [(RES, 12, 4, 5.0, False), (2 * RES, 12, 4, 5.0, False)])
-        self.assertEqual(len(self.broken(self.chart([start, tap], [held], [line]))), 1)
+        self.assertEqual(self.broken(self.chart([start, tap], [held], [line])), [])
 
     def test_the_hands_that_hold_strike_away_from_it_only_so_fast(self):
         longs = [Long('HLD', [(RES, c, 2, True), (3 * RES, c, 2, True)]) for c in (0, 14)]
@@ -427,7 +427,7 @@ class Hands(unittest.TestCase):
     def test_an_air_down_does_not_lift_the_hand(self):
         # the other hand holds 12-16: 2-4 right after is the first hand's
         held = [Long('HLD', [(RES - RES // 4, 12, 4, True), (2 * RES, 12, 4, True)])]
-        notes = [Note('TAP', RES, 0, 4, air='ADW'), Note('TAP', RES + RES // 32, 2, 2)]
+        notes = [Note('TAP', RES, 0, 4, air='ADW'), Note('TAP', RES + RES // 128, 2, 2)]   # 0.016 s on
         self.assertEqual(self.broken(self.chart(notes, held)), [])
         notes[0].air = 'AIR'
         self.assertGreater(len(self.broken(self.chart(notes, held))), 0)

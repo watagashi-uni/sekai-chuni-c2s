@@ -8,19 +8,19 @@ time by time it gives every note to the left or the right hand and keeps the
 cheapest ways (a beam), under these limits:
 
 - A hand touches what it strikes or holds somewhere in a window of HAND keys
-  (thumb to little finger, flat); one that holds a long note keeps HOLD_REACH,
-  and strikes further than NEAR keys off it only every STRETCH seconds.
-- A hand that moves between two touches goes so many keys in so much time (LEAP).
-- A hand lifted off (an up-AIR, a plate, an AIR line) is in the air: it touches
-  nothing on the floor until AIR_DOWN after it, or until its line ends. Up there
-  it still does what an AIR asks: more up-flicks (AIR stairs), or a down-flick,
-  which brings it down.
-- A long note is held by one hand from its head to its end, which cannot go up
-  meanwhile. The other hand may take it over when it is free, or hold it along
-  with its own where the two lie on each other; a broad one is passed on when the
-  hand that holds it flicks up.
-- An AIR line needs a hand up over its length (any hand: the sensors do not know
-  which); a plate or an AIR on nothing needs one free.
+  (thumb to little finger, flat); one that holds a long note keeps HOLD_REACH
+  (a little finger on it, the thumb elsewhere), and strikes further than NEAR
+  keys off it only every STRETCH seconds.
+- A hand slides over the keys, rubs, strikes what it passes: it moves fast (LEAP).
+- An up-AIR is struck and lifted at once: the hand touches nothing on the floor
+  for AIR_DOWN. Up there it still flicks up again (AIR stairs), goes up off the
+  notes AIR lines start from, or comes down with a down-flick. A hand that holds
+  lifts too, for that moment: so brief a gap does not break a long note.
+- AIR lines ask for nothing more: their hold is not judged strictly, both hands
+  may play the floor below, taking turns to go up. Plates take any motion.
+- A long note is held by one hand from its head to its end. The other hand may
+  take it over when it is free, or hold it along with its own where the two lie
+  on each other.
 
 A place is reported where every way breaks a limit: what is asked there and
 the limit. What official charts do is the measure: tools/hands.py over the
@@ -34,14 +34,15 @@ from c2s import RES, load_c2s
 HAND = 11          # keys a hand covers at once
 HOLD_REACH = 8     # keys a hand covers while it holds a long note (it plays on with its other fingers)
 WIDE = 8           # a long note this wide can be held by either hand, and changes hands
-AIR_DOWN = 0.08    # seconds a hand is in the air after it lifts, before it can come down
-LEAP = ((0.04, 3), (0.075, 5), (0.12, 8), (0.17, 11))   # under so many seconds, at most so many keys
+AIR_DOWN = 0.03    # seconds a hand is in the air after it lifts, before it can come down (struck and lifted at once)
+LEAP = ((0.03, 5), (0.06, 10), (0.1, 16))   # under so many seconds, at most so many keys (a hand slides over the keys)
 BEAM = 24
 UP = ('AIR', 'AUL', 'AUR')   # ADW ADL ADR bring a hand down: nothing to lift
 TIGHT = 0.85       # a move this close to its limit is tight
 NEAR = 2           # keys off a held long note the other fingers strike at any speed
 STRETCH = 0.15     # seconds at least between strikes further off it, by the hand that holds
 HANDOVER = 0.1     # seconds a hand has been free before it takes over a long note
+LET_GO = 0.02      # a long note that ends this soon after is let go of with what the hand does now
 LINE_GRACE = 0.06  # seconds after an AIR line starts by which a hand is up (it may sweep on before)
 
 
@@ -73,13 +74,15 @@ def requirements(chart):
     things to do in the air, AIR lines that start (their end, and whether they land)."""
     ev = {}
     get = lambda t: ev.setdefault(t, {'strike': [], 'end': [], 'up': 0, 'airspan': []})
+    starts = [(l.points[0][0], l.points[0][1], l.points[0][1] + l.points[0][2]) for l in chart.lines]
+    takeoff = lambda t, c, w: any(abs(t - a) <= 2 and x < c + w and c < y for a, x, y in starts)
     for n in chart.notes:
         if n.kind == 'AIR': get(n.tick)['up'] += 1
-        else: get(n.tick)['strike'].append((n.cell, n.cell + n.width, n.air, None, n.kind))
+        else: get(n.tick)['strike'].append((n.cell, n.cell + n.width, n.air, None, n.kind, takeoff(n.tick, n.cell, n.width)))
     for i, l in enumerate(chart.longs):
         if l.kind == 'GUIDE': continue
         c, w = l.points[0][1:3]
-        get(l.tick)['strike'].append((c, c + w, '', i, 'HXD' if l.ex else 'HLD'))
+        get(l.tick)['strike'].append((c, c + w, '', i, 'HXD' if l.ex else 'HLD', False))
         get(l.last)['end'].append(i)
     lands = [(n.tick, n.cell, n.width) for n in chart.notes] + [(l.tick, *l.points[0][1:3]) for l in chart.longs]
     # An AIR line asks for a hand in the air over its length, any hand: the sensors
@@ -98,10 +101,7 @@ def requirements(chart):
             if b > merged[-1][1]: merged[-1][1:] = [b, land]
         else: merged.append([a, b, land])
     for a, b, land in merged: get(a)['airspan'].append((b, land))
-    for z in chart.crushes:
-        if not z.interval: continue
-        steps = [0] if z.interval >= 38400 else range(0, z.duration + 1, z.interval)
-        for k in steps: get(z.tick + k)['up'] = max(get(z.tick + k)['up'], 1)
+    # (Plates ask for nothing: any motion of the hands near them is taken.)
     return ev
 
 
@@ -157,12 +157,13 @@ def play(chart, beam=BEAM, trace=None):
                     if not mine: continue
                     if h.air > s + 1e-6:
                         # Up in the air, a hand still does what an AIR asks: more up-flicks on its way
-                        # up (AIR stairs), or a down-flick, which brings it down onto the floor.
-                        if all(st[2] and st[3] is None for st in mine):
-                            if any(st[2] not in UP for st in mine): h.air = s
+                        # up (AIR stairs), and the notes AIR lines go up from; a down-flick brings it
+                        # down, onto whatever is struck there with it.
+                        if any(st[2] and st[2] not in UP for st in mine): h.air = s
+                        elif all((st[2] and st[3] is None) or st[5] for st in mine):
                             h.span, h.last = (min(st[0] for st in mine), max(st[1] for st in mine)), s
                             continue
-                        bad.append('strikes while it is in the air'); continue
+                        else: bad.append('strikes while it is in the air'); continue
                     held = [(c, c + w) for c, w in (longs[i].at(t) for i in h.holds)]
                     need = [(a, b) for a, b, *_ in mine] + held
                     reach = HOLD_REACH if held or (any(st[3] is not None for st in mine) and len(need) > 1) else HAND
@@ -186,34 +187,20 @@ def play(chart, beam=BEAM, trace=None):
                     h.holds = h.holds + tuple(st[3] for st in mine if st[3] is not None)
                     hit[side] += [(a, b) for a, b, *_ in mine]
                     # (a hand already up on an AIR line does what an AIR asks: the sensors do not know which hand)
+                    # A hand that holds goes up as well, for a moment: a long note let go of so
+                    # briefly goes on (the little finger stays, the thumb strikes, the other hand lifts).
                     if any(st[2] in UP for st in mine) and not hs[1 - side].air > s:
-                        keep = [i for i in h.holds if longs[i].last > t and not any(st[3] == i for st in mine)]
-                        other = hs[1 - side]
-                        if keep and all(longs[i].at(t)[1] >= WIDE for i in keep) and not other.holds and other.air <= s:
-                            other.holds, h.holds = other.holds + tuple(keep), tuple(i for i in h.holds if i not in keep)
-                        elif keep: bad.append('lifts while it holds a long note')
                         h.air = max(h.air, s + AIR_DOWN)
                 for sd in lifting: hs[sd].air = max(hs[sd].air, s + AIR_DOWN)
                 # crossed hands cost a little
                 if hs[0].span and hs[1].span and (hs[0].span[0] + hs[0].span[1]) > (hs[1].span[0] + hs[1].span[1]) + 4: add += 3
-                if e['up']:
-                    free = [h for i, h in enumerate(hs) if h.air > s or (not h.holds and not any(w == i for w in way))]
-                    if not free: bad.append('nothing free to go up')
-                    else:
-                        h = max(free, key=lambda h: h.air)
-                        h.air = max(h.air, s + AIR_DOWN)
-                # An AIR line from now on: a hand that holds nothing on and strikes nothing now goes up, and stays.
-                options = [None]
-                for end, land in e['airspan']:
-                    holding = lambda sd: any(longs[i].last > t for i in hs[sd].holds)
-                    options = [sd for sd in (0, 1) if not holding(sd) and not any(w == sd for w in way)] or [None]
-                for sd in options:
-                    hh, bb = [h.copy() for h in hs], list(bad)
-                    if e['airspan']:
-                        end, land = e['airspan'][-1]
-                        if sd is None: bb.append('no hand free to go up the AIR line')
-                        else: hh[sd].air = max(hh[sd].air, sec(end) - 1e-6)   # down at its end, onto what is there
-                    nxt.append((cost + add + 1000 * len(bb), tuple(hh), broken + tuple((t, x) for x in bb), tight + tuple((t, x) for x in tt), (state, t, way, sd)))
+                if e['up'] and not any(h.air > s for h in hs):
+                    # an AIR on nothing: a hand that strikes nothing now goes up, or else one that does (struck, then up)
+                    h = min(hs, key=lambda h: (any(w == hs.index(h) for w in way), bool(h.holds)))
+                    h.air = max(h.air, s + AIR_DOWN)
+                # (AIR lines ask for nothing more: their hold is not judged strictly, a hand may leave
+                # them a while and both may play the floor below, taking turns to go up.)
+                nxt.append((cost + add + 1000 * len(bad), tuple(hs), broken + tuple((t, x) for x in bad), tight + tuple((t, x) for x in tt), (state, t, way, None)))
         nxt.sort(key=lambda x: x[0])
         seen, states = set(), []
         for st in nxt:
