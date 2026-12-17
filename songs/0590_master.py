@@ -28,7 +28,26 @@ for g in source.longs:
 e.c.crushes = [q for q in e.c.crushes if not e.t(34) <= q.tick < e.t(36)]
 for g in source.longs:
     if g.kind == 'GUIDE' and e.t(34) <= g.tick < e.t(36):
-        e.c.crushes.extend(trail(g))
+        e.c.crushes.extend(trail(g, color='BLK'))
+
+# m34-36: every pulse between the two pairs of curves is a
+# stationary trace. Both hands stay down through the jumps.
+# Keep the zigzags in the guides as line art and use the
+# original pulse times for the slide nodes.
+e.clear(34.125, 35.75)
+e.c.longs[:] = [l for l in e.c.longs if not e.t(34.125) < l.tick < e.t(35.75)]
+for key, x in ((4, 0), (10, 8)):
+    l = e.long(34, key)
+    tip = e.long(35.75, x)
+    for n in traces(34.125, 35.75):
+        if span(n.cell, n.width) == (x, 8):
+            # Show only the outside beats of the six 48ths
+            # so the flashing guide between them stays legible.
+            show = not e.t(35.5) < n.tick < e.t(35.625)
+            l.points.append((n.tick, x, 8, show))
+    l.points.extend(tip.points)
+    l.air = tip.air
+    e.c.longs.remove(tip)
 e.long(1.75, 7).ex = True
 
 # m6-9 and 25. Point each pair of close swipes along the little
