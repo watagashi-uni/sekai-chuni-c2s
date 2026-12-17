@@ -1,0 +1,113 @@
+"""プラネットヒーロー MASTER"""
+from song import *
+from draft import span
+e = start()
+source = load_pjsk(sys.argv[1])
+
+# 8-11, 31, 38-39, 57, 60-66, 74 and 90: a lift on one side
+# leaves the other hand free to brush inwards. Follow the actual
+# travel of each burst, even before it crosses the centre.
+for m, length, way in (
+        (8.875, 12, 'L'), (9.125, 12, 'L'), (10.875, 12, 'R'), (11.125, 12, 'R'),
+        (31.375, 48, 'R'), (38.875, 12, 'L'), (39.125, 12, 'L'),
+        (57, 12, 'L'), (57.25, 12, 'L'), (60, 48, 'L'), (60.1875, 48, 'R'),
+        (60.375, 48, 'L'), (62, 72, 'L'), (62.5, 72, 'R'), (63, 96, 'L'),
+        (63.25, 96, 'L'), (66.5, 48, 'L'), (66.6875, 48, 'R'),
+        (74.875, 12, 'R'), (75.125, 12, 'R'), (90.5, 96, 'R')):
+    for n in e.c.notes:
+        if n.kind == 'FLK' and e.t(m) < n.tick <= e.t(m) + length: n.flick = way
+# 63.25 and 77.875-78.75: even a narrow critical trace between
+# the start and finish of a rub stays part of that motion.
+n = e.note(63.25, 4)
+n.kind, n.flick = 'FLK', 'L'
+for i, way in enumerate('LRLRRLRL'):
+    m = 77.875 + i / 8
+    for n in e.c.notes:
+        if e.t(m) < n.tick <= e.t(m) + 12: n.kind, n.flick = 'FLK', way
+
+# 13 and 14: the free hand brushes in from the previous end while
+# its partner starts on the outer edge. At 14 it travels left.
+e.note(14 + 1/64, 8).flick = 'L'
+
+# 10.5, 38.5, 74.5 and 94: one gold tap opens into two curves.
+# Give each hand its half of the tap, returning to the full starting
+# width immediately. At 15 the two-key centre trace feeds both arcs.
+for m in (10.5, 38.5, 74.5, 94):
+    e.cut(m, 7)
+    for l in e.c.longs:
+        if l.tick != e.t(m): continue
+        t, x, w, _ = l.points[0]
+        a = x if l.points[-1][1] == 0 else x + w//2
+        l.points[:1] = [(t, a, w//2, True), (t + 1, x, w, False)]
+        l.ex = True
+for l in e.c.longs:
+    if l.tick == e.t(15.015625): l.ex = True
+
+# 35.125: the sweep rests on the left for its last two steps.
+# Preserve the matching motion on the right with its real final lift.
+e.clear(35.125, 35.25)
+e.drop(35.21875, 2)
+e.slide((35.125, 5, 6), (35.15625, 3, 5, False), (35.1875, 1, 6, False),
+        (35.21875, 0, 5, False), (35.25, 0, 5))
+# 35, 64 and 71: PJSK actually flicks at the end of these sweeps.
+for m, k, air in ((35.5, 14, 'AIR'), (64, 13, 'AUR'), (71, 12, 'AUR'),
+                  (71.25, 1, 'AIR'), (71.5, 13, 'AIR')):
+    e.long(m, k, end=True).air = air
+# 56.25 and 56.75: the left hand sweeps from a gold tap in 56 ms
+# while the right lifts. Keep all three steps in the motion.
+for m in (56.25, 56.75):
+    e.clear(m, m + .05)
+    e.slide((m, 0, 5), *((n.tick / 384, *span(n.cell, n.width), n.tick == e.t(m) + 18)
+            for n in source.notes if n.trace and e.t(m) < n.tick <= e.t(m) + 18), ex=True)
+
+# 57.5 and 67.5: two and four descending guides respectively across
+# a moving strip. At each reset PJSK gives the outgoing end and next
+# pickup together. Keep the step within two ticks. The other hand
+# stays on its original curve and both lift at the end.
+for start_m, count, air in ((57.5, 2, 'AIR'), (67.5, 4, 'AUL')):
+    e.clear(start_m, start_m + count/8 + .01)
+    if start_m == 57.5:
+        sweep = Long('SLD', [(e.t(start_m), 12, 4, True)], ex=True)
+        e.c.longs.append(sweep)
+    else:
+        sweep = e.long(67, 7)
+    for i in range(count):
+        m = start_m + i/8
+        if i:
+            t, x, w, _ = sweep.points[-1]
+            # At 67.875 the middle strip covers the new pickup.
+            # At the other joins it covers the departing trace.
+            late = m == 67.875
+            sweep.points[-1] = (t if late else t - 2, x, w, late)
+            g = next(g for g in source.longs if g.kind == 'GUIDE' and g.tick == t)
+            sweep.points.append((t + 2 if late else t, *span(*g.points[0][1:3]), not late))
+        for j in (1, 2, 3):
+            t = e.t(m) + j*16
+            n = min((n for n in source.notes if n.trace and n.tick == t), key=lambda n: n.cell)
+            sweep.points.append((t, *span(n.cell, n.width), j == 3))
+    sweep.air = air
+
+# 67, 84 and 87.375: the full gold tap lifts on the exposed edge.
+# Its other side starts a headless strip, with no extra attack on top.
+for m, x, w in ((67, 12, 4), (84, 0, 8), (87.375, 5, 11)):
+    e.place(m, 7, x, w)
+    e.long(m, 10 if m == 84 else 4).ex = True
+
+# 71.75: both guides cross and return in a quarter. Keep the pair
+# together through the shared centre and make room for both new heads.
+e.clear(71.75, 72)
+for x in (0, 11):
+    e.slide((71.75, x, 5), (71.875, 11 - x, 5), (72 - 5/384, x, 5), ex=x == 11)
+    e.long(72, x).ex = True
+
+# 79.25 is too close to the next double lift. At 87 the right hand
+# can lift on the first and last of the three accents, 450 ms apart.
+e.air(87, 12, 'AUR')
+# 92.25 and 92.75: the side flicks cross an actual held strip.
+# At 93 the strip releases directly into the next leftward rub.
+# Only the outer tap lifts here and again at 93.25.
+e.long(93, 10, end=True).air = ''
+e.air(93.25, 8, '')
+# 95-98: the tiny pulses open into a pair of interleaved glitches.
+# Preserve their meeting at 97.875 and the final narrowing at 98.125.
+save(e, 588, 33)
