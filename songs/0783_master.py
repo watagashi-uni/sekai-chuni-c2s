@@ -315,12 +315,13 @@ for a, b, count in ((93.25, 94.125, 12), (99.75, 100.25, 6), (108.25, 108.75, 6)
         e.hold(g.tick/384, g.last/384, *span(*g.points[0][1:3]), ex=True)
 
 # 95.75-96.125: three separate quick leftward sweeps before the
-# wide up flick. Follow all three with gold heads. The last stops
-# short of the wide chord so it cannot swallow its new strike.
+# wide up flick. Each runs through three flicks with no new head.
+# The last stops short of the wide chord so it keeps its new strike.
 e.clear(95.75, 96)
 e.drop(96, 12)
 for m in (95.75, 95.875, 96):
-    ground(taps(m, m + .125))
+    for n in taps(m, m + .125):
+        e.add('FLK', n.tick/384, *span(n.cell, n.width), flick='L')
 
 # 94.125 and 96.125: split the wide strike between the contracting
 # ground strip and a hand that keeps flicking up. The airborne traces
@@ -383,14 +384,15 @@ for i in range(6):
     assert e.clear(m, m + 1/12) == 2
     ground(taps(m, m + 1/12), ex=False)
 
-# 106.875-107.5: three trace sweeps from the right. Lift at the end
-# of the run. At 110 the traces cross the field four times in one
-# continuous zigzag. Keep its path and the final flick.
-for m in (106.875, 107.125, 107.375, 110):
+# 106.875-107.5: swipe the three separate rows of traces to the
+# left, lifting on the very last one. At 110 the path changes
+# direction four times in one continuous zigzag. Keep its final lift.
+for m in (106.875, 107.125, 107.375):
     l, = heads(m)
-    l.ex = True
-    if m >= 107.375:
-        l.air = 'AIR'
+    e.swipe(m, l.points[0][1], 'L')
+e.air(107.5, 1)
+l, = heads(110)
+l.ex, l.air = True, 'AIR'
 
 # 107.75 and 108: the first return stops when the other hand starts
 # from the left. Keep both arcs and avoid extending the second across

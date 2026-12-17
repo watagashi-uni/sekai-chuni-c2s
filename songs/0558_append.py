@@ -67,4 +67,10 @@ for key in (1, 14):
     e.long(51.75, key).ex = True
 # Slides and holds that start on a trace, at the end of a swipe: ExTAPs.
 for m, key in ((29.75, 13), (30, 2), (33.75, 13)): e.long(m, key).ex = True
+# 19.65625 and 19.90625: four traces in each direction between
+# the curves. Follow the last trace's real side flick from the start.
+e.swipe(19 + 21/32, 10, 'L')
+e.swipe(19 + 29/32, 4, 'R')
+# The first swipe still passes through the next head's keys.
+e.long(19.75, 12).ex = True
 save(e, 558, 33)

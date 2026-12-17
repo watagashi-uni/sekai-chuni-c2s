@@ -136,4 +136,8 @@ e.drop(105.25, 8)
 last.ex, last.air = True, 'AIR'
 flash = next(l for l in source.longs if l.tick == e.t(105.25) + 1)
 e.c.crushes.extend(trail(flash))
+# 27.375 and 30.5: six adjacent steps in 80 ms. The trip back
+# starts with a real gold tap. Both fit in a single sideways swipe.
+e.swipe(27.375, 1, 'R')
+e.swipe(30.5, 14, 'L', head='CHR')
 save(e, 814, 34)

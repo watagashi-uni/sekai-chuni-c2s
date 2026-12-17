@@ -47,11 +47,12 @@ for branch in e.c.longs:
         branch.ex = True
 
 # m87: three 53 ms sweeps cross the shrinking strip. Keep the strip
-# and all three sweeps, including the steps it covers in the first two.
+# held with the other hand and flick right, left and right across it.
+# Only the first stroke has a tap, even where the strip covers a step.
 e.clear(87.375, 87.92)
 e.drop(87.875, 0)
-for m in (87.375, 87.625, 87.875):
-    a = e.t(m)
-    e.slide(*[(n.tick / 384, *span(n.cell, n.width), n.tick in (a, a + 16))
-              for n in source.notes if a <= n.tick <= a + 16], ex=True)
+for m, way in ((87.375, 'R'), (87.625, 'L'), (87.875, 'R')):
+    for n in source.notes:
+        if e.t(m) <= n.tick <= e.t(m) + 16:
+            e.add('FLK' if n.trace else 'CHR', n.tick/384, *span(n.cell, n.width), flick=way if n.trace else '')
 save(e, 468, 31)

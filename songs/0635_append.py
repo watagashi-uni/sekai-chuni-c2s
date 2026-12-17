@@ -40,4 +40,7 @@ for key, a, b, c in ((0, 3, 1, 0), (12, 8, 9, 12)):
     l = e.long(73.5, key)
     t = l.last
     l.points.extend([(t + 3, a, 5, False), (t + 6, b, 6, False), (t + 9, c, 4, True)])
+# 76.9: the five adjacent traces carry the hand left across the
+# field after the narrow strip. Keep the swipe free of a new head.
+e.swipe(76 + 346/384, 12, 'L')
 save(e, 635, 28)

@@ -18,8 +18,10 @@ for a, b in ((25.5, 25.875), (52.5, 52.917)):
 # 33.5625-33.8125: three critical slides, each ending (unjudged) on a critical trace of its own keys: that
 # trace is its end, not a second touch on it.
 for m, key in ((33.5625, 1), (33.6875, 13), (33.8125, 1)): e.cut(m, key)
-# 34.5, 60.5: a slide narrows to two keys and six traces sweep across its end within 0.05 s: a SLIDE (draft
-# sweeps()); the hand on the narrowing slide reaches the start of it and goes on over.
+# 34.5, 60.5: the six traces cross the tip of the narrowing strip.
+# It stays under the first hand while the free hand swipes past it.
+e.swipe(34.5 - 9/384, 4, 'R')
+e.swipe(60.5 - 9/384, 12, 'L')
 # 38.53: two traces swipe right 0.028 s apart into the head of the hold on 13-16, 0.028 s after the last:
 # the head is touched early: ExTAP.
 e.long(38.5625, 14).ex = True

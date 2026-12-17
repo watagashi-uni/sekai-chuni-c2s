@@ -26,10 +26,10 @@ def follow(m, k, end, air=''):
 follow(44.75, 2, 45, 'AUL')
 
 # m56. Each right-hand hit runs through three traces 31 ms
-# apart. Keep the left gold hits and follow the whole sweep
-# beyond the guide, including its widening last step.
-for m in (56.25, 56.5, 56.75):
-    follow(m, 12, m+3/32)
+# apart. Flick left past the end of each guide, keeping the
+# separate gold hits and the widening last step.
+for n in e.c.notes:
+    if e.t(56.25) < n.tick < e.t(56.875) and n.kind == 'FLK': n.flick = 'L'
 
 # m78-81. No flick starts these four out-and-back guides.
 # Stay on the ground for all four traces and keep the gold

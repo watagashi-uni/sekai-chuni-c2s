@@ -1,8 +1,13 @@
 """命に嫌われている。 APPEND"""
 from song import *
 e = start()
-# 7.9, 8.75, 33.5, 36.25-36.75: a TAP and two traces 1/64 apart running off it to one side (or both): one
-# swipe, TAP + FLKs (draft). 7.9 has four critical traces: a SLIDE (draft sweeps()).
+# 7.90625: four critical traces run right off the middle HOLD. The
+# first extends four keys past its release. Start the swipe beside
+# the held keys, without striking the HOLD again. The left hand stays.
+e.swipe(7 + 29/32, 6, 'R')
+e.place(7 + 29/32, 9, 8, 4)
+# 8.75, 33.5, 36.25-36.75: a TAP and two traces 1/64 apart running off it to one side (or both): one
+# swipe, TAP + FLKs (draft).
 # 17-18.25, 19-20.25, 25-26.25, 27-28.25: a hold with guides on its edges and a trace on it every 1/8:
 # a SLIDE with a node on each trace (draft); the edge guides are not drawn (a line along a long note).
 # 24-24.25: a TAP at 8-11 with a guide that stays on its keys and a trace on it every 1/8 (0.15 s). The

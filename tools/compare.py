@@ -45,6 +45,31 @@ def missing(p, c, slack=5):
     return sorted(out)
 
 
+def sweep_restarts(p, c, slack=4):
+    """Trace sweeps starting on keys just released, for a person to
+    review. A genuine tap or a new long note is a separate gesture."""
+    ends, traces, starts = {}, {}, {}
+    for l in c.longs:
+        for t in range(l.last, l.last + slack + 1):
+            ends.setdefault(t, []).append(l.points[-1][1:3])
+    for n in p.notes:
+        (traces if n.trace else starts).setdefault(n.tick, []).append((n.cell, n.width))
+    for l in p.longs:
+        if l.kind != 'GUIDE': starts.setdefault(l.tick, []).append(l.points[0][1:3])
+
+    def touches(point, rows):
+        t, x, w = point[:3]
+        return any(min(x + w, y + v) - max(x, y) > 0.3 for y, v in rows.get(t, ()))
+
+    out = []
+    for l in c.longs:
+        if l.kind != 'SLD' or len(l.points) < 3: continue
+        head = l.points[0]
+        if touches(head, ends) and not touches(head, starts) and all(touches(q, traces) for q in l.points):
+            out.append(head[:3])
+    return out
+
+
 def let_go(p, c):
     """[(long note of PJSK's, how much of it ours holds or has an AIR line for)]
     of those of 0.3 s and more that are held for less than 4/5."""
@@ -103,18 +128,20 @@ if __name__ == '__main__':
     ap.add_argument('--offset', type=int, default=0)
     ap.add_argument('--from', dest='first', type=int, default=0); ap.add_argument('--to', type=int, default=9999)
     a = ap.parse_args()
-    ours = load_c2s(a.ours)
+    source, ours = load_pjsk(a.source), load_c2s(a.ours)
     inside = lambda m: a.first <= m < a.to
-    gone = [m for m in missing(load_pjsk(a.source), ours) if inside(m[0] / RES)]
+    gone = [m for m in missing(source, ours) if inside(m[0] / RES)]
     print(len(gone), 'PJSK notes nothing is hit for')
     for t, cell, w, what in gone: print(f'  {t / RES:8.3f}  keys {cell:.0f}-{cell + w - 1:.0f}  {what}')
-    loose = [(l, held) for l, held in let_go(load_pjsk(a.source), ours) if inside(l.tick / RES)]
+    for t, x, w in sweep_restarts(source, ours):
+        if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  trace sweep starts on a long note tail')
+    loose = [(l, held) for l, held in let_go(source, ours) if inside(l.tick / RES)]
     print(len(loose), 'PJSK long notes ours lets go of')
     for l, held in loose: print(f'  {l.tick / RES:8.3f}-{l.last / RES:.3f}  keys {l.points[0][1]:.0f}-{sum(l.points[0][1:3]) - 1:.0f}  held {held:.0%}')
-    free = [x for x in forgiven(load_pjsk(a.source), ours) if inside(x[0] / RES)]
+    free = [x for x in forgiven(source, ours) if inside(x[0] / RES)]
     print(len(free), 'times two notes share a key that share none in PJSK')
     for t, u, x, y in free: print(f'  {t / RES:8.3f}  keys {x[0]}-{x[1] - 1}, then {u / RES:.3f}  keys {y[0]}-{y[1] - 1}')
-    extra = [t for t in made_up(load_pjsk(a.source), ours) if inside(t // RES)]
+    extra = [t for t in made_up(source, ours) if inside(t // RES)]
     if extra: print(f'{len(extra)} plates where PJSK has nothing: ' + ' '.join(f'{t / RES:.3f}' for t in extra))
     if a.official:
         mine, theirs = bars(ours), bars(load_c2s(a.official), a.offset)

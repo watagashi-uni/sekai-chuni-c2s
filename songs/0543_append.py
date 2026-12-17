@@ -26,4 +26,12 @@ for m in (106.75, 108.75, 110.75):
     e.drop(m, 4); e.drop(m + .25, 8)
     e.hold(m, m + .25, 4, 4); e.hold(m + .25, m + .5, 8, 4)
     for a, cell in ((.25, 4), (.5, 8), (.75, 8)): e.cut(m + a, cell); e.hold(m + a, m + a + .25, cell, 4, ex=True)
+# 29: leftward runs land on three distinct short holds. Keep
+# the seven flicks after each gold tap so the hand can sweep into
+# the next hold without a second release on the same keys.
+for m in (29, 29.25, 29.5): e.swipe(m, 13, 'L', head='CHR')
+# 47.75-48.5: four quick fans open to alternating sides. The
+# hand that tapped the half-width key flicks out to the far edge.
+for m in (47.75, 48.25): e.swipe(m, 1, 'R', head='CHR')
+for m in (48, 48.5): e.swipe(m, 13, 'L', head='CHR')
 save(e, 543, 37)

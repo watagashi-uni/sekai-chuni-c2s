@@ -87,8 +87,13 @@ for m in (43.75, 44.125, 87.25, 87.625, 88, 88.1875):
     head = next(n for n in source.notes if n.tick == e.t(m) and (m < 45 or not n.flick))
     e.cut(m, span(head.cell, head.width)[0])
     notes = [head] + [n for n in source.notes if e.t(m) < n.tick <= e.t(m) + 12 and n.trace]
-    e.slide(*((n.tick/384, *span(n.cell, n.width), n in (head, notes[-1]))
-              for n in notes), ex=True, air='AIR' if m < 45 else '')
+    if m < 45:
+        e.slide(*((n.tick/384, *span(n.cell, n.width), n in (head, notes[-1]))
+                  for n in notes), ex=True, air='AIR')
+    else:
+        e.add('CHR', m, *span(head.cell, head.width))
+        way = 'R' if m in (87.25, 88) else 'L'
+        for n in notes[1:]: e.add('FLK', n.tick/384, *span(n.cell, n.width), flick=way)
 e.note(86.90625, 4).flick = 'R'
 
 # m44.875. Each tap leads into one arm of the cross. Keep the

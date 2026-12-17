@@ -18,8 +18,13 @@ e.note(28.6667, 5).flick = 'R'
 # and 33.5 the other hand's slide ends where the sweep after the landing starts (check.py: FLK on the end
 # of a long note): that hand runs on from its end in the sweep's way, the FLK is in its path. 34-34.75: the
 # taps and sweeps on the widening slide are PJSK's own.
-# 40, 41: two long notes end and a run of four critical traces 1/192 apart sweeps on from them: a short
-# SLIDE (draft). 40.25, 41.25: a flicked tap and three traces (one more is on the held slide): AIR and FLKs.
+# 40, 41: two long notes end and four traces 1/192 apart continue
+# the sideways flick. Stay in motion instead of striking a new head.
+# Offset the second flick toward the exit, clear of the exact middle tail.
+for m, key, way in ((40, 4, 'R'), (41, 11, 'L')):
+    e.swipe(m + 2/384, key, way)
+    e.place(m + 4/384, 8, 6 if way == 'R' else 5, 5)
+# 40.25, 41.25: a flicked tap and three traces (one more is on the held slide): AIR and FLKs.
 # 40.5-41: wide critical slides 1/8 long alternate sides, each over the held middle slide: the hand on the
 # middle one spreads to catch the left-going ones, the other hand takes the right-going ones (hands.py).
 # 52-52.03: the two slides end at the edges and both hands slide inwards along guides (a trace on each

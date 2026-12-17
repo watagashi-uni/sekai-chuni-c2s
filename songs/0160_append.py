@@ -21,12 +21,14 @@ for m, key, key2 in ((57, 2, 8), (59, 2, 8)):
     a, b = e.long(m, key), e.long(m, key2)
     b.points = [(b.tick, 5, 6, True)] + [(t, sum(a.at(t)), c + w - sum(a.at(t)), shown) if t < e.t(m + .25) else (t, c, w, shown) for t, c, w, shown in b.points[1:]]
 # 66, 68, 74, 76: four slides on the same keys, of which three peel off one after another into a swipe across.
-# PJSK judges one head for them: one hand holds that one, the other swipes, from where each of them ended.
-for m, key, key2, swipes in ((66, 5, 4, ((4, 4), (4, 5), (3, 8))), (68, 10, 12, ((8, 4), (7, 5), (5, 8))), (74, 10, 12, ((8, 4), (7, 5), (5, 8))), (76, 5, 4, ((4, 4), (4, 5), (3, 8)))):
-    for d, (cell, w) in zip((84, 180, 276), swipes):
-        # each swipe 0.02 s a step: dense, a SLIDE from where the slide ended through its traces
-        a = m + d/384; e.drop(a, cell + 2, end=True)
-        run = sorted((n for n in e.c.notes if n.kind == 'FLK' and e.t(a) < n.tick <= e.t(a) + 40), key=lambda n: n.tick)
-        e.c.notes = [n for n in e.c.notes if not any(n is x for x in run)]
-        e.slide((a, cell, w), *((n.tick / 384, n.cell, n.width, n is run[-1]) for n in run), ex=True)
+# PJSK judges one head. Keep that strip under one hand. The other
+# takes each pair of traces in the direction of the last side flick.
+for m, key, way in ((66, 6, 'R'), (68, 10, 'L'), (74, 10, 'L'), (76, 6, 'R')):
+    for d in (84, 180, 276):
+        e.drop(m + d/384, key, end=True)
+        for n in e.c.notes:
+            if n.kind == 'FLK' and e.t(m) + d < n.tick <= e.t(m) + d + 12: n.flick = way
+# 89.5: one uninterrupted left swipe off the right edge. The hand
+# already reaches it on the preceding curve. Do not start a second SLIDE.
+e.swipe(89.5 + 8/384, 13, 'L')
 save(e, 160, 31)

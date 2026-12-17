@@ -16,7 +16,7 @@ sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
 import build, marks, publish, settings   # noqa: E401,E402
 from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
 from check import check   # noqa: E402
-from compare import forgiven, made_up, missing   # noqa: E402
+from compare import forgiven, made_up, missing, sweep_restarts   # noqa: E402
 from demo import Score, demo   # noqa: E402
 from draft import draft, guard   # noqa: E402
 from edit import Edit   # noqa: E402
@@ -224,6 +224,43 @@ class Draft(Charts):
 class Edits(Charts):
     def chart(self, score=None):
         return draft(self.pjsk(score or demo()))[0]
+
+    def test_swipe_off_a_hold(self):
+        # Four traces start at a release. The new keys of the first
+        # are alongside the HOLD, the other hand stays on its own.
+        s = Score(bpm=200)
+        s.chain((.75, 0, 3), (1, 0, 3))
+        s.notes[1]['noteBaseType'] = 12
+        s.chain((.75, 11, 1), (1.5, 11, 1))
+        s.trace(1, 0, 5)
+        for i in range(3): s.trace(1 + (i+1)/24, 5 + 2*i, 2)
+        s.tap(2, 8)
+        p, e = self.pjsk(s), Edit(self.chart(s), offset=2)
+        self.assertEqual(sweep_restarts(p, e.c), [(RES, 0, 7)])
+        e.swipe(3, 1, 'R')
+        e.place(3, 5, 4, 3)
+        c = self.again(e.c.sort())
+        self.assertEqual([l.kind for l in c.longs], ['HLD', 'HLD'])
+        self.assertEqual([(n.tick, n.flick) for n in c.notes if n.kind == 'FLK'],
+                         [(RES + 16*i, 'R') for i in range(4)])
+        self.assertEqual(c.notes[0].cell, 4)
+        self.assertEqual((sweep_restarts(p, c), missing(p, c)), ([], []))
+
+    def test_tap_then_swipe_out_and_back(self):
+        s = Score(bpm=200)
+        s.chain((.75, 0, 3), (1, 0, 3))
+        s.tap(1, 0, 3, crit=True)
+        for i, lane in enumerate((2, 4, 6, 4, 2, 0), 1): s.trace(1 + i/24, lane, 3)
+        s.tap(2, 8)
+        e = Edit(self.chart(s))
+        self.assertEqual(sweep_restarts(self.pjsk(s), e.c), [])  # real re-attack
+        e.long(1, 1).air = 'AUL'
+        with self.assertRaises(ValueError): e.swipe(1, 1, 'RL', head='CHR')
+        e.swipe(1, 1, 'RRRLLL', head='CHR')
+        c = self.again(e.c.sort())
+        self.assertEqual(c.notes[0].kind, 'CHR')
+        self.assertEqual(''.join(n.flick for n in c.notes), 'RRRLLL')
+        self.assertEqual([(n.tick, n.air) for n in c.notes if n.air], [(RES + 96, 'AUL')])
 
     def test_bounce(self):
         e = Edit(self.chart()); self.assertEqual(e.bounce(4.75, 1, 5.5), 6)
