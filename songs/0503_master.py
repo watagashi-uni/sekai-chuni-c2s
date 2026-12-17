@@ -10,11 +10,11 @@ for n in e.c.notes:
     if n.kind == 'FLK' and e.t(27.5) < n.tick < e.t(28):
         n.flick = 'L' if n.tick < e.t(27.75) else 'R'
 
-# m38 and 100.5. The short wide runs and the final turn start
-# on gold hits. Keep their original steps and gold heads.
-for m, key in ((38, 3), (38.25, 13), (38.5, 3), (100.5, 1)):
-    e.long(m, key).ex = True
-
+# 38: each gold tap and four traces sweep inward in 71 ms.
+# The longer turn at 100.5 still needs its protected head.
+for m, key, way in ((38, 3, 'R'), (38.25, 13, 'L'), (38.5, 3, 'R')):
+    e.swipe(m, key, way, head='CHR')
+e.long(100.5, 1).ex = True
 # m44-46. Each set of three ups travels from one edge to the
 # other. The middle hit is 0.214 s from either outside lift.
 # Match both neighbours by lifting only on the two ends.

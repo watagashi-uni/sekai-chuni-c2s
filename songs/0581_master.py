@@ -131,17 +131,25 @@ for m in (83, 84.5):
 # m93. Two separate gold pickups lead right while left holds.
 # The left tail then sweeps right in 0.079 s. Take the flick
 # at the end of that motion rather than before it.
+
+# The other hand rubs to the right twice, over and then beside
+# the strip. Keep the real attacks and every narrow trace.
 e.clear(93, 93.05)
-ns = [n for n in source.notes if e.t(93) <= n.tick <= e.t(93) + 16]
-e.slide(*((n.tick/384, *span(n.cell, n.width), n in (ns[0], ns[-1])) for n in ns), ex=True)
+e.add('CHR', 93, 5, 6)
+for n in traces(93, 93 + 16/384):
+    e.add('FLK', n.tick/384, *span(n.cell, n.width), flick='R')
 e.long(93.25, 4).points.insert(1, (e.t(93.25) + 4, 4, 5, False))
+e.swipe(93.25, 4, 'R', head='CHR')
 e.drop(93.520833, 5)
 left = e.long(93, 1)
 for n in traces(93.5, 93.5625):
     left.points.append((n.tick, *span(n.cell, n.width), n.tick == e.t(93.5625)))
-for m, k in ((93, 1), (93.25, 4), (93.75, 12), (93.875, 2), (94.125, 12), (94.25, 2)):
-    e.long(m, k).ex = True
 
+e.long(93, 1).ex = True
+# 93.75-94.25: the inside hand switches on each double hit.
+# The other tap and its two lifts stay where they are.
+for m in (93.75, 94.125): e.swipe(m, 12, 'L', head='CHR')
+for m in (93.875, 94.25): e.swipe(m, 2, 'R', head='CHR')
 # m94.5. Both hands close in and open twice, every 20 ms.
 # Follow each side on the ground, splitting the wide shared
 # traces in two. Lift on the outside pair, clear of the next up.

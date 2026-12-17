@@ -20,7 +20,8 @@ for m in (29.75, 30): e.air(m, 1, '')
 # 31-36: the headless links already join their neighbours. Keep
 # every curve and the separate attacks between the pairs.
 # 37-38: each short sweep starts on a gold tap beside its partner.
-for m, k in ((37.25, 7), (37.5, 8), (38.25, 14)): e.long(m, k).ex = True
+for m, k, way in ((37.25, 7, 'L'), (37.5, 8, 'R'), (38.25, 14, 'L')):
+    e.swipe(m, k, way, head='CHR')
 
 # 43.25 and 43.375 need the right hand twice in 133 ms. Keep the
 # second lift. At 58.75 the left can lift before the right at 58.875.
@@ -38,13 +39,11 @@ e.air(80.75, 12)
 # 95: four inward traces just three ticks apart. A single motion
 # from the gold tap on that side. Keep the opposite tap each time.
 for m, k in ((95.25, 1), (95.5, 13), (95.75, 1)):
-    head = e.note(m, k)
-    e.cut(m, k)
-    e.clear(m, m + .04, ('FLK',))
-    e.slide((m, head.cell, head.width), *((n.tick / 384, *span(n.cell, n.width),
-             n.tick == head.tick + 12) for n in source.notes
-             if n.trace and head.tick < n.tick <= head.tick + 12), ex=True)
 
+    e.clear(m, m + .04, ('FLK',))
+    for n in source.notes:
+        if n.trace and e.t(m) < n.tick <= e.t(m)+12:
+            e.add('FLK', n.tick/384, *span(n.cell, n.width), flick='R' if k == 1 else 'L')
 # 109-112: true taps over the alternating short strips at the tempo
 # changes. Each strip keeps its own head, width and release.
 # 114.5: a real full tap and two headless, tailless flashes through

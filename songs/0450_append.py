@@ -14,4 +14,9 @@ for k in range(3):
 e.c.lines = [l for l in e.c.lines if l.points[0][0] != e.t(99.5)]
 e.cut(99.5, 3); e.cut(99.875, 11)
 e.slide(*((99.5 + i / 16, 4 + i, 2) for i in range(7)), ex=True)
+
+# 33 and 35: the gold pair alternates which hand swipes inward.
+# The wide traces move together in 76 ms. Keep the other gold key.
+for m in (33, 33.5, 35.25, 35.75): e.swipe(m, 12, 'L', head='CHR')
+for m in (33.25, 33.75, 35, 35.5): e.swipe(m, 1, 'R', head='CHR')
 save(e, 450, 31)

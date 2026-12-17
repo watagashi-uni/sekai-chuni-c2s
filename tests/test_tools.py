@@ -16,7 +16,7 @@ sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
 import build, marks, publish, settings   # noqa: E401,E402
 from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
 from check import check   # noqa: E402
-from compare import forgiven, made_up, missing, sweep_landings, sweep_restarts   # noqa: E402
+from compare import forgiven, made_up, missing, repeated_sweeps, sweep_landings, sweep_restarts   # noqa: E402
 from demo import Score, demo   # noqa: E402
 from draft import draft, finish, guard, sweep_paths, tail_traces   # noqa: E402
 from edit import Edit   # noqa: E402
@@ -422,6 +422,20 @@ class Edits(Charts):
         s.chain((1 + 5/64, 5, 3), (1.5, 5, 3))
         p = self.pjsk(s)
         self.assertEqual(sweep_landings(p, draft(p)[0]), [])
+
+    def test_two_slides_following_one_trace_row(self):
+        # 0676 APPEND m92: the hand-drawn turn has fewer points than
+        # the draft. A second branch that goes the other way is fine.
+        s = Score()
+        for i in range(9): s.trace(1 + i/32, 3 + min(i, 8-i), 3)
+        p = self.pjsk(s)
+        c = Chart()
+        e = Edit(c)
+        e.slide((1, 4, 4), (1.0625, 7, 4), (1.125, 9, 4), (1.1875, 7, 4), (1.25, 4, 4))
+        e.slide((1, 4, 4), (1.0625, 2, 4), (1.125, 0, 4), (1.25, 4, 4))
+        self.assertEqual(repeated_sweeps(p, c), [])
+        e.slide((1, 4, 4), (1.09375, 8, 4), (1.125, 9, 4), (1.25, 4, 4))
+        self.assertEqual(repeated_sweeps(p, c), [(384, 4, 4)])
 
     def test_swipe_off_a_hold(self):
         # Four traces start at a release. The new keys of the first

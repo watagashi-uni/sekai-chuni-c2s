@@ -47,10 +47,11 @@ for m, k, x in ((39.875, 13, 0), (47.875, 2, 7), (87.875, 13, 0)):
 e.long(51.25, 1).points = path(next(g for g in source.longs if g.tick == e.t(51.25)))
 for m, side in ((51.875, 'L'), (52.875, 'R')):
     e.clear(m, m+.07)
-    pts = [(n.tick/384, *span(n.cell, n.width), False) for n in source.notes
-           if e.t(m) <= n.tick <= e.t(m)+24]
-    e.slide(pts[0][:3], *pts[1:-1], pts[-1][:3], ex=True, air='AU'+side)
 
+    for n in source.notes:
+        if e.t(m) <= n.tick <= e.t(m) + 24:
+            e.add('FLK' if n.trace else 'CHR', n.tick/384, *span(n.cell, n.width),
+                  flick=side if n.trace else '', air='AU'+side if n.tick == e.t(m)+24 else '')
 # m62.5 and 79.5. Right and left can alternate on these wide
 # flicks. The switch at 79.875 is an instantaneous scroll.
 e.air(62.5, 12, 'AUR')

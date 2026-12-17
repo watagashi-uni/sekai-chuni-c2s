@@ -12,4 +12,8 @@ e.cut(36, 8)
 # 49.5-50, 59: slides that shake from side to side every 6 to 8 ticks: effects, kept as PJSK draws them
 # 50.5: the guide only leads the hand from the slide's end over the three notes: not drawn
 e.c.crushes = [z for z in e.c.crushes if not e.t(50.49) <= z.tick < e.t(50.8)]
+
+# 24: the right hold opens into a single left swipe. The nine
+# traces move a lane at a time, with no reason to re-press the strip.
+e.swipe(24 + 268/384, 12, 'L')
 save(e, 310, 30)

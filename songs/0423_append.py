@@ -34,4 +34,8 @@ for m in (24, 52):
 # 69.25: three slides drawing a vase; the middle one has no head in PJSK and starts under the other two:
 # an ExTAP head.
 next(l for l in e.c.longs if l.tick == e.t(69.25) and l.points[0][2] == 10).ex = True
+
+# 55.5: sweep left through the two intermediate flicks and lift
+# at the edge. Keep the gold attack and the final directional AIR.
+e.swipe(55.5, 12, 'L', head='CHR')
 save(e, 423, 30)

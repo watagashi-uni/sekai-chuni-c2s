@@ -15,15 +15,9 @@ for i, m in enumerate((22.625, 22.6667, 22.7083, 22.75)): e.place(m, 6, 4 if i %
 # 23.75, 24.75: the same hand flicks up again 0.16 s later (23.875, 24.875): only the last is an AIR.
 e.air(23.75, 9, ''); e.air(24.75, 0, '')
 
-# 42.75: both hands release and strike the middle. Keep that wide CHR
-# separate from the draft sweep so the right hand starts at the first
-# narrow trace and follows all eight steps to the left edge at 43.
-sweep = e.long(42.75, 8)
-assert sweep.last == T(43) and sweep.points[1][0] == T(42.78125)
-sweep.points.pop(0)
-sweep.points[0] = (*sweep.points[0][:3], True)
-e.add('CHR', 42.75, 4, 8)
-
+# 42.75: both hands release and strike the middle. The right hand
+# can flick over all eight narrow traces going left to the edge.
+e.swipe(42.75, 8, 'L', head='CHR')
 # 43.25-47, 44-46: a slide 8 keys wide in the middle with beats on both sides: a hand covers a half,
 # its thumb on the slide, its outer fingers on the beats (charting.md 7). check.py's 3 hands at 44.5,
 # 45 and 46.25 are these two.

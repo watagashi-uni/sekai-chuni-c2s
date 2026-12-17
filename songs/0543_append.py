@@ -34,4 +34,12 @@ for m in (29, 29.25, 29.5): e.swipe(m, 13, 'L', head='CHR')
 # hand that tapped the half-width key flicks out to the far edge.
 for m in (47.75, 48.25): e.swipe(m, 1, 'R', head='CHR')
 for m in (48, 48.5): e.swipe(m, 13, 'L', head='CHR')
+
+# 12.78125 and 28.75: the trace run crosses from the released
+# left strips, then the next one leaves a gold tap in reverse.
+e.swipe(12.78125, 3, 'R')
+e.swipe(28.75, 7, 'L', head='CHR')
+# 101.75-102.25: each of the four new gold taps sends eight
+# traces to the right. Do not hold through the next pickup.
+for i in range(4): e.swipe(101.75 + i/8, 3, 'R', head='CHR')
 save(e, 543, 37)

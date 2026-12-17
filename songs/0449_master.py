@@ -61,14 +61,12 @@ for m, k in ((72.5, 13), (73, 2), (73.5, 13), (73.6875, 2), (73.875, 13), (74, 2
     e.long(m, k).ex = True
 # 74.375-74.875: one hand lifts off the outer tap and the other
 # sweeps from the inner gold tap through three traces in 57 ms.
-for m, k in ((74.375, 5), (74.625, 10), (74.875, 5)):
-    n = e.note(m, k)
-    e.cut(m, k)
-    e.clear(m, m + .05, ('FLK',))
-    e.slide((m, n.cell, n.width), *((t.tick / 384, *span(t.cell, t.width),
-             t.tick == e.t(m) + 18) for t in source.notes
-             if t.trace and e.t(m) < t.tick <= e.t(m) + 18), ex=True)
 
+for m, way in ((74.375, 'R'), (74.625, 'L'), (74.875, 'R')):
+    e.clear(m, m + .05, ('FLK',))
+    for n in source.notes:
+        if n.trace and e.t(m) < n.tick <= e.t(m) + 18:
+            e.add('FLK', n.tick/384, *span(n.cell, n.width), flick=way)
 # 80: the compact strokes reverse twice beside the right strip.
 # At 81.25 the free hand runs back to the right.
 for n in e.c.notes:

@@ -21,4 +21,14 @@ for l in e.c.longs:
 # four held strips. Their staggered releases remain as written.
 # 65-73: the shaking pairs trade sides, then spread into the final
 # chord. Keep every jump and the four distinct release times.
+
+# 24.375: the unjudged branch meets its partner at the right edge.
+# Carry that hand through the six stationary traces and the widening
+# fan without a new press in the same spot.
+branch = e.long(23.75, 1)
+fan = e.long(24.40625, 13)
+assert branch.points[-1][1:3] == fan.points[0][1:3] == (12, 4)
+branch.points.extend(fan.points)
+branch.air = fan.air
+e.c.longs.remove(fan)
 save(e, 1, 26)

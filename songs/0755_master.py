@@ -140,11 +140,14 @@ for m, k in ((89.75, 5), (89.75, 10), (99.625, 8)): e.air(m, k, '')
 # between the left at 92.75 and the left taking the centre at 93.
 e.cut(91.5, 7)
 e.air(92.875, 14)
-# 98.25: three runs of up traces change lanes every 34 ms. These
-# travel across the field. Use forgiving heads, lift at the last exit.
-for m, k in ((98.25, 5), (98.34375, 2), (98.5, 14)): e.long(m, k).ex = True
-e.long(98.5, 14).air = 'AIR'
 
+# 98.25: three moving runs, with a turn in the middle one. The
+# hands rub in opposite directions at the two overlaps and lift
+# only at the end of the last run.
+e.swipe(98.25, 5, 'R')
+e.swipe(98.34375, 2, 'RRRRLLL')
+e.long(98.5, 14).air = 'AIR'
+e.swipe(98.5, 14, 'L')
 # 100-104: the centre never releases. Four six-tick brushes pass
 # across it in alternating directions. Preserve the wide pulse at 102
 # and remove the four spurious heads three ticks before each handoff.
