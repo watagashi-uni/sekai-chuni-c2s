@@ -1,0 +1,87 @@
+"""オーバーライド MASTER"""
+from song import *
+from draft import span
+e = start()
+source = load_pjsk(sys.argv[1])
+
+# m10-15: plain taps lead into two ground zigzags each. Mark
+# all four beats on the slide, keeping the other hand's rhythm.
+e.c.lines.clear()
+for g in source.longs:
+    if g.kind == 'GUIDE' and 10 <= g.tick/384 < 16:
+        m = g.tick/384
+        x, w = span(*g.points[0][1:3])
+        e.cut(m, x)
+        e.cut(m+.5, x)
+        e.slide((m, x, w), *((n.tick/384, *span(n.cell, n.width))
+                              for n in source.notes if n.trace and g.tick < n.tick <= g.last))
+
+# m33: follow both tails back out through their two traces.
+e.clear(33.5, 33.52, ('FLK',))
+for side, x in enumerate((0, 11)):
+    l = e.long(33.25, x)
+    for d in (3, 6):
+        t = e.t(33.5) + d
+        hit = sorted(span(n.cell, n.width) for n in source.notes if n.tick == t)[side]
+        l.points.append((t, *hit, d == 6))
+
+def traces(m, ticks):
+    a = e.t(m)
+    return [(n.tick, *span(n.cell, n.width), n.tick == a+ticks)
+            for n in source.notes if n.trace and a < n.tick <= a+ticks]
+
+# m35/39/43/47: the gold hit sweeps out through three steps
+# in 28 ms. Keep the simultaneous taps on the opposite hand.
+for bar in (35, 39, 43, 47):
+    for m in (bar, bar+.25, bar+.5):
+        n, = [n for n in source.notes if n.tick == e.t(m) and n.crit]
+        x, w = span(n.cell, n.width)
+        e.cut(m, x)
+        e.clear(m, m+.03, ('FLK',))
+        e.c.longs.append(Long('SLD', [(n.tick, x, w, True)] + traces(m, 9), ex=True))
+
+# m45: the centre attack starts the two branches, no third tap.
+# m49: the paired headless strips start on one wide trace. Keep
+# the width constant between the steps instead of drifting across.
+e.cut(45, 7)
+for l in e.c.longs:
+    if l.tick == e.t(45) and l.points[1][1] > 5:
+        l.ex = True
+    if l.tick == e.t(49.5):
+        l.ex = True
+        old = l.points
+        l.points = [old[0]]
+        for (t, x, w, _), pt in zip(old, old[1:]):
+            if (x, w) != pt[1:3]:
+                l.points.append((pt[0]-2, x, w, False))
+            l.points.append(pt)
+
+# m50-56: all four short swipes run onto a hold. The first
+# two point inwards. Protect the heads under the moving hands.
+for bar, x, direction in ((50, 5, 'R'), (52, 7, 'L'), (54, 0, 'L'), (56, 12, 'R')):
+    e.note(bar+.4375, 4 if bar in (50, 54) else 10).flick = direction
+    e.long(bar+.5, x).ex = True
+
+# m59/63/65/67/71: each sweep goes into the next strip in
+# 37 or 74 ms. At m59 and 63 the second starts from the end
+# of the first. Elsewhere there is a real fresh tap each time.
+for bar in (59, 63, 65, 67, 71):
+    delay = 24 if bar == 65 else 12
+    for i in range(3 if bar == 65 else 2):
+        m = bar + i/4
+        l = e.long(m + delay/384, 7)
+        e.clear(m, m+delay/384, ('FLK',))
+        run = traces(m, delay-1)
+        if bar in (59, 63) and i == 1:
+            first = e.long(m, 1 if bar == 59 else 13, end=True)
+            first.points.extend(run + l.points)
+            first.air = l.air
+            e.c.longs.remove(l)
+        else:
+            x = 0 if (bar in (59, 67)) != (i == 1) else 11
+            n = e.note(m, x)
+            e.cut(m, x)
+            l.kind = 'SLD'
+            l.ex = n.kind == 'CHR'
+            l.points[:0] = [(n.tick, n.cell, n.width, True)] + run
+save(e, 521, 31)
