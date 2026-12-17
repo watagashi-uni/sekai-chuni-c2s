@@ -1,0 +1,46 @@
+"""ルルブ MASTER"""
+from song import *
+from draft import span
+e = start()
+source = load_pjsk(sys.argv[1])
+
+# m10 and 34: rub the full-width traces back and forth, then
+# lift on the only up flick. m50: alternate hands through three
+# actual full-width ups, leaving 300 ms per hand.
+for m in (10, 34):
+    e.note(m+.625, 7).flick = 'L'
+    e.kind(m+.75, 7, 'CHR')
+    e.air(m+.75, 7)
+for m in (50.25, 50.375):
+    e.air(m, 7)
+
+# m17.5: the narrow tap walks a lane every 75 ms across the
+# other slide. Keep it down through the last trace. Only the
+# other hand releases up.
+e.c.lines.clear()
+e.cut(17.5, 4)
+e.cut(18, 14)
+e.slide((17.5, 3, 2), *((n.tick/384, *span(n.cell, n.width), n.tick == e.t(18))
+                         for n in source.notes if n.trace and e.t(17.5) < n.tick <= e.t(18)))
+
+# m42/67: both strips still open in steps during the skip.
+# m54.5 and 61.25: the wider tap and second head are really on
+# the first slide, so keep the full overlap.
+
+# m85.5: two inward swipes share the last two broad traces.
+# Split those at centre so the right hand also follows its guide.
+e.clear(85.5, 85.63)
+e.drop(85.5, 1)
+for x, a, b, c, d in ((0, 1, 3, 4, 5), (12, 11, 9, 8, 8)):
+    e.slide((85.5, x, 4), (85 + 17/32, a, 4, False), (85 + 18/32, b, 4, False),
+            (85 + 19/32, c, 4, False), (85.625, d, 3))
+
+# m98: the two arcs touch then pull apart via a shared trace.
+# Take it on the existing tails and give the two fresh heads
+# gold protection, since both arrive only 50 ms later.
+e.cut(98 + 7/24, 6)
+e.c.crushes = [q for q in e.c.crushes if q.tick//384 != 98]
+for x, mid, head in ((1, 4, 4), (12, 8, 10)):
+    e.long(98, x).points.append((e.t(98 + 7/24), mid, 4, True))
+    e.long(98 + 1/3, head).ex = True
+save(e, 587, 31)
