@@ -217,12 +217,19 @@ def sweeps(c, narrow=()):
         drift = abs(sum(map(mid, run[half:])) / (len(run) - half) - sum(map(mid, run[:half])) / half)   # of the two halves
         if turns >= 0.6 * max(1, len(steps) - 1) and (sum(n.width for n in run) / len(run) >= 8 or drift <= 2): continue
         first = run[0]
-        head = max((n for n in c.notes if n.kind in ('TAP', 'CHR') and id(n) not in narrow and not n.air and 0 < c.seconds(first.tick) - c.seconds(n.tick) <= SWEEP_SECONDS
+        # A head with an up-flick of its own starts the slide all the same, if it is
+        # struck alone: the hand cannot go up and be on the floor again so soon, the
+        # flick is the sweep. Struck with others, it may be the other hand's.
+        alone = lambda n: not n.air or sum(m.tick == n.tick and m.kind != 'AIR' for m in c.notes) == 1
+        head = max((n for n in c.notes if n.kind in ('TAP', 'CHR') and id(n) not in narrow and alone(n) and 0 < c.seconds(first.tick) - c.seconds(n.tick) <= SWEEP_SECONDS
                     and min(n.cell + n.width, first.cell + first.width) - max(n.cell, first.cell) > -1),
                    key=lambda n: min(n.cell + n.width, first.cell + first.width) - max(n.cell, first.cell), default=None)
         notes = ([head] if head else []) + run
         c.notes = [n for n in c.notes if not any(n is x for x in notes)]
-        c.longs.append(Long('SLD', [(n.tick, n.cell, n.width, i in (0, len(notes) - 1)) for i, n in enumerate(notes)]))
+        # The hand goes up off the slide's end: with the last trace's flick, or else the head's
+        # (one fling: the flick of the TAP and the traces that spread from it).
+        c.longs.append(Long('SLD', [(n.tick, n.cell, n.width, i in (0, len(notes) - 1)) for i, n in enumerate(notes)],
+                            air=run[-1].air or (head.air if head else '')))
 
 
 def joined(longs):
@@ -412,7 +419,12 @@ def thin_airs(chart):
     rows = [[], []]
     for n in chart.notes + chart.longs:
         if not n.air: continue
-        t, cell, w = (n.tick, n.cell, n.width) if isinstance(n, Note) else n.points[-1][:3]
+        if isinstance(n, Note): t, cell, w = n.tick, n.cell, n.width
+        else:
+            t = n.last
+            # a fling over the field is the hand it starts from, unless it starts in the middle
+            cell, w = n.points[0][1:3]
+            if chart.seconds(n.last) - chart.seconds(n.tick) >= 0.1 or abs(cell + w / 2 - 8) < 2: cell, w = n.points[-1][1:3]
         rows[cell + w / 2 >= 8].append((t, n))
     for row in rows:
         row.sort(key=lambda x: x[0])
