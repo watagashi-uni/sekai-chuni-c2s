@@ -13,4 +13,13 @@ for m, cell, w, at, end in ((42, 4, 12, 8, 0), (43, 4, 12, 7, 0), (44, 4, 9, 6, 
     else: flick.cell, flick.width = at, 16 - at; hit.width = at - cell
 # 50.5-52.5: the wide note as wide as the two held notes it joins.
 for m in (50.5, 51.5, 52.5): e.place(m, 8, 1, 14)
+# m68: the two real taps follow the right-hand hold into
+# the freeze. The gold halves after it are trace starts.
+# Stay on both until m69 and mark the colour change only.
+for x in (0, 8):
+    first = e.long(68.75, x)
+    second = e.long(68.875, x)
+    first.points[-1] = second.points[-1]
+    e.c.longs.remove(second)
+    e.draw((68.875, x+.5), (68.875, x+7.5), color='BLK')
 save(e, 707, 33)
