@@ -1,0 +1,48 @@
+"""仮死化 APPEND"""
+from song import *
+from draft import path
+e = start()
+# 9-11, 22, 24, 32, 34, 40, 75-83: taps overlap the turns or the
+# straight part of a strip. Keep their full widths and the taps on top.
+# 12.25-13: traces alternate between 13-16 and 11-13. The right hand
+# rubs back and forth while the left lifts. Point every return inwards.
+for k in range(6):
+    e.note(12.3125 + k / 8, 11, ('FLK',)).flick = 'L'
+# 16.5: the middle critical tap feeds the narrowing sweep to the right.
+e.long(16.5, 7).ex = True
+# 24.5, 90.5: a pair of plain taps follows parallel zigzags on the
+# floor, lifting only on the wide trace at the end. Keep both fingers
+# on the guides and let the free hand take the other side.
+assert len(e.c.lines) == 4
+e.c.lines.clear()
+for g in load_pjsk(sys.argv[1]).longs:
+    if g.kind == 'GUIDE' and g.tick in (e.t(24.5), e.t(90.5)):
+        pts = path(g)
+        e.cut(g.tick / 384, pts[0][1])
+        e.c.longs.append(Long('SLD', pts, air='AIR'))
+e.cut(25, 1)
+e.cut(91, 12)
+# 67, 69, 71, 75, 77, 79: two critical taps flick the same way over
+# a headless strip starting one tick later. The hand on the destination
+# side takes the yellow head, the other flicks. Keep the step into the
+# full strip and the original bend rather than requiring a third press.
+for m in (67, 69, 71, 75, 77, 79):
+    a = 8 if m in (69, 77) else 0
+    l = e.long(m, 7)
+    e.cut(m, a)
+    t, x, w, _ = l.points[0]
+    l.points[:1] = [(t, a, 8, True), (t + 2, x, w, False)]
+    l.ex = True
+    if m < 75:
+        # The tail flicks in the direction of a new headless branch
+        # one tick later. Slide straight on while the opposite tap lifts.
+        r = e.long(m + .875, a + 1)
+        assert l.points[-1][1:3] == r.points[0][1:3]
+        l.points.extend(r.points[1:])
+        l.air = r.air
+        e.c.longs.remove(r)
+    else:
+        # A full-width flick and a new full-width slide: one hand
+        # lifts while the other takes the protected head.
+        e.long(m + .875, 8).ex = True
+save(e, 267, 28)
