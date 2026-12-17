@@ -1,0 +1,78 @@
+"""ポッピンキャンディ☆フィーバー！ MASTER"""
+from song import *
+from draft import span
+e = start()
+source = load_pjsk(sys.argv[1])
+
+def sweep(m, end, x, w, *, ex=False, air=''):
+    a, b = e.t(m), e.t(end)
+    pts = [(n.tick/384, *span(n.cell, n.width), n.tick == b)
+           for n in source.notes if a < n.tick <= b and n.trace]
+    e.slide((m, x, w), *pts, ex=ex, air=air)
+
+# m3-7: follow the narrow traces one lane at a time, including
+# both reversals. No up flick on these alternating tap heads.
+e.c.lines.clear()
+for m, x in ((3.125, 8), (4.125, 5), (5.125, 8), (5.625, 5),
+             (6.5, 5), (6.75, 8), (7, 5), (7.25, 8)):
+    end = m + (.125 if m < 6 else .25)
+    e.cut(m, x)
+    for n in source.notes:
+        if e.t(m) < n.tick <= e.t(end) and n.trace and (m < 6 or n.tick == e.t(end)):
+            e.cut(n.tick/384, span(n.cell, n.width)[0])
+    sweep(m, end, x, 3)
+
+# m8: both hands sweep in from the hold tails to one centre trace.
+e.note(8 + 49/64, 4).flick = 'R'
+e.note(8 + 49/64, 10).flick = 'L'
+
+# m24: the two arcs meet at the edge. Continue the one without a
+# release through the gold run, avoiding an extra strike 26 ms later.
+# m40 has the same sweep from a free critical trace.
+e.drop(24 + 74/96, 4)
+# Separate the left release by two ticks so the shared end does
+# not give its hand the other arc's continuation on c2s readback.
+left = e.long(24.5, 6)
+left.points[-1] = (e.t(24.75) - 2, 0, 5, True)
+arc_in = e.long(24.5, 10)
+arc_in.points.extend((n.tick, *span(n.cell, n.width), n.tick == e.t(24 + 5/6))
+                     for n in source.notes if e.t(24.75) < n.tick <= e.t(24 + 5/6))
+e.long(40.75, 12).ex = True
+
+# m42: keep both halves of the circle. The mirrored half has no
+# head of its own in PJSK, so give it a gold start on the same hit.
+for l in e.c.longs:
+    if l.tick == e.t(42.5) and l.points[1][1] > 5:
+        l.ex = True
+
+# m48: lift both hands on the two outside pairs, leaving the
+# intervening 0.21 s hits down. m53/61: the centre tails take
+# turns from opposite sides. m71/72: lift on the first and last
+# of the three widening flicks with the same hand.
+e.air(48.5, 12)
+for m, sides in ((53, 'LRL'), (61, 'RLR')):
+    for i, side in enumerate(sides, 1):
+        e.long(m + i/8, 7, end=True).air = 'AU' + side
+e.air(71.5, 10, 'AUR')
+e.air(72.5, 4, 'AUL')
+
+# m74: left flicks out while the *right* tap starts the guide.
+# Carry it along all four traces and lift on the last one.
+e.air(74.75, 1, 'AUL')
+e.cut(75, 14)
+sweep(74.75, 75, 7, 4, air='AIR')
+
+# m82 and 90: incoming swipes land on gold heads. The first
+# four left traces at m90 move inward in 59 ms before the two
+# hands meet. Keep all three short holds as separate attacks.
+e.long(82 + 35/64, 13).ex = True
+e.clear(90.25, 90.31)
+sweep(90.25, 90 + 19/64, 0, 5, ex=True)
+for m, x in ((90.3125, 7), (90.5625, 1), (90.5625, 12)):
+    e.long(m, x).ex = True
+
+# m97: the gold tap and eight overlapping traces form a single
+# sweep across the other slide. Lift both hands out on the last pair.
+e.clear(97.75, 98.01)
+sweep(97.75, 98, 11, 5, ex=True, air='AUL')
+save(e, 494, 31)
