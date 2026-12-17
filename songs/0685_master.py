@@ -1,0 +1,138 @@
+"""電光刹歌 MASTER"""
+from song import *
+from draft import path, span
+e = start()
+source = load_pjsk(sys.argv[1])
+
+
+def steps(m, ticks, side=None):
+    out = []
+    for n in source.notes:
+        if n.trace and e.t(m) < n.tick <= e.t(m)+ticks:
+            x, w = span(n.cell, n.width)
+            if side is None or (x >= 8) == side:
+                out.append((n.tick, x, w, False))
+    return out
+
+
+def run(n, pts, air=''):
+    t, x, w, _ = pts[-1]
+    pts[-1] = (t, x, w, True)
+    e.c.notes.remove(n)
+    e.c.longs.append(Long('SLD', [(n.tick, n.cell, n.width, True)] + pts,
+                          ex=n.kind == 'CHR', air=air))
+
+
+# m0: an ordinary two-key tap shakes with each pulse of
+# the guide. Follow the whole shape under the right taps.
+e.c.lines.clear()
+e.cut(0, 3)
+e.cut(2, 3)
+pts = [(t, x, w, v or t%96 == 0) for t, x, w, v in path(source.longs[0])]
+e.c.longs.append(Long('SLD', pts))
+
+# m3: two separate inward sweeps, ending with the middle up.
+# m10: both short guides also head in. On the last pair the
+# hands cross through the centre and finish on opposite sides.
+e.drop(3.5, 13)
+e.add('CHR', 3.5, 11, 5)
+run(e.note(3.5, 13), steps(3.5, 48))
+run(e.note(3.625, 1), steps(3.625, 48), 'AIR')
+for n in e.c.notes:
+    if n.kind == 'FLK' and e.t(10) < n.tick < e.t(10.25):
+        n.flick = 'L' if n.tick < e.t(10.125) else 'R'
+e.clear(10.375, 10.45)
+e.drop(10.375, 1)
+for x, a, b, y in ((0, 3, 8, 11), (11, 8, 3, 0)):
+    e.slide((10.375, x, 5), (10+25/64, a, 5, False),
+            (10+26/64, 5, 6, False), (10+27/64, b, 5, False),
+            (10+28/64, y, 5), ex=True)
+
+# m28-34: the side flick lands on the next strip in 9 ms.
+for m in range(28, 35):
+    e.long(m+33/64, 12 if m%2 == 0 else 4).ex = True
+
+
+# m48-49, 56-57 and 62-63: the inward traces link an outer
+# tap to the hold. Start there, keeping the tap or genuine
+# outward flick played by the other hand on every change.
+def enter(m, key, target, dt):
+    n = e.note(m, key)
+    l = e.long(m+dt/384, target)
+    pts = steps(m, dt)
+    if 62 < m < 64:
+        pts = [pt for pt in pts if (pt[1] >= 8) == (key > 8)]
+    e.cut(m, key)
+    e.clear(m+4/384, m+dt/384, ('FLK',))
+    l.kind, l.ex = 'SLD', n.kind == 'CHR'
+    l.points[:0] = [(n.tick, n.cell, n.width, True)] + pts
+
+
+enter(48.75, 13, 7, 9)
+enter(56.75, 1, 7, 9)
+enter(49.875, 1, 6, 12)
+enter(57.875, 13, 9, 12)
+for i in range(5):
+    enter(62.375+3*i/8, 13 if i%2 == 0 else 1, 7, 12)
+
+# m64-65: the free hand travels across the central hold.
+# Keep its four trace positions, with the lift on the far end.
+for i in range(4):
+    m = 64.375+3*i/8
+    e.clear(m, m+.08, ('FLK',))
+    run(e.note(m, 13 if i%2 else 1), steps(m, 24), 'AUL' if i%2 else 'AUR')
+
+# m70-71 and 74-75: squeeze to the edge, then open out from
+# a centre chord. Keep the opposite squeeze when the four
+# widening strips begin. Their fourth path starts one tick
+# late without a new attack. Align it with the other three.
+for m, key in ((70, 12), (74, 1)):
+    run(e.note(m, key), steps(m, 9))
+    e.clear(m+.5, m+.53)
+    for right in (False, True):
+        x = 8 if right else 4
+        e.add('CHR', m+.5, x, 4)
+        run(e.note(m+.5, x), steps(m+.5, 9, right))
+    run(e.note(m+.875, 1 if m == 70 else 13), steps(m+.875, 9))
+    for l in e.c.longs:
+        if l.tick in (e.t(m+.875), e.t(m+.875)+1):
+            t, x, w, _ = l.points[0]
+            l.points[0] = (e.t(m+.875), x, w, True)
+            l.ex = True
+    # The releases travel another one, two or three traces.
+    # Lift only after the hand has reached the last one.
+    for i in range(1, 4):
+        a = m+1.125+i/4
+        l = next(l for l in e.c.longs if l.last == e.t(a))
+        pts = steps(a, 3*i)
+        e.clear(a, a+.03)
+        t, x, w, _ = pts[-1]
+        l.points.extend(pts[:-1]+[(t, x, w, True)])
+
+# m77-80: the wider gold tap is the attack of each headless
+# short hold. Keep the separate releases and the other taps.
+for g in source.longs:
+    if e.t(77) < g.tick < e.t(81) and not g.head:
+        x = span(*g.points[0][1:3])[0]
+        e.cut(g.tick/384, x)
+        e.long(g.tick/384, x).ex = True
+
+# m83: finish the rapid alternating taps with the left lift
+# and the centre up. Four evenly spaced ups stay in the air
+# until the side traces require alternating hands at m84.875.
+e.kind(83.875, 7, 'CHR')
+e.clear(84, 84.75)
+e.line(83.875, 7, 84.625)
+e.plates(*[(84.125+i/4, 7, 2, 5) for i in range(3)])
+
+# m104-105: each tap leads four traces, only 9 ms apart.
+# m109: the same short gesture turns back out of the slide.
+for i in range(8):
+    m = 104.25+(i//2)*.375+(i%2)*.125
+    e.clear(m, m+.04, ('FLK',))
+    run(e.note(m, 12 if i%2 else 1), steps(m, 12))
+e.clear(109.375, 109.41, ('FLK',))
+l = e.long(109, 13)
+pts = steps(109.375, 9)
+l.points.extend(pts[:-1]+[(pts[-1][0], 8, 8, True)])
+save(e, 685, 31)
