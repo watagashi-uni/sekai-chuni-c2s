@@ -36,4 +36,8 @@ e.long(52.625, 7, end=True).air = 'AIR'
 # trace; 54.5-55: six slides criss-cross over the whole width under full-width critical traces;
 # 55.375-57.25: five slides start a step apart and each widens to the left edge. All PJSK's own, as it
 # draws them: each hand holds what is in its half.
+# 33-34: the wide critical traces mark the two converging tips.
+# Both tips already reach the trace. Only the opposite tap is struck.
+for m, key in ((33.375, 3), (33.875, 11), (34.375, 5), (34.875, 8)):
+    e.cut(m, key)
 save(e, 91, 30)

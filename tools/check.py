@@ -199,8 +199,11 @@ def check(chart):
     for z in chart.crushes:
         after = [t for t in heads if t > z.tick + z.duration]
         if 0 < z.interval < 38400 and z.width >= 8 and after and S(min(after)) - S(z.tick + z.duration) < HIDE_SECONDS: say(z.tick, 'a stack of plates before the keys that follow: they cannot be seen')
-    # The end of a long note is only held. A FLK on those very keys has to be rubbed as well.
+    # A held hand cannot supply a new press on exactly the same keys.
+    # Check the source for a trace or a genuine re-strike. A FLK needs a rub.
     for n in chart.notes:
+        if n.kind in ('TAP', 'CHR') and (n.cell, n.cell + n.width) in ends.get(n.tick, ()):
+            say(n.tick, f'{n.kind} {n.cell}-{n.cell + n.width} on the end of a long note')
         if n.kind == 'FLK' and any(-4 <= n.tick - l.last <= 10 and tuple(l.points[-1][1:3]) == (n.cell, n.width) for l in chart.longs): say(n.tick, f'FLK {n.cell}-{n.cell + n.width} on the end of a long note')
     # One hand alone under a line: how far it has to leap.
     for a, b, c, d in up:

@@ -1,6 +1,16 @@
 """folern APPEND"""
 from song import *
 e = start(2)
+# 19-25 (PJSK 17-23): wide traces extend to one side of each
+# release. Flick only over the free half, towards the new keys.
+for m, x, way in ((19.875, 0, 'L'), (20.875, 8, 'L'), (21.875, 12, 'R'),
+                  (23.875, 12, 'R'), (24.875, 4, 'R'), (25.875, 0, 'L')):
+    e.place(m, x, x, 4)
+    e.note(m, x).flick = way
+# 107-108: both hands spread at once. Leave both HOLD tails clear.
+for m, x, w in ((107.1875, 0, 4), (108.1875, 3, 2)):
+    e.place(m, x, x, w)
+    e.place(m, 15 - x, 16 - x - w, w)
 # 37-38 and 45-46 (PJSK 35-36 and 43-44): the free hand sweeps
 # straight off a short HOLD while the other stays down. Keep all four
 # flicks 50 ms apart. Only the three keys beyond the HOLD are new on

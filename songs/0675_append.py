@@ -55,4 +55,7 @@ l.kind = 'SLD'
 l.points[-1] = (tail.tick-1, 0, 8, False)
 l.points.extend(tail.points)
 e.c.longs.remove(tail)
+# 214.25: the same fan as 0488 m86.5 starts on a real gold tap.
+# Release the centre slide just before the tap, then spread.
+e.restrike(214.25, 7)
 save(e, 675, 37)

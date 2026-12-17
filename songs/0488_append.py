@@ -24,4 +24,7 @@ first = e.long(26.984375, 0, end=True)
 first.points[-1] = (e.t(27), *first.points[-1][1:3], False)
 first.points += [(t, c, w, False) for t, c, w, _ in widening.points[1:-1]] + [(*widening.points[-1][:3], True)]
 first.air = widening.air
+# 86.5: a genuine gold tap starts the fan of traces. Separate
+# the unjudged tip from that tap so the new strike is visible.
+e.restrike(86.5, 7)
 save(e, 488, 37)

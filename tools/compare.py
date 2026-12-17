@@ -16,7 +16,7 @@ PJSK measure. Measures are PJSK's, from 0, which is also what ours count.
 import argparse
 from collections import Counter
 from c2s import RES, Long, load_c2s, load_pjsk
-from draft import sweep_paths
+from draft import sweep_paths, tail_traces
 
 
 def hit(c):
@@ -139,6 +139,8 @@ if __name__ == '__main__':
     for t, cell, w, what in gone: print(f'  {t / RES:8.3f}  keys {cell:.0f}-{cell + w - 1:.0f}  {what}')
     for t, x, w in sweep_restarts(source, ours):
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  trace sweep starts on a long note tail')
+    for n, _ in tail_traces(source, ours):
+        if inside(n.tick / RES): print(f'  {n.tick / RES:8.3f}  keys {n.cell}-{n.cell + n.width - 1}  trace duplicates a long note tail as {n.kind}')
     for l, _ in sweep_paths(source, ours):
         if inside(l.tick / RES): print(f'  {l.tick / RES:8.3f}  SLIDE follows rounded trace edges')
     loose = [(l, held) for l, held in let_go(source, ours) if inside(l.tick / RES)]

@@ -11,6 +11,10 @@ for m, key, head in ((8.75, 4, 8.7656), (8.875, 8, 8.8906)):
     e.cut(m, key); l = e.long(head, key)
     l.points[0] = (e.t(m), *l.points[0][1:]); l.ex = True
 l = e.long(8.75, 4); l.points[-1] = (e.t(8.875), *l.points[-1][1:])
+# 8.75: the right slide also releases six ticks before a critical
+# trace on its own keys. Carry the held hand to it, as at 8.875.
+l = e.long(8 + 47/64, 8, end=True)
+l.points[-1] = (e.t(8.75), *l.points[-1][1:])
 # 26.25-28: a plain TAP at 0-5 with a guide to 11-16 a quarter later, three traces on the way
 # every 1/16 and one at its end, while the other hand keeps striking 1/16 apart. The draft makes
 # AIR lines of them, but the hand starts on a plain TAP and is carried along the floor over the
