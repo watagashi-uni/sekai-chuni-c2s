@@ -46,6 +46,16 @@ swept((26.7188, 1), (26.7188, 7), (28.7188, 5), (28.7188, 9), (30.7188, 1))
 # 43.5: two slides end and swipe on, the right one leftwards, into two short holds.
 flick('L', (43.5156, 8))
 swept((43.5312, 0), (43.5312, 5))
+# m48: four fingers already hold the four trace starts
+# staggered across the speed jump. Carry each one into its
+# own curve, preserving the three lifts and the silent end.
+for i, m in enumerate((48.3125, 48.25, 48.125, 48)):
+    key = 4*i+1
+    l = e.long(m, key)
+    r = e.long(48.5+i/64, key)
+    l.kind, l.air = 'SLD', r.air
+    l.points[1:] = r.points
+    e.c.longs.remove(r)
 # 49.25-50: each hand moves between short critical holds over critical traces 1/128 before them.
 swept((49.2656, 5), (49.3828, 11), (49.5078, 5), (49.7656, 5), (49.8828, 0), (50.0078, 5))
 # 53: both slides meet in the middle and burst out to the edges 1/128 later over traces onto two
