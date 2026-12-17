@@ -35,11 +35,9 @@ def traces(m, ticks):
 for bar in (35, 39, 43, 47):
     for m in (bar, bar+.25, bar+.5):
         n, = [n for n in source.notes if n.tick == e.t(m) and n.crit]
-        x, w = span(n.cell, n.width)
-        e.cut(m, x)
         e.clear(m, m+.03, ('FLK',))
-        e.c.longs.append(Long('SLD', [(n.tick, x, w, True)] + traces(m, 9), ex=True))
-
+        for t, x, w, _ in traces(m, 9):
+            e.add('FLK', t/384, x, w, flick='L' if n.cell + n.width/2 < 8 else 'R')
 # m45: the centre attack starts the two branches, no third tap.
 # m49: the paired headless strips start on one wide trace. Keep
 # the width constant between the steps instead of drifting across.

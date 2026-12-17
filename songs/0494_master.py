@@ -37,7 +37,9 @@ left.points[-1] = (e.t(24.75) - 2, 0, 5, True)
 arc_in = e.long(24.5, 10)
 arc_in.points.extend((n.tick, *span(n.cell, n.width), n.tick == e.t(24 + 5/6))
                      for n in source.notes if e.t(24.75) < n.tick <= e.t(24 + 5/6))
-e.long(40.75, 12).ex = True
+# 0.75 and 40.75: the two bare trace runs travel left across
+# the field. There is no strike or release at either end.
+for m in (.75, 40.75): e.swipe(m, 12, 'L')
 
 # m42: keep both halves of the circle. The mirrored half has no
 # head of its own in PJSK, so give it a gold start on the same hit.

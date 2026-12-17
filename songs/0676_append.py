@@ -20,7 +20,6 @@ def struck_again(m, key):
         if len({q[1:3] for q in long.points}) == 1 and not any(q[3] for q in long.points[1:-1]): long.kind, long.points = 'HLD', [long.points[0], long.points[-1]]
     e.c.longs.append(new)
 
-
 # 28.5, 34-34.5, 46.375-46.875, 67-70, 200.25: slides that wiggle, swell, flash out or glitch every few
 # ticks: effects, kept as PJSK draws them.
 # 70-73.5: a critical hold in the middle starts while both hands hold the slides at the edges, and
@@ -32,6 +31,10 @@ e.unhold(70, 8, 'CHR')
 # a hand each (narrow traces creeping along): two narrow SLIDEs. The trace over the whole field that
 # flicks up at 93.5 is where both end: they lift there.
 e.clear(92.58, 93.51, ('FLK',))
+# The same two rows are already present as draft sweeps. Remove
+# those before drawing the two turns or each hand must hold twice.
+for m, key in ((92 + 7/12, 9), (92.625, 13)):
+    e.drop(m, key)
 # Both turn after six steps, then travel five keys in four steps.
 # Hold still at the end until the two hands lift together.
 for m, x in ((92 + 7/12, 0), (92.625, 4)):

@@ -46,4 +46,10 @@ h, sweep = e.long(31.5, 0, end=True), e.long(31.53125, 1)
 h.kind, h.air = 'SLD', sweep.air
 h.points = h.points[:-1] + [(*h.points[-1][:3], False)] + sweep.points
 e.c.longs.remove(sweep)
+
+# 36.78125 and 40.75 (PJSK 34.78125 and 38.75): turn once
+# after the side hold, then take the later sweep straight left.
+# Keep the independent lifts on the other hand.
+e.swipe(36.78125, 9, 'LLLLRRRR')
+e.swipe(40.75, 10, 'L', head='CHR')
 save(e, 503, 35)

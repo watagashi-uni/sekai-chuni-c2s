@@ -100,14 +100,17 @@ e.hold(44.5, 44.6875, 8, 8, air='AUR')
 for m in (51.375, 51.625, 88.375, 88.625):
     a = e.t(m)
     e.clear(m, m + 19/384)
-    for side in (0, 1):
-        pts = []
-        for tick in range(a, a+19, 6):
-            pair = sorted(span(n.cell, n.width) for n in source.notes if n.tick == tick)
-            x, w = pair[side] if len(pair) == 2 else (4 + 4*side, 4)
-            pts.append((tick/384, x, w, tick in (a, a+18)))
-        e.slide(*pts, ex=True)
 
+    for n in source.notes:
+        if not a <= n.tick <= a+18: continue
+        x, w = span(n.cell, n.width)
+        if not n.trace:
+            e.add('CHR', m, x, w)
+        else:
+            # At 88 the centre is one flick. Avoid cancelling the
+            # inward travel of mirrored fingers on a single row.
+            if x == 4 and w == 8: w -= 1
+            e.add('FLK', n.tick/384, x, w, flick='R' if x < 8 else 'L')
 # m72-75: each full up trace releases the preceding lettered
 # hold or moving slide, like the actual lift tails in m76-79.
 e.clear(72, 76, ('FLK',))

@@ -71,4 +71,8 @@ for x in (4, 11):
 # m58: the left gold tap itself starts the headless strip.
 e.cut(58.375, 5)
 e.long(58.375, 5).ex = True
+
+# 0-3: one short trace run between the two sides' taps. Sweep
+# to the right twice, then use the mirrored gesture twice.
+for bar in range(4): e.swipe(bar + .375, 7, 'R' if bar < 2 else 'L')
 save(e, 586, 31)

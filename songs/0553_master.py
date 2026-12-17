@@ -35,7 +35,8 @@ for l in e.c.longs:
     if l.tick == e.t(40.875) and l.air and l.points[-1][1] == 0:
         l.ex = True
 e.air(9.5, 13)
-e.long(11.625, 7).ex = True
+# 11.625: take the four narrow traces in one left swipe.
+e.swipe(11.625, 7, 'L')
 
 # m15: the two gold curves after the wide tap have no judged
 # ends. Draw both so the three real left flicks remain free.
@@ -52,10 +53,11 @@ l = e.long(17 + 17/32, 12)
 l.ex = True
 l.points[:0] = [(e.t(17.5), 4, 5, True), (e.t(17.5)+4, 7, 5, False),
                 (e.t(17.5)+8, 9, 6, False)]
-e.clear(17.625, 17.66)
-e.slide((17.625, 0, 5), (17.625 + 4/384, 3, 5, False),
-        (17.625 + 8/384, 5, 6, False), (17.625 + 12/384, 8, 4), ex=True)
 
+e.clear(17.625, 17.66)
+e.add('CHR', 17.625, 0, 5)
+for i, (x, w) in enumerate(((3, 5), (5, 6), (8, 4)), 1):
+    e.add('FLK', 17.625 + i/96, x, w, flick='R')
 # m35: the first gold strike starts the linked curves, with
 # the other three accents played on top of the moving strip.
 e.cut(35, 6)

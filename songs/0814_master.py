@@ -68,17 +68,18 @@ for m in (67.125, 67.25, 67.375):
     e.slide(*((n.tick / 384, *span(n.cell, n.width), n in (notes[0], notes[-1]))
               for n in notes), ex=True)
 
-# 73.6875 and 77.75: the second sweep ends in a real lift on the
-# free side, opposite the new gold head. The two curved trips at
-# 77.5 and 77.75 are continuous at 60 ms per step.
+# 73.6875: the second sweep ends in a real lift on the free side.
 e.long(73.6875, 1).ex = True
 e.long(73.6875, 1).air = 'AIR'
+# 77.5: the two taps each lead out and back in four steps.
+# Rub through both turns and lift on the second return at 78.
 e.clear(77.5, 78.01)
-for m in (77.5, 77.75):
-    notes = [n for n in source.notes if (n.tick == e.t(m) and not n.trace)
-             or (e.t(m) < n.tick <= e.t(m + .25) and n.trace)]
-    e.slide(*((n.tick / 384, *span(n.cell, n.width), n in (notes[0], notes[-1]))
-              for n in notes), ex=m == 77.75, air='AIR' if m == 77.75 else '')
+for m, ways in ((77.5, 'LLRR'), (77.75, 'RRLL')):
+    head, = [n for n in source.notes if n.tick == e.t(m) and not n.trace]
+    e.add('CHR' if head.crit else 'TAP', m, *span(head.cell, head.width))
+    traces = [n for n in source.notes if n.trace and head.tick < n.tick <= e.t(m + .25)]
+    for n, way in zip(traces, ways, strict=True):
+        e.add('FLK', n.tick/384, *span(n.cell, n.width), flick=way, air='AIR' if n.tick == e.t(78) else '')
 # 75-87: each dense round trip flicks outwards where it finishes.
 for m, k, side in ((75.25, 12, 'AUR'), (79.25, 1, 'AUL'),
                    (83.25, 1, 'AUL'), (87.25, 12, 'AUR')):
@@ -140,4 +141,5 @@ e.c.crushes.extend(trail(flash))
 # starts with a real gold tap. Both fit in a single sideways swipe.
 e.swipe(27.375, 1, 'R')
 e.swipe(30.5, 14, 'L', head='CHR')
+
 save(e, 814, 34)

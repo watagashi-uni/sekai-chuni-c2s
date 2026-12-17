@@ -98,6 +98,35 @@ def sweep_landings(p, c):
     return out
 
 
+def repeated_sweeps(p, c):
+    """A hand-drawn SLIDE and a draft SLIDE may follow the same row
+    of traces. Distinct branches sharing only a start are fine."""
+    groups = {}
+    for l in c.longs:
+        if l.kind == 'SLD' and len(l.points) >= 4:
+            groups.setdefault(l.points[0][:3], []).append(l)
+    out = []
+    for (t, x, w), group in groups.items():
+        if len(group) < 2: continue
+        for i, l in enumerate(group):
+            for other in group[:i]:
+                last = min(l.last, other.last)
+                if last - t < .8 * (max(l.last, other.last) - t): continue
+                if any(g.kind != 'GUIDE' and g.tick == t and g.last >= last and
+                       over(x, w, *g.points[0][1:3]) for g in p.longs): continue
+                # Use the original samples. Fitted and hand-drawn curves
+                # need not keep the same number of hidden points.
+                shared = set()
+                for n in p.notes:
+                    if not n.trace or not t < n.tick < last: continue
+                    mid = n.cell + n.width / 2
+                    if all(abs(a + v / 2 - mid) <= 1.5 for a, v in (l.at(n.tick), other.at(n.tick))):
+                        shared.add(n.tick)
+                if len(shared) >= 3 and max(shared) - min(shared) >= (last - t) / 2:
+                    out.append((t, x, w))
+    return sorted(set(out))
+
+
 def let_go(p, c):
     """[(long note of PJSK's, how much of it ours holds or has an AIR line for)]
     of those of 0.3 s and more that are held for less than 4/5."""
@@ -165,6 +194,8 @@ if __name__ == '__main__':
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  trace sweep starts on a long note tail')
     for t, x, w in sweep_landings(source, ours):
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  trace sweep ends just before a long note head')
+    for t, x, w in repeated_sweeps(source, ours):
+        if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  two SLIDEs follow the same traces')
     for n, _ in tail_traces(source, ours):
         if inside(n.tick / RES): print(f'  {n.tick / RES:8.3f}  keys {n.cell}-{n.cell + n.width - 1}  trace duplicates a long note tail as {n.kind}')
     for l, _ in sweep_paths(source, ours):

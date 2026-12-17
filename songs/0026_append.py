@@ -40,4 +40,10 @@ e.long(52.0312, 8).ex = True
 # strike the FLKs 0.012 s on. All flicks, no lift.
 for l in e.c.longs:
     if l.last == e.t(61.75) and l.air: l.air = ''
+
+# 8: four alternating diagonal flings. 51: the paired answer is
+# narrower. Each starts on a real gold hit before four moving traces.
+for m, k, way in ((8, 12, 'L'), (8.125, 1, 'R'), (8.25, 9, 'L'),
+                  (8.375, 1, 'R'), (51.25, 14, 'L'), (51.375, 1, 'R')):
+    e.swipe(m, k, way, head='CHR')
 save(e, 26, 30)

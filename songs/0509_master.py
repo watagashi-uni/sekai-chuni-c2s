@@ -26,12 +26,12 @@ e.long(19.5, 9).ex = True
 
 # m29: the three traces in each 33 ms swipe start on a tap.
 # Follow every step outwards, leaving the other hand's ups alone.
-for m, x in ((29.25, 4), (29.5, 8), (29.75, 4)):
-    e.cut(m, x)
-    e.clear(m, m+.03, ('FLK',))
-    e.slide((m, x, 4), *((n.tick/384, *span(n.cell, n.width), n.tick == e.t(m)+9)
-                         for n in source.notes if e.t(m) < n.tick <= e.t(m)+9))
 
+for m, way in ((29.25, 'L'), (29.5, 'R'), (29.75, 'L')):
+    e.clear(m, m+.03, ('FLK',))
+    for n in source.notes:
+        if n.trace and e.t(m) < n.tick <= e.t(m)+9:
+            e.add('FLK', n.tick/384, *span(n.cell, n.width), flick=way)
 # m34: one gold tap spreads into two trace guides without
 # any up flick. Both fingers stay down through the split.
 e.c.lines.clear()

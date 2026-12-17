@@ -34,4 +34,8 @@ for m in (90.5, 91.5):
 # 96, 97.5: a hit and a trace up on it, as one: the AIR is the hit's.
 for m, key, cell, w in ((96, 4, 4, 12), (97.5, 0, 0, 16)):
     e.c.notes.remove(e.note(m, key, ('FLK',))); e.place(m, key + 2, cell, w); e.air(m, key + 2)
+
+# 65.75: one gold hit and five traces move left in a tenth of
+# a second. Flick straight across, then take the next full hit.
+e.swipe(65.75, 13, 'L', head='CHR')
 save(e, 502, 32)

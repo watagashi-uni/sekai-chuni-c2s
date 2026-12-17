@@ -110,4 +110,8 @@ e.long(93, 10, end=True).air = ''
 e.air(93.25, 8, '')
 # 95-98: the tiny pulses open into a pair of interleaved glitches.
 # Preserve their meeting at 97.875 and the final narrowing at 98.125.
+
+# 56: the free hand takes three traces to the right each time
+# the opposite curve lifts. Keep the two attacks and both lifts.
+for m in (56.25, 56.75): e.swipe(m, 1, 'R', head='CHR')
 save(e, 588, 33)

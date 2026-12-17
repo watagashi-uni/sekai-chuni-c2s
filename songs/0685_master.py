@@ -22,7 +22,6 @@ def run(n, pts, air=''):
     e.c.longs.append(Long('SLD', [(n.tick, n.cell, n.width, True)] + pts,
                           ex=n.kind == 'CHR', air=air))
 
-
 # m0: an ordinary two-key tap shakes with each pulse of
 # the guide. Follow the whole shape under the right taps.
 e.c.lines.clear()
@@ -43,15 +42,19 @@ for n in e.c.notes:
         n.flick = 'L' if n.tick < e.t(10.125) else 'R'
 e.clear(10.375, 10.45)
 e.drop(10.375, 1)
-for x, a, b, y in ((0, 3, 8, 11), (11, 8, 3, 0)):
-    e.slide((10.375, x, 5), (10+25/64, a, 5, False),
-            (10+26/64, 5, 6, False), (10+27/64, b, 5, False),
-            (10+28/64, y, 5), ex=True)
 
+# 10.375: the hands meet on one wide trace, then open again.
+# Use a single centre flick offset one key for same-row swipes.
+for x, way, back in ((0, 'R', 'L'), (11, 'L', 'R')):
+    e.add('CHR', 10.375, x, 5)
+    inner = 3 if x == 0 else 8
+    e.add('FLK', 10 + 25/64, inner, 5, flick=way)
+    e.add('FLK', 10 + 27/64, inner, 5, flick=back)
+    e.add('FLK', 10 + 28/64, x, 5, flick=back)
+e.add('FLK', 10 + 26/64, 5, 5, flick='R')
 # m28-34: the side flick lands on the next strip in 9 ms.
 for m in range(28, 35):
     e.long(m+33/64, 12 if m%2 == 0 else 4).ex = True
-
 
 # m48-49, 56-57 and 62-63: the inward traces link an outer
 # tap to the hold. Start there, keeping the tap or genuine
@@ -80,7 +83,9 @@ for i in range(5):
 for i in range(4):
     m = 64.375+3*i/8
     e.clear(m, m+.08, ('FLK',))
-    run(e.note(m, 13 if i%2 else 1), steps(m, 24), 'AUL' if i%2 else 'AUR')
+    way = 'L' if i%2 else 'R'
+    for t, x, w, _ in steps(m, 24):
+        e.add('FLK', t/384, x, w, flick=way, air='AU' + way if t == e.t(m) + 24 else '')
 
 # m70-71 and 74-75: squeeze to the edge, then open out from
 # a centre chord. Keep the opposite squeeze when the four
