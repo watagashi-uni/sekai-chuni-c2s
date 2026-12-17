@@ -2,17 +2,51 @@
 from song import *
 e = start()
 pjsk = load_pjsk(sys.argv[1])
+# 0, 2: each full gold tap starts two headless branches. Share the
+# yellow head and show the actual second downbeat clear of both
+# unjudged left-hand releases.
+for m in (0, 2):
+    e.cut(m, 8)
+    for l in e.c.longs:
+        if l.tick == e.t(m): l.ex = True
+for key in (1, 5):
+    l = e.long(2, key, end=True)
+    l.points[-1] = (e.t(2) - 6, *l.points[-1][1:])
+
 # 17.625, 23: check.py's 3 hands are two. 17.625: a slide narrowed to the middle with keys at both edges
 # (one hand holds it and strikes its own edge, as hands.py finds). 23: a slide head 8 keys wide between
 # two side keys: each hand takes a side and half of the head.
 # 30.75: critical taps each with a critical trace on them 1/64 later, stepping left: short HOLDs (draft).
-# 39.5-39.8125: a two-lane critical trace that creeps left a lane every 0.1 s: PJSK's finger slides along it;
-# as TAPs and ExTAPs of 2 and 3 keys overlapping each other none can be hit well. One narrow SLIDE through them.
-from draft import span
-run = [n for n in pjsk.notes if n.trace and e.t(39.5) <= n.tick <= e.t(39.8125)]
-assert len(run) == 6 and e.clear(39.5, 39.85, ('TAP', 'CHR')) == 6
-e.slide(*((n.tick / 384, *span(n.cell, n.width), n is run[0] or n is run[-1]) for n in run), ex=True)
+# 35-36.5: four widening traces leave each gold tap in 100 ms.
+# Swipe them in one motion while the opposite hand lifts.
+for m in (35, 35.6875, 36.5):
+    e.swipe(m, 1, 'R', head='CHR')
+for m in (35.5, 35.875):
+    e.swipe(m, 14, 'L', head='CHR')
+
+# 39.5: six narrow traces travel steadily left at 100 ms each.
+# One continuous swipe carries the hand into the full-width lift.
+for i, key in enumerate((11, 9, 8, 7, 5, 4)):
+    n = e.note(39.5 + i/16, key, ('TAP', 'CHR'))
+    n.kind, n.flick = 'FLK', 'L'
 # 40.5-41.2: full-width keys over the slides: PJSK's own (check.py's notes on long notes).
+# 41.875: both hands sweep in and back out with one shared centre
+# trace. The last two flicks lead straight into the side holds 25 ms
+# later. Protect their heads without requiring another slide release.
+e.swipe(41.875, 1, 'RRRRLLL', head='CHR')
+e.swipe(41.875, 14, 'LLLRRR', head='TAP')
+# A symmetric six-key flick sees a stationary centre if both hands
+# touch the same row. Let the left hand take it one key off symmetry.
+e.place(41.9375, 7, 5, 5)
+for key in (1, 14): e.long(42, key).ex = True
+
+# 66.875-67.75: the centre tap leads into a fork. The trace at 67
+# is held through the split, not another press. Keep both lifts.
+e.cut(66.875, 7)
+left = e.long(66.875, 7)
+right = e.long(67, 7)
+right.points.insert(0, left.points[0])
+right.points[1] = (*right.points[1][:3], False)
 # 68-75.5: a guide stays at one edge for a bar or two while that hand flicks up on it again and again,
 # 1/32 to 1/8 apart, and the other hand plays the tune; then the sides swap. The draft lifts that hand
 # into an AIR line along the guide, but under two of them (68-70, 72-74) it still has the flicks as FLKs

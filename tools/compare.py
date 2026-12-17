@@ -16,7 +16,7 @@ PJSK measure. Measures are PJSK's, from 0, which is also what ours count.
 import argparse
 from collections import Counter
 from c2s import RES, Long, load_c2s, load_pjsk
-from draft import sweep_paths, tail_traces
+from draft import SWEEP_SECONDS, over, span, sweep_paths, tail_traces
 
 
 def hit(c):
@@ -71,6 +71,30 @@ def sweep_restarts(p, c, slack=4):
         if touches(head, traces) and touches(l.points[-1], traces) and any(
                 touches(q, traces) for q in l.points[1:-1]):
             out.append(head[:3])
+    return out
+
+
+def sweep_landings(p, c):
+    """A converted swipe releases onto the next long note's head
+    within a swipe step. Review by hand, including real re-strikes."""
+    traces, starts = {}, {}
+    for n in p.notes:
+        if n.trace: traces.setdefault(n.tick, []).append(span(n.cell, n.width))
+    for g in p.longs:
+        if g.kind != 'GUIDE': starts.setdefault(g.tick, []).append(g.points[0][1:3])
+
+    def touches(point, rows):
+        t, x, w = point[:3]
+        return any(over(x, w, a, b) for a, b in rows.get(t, ()))
+
+    out = []
+    for l in c.longs:
+        if l.kind != 'SLD' or len(l.points) < 3 or touches(l.points[0], starts): continue
+        if not touches(l.points[-1], traces) or not any(touches(q, traces) for q in l.points[1:-1]): continue
+        t, x, w = l.points[-1][:3]
+        if any(h.tick >= t and c.seconds(h.tick) - c.seconds(t) <= SWEEP_SECONDS + 1e-9
+               and over(x, w, *h.points[0][1:3]) for h in c.longs):
+            out.append((t, x, w))
     return out
 
 
@@ -139,6 +163,8 @@ if __name__ == '__main__':
     for t, cell, w, what in gone: print(f'  {t / RES:8.3f}  keys {cell:.0f}-{cell + w - 1:.0f}  {what}')
     for t, x, w in sweep_restarts(source, ours):
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  trace sweep starts on a long note tail')
+    for t, x, w in sweep_landings(source, ours):
+        if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  trace sweep ends just before a long note head')
     for n, _ in tail_traces(source, ours):
         if inside(n.tick / RES): print(f'  {n.tick / RES:8.3f}  keys {n.cell}-{n.cell + n.width - 1}  trace duplicates a long note tail as {n.kind}')
     for l, _ in sweep_paths(source, ours):
