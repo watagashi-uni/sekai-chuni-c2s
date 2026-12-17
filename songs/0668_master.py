@@ -107,10 +107,14 @@ e.long(71, 13).ex = True
 # during the speed jump. Trace them at their original ticks.
 for l in source.longs:
     if e.t(75.74) <= l.tick <= e.t(75.75): e.c.crushes.extend(trail(l))
-# 75.78-76: stationary traces 30 ms apart in both lanes. Carry both
-# hands through them and lift on the pair of up flicks at 76.
+# m75.75: both trace ends have a run of stationary traces
+# on their own keys 30 ms later. Stay down through the flash
+# and lift both hands together on the final ups at m76.
 e.clear(75.77, 76.01)
-for x in (0, 11): e.hold(75.78125, 76, x, 5, ex=True, air='AIR')
+for x in (0, 11):
+    l = e.long(75, x)
+    l.points.append((e.t(76), x, 5, True))
+    l.air = 'AIR'
 # 82: the alternating gold strikes on top of the full strip are real.
 e.long(82, 7).ex = True
 
