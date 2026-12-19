@@ -40,8 +40,24 @@ for m in (10.5, 38.5, 74.5, 94):
         a = x if l.points[-1][1] == 0 else x + w//2
         l.points[:1] = [(t, a, w//2, True), (t + 1, x, w, False)]
         l.ex = True
-for l in e.c.longs:
-    if l.tick == e.t(15.015625): l.ex = True
+# m15: both exits already reach the two-key trace. Carry the
+# hands straight onto the two headless curves 19 ms later,
+# giving each of them its own half of the centre.
+for x, y, side in [(4, 6, 0), (9, 8, 11)]:
+    tail = e.long(15, x, end=True)
+    arc = next(l for l in e.c.longs if l.tick == e.t(15+1/64) and l.points[-1][1] == side)
+    # Reach the shared trace without a second blue bar just
+    # six ticks after the release.
+    start = e.t(14.5 if side == 0 else 14.75)
+    u, w = tail.at(start)
+    tail.points = [q for q in tail.points if q[0] < start]
+    for i in range(10):
+        t = start + round((arc.tick-start)*i/10)
+        f = ((t-start)/(arc.tick-start))**2
+        tail.points.append((t, u+(y-u)*f, w+(2-w)*f, False))
+    tail.points += [(arc.tick, y, 2, True)] + arc.points[1:]
+    tail.air = arc.air
+    e.c.longs.remove(arc)
 
 # 35.125: the sweep rests on the left for its last two steps.
 # Preserve the matching motion on the right with its real final lift.

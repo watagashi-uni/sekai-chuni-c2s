@@ -28,6 +28,17 @@ for t, c, w, f in sorted([(n.tick, n.cell, n.width, n.flick) for n in pjsk.notes
     e.long(head[0].tick / 384, key(h, hw)).ex = True
     swipes += 1
 assert swipes == 52, swipes
+# m61: the last four handovers connect full slides in just
+# 58 ms. Carry each through the two side changes. The shorter
+# holds earlier in the song still have separate pickups.
+for m, x in ((61.75, 6), (61.5, 7), (61.25, 13), (61, 1)):
+    a = e.long(m, x, end=True)
+    b = e.long(m+1/32, 8 if m < 61.5 else (0 if m == 61.5 else 13))
+    e.clear(m+1/64, m+1/32, ('FLK',))
+    a.points.extend(b.points)
+    a.air = b.air
+    e.c.longs.remove(b)
+
 # 41.53-42: the last of those holds runs on along a guide, its traces creeping left a key and a third every
 # 1/16 (0.115 s): the hand is carried along, not swiping again: one SLIDE from the hold's head through
 # the traces (as MarbleBlue. 41's narrow creeping traces), instead of the hold and four FLKs.

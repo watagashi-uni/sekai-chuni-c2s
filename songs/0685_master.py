@@ -52,9 +52,32 @@ for x, way, back in ((0, 'R', 'L'), (11, 'L', 'R')):
     e.add('FLK', 10 + 27/64, inner, 5, flick=back)
     e.add('FLK', 10 + 28/64, x, 5, flick=back)
 e.add('FLK', 10 + 26/64, 5, 5, flick='R')
-# m28-34: the side flick lands on the next strip in 9 ms.
+# m28-34: the sideways flick is only nine milliseconds from
+# either end. Mark it at the centre of the motion through the
+# seven joins, instead of asking for a fresh head each time.
+line = e.long(28, 0)
 for m in range(28, 35):
-    e.long(m+33/64, 12 if m%2 == 0 else 4).ex = True
+    turn = e.note(m+65/128, 7)
+    nxt = e.long(m+33/64, 12 if m%2 == 0 else 4)
+    # Blend the two curves for the last and first sixteenth.
+    # The midpoint stays on the original flick, centred on 8.
+    bridge = []
+    for dt in range(-27, 28, 3):
+        t = turn.tick + dt
+        u = (dt + 27)/54
+        u = u*u*(3-2*u)
+        x, w = line.at(t)
+        y, v = nxt.at(t)
+        centre = (x+w/2)*(1-u) + (y+v/2)*u
+        width = w*(1-u) + v*u
+        width += (6-width)*4*u*(1-u)
+        bridge.append((t, centre-width/2, width, dt == 0))
+    line.points = ([q for q in line.points if q[0] < bridge[0][0]] + bridge
+                   + [q for q in nxt.points if q[0] > bridge[-1][0]])
+    line.air = nxt.air
+    e.c.notes.remove(turn)
+    e.c.longs.remove(nxt)
+
 
 # m48-49, 56-57 and 62-63: the inward traces link an outer
 # tap to the hold. Start there, keeping the tap or genuine

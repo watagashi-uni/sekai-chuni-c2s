@@ -29,6 +29,10 @@ for m, x, y in [(37, 13, 8), (37.25, 5, 0), (37.5, 8, 13), (37.75, 0, 5)]:
     e.cut(m+.25, x)
     e.slide((m, x, 3), (m+.125, y, 3), (m+.25, x, 3))
 
+# m37.5: the left trace continues onto the right-hand return.
+# Keep the right tap on its outer two keys beside the step.
+e.add('CHR', 37.5, 9, 2)
+
 # m26/27: two quick flicks slide directly onto each new strip.
 e.long(26.5, 8).ex = True
 e.long(27, 0).ex = True

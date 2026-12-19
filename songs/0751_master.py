@@ -57,6 +57,10 @@ for m, x in [(46.5, 13), (46.75, 5), (67.875, 0), (67.875, 9)]:
     e.cut(m, x)
     e.long(m, x).ex = True
 
+# m46.75: keep the incoming left tap alongside the new step
+# where the rightward section returns across the middle.
+e.add('CHR', 46.75, 5, 2)
+
 # m57/65: the tap flicks lead directly into a fast outward
 # swipe. Lift at the outer edge, after the two floor flicks.
 for m, x in [(57, 0), (57.875, 15), (65, 15), (65.875, 0)]:

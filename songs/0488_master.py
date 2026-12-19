@@ -94,15 +94,22 @@ for m, k in ((116.6875, 1), (116.9375, 13), (117.1875, 1)): e.air(m, k, '')
 for m, k, side in ((116.5, 1, 'AUL'), (116.75, 13, 'AUR'), (117, 1, 'AUL')):
     e.air(m, k, side)
 
-# 123 and 127: two rightward runs into the next gold curve. At 127 the
-# three traces are just 37 ms apart, so carry the outgoing slide through
-# them. Leave the new attack intact and safe to brush in both runs.
+# m123/127: the first run still sweeps into a separate head.
+# At 127 the previous slide already reaches all three traces.
+# The next curve starts just 37 ms later on the adjacent keys:
+# carry the same hand along the whole return to the right.
 e.note(123.34375, 6).flick = 'R'
 e.long(123.46875, 13).ex = True
 l = e.long(127.21875, 4, end=True)
+nxt = e.long(127.34375, 14)
 for m, k in ((127.25, 6), (127.28125, 9), (127.3125, 12)):
-    n = e.note(m, k)
-    l.points.append((n.tick, n.cell, n.width, True))
-    e.c.notes.remove(n)
-e.long(127.34375, 14).ex = True
+    e.cut(m, k)
+# Carry the same three-key width from the corner to the right.
+l.points[-1] = (l.last, 3, 3, True)
+e.glide(3, (127.21875, 3), (127.25, 5), (127.28125, 8),
+        (127.3125, 11), (127.34375, 13))
+l.points += e.c.longs.pop().points[1:-1] + nxt.points
+l.air = nxt.air
+e.c.longs.remove(nxt)
+
 save(e, 488, 34)

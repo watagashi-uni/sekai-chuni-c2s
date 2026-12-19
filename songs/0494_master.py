@@ -22,6 +22,10 @@ for m, x in ((3.125, 8), (4.125, 5), (5.125, 8), (5.625, 5),
             e.cut(n.tick/384, span(n.cell, n.width)[0])
     sweep(m, end, x, 3)
 
+# m7.25: the right tap has its own two free keys beside
+# the relay as the two arcs pass the middle.
+e.add('CHR', 7.25, 9, 2)
+
 # m8: both hands sweep in from the hold tails to one centre trace.
 e.note(8 + 49/64, 4).flick = 'R'
 e.note(8 + 49/64, 10).flick = 'L'

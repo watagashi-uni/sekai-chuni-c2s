@@ -88,6 +88,50 @@ def slide_links(chart):
                 yield a, b
 
 
+def moving_part(points, direction):
+    """From a tip into a moving SLIDE. Stop at the first step, turn,
+    pause, width-only move or near-instant jump on either edge."""
+    end = 0
+    for i, (a, b) in enumerate(zip(points, points[1:]), 1):
+        _, x, w, _ = a
+        _, y, v, visible = b
+        if abs(b[0] - a[0]) <= 3 or min(direction*(y-x), direction*(y+v-x-w)) <= 0: break
+        end = i
+        if visible: break
+    x, w = points[0][1:3]
+    y, v = points[end][1:3]
+    return end if min(abs(x-y), abs(x+w-y-v)) >= w/2 else 0
+
+
+def diagonal_links(chart):
+    """Two diagonals meet at a corner, with no shared key. Only
+    continue if both edges run in the same direction. A stationary
+    strip, a fan or a lift is a different gesture."""
+    starts = {}
+    for b in chart.longs:
+        if b.kind == 'SLD': starts.setdefault(b.tick, []).append(b)
+    anchors = {l.points[0][:3] for l in chart.lines}
+    for a in chart.longs:
+        if a.kind != 'SLD' or a.air or a.points[-1][:3] in anchors: continue
+        t, x, w, _ = a.points[-1]
+        for b in starts.get(t, ()):
+            if b.points[0][:3] in anchors: continue
+            _, y, v, _ = b.points[0]
+            if min(x+w, y+v) != max(x, y): continue
+            d = 1 if x < y else -1
+            i = moving_part(a.points[::-1], -d)
+            j = moving_part(b.points, d)
+            if not i or not j: continue
+            # The new step reaches into both strips. Round towards
+            # the incoming side so a new strike can stay beside it.
+            width = min(2*min(w, v), max(2, (w+v)//2))
+            key = max(x, y) - ((width+1)//2 if x < y else width//2)
+            if any(n.tick == t and n.cell < key+width and n.cell+n.width > key for n in chart.notes): continue
+            if any(l is not a and l is not b and l.tick <= t <= l.last and
+                   l.at(t)[0] < max(x+w, y+v) and sum(l.at(t)) > min(x, y) for l in chart.longs): continue
+            yield a, b, a.points[-1-i][0], b.points[j][0], key, width
+
+
 def overlapping_tips(chart):
     """A pickup at the edge can arrive just before the release it
     belongs to (0647 MASTER 130-131). Review the two paths by hand."""
@@ -161,6 +205,8 @@ def check(chart):
     for t in rapid_lifts(chart): say(t, RAPID_LIFT)
     for a, b in slide_links(chart):
         say(b.tick, f'SLIDE starts on a SLIDE tail after {S(b.tick) - S(a.last):.3f}s')
+    for a, b, *_ in diagonal_links(chart):
+        say(b.tick, 'two SLIDEs meet edge to edge on a diagonal')
     for a, b in overlapping_tips(chart):
         say(b.tick, f'SLIDE starts {a.last - b.tick} ticks before an overlapping SLIDE tail')
     for n in chart.notes:
