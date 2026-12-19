@@ -5,20 +5,30 @@ e = start()
 e.burst(13.75)
 # the flick over the whole width and the guide that blooms from it: the arm goes with it
 e.line(16, 12, 17, 15)
-# 25.77-27.1 and its mirror 27.78-29.1 (playtest 25.732): PJSK's three long notes stay as they are:
-# the SLIDE in the middle that shifts each quarter, the long HOLD on the far side with keys beside it,
-# and the short HOLD that changes sides every quarter. Those short HOLDs get ExTAP heads (the hand
-# comes over onto them: no ATTACK) and a FLK on each end, toward the next, instead of lifting; so do
-# the last ones, whose flick up was an AIR. The long HOLDs' heads come 0.01 s after a slide's end
-# beside them: ExTAP too, and that end flicks over instead of going up (no lift and strike at once).
-for m, cell, side in ((25.770833, 0, 'R'), (26.020833, 7, 'L'), (26.395833, 0, 'R'), (26.770833, 7, 'L'),
-                      (28.020833, 7, 'R'), (28.395833, 13, 'L'), (28.770833, 7, 'R')):
-    h = e.long(m, cell); h.ex = True
-    if h.points[-1][0] == e.t(27.125) or h.points[-1][0] == e.t(29.125): h.air = ''
-    e.add("FLK", h.points[-1][0] / 384 + e.off, h.points[-1][1], h.points[-1][2], flick=side)
-for m, cell in ((25.770833, 13), (27.78125, 0)): e.long(m, cell).ex = True
-end = e.long(25.760417, 9, end=True); end.air = ''
-e.add('FLK', 25.760417, *end.points[-1][1:3], flick='R')
+# m25-29: keep the three original paths and all seven short
+# holds from the playtested exchange. Swipe through the gap
+# between holds, clear of both tips. At the last exchange the
+# middle and side notes lift together with the same hand.
+for m, cell, side in ((25.770833, 0, 'R'), (26.020833, 7, 'L'),
+                      (26.395833, 0, 'R'), (26.770833, 7, 'L'),
+                      (28.020833, 7, 'R'), (28.395833, 13, 'L'),
+                      (28.770833, 7, 'R')):
+    h = e.long(m, cell)
+    h.ex = True
+    if h.last in (e.t(27.125), e.t(29.125)):
+        h.air = 'AU' + side
+    else:
+        e.add('FLK', h.last/384, 3 if m < 28 else 9, 4, flick=side)
+
+# m25.76: the outer slide turns directly into the long right
+# hold four ticks later. Follow that flick over to the edge
+# instead of reattacking the hold. Keep the left pickup at 27.78.
+a = e.long(25+292/384, 9, end=True)
+b = e.long(25+296/384, 13)
+a.points.extend(b.points)
+a.air = b.air
+e.c.longs.remove(b)
+e.long(27.78125, 0).ex = True
 # the last pair before an empty bar
 for k, a in ((1, 'AUL'), (14, 'AUR')): e.kind(33.25, k, 'CHR'); e.air(33.25, k, a)
 e.burst(33.25)
