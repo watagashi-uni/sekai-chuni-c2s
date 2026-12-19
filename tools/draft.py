@@ -8,13 +8,14 @@ next to the original (render.py), edit it (edit.py, or the c2s itself), run
 check.py.
 """
 import argparse
+from bisect import bisect_left, bisect_right
 from copy import deepcopy
 from math import ceil
 from c2s import RES, Chart, Crush, Line, Long, Note, load_pjsk, save_c2s
-from check import pinned
+from check import pinned, slide_links
 
 SLACK = 4            # ticks: PJSK puts a trace or a guide a moment off its note
-APART = 6            # ticks between two SLIDEs on the same keys
+APART = 6            # ticks before a real re-strike after a release (Edit.restrike)
 STEP = 2             # ticks a long note takes to jump aside
 CURVE = 0.03         # keys a curve in straight pieces may be off
 RUN_SECONDS = 0.09   # traces closer than this are one swipe: FLK, never CHR
@@ -401,6 +402,25 @@ def sweep_edges(points, notes, guides):
         x, w = path.at(n.tick)
         return max(abs(x - n.cell), abs(x + w - n.cell - n.width))
 
+    def fits(path):
+        return all(error(n, path) <= 4/3 + CURVE and over(*path.at(n.tick), n.cell, n.width) for n in notes)
+
+    # A straight guide can carry alternating wide and narrow tiles.
+    # Fit its two sides, retaining every timed reversal and visible step.
+    ticks = {q[0] for q in points}
+    turns = {b.tick for a, b, c in zip(notes, notes[1:], notes[2:]) if turn(a, b, c)}
+    for g in guides:
+        if any(g.ease) or len(g.points) >= len(points): continue
+        corners = {q[0] for q in g.points}
+        if not turns <= corners <= ticks: continue
+        knots = [(t, *span(x, w), True) for t, x, w, _ in g.points]
+        if any(p[0] >= q[0] for p, q in zip(knots, knots[1:])): continue
+        if len({x for _, x, _, _ in knots}) == 1: continue
+        path = Long('SLD', knots)
+        if any(v and path.at(t) != (x, w) for t, x, w, v in points): continue
+        if fits(path):
+            return [(t, *(round(a, 3) for a in path.at(t)), v) for t, _, _, v in points]
+
     # A matching eased guide describes the curve better than its sparse
     # traces. Only follow it if it stays within one lane of both edges.
     if not any(q[3] for q in points[1:-1]) and all(q[0] - p[0] >= STEP for p, q in zip(points, points[1:])):
@@ -410,11 +430,11 @@ def sweep_edges(points, notes, guides):
         a, b = points[lo], points[hi]
         for g in guides:
             if lo >= hi or not any(g.ease) or any(p[0] == q[0] and p[1:3] != q[1:3] for p, q in zip(g.points, g.points[1:])): continue
+            if not turns <= {q[0] for q in g.points}: continue
             if span(*g.points[0][1:3]) != a[1:3] or span(*g.points[-1][1:3]) != b[1:3]: continue
             via = bend(a[:3], b[:3], g, through={n.tick for n in notes[lo + 1:hi]})
             path = Long('SLD', points[:lo + 1] + via + points[hi:])
-            if all(error(n, path) <= 4/3 + CURVE and over(*path.at(n.tick), n.cell, n.width) for n in notes):
-                return path.points
+            if fits(path): return path.points
 
     # Fit both sides in time, splitting at the worst miss until each edge
     # is within half a PJSK lane. Keep turns, stops and width pulses exact.
@@ -461,6 +481,94 @@ def sweep_paths(p, c):
         if points != l.points: yield l, points
 
 
+def sweep_relays(p, c):
+    """Yield sweeps without a visible step, with the ticks of their traces.
+    A hand-drawn path can have fewer or more control points than samples.
+    Don't mistake a trace crossing a real long note for its path."""
+    notes, heads = {}, {}
+    for n in p.notes: notes.setdefault(n.tick, []).append(n)
+    for g in p.longs:
+        if g.kind != 'GUIDE': heads.setdefault(g.tick, []).append(g)
+    ticks = sorted(notes)
+    for l in c.longs:
+        if l.kind != 'SLD' or any(q[3] for q in l.points[1:-1]): continue
+        if any(abs(g.last - l.last) <= APART and over(*g.points[0][1:3], *l.points[0][1:3])
+               for g in heads.get(l.tick, ())): continue
+
+        def follows(t, trace=True):
+            x, w = l.at(t)
+            return any((n.trace or not trace) and over(x, w, n.cell, n.width)
+                       and max(abs(x - n.cell), abs(x + w - n.cell - n.width)) <= 4/3 + CURVE
+                       for n in notes.get(t, ()))
+        samples = [t for t in ticks[bisect_right(ticks, l.tick):bisect_left(ticks, l.last)] if follows(t)]
+        if not samples: continue
+        centre = (l.tick + l.last) / 2
+        starts = follows(l.tick, False)
+        if follows(l.last) and (starts or samples[0] <= centre):
+            yield l, samples
+        elif starts and len(samples) >= 2 and samples[-1] >= centre:
+            yield l, samples
+
+
+def show_steps(l, ticks):
+    """Show the beat on the fitted path. Only SLCs can fall between keys.
+    Prefer a turn or an integral sample to rounding each tile separately."""
+    by = {q[0]: q for q in l.points}
+    for t in ticks:
+        if t not in by: by[t] = (t, *l.at(t), False)
+    path = sorted(by.values())
+    samples = set(ticks)
+    steps = {l.tick, l.last}
+    mid = lambda q: q[1] + q[2] / 2
+    turns = [b[0] for a, b, c in zip(path, path[1:], path[2:]) if b[0] in samples and (
+        (mid(b) - mid(a)) * (mid(c) - mid(b)) < -.001 or (b[2] - a[2]) * (c[2] - b[2]) < -.001)]
+    # In a shaken stroke the corners can be only a few ticks apart.
+    # Keep them all, but put blue bars on the beat, clear of each other.
+    for t in sorted(turns, key=lambda t: (t % 24 != 0, t % 12 != 0)):
+        if all(abs(t - s) >= RES / 24 for s in steps): steps.add(t)
+
+    def place(a, b):
+        if len(steps) > 2 and b - a <= RES / 4: return
+        def cost(t):
+            _, x, w, _ = by[t]
+            miss = max(abs(x - edge(x)), abs(x + w - edge(x + w)))
+            return miss + .5 * abs((t - a) / (b - a) - .5)
+        t = min((t for t in ticks if a < t < b), key=cost, default=None)
+        if t is not None:
+            steps.add(t)
+            place(a, t)
+            place(t, b)
+
+    fixed = sorted(steps)
+    for a, b in zip(fixed, fixed[1:]): place(a, b)
+
+    # Shift a whole stroke with the step. Use progress along the curve
+    # so that a constant width stays constant, even half a key off-grid.
+    fixed = sorted(steps)
+    for t in steps - {l.tick, l.last}:
+        _, x, w, _ = by[t]
+        left = edge(x)
+        width = max(1, round(w) if abs(w - round(w)) < .001 else edge(x + w) - left)
+        left = min(left, 16 - width)
+        by[t] = (t, left, width, True)
+
+    old = {q[0]: q for q in path}
+    for t, x, w, shown in path:
+        if t in steps: continue
+        i = bisect_left(fixed, t)
+        a, b = fixed[i - 1], fixed[i]
+        def shift(value):
+            v, lo, hi = value(old[t]), value(old[a]), value(old[b])
+            u = (t - a) / (b - a)
+            if abs(hi - lo) > .001 and 0 <= (v - lo) / (hi - lo) <= 1:
+                u = (v - lo) / (hi - lo)
+            return v + (value(by[a]) - lo) * (1 - u) + (value(by[b]) - hi) * u
+        width = max(1, round(shift(lambda q: q[2]), 3))
+        left = round(max(0, min(16 - width, shift(mid) - width / 2)), 3)
+        by[t] = (t, left, width, shown)
+    return sorted(by.values())
+
+
 def tail_traces(p, c):
     """Yield a converted trace on a release and whether the tails cover
     all its keys. A wider sweep may still need a FLK beside the release."""
@@ -485,15 +593,61 @@ def tail_traces(p, c):
             yield n, keys <= traces[t] and keys <= ends[t]
 
 
+def continue_slides(c):
+    """Join one incoming path to one outgoing path. Match the closest
+    tips first at a fan or crossing. A lift or an AIR line needs a
+    decision in the song script before its support can go away."""
+    anchors = {l.points[0][:3] for l in c.lines}
+    def order(pair):
+        a, b = pair
+        t, x, w, _ = a.points[-1]
+        u, y, v, _ = b.points[0]
+        return u - t, abs(x - y) + abs(x + w - y - v)
+    used, starts, links = set(), set(), []
+    for a, b in sorted(slide_links(c), key=order):
+        if a.air or a.points[-1][:3] in anchors or id(a) in used or id(b) in starts: continue
+        used.add(id(a))
+        starts.add(id(b))
+        links.append((a, b))
+
+    # Work backwards so a run of three or more inherits its very last
+    # release. Show the next head as a step and keep the old approach
+    # hidden, even where the width changes on the beat.
+    for a, b in sorted(links, key=lambda link: link[1].tick, reverse=True):
+        t, x, w, _ = a.points.pop()
+        u, y, v, _ = b.points[0]
+        # Keep a real hit beside the step clear until the strip opens.
+        # The body still has its full width two ticks later.
+        beside = u - t <= STEP and w < v and any(n.tick == u and n.kind in ('TAP', 'CHR')
+                 and over(y, v, n.cell, n.width) and not over(x, w, n.cell, n.width) for n in c.notes)
+        if beside or t == u and w > v:
+            # The wide release may cover a trace outside the new head
+            # (0744 MASTER m17.875). Narrow only after the step.
+            a.points.append((u, x, w, True))
+            if b.points[1][0] > u + STEP:
+                a.points.append((u + STEP, y, v, False))
+            a.points.extend(b.points[1:])
+        else:
+            end = min(t, u - STEP)
+            if (t < u or (x, w) != (y, v)) and end > a.last:
+                a.points.append((end, x, w, False))
+            a.points.append((u, y, v, True))
+            a.points.extend(b.points[1:])
+        a.air = b.air
+    c.longs = [l for l in c.longs if id(l) not in starts]
+
+
 def finish(p, c):
     """Fit merged traces and check releases after hand edits, then protect
     the keys the finished SLIDEs sweep into."""
     if p is not None:
         for l, points in sweep_paths(p, c): l.points = points
+        for l, ticks in sweep_relays(p, c): l.points = show_steps(l, ticks)
         # 0135 APPEND m22-25: even a critical trace at an unjudged end
         # passes under the held hand. An ExTAP would need a fresh press.
         for n, covered in list(tail_traces(p, c)):
             if covered: c.notes.remove(n)
+    continue_slides(c)
     guard(c)
     return c.sort()
 
@@ -638,17 +792,6 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
         ex = (hxd and l.ex) or l.points[0][:3] in trace_heads
         c.longs.append(Long(kind, pts, ex=ex, air=AIRS.get(l.flick, '')))
         if l.flick: flicked.append(c.longs[-1])
-    # In c2s a SLIDE that starts where another ends, on the same keys, is the
-    # same one, and its head is gone: the first lets go a moment before.
-    for l in c.longs:
-        t, *keys = l.points[-1][:3]
-        # A curved last segment can be only a few ticks long even when the
-        # slide is long. Keep its bends and leave at least two ticks after
-        # the last one. Otherwise reading the file joins two judged heads.
-        if l.kind != 'SLD' or t - l.tick < 2 * APART: continue
-        gap = min(APART, t - l.points[-2][0] - STEP)
-        if gap > 0 and any(m is not l and m.kind == 'SLD' and m.points[0][:3] == (t, *keys) for m in c.longs):
-            l.points[-1] = (t - gap, *l.points[-1][1:])
     narrow = set()
     for i, n in enumerate(p.notes):
         if i in on_long: continue

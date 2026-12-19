@@ -33,7 +33,8 @@ assert swipes == 52, swipes
 # the traces (as MarbleBlue. 41's narrow creeping traces), instead of the hold and four FLKs.
 assert e.clear(41.8, 42.01, ('FLK',), keys=(0, 9)) == 4
 e.drop(41.5312, 6)
-e.slide((41.5312, 5, 4), (41.75, 5, 4, False), (41.8125, 4, 4, False), (41.875, 3, 4, False), (41.9375, 1, 4, False), (42, 0, 4), ex=True)
+# Mark the end of the stationary part and follow the guide at one speed.
+e.slide((41.5312, 5, 4), *((41.75 + i/16, 5 - 1.25*i, 4, i in (0, 4)) for i in range(5)), ex=True)
 # 49.375-49.833: three holds ending one after another without a judged end, each under a critical trace
 # on its own keys: the end itself, not an ExTAP struck again.
 for m, k in ((49.5, 13), (49.6667, 2), (49.8333, 7)): e.cut(m, k)

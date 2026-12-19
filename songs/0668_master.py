@@ -111,6 +111,9 @@ for l in source.longs:
 e.clear(75.77, 76.01)
 for x in (0, 11):
     l = e.long(75, x)
+    # Show where the held trace run takes over and its halfway beat.
+    l.points[-1] = (*l.points[-1][:3], True)
+    l.points.append((e.t(75.875), x, 5, True))
     l.points.append((e.t(76), x, 5, True))
     l.air = 'AIR'
 # 82: the alternating gold strikes on top of the full strip are real.

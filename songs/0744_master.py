@@ -75,14 +75,16 @@ left.points.extend([(e.t(43.625) + 2, 0, 3, False), (e.t(43.6875), 0, 3, True),
                     (e.t(43.6875) + 2, 3, 2, False), (e.t(43.75), 3, 2, True)])
 left.air = 'AIR'
 
-# m43.875-44.75. Each gold hit starts a new flashing strip, alternating
-# hands. Take the matching up traces on the tails, not a second swipe.
+# m43.875-44.75. The flashing strips alternate hands. At 44.25
+# the left up trace and the new right gold hit fill the field
+# together. Let each keep its own keys through the flash.
 for m, k in ((43.875, 8), (44, 13), (44.125, 4), (44.25, 13), (44.375, 1), (44.5, 0)):
     e.cut(m, k)
     e.long(m, 9 if m == 44.5 else k).ex = True
 for m, k in ((44.125, 13), (44.25, 3), (44.5, 1)):
     e.cut(m, k)
     e.long(m, k, end=True).air = 'AIR'
+e.long(44.25, 3, end=True).points[-1] = (e.t(44.25), 0, 11, True)
 # Leave the final 2 ticks for the full-width gold head at 44.625.
 flash = e.long(44.5, 9)
 flash.points.pop()
@@ -149,11 +151,11 @@ for l in source.longs:
         e.c.crushes.extend(trail(l, color='BLK'))
 e.cut(52.5, 7)
 
-# m53. Take the up trace on the left tail. Keep both branches at
+# m53. Continue through the overlapping blocks at 53.25. Keep both branches at
 # 53.5, the small arc over the broad one and the following short
 # holds. The next two sweeps start only 25 ms after the broad tail.
 e.cut(53.25, 2)
-e.long(53, 3).air = 'AIR'
+e.long(53, 3).air = ''
 for l in e.c.longs:
     if e.t(53.5) <= l.tick < e.t(53.875):
         l.ex, l.air = True, ''

@@ -56,7 +56,10 @@ for m in (45, 45.5, 49.875, 50.25, 66, 66.25, 66.5, 66.75):
     tap = next(n for n in e.c.notes if n.tick == t and n.kind == 'CHR' and n.cell < sum(l.points[0][1:3]) and l.points[0][1] < n.cell + n.width)
     trace = next(n for n in pjsk.notes if n.trace and t < n.tick < l.tick)
     e.c.notes = [n for n in e.c.notes if n is not tap and not (t < n.tick < l.tick and n.kind in ('CHR', 'FLK'))]
-    l.points = [(t, tap.cell, tap.width, True), (trace.tick, *span(trace.cell, trace.width), False), (l.tick, *l.points[0][1:3], False)] + l.points[1:]
+    # Keep the guide straight up to the original slide head. Mark that
+    # head as a step instead of widening and pinching at the trace.
+    entry = Long('SLD', [(t, tap.cell, tap.width, True), l.points[0]])
+    l.points[:1] = [entry.points[0], (trace.tick, *entry.at(trace.tick), False), l.points[0]]
     l.ex = True
 # 48.75-49: a tap on 13-16 swept left along a guide by four traces to 8-11, and as it gets there a tap on
 # 5-8 swept on to 0-3 the same way: two hands, one after the other (the right one then strikes 8-11 and

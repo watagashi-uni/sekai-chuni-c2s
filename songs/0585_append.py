@@ -7,13 +7,10 @@ ends = lambda m, key: [l for l in e.c.longs if abs(l.last - e.t(m)) <= 2 and l.p
 # 4.5-4.68: three slides meet in the middle (the middle one flicks up), then two long notes with neither head
 # nor end leap from edge to edge every 1/96 and close in again: an explosion. As SLIDEs (the draft) they
 # are two heads to strike on the slides' ends and a path no hand can follow: drawn with trails as PJSK
-# draws them, nothing to strike. The two outer slides end at 4.5 again (the draft let go 6 ticks early, to
-# keep those heads apart from them).
+# draws them, nothing to strike. Both outer slides end on the beat at 4.5.
 for key in (5, 10): e.drop(4.5, key)
 for l in [l for l in pjsk.longs if l.kind == 'SLD' and not l.head and e.t(4.5) <= l.tick <= e.t(4.625)]:
     e.draw(*((q[0] / 384, q[1] + q[2] / 2) for q in l.points))
-for key in (5, 10):
-    l = e.long(4.4844, key, end=True); l.points[-1] = (e.t(4.5), *l.points[-1][1:])
 # 4: a slide starts on 9-13 just beside the two held ones (check.py's note on a long note): PJSK's own.
 # 6.375-6.5, 8.5-8.625: guides standing on the ends of long notes inside PJSK's 10000x scroll: beams that shoot
 # up the screen. Drawn as trails, as the draft does (an effect of the scroll, not a line behind a note).
@@ -33,7 +30,9 @@ e.drop(12.7656, 6)
 for m, key, crit in ((12.75, 12, False), (12.7344, 9, True)):
     l = e.long(m, key, end=True)
     run = [n for n in pjsk.notes if n.trace and e.t(12.76) <= n.tick <= e.t(12.9) and n.crit == crit]
-    l.points = l.points[:-1] + [(*l.points[-1][:3], False)] + [(n.tick, *span(n.cell, n.width), n is run[-1]) for n in run]
+    # Mark where the hand leaves the original slide for its guide.
+    l.points[-1] = (*l.points[-1][:3], True)
+    l.points += [(n.tick, *span(n.cell, n.width), n is run[-1]) for n in run]
     l.air = ''
 # 15.25, 15.75, 19, 19.5, 20: critical traces swipe off a slide's end (or off a new slide's head) to one side:
 # the FLKs go that way (the draft has them by the side of the field).
@@ -56,9 +55,11 @@ for m in (30.5, 30.5, 33.25, 33.5, 33.75):
     t = e.t(m)
     tap = next(n for n in e.c.notes if n.tick == t and n.kind in ('TAP', 'CHR'))
     l = min((l for l in e.c.longs if 0 < l.tick - t <= 6 and l.kind == 'SLD'), key=lambda l: abs(l.points[0][1] - tap.cell))
-    trace = [(n.tick, *span(n.cell, n.width), False) for n in pjsk.notes if n.trace and t < n.tick < l.tick]
+    # The trace samples the short diagonal. The step is the real head.
+    entry = Long('SLD', [(t, tap.cell, tap.width, True), l.points[0]])
+    trace = [(n.tick, *entry.at(n.tick), False) for n in pjsk.notes if n.trace and t < n.tick < l.tick]
     e.c.notes.remove(tap)
-    l.points = [(t, tap.cell, tap.width, True), *trace, (*l.points[0][:3], False)] + l.points[1:]
+    l.points[:0] = [entry.points[0], *trace]
     l.ex = tap.kind == 'CHR'
 # 33.26-34.5: three critical slides meet on the left and peel off one by one, each swiped right off its end
 # (a flick right): FLKs (draft).
@@ -71,6 +72,17 @@ for l in ends(41.75, 2): l.air = 'AUL'
 # left: the hands take turns, each lifting every 1/4 (0.37 s). thin_airs() saw them all in the right half
 # and kept only the last; each is its hand's.
 for m, air in ((43, 'AUR'), (43.125, 'AIR'), (43.25, 'AIR'), (43.375, 'AIR')): e.long(m, 13, end=True).air = air
+# 49-50: the two guides on the wide hold turn into unjudged branches
+# at 49.75. Share the original attack and follow each half to its
+# own outward lift. Neither needs another press in the middle.
+body = e.long(49, 7)
+e.c.longs.remove(body)
+for x, key in ((0, 5), (8, 8)):
+    arm = e.long(49.75, key)
+    stem = [body.points[0], (body.tick + 2, x, 8, False)]
+    stem.extend((t, x, 8, v) for t, _, _, v in body.points[1:])
+    arm.points[:1] = stem + [(arm.tick + 2, *arm.points[0][1:3], False)]
+
 # 51.375: a slide starts over 9-16 beside the held ones, all ending flicked up at 51.5: PJSK's own.
 # 54-55.75, 56-57: critical taps starting long notes with no head of their own: an ExTAP with the long note's
 # head (draft). 55.25-55.75: only the last end of each hand lifts (draft): the others let go while the hand

@@ -35,7 +35,8 @@ for l in [l for l in e.c.longs if l.last == e.t(67)]: l.air = 'AIR'
 # ends going on into flicks out are swipes in PJSK (the traces move on): FLKs (draft).
 for m, key, key2 in ((68.5, 7, 4), (68.75, 10, 5), (69, 12, 8), (74.5, 8, 12), (74.75, 5, 8), (75, 3, 5)):
     n = e.note(m, key); l = e.long(m + 4 / 384, key2)
-    l.points = [(n.tick, n.cell, n.width, True), (*l.points[0][:3], False), *l.points[1:]]
+    # The original head marks the end of the short lead-in.
+    l.points.insert(0, (n.tick, n.cell, n.width, True))
     l.ex = True
     e.c.notes.remove(n)
 # 70-71: slides shaking every 1/64: an effect, kept. 78-79: nearly full-width keys every 1/16 over the

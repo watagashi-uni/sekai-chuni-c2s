@@ -49,12 +49,19 @@ for m in (29, 30):
     for x in (3, 12):
         e.long(m + .5, x).ex = True
 
-# m31-32: one hand lifts as the other takes the full-width
-# shaking head a tick later. Protect the head, keep every change.
+# m31-32: one hand lifts at 31, the other follows the full-width
+# strip. At 32.25 only one strip is left. Keep its shake through
+# the one-tick gap without another lift and press.
 for m in (31, 31.5, 32, 32.25):
     e.long(m + 1/384, 7).ex = True
+e.long(32.25, 7, end=True).air = ''
 
-# m38/46/71/79: the overlapping slide attacks are real.
+# m38/46/71/79: one hand takes the curve, the other follows the
+# overlapping strips. Mark the side changes, lifting only at the end.
+for m, side in ((38, 4), (46, 12), (71, 4), (79, 12)):
+    e.long(m, side, end=True).air = ''
+    e.long(m + .25, 16 - side, end=True).air = ''
+
 # m39/47/72/80: only the first block has a tap head. All its
 # joins have trace ends and hidden starts. Hold through the
 # scroll jumps and mark the original pulses with flat lines.

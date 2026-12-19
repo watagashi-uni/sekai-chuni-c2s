@@ -20,8 +20,8 @@ e.c.lines.append(Line(last.kind, [(t, cell, w, 5.0, False), (e.t(132.5), 14, 2, 
 # 0-16, and flicks up at 28.
 widening = e.long(27, 0)
 e.c.longs.remove(widening)
-first = e.long(26.984375, 0, end=True)
-first.points[-1] = (e.t(27), *first.points[-1][1:3], False)
+first = e.long(27, 0, end=True)
+first.points[-1] = (*first.points[-1][:3], True)
 first.points += [(t, c, w, False) for t, c, w, _ in widening.points[1:-1]] + [(*widening.points[-1][:3], True)]
 first.air = widening.air
 # 86.5: a genuine gold tap starts the fan of traces. Separate

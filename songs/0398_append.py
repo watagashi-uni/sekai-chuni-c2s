@@ -43,6 +43,10 @@ for m in (26, 28, 30):
     flick('R' if second == 3 else 'L', (m + .1406, second), (m + .3906, second))
     swept((m + .0312, 5), (m + .5312, 5))
 swept((26.7188, 1), (26.7188, 7), (28.7188, 5), (28.7188, 9), (30.7188, 1))
+# 26.703 and 28.703: one hand stays on the inside strip up to
+# the next curve, carrying the gold trace. The other still swipes.
+e.cut(26.703125, 10)
+e.cut(28.703125, 4)
 # 43.5: two slides end and swipe on, the right one leftwards, into two short holds.
 flick('L', (43.5156, 8))
 swept((43.5312, 0), (43.5312, 5))

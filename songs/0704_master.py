@@ -38,12 +38,13 @@ for g in source.longs:
         a, b = span(t.cell, t.width)
         e.c.notes[:] = [n for n in e.c.notes if (n.tick, n.cell, n.width) != (g.last, a, b)]
 
-# m17 and 25: the left strip lifts as the next one starts.
+# m17: stay down as the left strip opens to full width.
+# At 25 the lift is clear of the next head.
 # m22: the separate tap on the broad hold swipes left, like
 # its neighbours. Keep the hold full width throughout.
 for m, key in ((17, 1), (25, 4)):
     e.cut(m, key)
-    e.long(m, key, end=True).air = 'AIR'
+    e.long(m, key, end=True).air = 'AIR' if m == 25 else ''
 l = e.long(22.5, 7)
 l.kind, l.ex = 'HLD', True
 l.points = [l.points[0], l.points[-1]]
