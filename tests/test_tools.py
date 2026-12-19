@@ -178,6 +178,19 @@ class Draft(Charts):
             self.assertTrue(l.ex)
             self.assertEqual(l.air, 'AIR')
 
+    def test_touching_eased_arcs_keep_their_original_easing(self):
+        # At half-time the first arc has travelled one quarter
+        # of the way, even after extending its reach to the step.
+        s = Score()
+        s.chain((1, 0, 3, 2), (1.25, 3, 3))
+        s.chain((1.25, 6, 3, 1), (1.5, 9, 3))
+        p = self.pjsk(s)
+        l, = self.again(finish(p, draft(p)[0])).longs
+        self.assertEqual(l.at(432), (1.5, 4))
+        self.assertEqual(l.at(528), (10.5, 4))
+        self.assertEqual([q for q in l.points if q[3]], [
+            (384, 0, 4, True), (480, 6, 4, True), (576, 12, 4, True)])
+
     def test_three_diagonals_preserve_all_steps_and_avoid_a_tap(self):
         # 0183 MASTER m24: a neighbouring tap must stay clear of
         # the stretched approach. The last bend stays sharp.

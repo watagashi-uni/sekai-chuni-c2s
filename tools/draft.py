@@ -635,16 +635,20 @@ def approach(points, cell, width, notes):
     the preceding turn or stationary part. Stop even earlier if
     the wider path would reach a previously clear tap."""
     t, x, w, _ = points[0]
-    end = points[-1][0]
+    end, fixed = points[-1][:2]
     path = Long('SLD', sorted(points))
+    # On an eased arc a shift proportional to time adds a kink
+    # at the stationary end (ザムザ MASTER m38). Scale a uniform
+    # strip by its original travel. Straight legs stay straight.
+    uniform = all(p[2] == width for p in points)
     def moved(tick, a, v):
-        q = (end - tick) / (end - t)
+        q = (a - fixed) / (x - fixed) if uniform and x != fixed else (end - tick) / (end - t)
         return control_span(a + q*(cell-x), v + q*(width-w))
     for n in notes:
         if n.kind not in ('TAP', 'CHR') or not min(t, end) < n.tick < max(t, end): continue
         a, v = path.at(n.tick)
         if not over(n.cell, n.width, a, v) and over(n.cell, n.width, *moved(n.tick, a, v)):
-            end = n.tick
+            end, fixed = n.tick, a
     out = [(t, cell, width, True)]
     for i, (u, a, v, _) in enumerate(points[1:], 1):
         if abs(u - t) >= abs(end - t):

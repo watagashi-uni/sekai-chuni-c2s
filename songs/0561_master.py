@@ -46,4 +46,7 @@ for m in (65.5, 66.5, 69.5, 70.5):
 
 # m71-72: the flicks on separate keys immediately outside
 # the lifted tap are real. Keep those FLKs with the side AIR.
+# m38.5: the arc has just passed through the hold head.
+# Keep its gold pickup and lift both hands at m38.75.
+e.long(38.5, 7).ex = True
 save(e, 561, 31)
