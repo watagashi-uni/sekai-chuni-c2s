@@ -85,6 +85,13 @@ for n in [n for n in e.c.notes if n.kind == 'FLK']:
     near = [(l.points[-1][1], l.points[-1][2]) for l in e.c.longs if l.air and abs(l.last - n.tick) <= 8]
     near += [(x.cell, x.width) for x in e.c.notes if x.air and x.kind != 'FLK' and abs(x.tick - n.tick) <= 2]
     if any(min(n.cell + n.width, c + w + 1) - max(n.cell, c - 1) > 0 for c, w in near): e.c.notes.remove(n)
+# m11: the edge hand lifts while the other stays on the
+# two-key shaking strip. Its free fingers hit the outer part
+# of the gold accent without a second slide head.
+l = e.long(11, 8)
+l.points[0] = (l.tick, 7, 2, True)
+e.add('CHR', 11, 9, 7)
+
 # m6: the two outer fingers must stay on the narrow strips
 # that continue. Keep the playtested outward rub with the inner
 # fingers. Release the two broad strips six ticks before the rub

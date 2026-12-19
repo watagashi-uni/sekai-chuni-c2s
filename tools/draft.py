@@ -358,6 +358,16 @@ def unrushed(chart):
         z.duration = t - z.tick
 
 
+def control_span(x, w):
+    """Round a hidden point for c2s. At the right wall both values
+    can round up by half a thousandth, putting the edge at 16.001.
+    Limit the rounded width only for an in-bounds point so a
+    genuine overshoot is still reported (彗惺 MASTER m36)."""
+    left = round(x, 3)
+    if x + w <= 16 + 1e-9: w = min(w, 16 - left)
+    return left, round(w, 3)
+
+
 def bend(a, b, g, was=None, through=()):
     """The control points between a and b (tick, cell, width on the keys) along
     g, PJSK's path: a point in each of its corners, and in a curve as many as
@@ -383,7 +393,8 @@ def bend(a, b, g, was=None, through=()):
         if not a[0] + 2 <= t <= b[0] - 2 or out and t - out[-1][0] < 2: continue
         u = (t - a[0]) / (b[0] - a[0]); c, v = g.at(t)
         left = max(0, c + off[0][0] + (off[1][0] - off[0][0]) * u)
-        out.append((t, round(left, 3), round(min(16 - left, v + off[0][1] + (off[1][1] - off[0][1]) * u), 3), False))
+        width = min(16 - left, v + off[0][1] + (off[1][1] - off[0][1]) * u)
+        out.append((t, *control_span(left, width), False))
     return out
 
 
@@ -419,7 +430,7 @@ def sweep_edges(points, notes, guides):
         path = Long('SLD', knots)
         if any(v and path.at(t) != (x, w) for t, x, w, v in points): continue
         if fits(path):
-            return [(t, *(round(a, 3) for a in path.at(t)), v) for t, _, _, v in points]
+            return [(t, *control_span(*path.at(t)), v) for t, _, _, v in points]
 
     # A matching eased guide describes the curve better than its sparse
     # traces. Only follow it if it stays within one lane of both edges.
@@ -450,7 +461,7 @@ def sweep_edges(points, notes, guides):
             for k in range(i + 1, j):
                 t = points[k][0]
                 x, w = line.at(t)
-                out[k] = (t, round(x, 3), round(w, 3), False)
+                out[k] = (t, *control_span(x, w), False)
 
     i = 0
     for k, (p, q, r) in enumerate(zip(notes, notes[1:], notes[2:]), 1):
@@ -628,7 +639,7 @@ def approach(points, cell, width, notes):
     path = Long('SLD', sorted(points))
     def moved(tick, a, v):
         q = (end - tick) / (end - t)
-        return round(a + q*(cell-x), 3), round(v + q*(width-w), 3)
+        return control_span(a + q*(cell-x), v + q*(width-w))
     for n in notes:
         if n.kind not in ('TAP', 'CHR') or not min(t, end) < n.tick < max(t, end): continue
         a, v = path.at(n.tick)

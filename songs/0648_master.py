@@ -33,6 +33,12 @@ for g in source.longs:
             e.draw(*[(t/384, x + w*side) for t, x, w, _ in g.points],
                    color='YEL' if g.ex else 'GRY')
 
+# m44: all four centre taps are separate. Keep the second
+# leftward tip on the left four keys of its terminal trace,
+# leaving the next two-key centre attack clear for the right.
+l = e.long(44.125, 7)
+l.points[-1] = (l.last, 3, 4, True)
+
 # m45-47: the first head and the last up belong to one
 # winding path. Keep each true lateral flick at a turn, as
 # well as the separate gold taps that move across at m46.5.

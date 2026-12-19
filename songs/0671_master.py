@@ -178,15 +178,16 @@ right.points[:1] = [(T(71), 8, 8, True), (T(71) + 2, 0, 16, False)]
 right.ex, right.air = True, 'AIR'
 
 # 73: each trace is still under the finger that hit the edge 34 ms
-# earlier. Grow sixteen separate short strips, even when the traces
-# reach full width. The alternating strikes continue all the way.
+# earlier. Use one short gold hold per hit, growing with the
+# attacks themselves. Widening each tip to the full trace would
+# join the two hands and lose nine of the sixteen strikes.
 e.drop(73 + 13/32, 8)
 e.clear(73, 74)
 for i in range(16):
     t = T(73 + i/16)
     a, b = sorted((n for n in source.notes if t <= n.tick < t + 24), key=lambda n: n.tick)
     assert not a.trace and b.trace
-    e.slide((t/384, *span(a.cell, a.width)), (b.tick/384, *span(b.cell, b.width)), ex=True)
+    e.hold(t/384, b.tick/384, *span(a.cell, a.width), ex=True)
 
 # 74.375: the left quarter lifts and the rest contracts to the right.
 # 74.75: lift from that corner as the left takes over. Follow every

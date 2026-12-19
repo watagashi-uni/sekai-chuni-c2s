@@ -1,6 +1,6 @@
 """初音狂奏曲第01番「彗惺」 MASTER"""
 from song import *
-from draft import span, path
+from draft import approach, path, span
 e = start()
 source = load_pjsk(sys.argv[1])
 
@@ -46,13 +46,18 @@ for m, k in ((7, 9), (7.5, 5), (8, 14), (8.5, 6), (8.75, 9), (25, 7), (29, 7),
 # the real sideways trace is rubbed along it.
 e.long(18.875, 6).points.insert(1, (e.t(19) - 2, 4, 8, False))
 
-# 36.25: the centre really is struck again on the joint between
-# two curves. Keep both and give that strike its own protected head.
+# m36.25: a real centre tap between the two arcs. The right
+# hand is already following the return from the right edge.
+# Taper that edge into a relay, with three keys clear on the
+# left for the tap. Open back to full width over an eighth.
 l = e.long(33, 12)
-i = next(i for i, p in enumerate(l.points) if p[0] == e.t(36.25))
-e.cut(36.25, 8)
-e.c.longs.append(Long('SLD', l.points[i:], ex=True))
-l.points[i:] = [(e.t(36.25) - 5, 5, 6, True)]
+t = e.t(36.25)
+i = next(i for i, q in enumerate(l.points) if q[0] == t)
+j = next(i for i, q in enumerate(l.points) if q[0] == e.t(36))
+arc_in = approach(l.points[j:i+1][::-1], 8, 3, e.c.notes)
+l.points[j:i+1] = [*reversed(arc_in), (t + 48, 5, 6, False)]
+n = e.note(36.25, 8)
+n.kind, n.cell, n.width = 'CHR', 5, 3
 # 39.75: the returning curve ends under a real centre tap.
 # Show the gap and keep the ExTAP protection against the moving hand.
 e.restrike(39.75, 7)

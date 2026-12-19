@@ -32,14 +32,18 @@ e.cut(47, 1)
 # hand takes the full-width accent at 78, 300 ms after 77.625.
 e.air(77.75, 12, 'AUR')
 
-# 96-97: five strikes, each a wider pulse. The critical taps give
-# the first, third and fifth their heads. Keep the width changes as
-# steps and retain every original 12-tick shake.
+# m96-97: the five pulses grow from left to right. Continue
+# on the previous strip with a relay each quarter and hit the
+# two new gold accents on the outside three keys. Keep every
+# original 12-tick shake, opening out just after the strike.
 e.c.longs = [l for l in e.c.longs if not e.t(96) <= l.tick <= e.t(97)]
 for g in source.longs:
     if e.t(96) <= g.tick <= e.t(97):
-        if not g.head:
-            e.cut(g.tick/384, 2)
+        if g.tick == e.t(96):
+            e.cut(96, 2)
+        elif not g.head:
+            n = e.note(g.tick/384, 2)
+            n.cell, n.width = (8 if g.tick == e.t(96.5) else 13), 3
         e.c.longs.append(Long('SLD', path(g), ex=not g.head, air='AIR' if g.flick else ''))
 
 # 97.5, 103.5, 105.5, 107.5: the centred pairs are separate hands,

@@ -68,7 +68,14 @@ for key, a in ((2, 'AUR'), (12, 'AUL')):
     e.cut(29, key); e.long(29, key, end=True).air = a
 # 29.63: two slides that cross over the held ones in 0.1 s, judged nowhere: decoration on them
 for key in (1, 12): e.drop(29.625, key)
-head(29.8125, 2); head(29.8125, 13)
+# m29.8125: the two unjudged tails continue outwards.
+# Strike the parts of the gold taps beyond the old edges and
+# show a relay on each hand before the strips move out.
+for key, x, edge in ((2, 3, 0), (13, 9, 13)):
+    n = e.note(29.8125, key)
+    n.cell, n.width = edge, 3
+    l = e.long(29.8125, key)
+    l.points[:1] = [(l.tick, x, 4, True), (l.tick + 3, 0 if x == 3 else 11, 5, False)]
 # 35-37: the trace where the slide ends is its tail; the one beside it ends the other hand's guide
 for m, key in ((35.125, 9), (35.5, 5), (35.875, 9), (36.875, 7)): e.c.notes = [n for n in e.c.notes if not (n.tick == e.t(m) and n.cell <= key < n.cell + n.width)]
 
@@ -149,14 +156,18 @@ for m in (50.5, 50.625, 50.75): e.cut(m, 8)
 for m, kind, cell in ((50.5, 'CHR', 0), (50.625, 'TAP', 8), (50.75, 'TAP', 0)): e.add(kind, m, cell, 8, air='AIR')
 # 50.875, 51.875: three slides side by side, two of them swapping places every tick: an effect, kept.
 
-# 53: a slide that shakes wider until the full-width tap; let go just before it (PJSK judges no end)
+# m53: keep the shaking path up to the contraction before the full-width hit.
 # 53.875-54.25: the two sweeps right are FLKs 0.025 s apart; draft.py halves their tails (12-16 twice).
 head(53, 6); reshape(53, 6, (53, 5, 3), (53.1875, 2, 9))
 # 53.25-53.5: a full-width critical tap, then traces that close in to keys 8-10.7 and open out again,
 # 0.016 s apart, and a full-width flick up: every one of them covers 8-10.7, PJSK's hand stays there.
-# One slide of that shape from the tap; its hand lifts at 53.5 while the other starts the next slide.
-e.cut(53.25, 8); e.clear(53.26, 53.49, ('FLK',))
-e.slide((53.25, 0, 16), (53.3281, 8, 3, False), (53.4219, 8, 3, False), (53.5, 8, 8), ex=True, air='AIR')
+# m53.25: keep the full-width accent on the side clear of
+# the pulse. The right strip continues without a new head
+# and lifts at 53.5 when the left takes the next slide.
+tap = e.note(53.25, 8)
+tap.cell, tap.width = 0, 4
+e.clear(53.26, 53.49, ('FLK',))
+e.slide((53.25, 4, 12), (53.3281, 8, 3, False), (53.4219, 8, 3, False), (53.5, 8, 8), ex=True, air='AIR')
 reshape(53.5, 1, (53.5, 0, 5), (53.625, 0, 4))
 for key in (5, 9): e.cut(53.625, key)
 reshape(53.625, 5, (53.625, 4, 4), (53.75, 4, 4), ex=False)

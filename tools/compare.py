@@ -46,6 +46,24 @@ def missing(p, c, slack=5):
     return sorted(out)
 
 
+def relay_taps(p, c):
+    """Original taps covered only by a visible step. The path already
+    reaches them, but check whether the other hand needs a separate
+    strike (SAN値直葬 MASTER m130). A trace is meant to pass held."""
+    heads, steps = {}, {}
+    for t, x, w, _ in c.heads(): heads.setdefault(t, []).append((x, w))
+    for l in c.longs:
+        if l.kind != 'SLD': continue
+        for t, x, w, shown in l.points[1:-1]:
+            if shown: steps.setdefault(t, []).append((x, w))
+    for n in p.notes:
+        if n.trace or n.tick not in steps: continue
+        x, w = span(n.cell, n.width)
+        if any(over(x, w, *q) for q in heads.get(n.tick, ())): continue
+        if any(over(x, w, *q) for q in steps[n.tick]):
+            yield n.tick, x, w
+
+
 def sweep_restarts(p, c, slack=4):
     """Trace sweeps starting on keys just released, for a person to
     review. A genuine tap or a new long note is a separate gesture."""
@@ -241,6 +259,8 @@ if __name__ == '__main__':
     gone = [m for m in missing(source, ours) if inside(m[0] / RES)]
     print(len(gone), 'PJSK notes nothing is hit for')
     for t, cell, w, what in gone: print(f'  {t / RES:8.3f}  keys {cell:.0f}-{cell + w - 1:.0f}  {what}')
+    for t, x, w in relay_taps(source, ours):
+        if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  original tap has only a SLIDE step')
     for t, x, w in sweep_restarts(source, ours):
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  trace sweep starts on a long note tail')
     for t, x, w in sweep_landings(source, ours):

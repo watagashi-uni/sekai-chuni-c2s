@@ -10,14 +10,14 @@ e = start()
 e.c.lines = [l for l in e.c.lines if l.points[0][0] != e.t(7.5)]
 e.cut(7.5, 1); e.cut(7.625, 9)
 e.slide((7.5, 0, 3), (7.625, 8, 3))
-# 22.5, 44.5: the critical slide held from 22.25 ends on 4-9 under a plain TAP 4-12 that is the head
-# of the next slide (headless in PJSK): the TAP is that head, as wide as the tap and narrowing to the
-# slide at once; the hand is on its keys already, an ExTAP (as 0671).
+# m22.5 and 44.5: the tap extends three keys to the right of
+# the approaching strip. Hit those keys beside its relay and keep
+# the separate outside gold accents. Continue on the original arc.
 for m in (22.5, 44.5):
-    e.cut(m, 5)
-    l = e.long(m, 8); t = l.points[0][0]
-    l.points[0:1] = [(t, 4, 8, True), (t + 8, 7, 5, False)]
-    l.ex = True
+    n = e.note(m, 5)
+    n.cell, n.width = 9, 3
+    l = e.long(m, 8)
+    l.points[:1] = [(l.tick, 4, 5, True), (l.tick + 8, 7, 5, False)]
 # 31.25-31.958: three TAPs each with a guide that stays on its keys for a 1/8 and two traces on it:
 # the finger stays down along the guide. A HOLD each from the TAP to the last trace, not a TAP and
 # two FLKs rubbed in place.
