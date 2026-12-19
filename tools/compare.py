@@ -182,9 +182,20 @@ def let_go(p, c):
 def forgiven(p, c, seconds=0.15):
     """[(tick, tick, keys, keys)] of notes this close, one after the other, that
     share a key in c and share none in PJSK. Traces are not struck there."""
-    real = sorted([(n.tick, n.cell, n.cell + n.width) for n in p.notes if not n.trace] + [(l.tick, l.points[0][1], sum(l.points[0][1:3])) for l in p.longs if l.kind != 'GUIDE' and l.head])
     at, common = {}, lambda a, b: min(a[1], b[1]) - max(a[0], b[0])
     for t, cell, w, _ in c.heads(): at.setdefault(t, []).append((cell, cell + w))
+    # At a joined head the only new press may be the tap alongside
+    # the step (0107 MASTER m35.75). Rounding can put a third of
+    # that tap inside the original head. Do not count it twice.
+    steps = {(t, x, w) for l in c.longs for t, x, w, v in l.points[1:-1] if v}
+    real = [(n.tick, n.cell, n.cell + n.width) for n in p.notes if not n.trace]
+    for l in p.longs:
+        if l.kind == 'GUIDE' or not l.head: continue
+        t, x, w, _ = l.points[0]
+        a, v = span(x, w)
+        if (t, a, v) in steps and not any(common(o, (a, a + v)) > 0 for o in at.get(t, ())): continue
+        real.append((t, x, x + w))
+    real.sort()
     ours = [max((o for o in at.get(t, ()) if common(o, (a, b)) > 0.3), key=lambda o: common(o, (a, b)), default=None) for t, a, b in real]
     out = []
     for i, x in enumerate(real):
