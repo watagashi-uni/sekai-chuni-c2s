@@ -90,7 +90,11 @@ for m, key in reversed(((165.875, 5), (166.125, 9), (166.375, 9), (167.875, 5), 
                (169.875, 5), (170.125, 9), (170.375, 9), (188.75, 8), (190.75, 8))):
     struck_again(m, key)
 # 180.25-180.5: traces 1/48 all over the field, then a flick up over all of it: a scrub of 1/16, left and right.
-e.clear(180.26, 180.49, ('FLK',)); e.unhold(180.25, 9)   # (a TAP with a guide to a trace: struck in the scrub)
+e.clear(180.26, 180.49, ('FLK',))
+# 180.25: two of the four taps have become slides through the same
+# traces as the scrub. Restore both taps, including the gold left one.
+e.unhold(180.25, 0, 'CHR')
+e.unhold(180.25, 9)
 for i in range(1, 4): e.add('FLK', 180.25 + i / 16, 0 if i % 2 else 5, 11, flick='L' if i % 2 else 'R')
 # 186.5-187: a critical flick up over the whole field, then twelve wide traces that flick up 0.04 s
 # apart in about the same place: the same flick up again and again. Both hands up in two AIR lines to

@@ -53,7 +53,10 @@ e.glide(8, *((70.5 + i/12, x) for i, x in enumerate((0, 1, 2, 4, 6, 7))),
 # 65.5, 113.5: a hold over the whole width with a wide trace, or flick, every 1/64 on it. And 75.75, 82:
 # such traces alone, 1/48 and 1/24. What is played is a scrub: FLKs every 1/16, left and right.
 e.drop(65.5, 8); e.hold(65.5, 66, 0, 16, ex=True, air='AIR')
-e.unhold(75.75, 9)   # a TAP with a guide to a trace (a SLIDE in the draft), struck in the scrub
+# 75.75: two of the four taps have become slides through the same
+# traces as the scrub. Restore both taps, including the gold left one.
+e.unhold(75.75, 0, 'CHR')
+e.unhold(75.75, 9)
 for m, m2 in ((65.5, 66), (75.75, 76), (82, 82.5), (113.5, 114)):
     e.clear(m + .01, m2 - .01)
     e.c.longs = [l for l in e.c.longs if not (e.t(m) < l.tick < e.t(m2) and l.kind == 'SLD')]   # (sweeps() in the draft)

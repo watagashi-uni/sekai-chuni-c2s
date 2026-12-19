@@ -17,7 +17,7 @@ import build, marks, publish, settings   # noqa: E401,E402
 from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
 from check import check, overlapping_tips, slide_links   # noqa: E402
 from compare import (forgiven, long_trace_rubs, made_up, missing, repeated_sweeps,
-                     sweep_landings, sweep_restarts)   # noqa: E402
+                     scrub_slides, sweep_landings, sweep_restarts)   # noqa: E402
 from demo import Score, demo   # noqa: E402
 from draft import draft, finish, guard, sweep_paths, sweep_relays, tail_traces   # noqa: E402
 from edit import Edit   # noqa: E402
@@ -592,6 +592,23 @@ class Edits(Charts):
         self.assertEqual(repeated_sweeps(p, c), [])
         e.slide((1, 4, 4), (1.09375, 8, 4), (1.125, 9, 4), (1.25, 4, 4))
         self.assertEqual(repeated_sweeps(p, c), [(384, 4, 4)])
+
+    def test_wide_flicks_over_a_draft_slide(self):
+        # 0668 APPEND m75 and 0676 APPEND m180: a tap starts
+        # both a hand-written rub and a slide made from its traces.
+        s = Score()
+        s.tap(1, 0, 3, crit=True)
+        for i in range(1, 9): s.trace(1 + i/32, i, 3)
+        p = self.pjsk(s)
+        e = Edit(Chart())
+        e.slide((1, 0, 4), (1.125, 5, 4), (1.25, 11, 4))
+        for i in range(1, 4): e.add('FLK', 1+i/16, 0 if i % 2 else 5, 11)
+        self.assertEqual(scrub_slides(p, e.c), [(384, 0, 4)])
+        # An original held path through the same gestures is independent.
+        s.chain((1, 0, 3), (1.25, 8, 3))
+        self.assertEqual(scrub_slides(self.pjsk(s), e.c), [])
+        e.unhold(1, 0, 'CHR')
+        self.assertEqual(scrub_slides(p, e.c), [])
 
     def test_long_trace_rub_is_a_review_hint(self):
         # 0503 APPEND m48-55: each step is too slow to be grouped
