@@ -214,6 +214,11 @@ def check(chart):
     S = chart.seconds
     def say(t, text): found.append((t, f'{at(t)} {text}'))
     for t, what in doubled(chart): say(t, what)
+    for l in chart.longs:
+        for t, x, w, _ in l.points:
+            left, width = round(x, 3), round(w, 3)
+            if not (left >= 0 and width > 0 and left + width <= 16 + 1e-6):
+                say(t, f'{l.kind} point outside the slider at {left:g}+{width:g}')
     for t in rapid_lifts(chart): say(t, RAPID_LIFT)
     for a, b in slide_links(chart):
         say(b.tick, f'SLIDE starts on a SLIDE tail after {S(b.tick) - S(a.last):.3f}s')

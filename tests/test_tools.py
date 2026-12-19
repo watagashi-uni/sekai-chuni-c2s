@@ -16,10 +16,10 @@ sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
 import build, marks, publish, settings   # noqa: E401,E402
 from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
 from check import check, overlapping_tips, slide_links   # noqa: E402
-from compare import (forgiven, long_trace_rubs, made_up, missing, repeated_sweeps,
+from compare import (forgiven, long_trace_rubs, made_up, missing, relay_taps, repeated_sweeps,
                      scrub_slides, sweep_landings, sweep_restarts)   # noqa: E402
 from demo import Score, demo   # noqa: E402
-from draft import draft, finish, guard, sweep_paths, sweep_relays, tail_traces   # noqa: E402
+from draft import approach, draft, finish, guard, sweep_paths, sweep_relays, tail_traces   # noqa: E402
 from edit import Edit   # noqa: E402
 from hands import play   # noqa: E402
 
@@ -221,6 +221,18 @@ class Draft(Charts):
             if case == 'flick': e.add('FLK', 1.25, 5, 6)
             count = len(e.c.longs)
             self.assertEqual(len(finish(None, e.c).longs), count, case)
+
+    def test_a_taper_at_the_wall_stays_inside_after_rounding(self):
+        s = Score()
+        s.chain((1, 9, 3), (1.25, 4, 4))
+        c, _ = draft(self.pjsk(s))
+        strip, = c.longs
+        points = [(480, 5, 6, True), (398, 10.22, 5.78, False), (384, 12, 4, True)]
+        strip.points = approach(points, 8, 3, [])[::-1]
+        self.assertEqual(self.again(c).longs[0].points[1], (398, 10.658, 5.342, False))
+        self.assertFalse(any('outside the slider' in msg for _, msg in check(c)))
+        strip.points[1] = (398, 10.658, 5.343, False)
+        self.assertTrue(any('outside the slider' in msg for _, msg in check(self.again(c))))
 
     def test_a_slow_scroll_can_hide_a_same_key_gap(self):
         s = Score()
@@ -516,6 +528,21 @@ class Draft(Charts):
         # A genuinely overlapping attack must still be reported.
         c.notes.append(Note('TAP', 480, 5, 5))
         self.assertEqual(len(forgiven(p, c)), 1)
+
+    def test_a_real_tap_can_be_hidden_by_a_step_but_a_trace_belongs_there(self):
+        s = Score()
+        s.tap(1.25, 0, 5, crit=True)
+        s.tap(1.25, 5, 3)
+        s.trace(1.5, 0, 5, crit=True)
+        p = self.pjsk(s)
+        c, _ = draft(p)
+        c.notes = [n for n in c.notes if n.tick == 480 and n.cell == 7]
+        e = Edit(c)
+        e.slide((1, 4, 3), (1.25, 3, 4), (1.5, 0, 7), (1.75, 4, 3))
+        self.assertEqual(missing(p, c), [])
+        self.assertEqual(list(relay_taps(p, self.again(c))), [(480, 0, 7)])
+        e.add('CHR', 1.25, 0, 3)
+        self.assertEqual(list(relay_taps(p, self.again(c))), [])
 
     def test_a_tap_a_slide_is_swept_into_is_an_extap(self):
         s = Score(); s.chain((1, 0, 3), (1.25, 8, 3)); s.tap(1.25, 8, 3); s.tap(1.25, 0)

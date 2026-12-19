@@ -24,7 +24,10 @@ for g in source.longs:
     p, q = path(g)[0], path(g)[-1]
     e.cut(a, 8)
     if a < 16:
-        first = [(g.tick, 0, 16, True), (g.tick + 4, p[1], p[2], False)]
+        # m13-15.5: the full-width tap starts the other hand
+        # at the far edge. Follow its guide immediately; stretching
+        # the head across the old tip would erase this attack.
+        first = [(g.tick, 0, 16, True), (g.tick + 4, p[1], p[2], False)] if a == 12 else [p]
         e.clear(a, b, ('FLK',))
     else:
         first = [p]

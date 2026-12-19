@@ -25,6 +25,19 @@ e.cut(45.5, 8)
 # Keep all three paths. The thumbs are already there, so give their head an ExTAP and lift together.
 middle = e.long(50, 8)
 middle.ex, middle.air = True, 'AIR'
+# m51: three pairs of opposite, fast sweeps. Split each
+# widening pair at the centre. The left and right hands strike
+# separately, then rub outwards through both traces in 32 ms.
+for i, (x, w) in enumerate(((5, 3), (4, 4), (3, 5))):
+    m = 51 + 1/6 + i/4
+    e.drop(m, 7)
+    e.cut(m + 1/12, 8)
+    for start, side in ((m, 'L'), (m + 1/12, 'R')):
+        e.add('CHR', start, x if side == 'L' else 8, w)
+        for j, distance in enumerate(((1, 2), (1, 3), (2, 3))[i], 1):
+            cell = x - distance if side == 'L' else 8 + distance
+            e.add('FLK', start + j/48, cell, w, flick=side)
+
 # 56.5-57.25: the field in four critical notes that flick, a hand on each half. Thinning one hand's
 # AIRs (0.25 s apart) left one of the two notes it strikes together with an AIR and not the other:
 # both or neither. Left: 56.5, 56.875, 57.25; right: 56.75, 57.25.

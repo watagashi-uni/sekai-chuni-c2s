@@ -77,4 +77,13 @@ for slide in (r, e.long(77, 1), e.long(79, 13)):
             if (x < 8) == (slide.points[0][1] == 0):
                 pts[n.tick] = (x, w, True)
     slide.points = [(t, *pts[t]) for t in sorted(pts)]
+# m51: four rightward sweeps, each with a true centre tap
+# after the first guide. Let the slide carry on and leave the
+# centre attack to the left of its step, clear of the held hand.
+for i in range(4):
+    m = 51 + i/4
+    e.drop(m, 1)
+    e.drop(m + 1/8, 6)
+    e.glide(5, (m, 0), (m + 1/8, 7), (m + 5/24, 11))
+    e.add('CHR', m + 1/8, 5, 2)
 save(e, 444, 31)

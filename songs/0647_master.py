@@ -6,10 +6,17 @@ source = load_pjsk(sys.argv[1])
 
 
 def from_tap(l, tap):
-    # Preserve the original attack width and the strip it leads to.
+    # m54-90: a wide pickup sometimes spans a strip about to
+    # end AND a new one on the opposite side. Start on the new
+    # strip itself. A widened head would swallow the other hand's
+    # attack when the two strips are joined.
     t, x, w, _ = l.points[0]
     l.ex = l.ex or tap.kind == 'CHR'
-    if (x, w) != (tap.cell, tap.width):
+    other_side = t/384 in (54.6875, 55.25, 55.8125, 56.375, 58.125,
+                           62, 62.5, 69.5, 70, 70.5, 77.5, 79.5, 80,
+                           80.5, 81.75, 83, 85.5, 87.5, 88, 88.5,
+                           89.75, 90.75)
+    if not other_side and (x, w) != (tap.cell, tap.width):
         l.kind = 'SLD'
         l.points[0] = (t, tap.cell, tap.width, True)
         l.points.insert(1, (t + 2, x, w, False))
@@ -113,7 +120,14 @@ for base in (78, 86):
 for m in (93.5, 94.5, 95.5, 97.5, 101.5, 102.5, 104.5, 109.5, 110.5, 111.5, 113.5, 117.5, 118.5, 120.5):
     run = [n for n in source.notes if n.trace and e.t(m) < n.tick <= e.t(m) + 36]
     e.clear(m, m + .1)
-    e.slide((m, 0, 16), *((n.tick/384, *span(n.cell, n.width), n == run[-1]) for n in run), ex=True)
+    # m93/97/101 and m109/113/117: a full hit comes on the
+    # centre slide. Carry its shrinking side through a step and
+    # put the fresh gold accent on the free outer five keys.
+    x, w = 0, 16
+    if m in (93.5, 97.5, 101.5, 109.5, 113.5, 117.5):
+        x, w = span(run[0].cell, run[0].width)
+        e.add('CHR', m, 0 if x else 11, 5)
+    e.slide((m, x, w), *((n.tick/384, *span(n.cell, n.width), n == run[-1]) for n in run), ex=True)
 
 # m99 and 115. The full gold tap divides between a new held
 # half and the opposite up trace. Keep all four changes of hand
@@ -167,7 +181,10 @@ for tap in [n for n in source.notes if n.tick >= e.t(130) and not n.trace]:
     if points:
         end, x, w, _ = points.pop()
         assert end == t + 3
-        points.extend([(t - 3, x, w, False), (t, 8 if x == 8 else 0, 8, True), (end, x, w, False)])
+        # Keep the original gold hit on the three keys
+        # outside the held strip. The turn itself is a relay.
+        e.add('CHR', t/384, 13 if x == 8 else 0, 3)
+        points.extend([(t - 3, x, w, False), (t, x, w, True), (end, x, w, False)])
     else:
         points.append((t, *span(tap.cell, tap.width), True))
     last = run[-1]
