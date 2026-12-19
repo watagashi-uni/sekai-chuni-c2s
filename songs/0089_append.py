@@ -21,4 +21,7 @@ e.cut(59.015625, 11)
 l = e.long(59.03125, 10)
 l.points[:0] = [(e.t(59), 12, 4, True), (e.t(59) + 6, 11, 4, False)]
 l.ex = True
+# m45.5: both hands travel back to the left. Protect
+# the right pickup just inside the incoming tip.
+e.long(45.5, 9).ex = True
 save(e, 89, 27)

@@ -65,4 +65,7 @@ for m, x, way in ((91.125, 12, 'R'), (91.625, 1, 'L'), (92.125, 12, 'R')):
     for n in e.c.notes:
         if e.t(m) < n.tick < e.t(m + 1/16) and n.kind == 'FLK': n.flick = way
     e.long(m + 1/16, x).ex = True
+# m84.25: keep the tap behind the passing diagonal gold.
+# The sliding hand crosses its keys just before the attack.
+e.kind(84.25, 7, 'CHR')
 save(e, 714, 31)
