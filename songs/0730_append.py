@@ -27,12 +27,13 @@ e.cut(25.5, 8)
 # unjudged end is that end, not a TAP.
 for m, key in ((28, 4), (28.5, 10), (29, 4)): e.cut(m, key)
 e.cut(29.25, 7)
-# 31.86-31.89: three critical traces flicked right one after another, 1/64 apart, over the long note the
-# other hand holds (a hold that turns into a slide, kept as one): one swipe to the right, from the end of
-# the slide that came over from the right. The draft lifted the hand into an AIR line at the middle one,
-# off a guide; but the hand is still sweeping along the floor 0.016 s later. A FLK as the others.
+# m31.86: the three critical flicks run right in one motion.
+# Begin it on the held tip itself. Only the two positions
+# beyond the tip need floor flicks. Keep both hands down.
+e.cut(31+330/384, 1)
 e.c.lines = [l for l in e.c.lines if l.points[0][0] != T(31.875)]
-e.kind(31.875, 8, 'FLK'); e.note(31.875, 8, ('FLK',)).flick = 'R'
+e.kind(31.875, 8, 'FLK')
+e.note(31.875, 8).flick = 'R'
 # Those four guides fan out from it to the edges: a splash over the held note, drawn as yellow trails
 # along the middle of each, as PJSK draws them.
 fan = [g for g in pjsk.longs if g.kind == 'GUIDE' and T(31.87) <= g.tick <= T(31.88)]

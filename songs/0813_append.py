@@ -12,6 +12,17 @@ for m, key in ((7.5026, 14), (7.6406, 2), (7.875, 11), (8, 5), (8.15625, 14)):
 for m, *keys in ((9, 1, 4, 6, 12), (14.6875, 14), (16.125, 3), (19.125, 14), (21.125, 14), (21.625, 1), (26.5, 1, 14), (33, 1), (33.6875, 1), (34.5, 14),
                  (35.375, 1, 14), (45.75, 14), (57.3125, 2), (58.875, 3), (85.25, 14), (102.5, 8)):
     for key in keys: e.cut(m, key)
+# m20/52: the chords supply the unjudged heads. Several
+# strips converge on a single directed trace. Lift once off
+# the common tip and leave no separate flick there.
+for m, keys in ((20.375, [1, 7, 11]), (52.25, [0, 4, 8, 12])):
+    for x in keys:
+        n = e.note(m, x)
+        e.long(m, x).ex = n.kind == 'CHR'
+        e.c.notes.remove(n)
+for m, key, air in ((20.625, 9, 'AUR'), (52.75, 7, 'AIR')):
+    e.cut(m, key)
+    e.long(m, key, end=True, slack=0).air = air
 # 35.75: four keys, and four traces on them 0.07 s later, where what hangs on them ends: one hit
 for key in (1, 5, 10, 14): e.cut(35.7995, key)
 # 19, 34.75: slides that shake every tick: an effect, kept.
