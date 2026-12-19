@@ -117,6 +117,27 @@ def long_trace_rubs(p, c):
             if len(set(run)) >= 10 and c.seconds(run[-1]) - c.seconds(run[0]) >= 1.2 - 1e-9]
 
 
+def scrub_slides(p, c):
+    """A wide back-and-forth rub hand-written over the very same
+    traces that the draft turned into a SLIDE (0668 APPEND m75).
+    Actual held strips under independent swipes must stay."""
+    rub = [n for n in c.notes if n.kind == 'FLK' and n.width >= 8]
+    if len(rub) < 3: return []
+    out = []
+    traces = [n for n in p.notes if n.trace and not n.flick]
+    for l in c.longs:
+        if l.kind != 'SLD': continue
+        t, x, w, _ = l.points[0]
+        hits = [n for n in rub if t < n.tick < l.last]
+        if len({n.tick for n in hits}) < 3: continue
+        if not (any(n.cell == 0 for n in hits) and any(n.cell + n.width == 16 for n in hits)): continue
+        if any(g.kind != 'GUIDE' and g.tick <= t < g.last and over(x, w, *g.at(t)) for g in p.longs): continue
+        steps = {n.tick for n in traces if t < n.tick <= l.last and over(*span(n.cell, n.width), *l.at(n.tick))}
+        if len(steps) >= 4 and max(steps) - min(steps) >= (l.last - t) / 2:
+            out.append((t, x, w))
+    return out
+
+
 def repeated_sweeps(p, c):
     """A hand-drawn SLIDE and a draft SLIDE may follow the same row
     of traces. Distinct branches sharing only a start are fine."""
@@ -215,6 +236,8 @@ if __name__ == '__main__':
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  trace sweep ends just before a long note head')
     for t, x, w in repeated_sweeps(source, ours):
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  two SLIDEs follow the same traces')
+    for t, x, w in scrub_slides(source, ours):
+        if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  check for a trace SLIDE under a wide flick run')
     for t, u, count in long_trace_rubs(source, ours):
         if t < a.to * RES and u >= a.first * RES:
             print(f'  {t / RES:8.3f}-{u / RES:.3f}  {count} FLKs from traces over {ours.seconds(u) - ours.seconds(t):.2f}s: check for a held path')
