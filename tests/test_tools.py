@@ -878,6 +878,23 @@ class Edits(Charts):
 
 
 class Check(Charts):
+    def test_air_line_needs_the_actual_ground_key_or_release(self):
+        # A red tap became gold, and a SLIDE release was accidentally
+        # swallowed by a longer path. Both break the original attachments.
+        s = Score()
+        s.tap(1, 0, 3, crit=True)
+        s.chain((2, 0, 3), (2.25, 3, 3), (2.5, 6, 3))
+        c = draft(self.pjsk(s))[0]
+        e = Edit(c)
+        e.line(1, 1, 1.5, via=[(1.25, 0, 4, 5, True)])
+        e.line(2.5, 8, 3)
+        def errors():
+            return [t for t, msg in check(self.again(c)) if 'AIR line has no matching' in msg]
+        self.assertEqual(errors(), [])  # includes the AHD continuation
+        c.lines[0].target = 'TAP'
+        c.lines[1].points[0] = (864, 4, 4, 5, False)
+        self.assertEqual(errors(), [384, 864])
+
     def found(self, score, *edits):
         c = draft(self.pjsk(score))[0]
         for edit in edits: edit(c)

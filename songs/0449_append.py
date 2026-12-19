@@ -32,10 +32,11 @@ e.long(27.78125, 0).ex = True
 # the last pair before an empty bar
 for k, a in ((1, 'AUL'), (14, 'AUR')): e.kind(33.25, k, 'CHR'); e.air(33.25, k, a)
 e.burst(33.25)
-# 38, 39: the same zigzag as 34-37, without the guide
+# m38/39: the same zigzag as m34-37, without the guide.
+# Set the gold pickup before attaching the AIR line to it.
 for a, k, k2, k3, k4 in ((38, 2, 8, 0, 5), (39, 12, 6, 14, 9)):
-    e.line(a+96/384, k, a+264/384, k4, via=[(a+144/384, k2, 2, 5), (a+216/384, k3, 2, 5)])
     e.kind(a+96/384, k, 'CHR')
+    e.line(a+96/384, k, a+264/384, k4, via=[(a+144/384, k2, 2, 5), (a+216/384, k3, 2, 5)])
     e.clear(a+100/384, a+260/384, ('TAP', 'CHR'), (0, 12) if a == 38 else (4, 16))
 # 40.375: a flick along a slide that runs into the long one held: a swipe, no lift
 for t, k, k2, f in ((144, 3, 5, 7), (240, 1, 4, 6), (336, 0, 3, 4)):

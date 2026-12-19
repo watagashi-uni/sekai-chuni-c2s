@@ -237,6 +237,17 @@ def check(chart):
         for a, b in zip(row, row[1:]):
             if min(a[1], b[1]) > max(a[0], b[0]) and not ({a[2], b[2]} & {'HLD', 'SLD'}): say(t, f'{a[2]} {a[0]}-{a[1]} over {b[2]} {b[0]}-{b[1]}')
     for line in chart.lines:
+        # AHD can continue a previous AIR line. Ground starts, however,
+        # must still match after a CHR change or a SLIDE splice.
+        t, x, w = line.points[0][:3]
+        if line.target in ('HLD', 'SLD'):
+            attached = any(l.kind == line.target and l.points[-1][:3] == (t, x, w)
+                           for l in chart.longs)
+        elif line.target in ('TAP', 'CHR', 'FLK'):
+            attached = (x, x+w, line.target) in heads.get(t, ())
+        else:
+            attached = True
+        if not attached: say(t, f'AIR line has no matching {line.target} at {x}-{x+w}')
         for a, b in zip(line.points, line.points[1:]):
             if b[4] and S(b[0]) - S(line.points[0][0]) < AIR_SECONDS: say(a[0], f'AIR line of {S(b[0]) - S(line.points[0][0]):.2f}s')
     up = [(l.points[0][0], l.points[-1][0], l.points[0][1], sum(l.points[0][1:3])) for l in chart.lines]
