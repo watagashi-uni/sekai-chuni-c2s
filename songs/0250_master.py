@@ -26,9 +26,15 @@ e.air(12, 10, 'AUR'); e.air(17.75, 8, 'AUL')
 # 42.875-43.125: the flicks at 42.875 (0-8) and 43.125 (4-12) are both the left hand's (the right one
 # ends its slide on 12-16 at 43.125), 0.23 s apart: only the last; the right hand's next is at 43.375.
 e.air(42.875, 4, ''); e.air(43.125, 8, 'AIR')
-# 119.25: as at 117.25 on the other side, the hand at the edge flicks up before the other one plays
-# the two full-width keys after it, the last flicked.
-e.air(119.25, 10, 'AIR')
-# Other flicks without an AIR are one hand's runs closer than 0.25 s (every beat at 260 BPM is 0.23 s):
-# only the last of each is lifted (draft), as at 4.75-6, 30.5-31.75, 46.5-48, 116-117.5, 120-122.
+# 116-119: each double has one up flick, left for six beats, then
+# right for six. The other hand plays the full-width singles between
+# them. A beat at 260 BPM (231 ms) is enough for each lift, as in the
+# ULTIMA doubles at 136-139. Keep the two full-width lifts as well.
+for i in range(6):
+    e.air(116 + i / 4, 1)
+    e.air(118 + i / 4, 14)
+# 120-121: the doubles travel inwards and out again. The up flick
+# stays on the left of the pair for four beats, then on the right.
+for i, key in enumerate((1, 6, 6, 1, 14, 9, 9, 14)):
+    e.air(120 + i / 4, key)
 save(e, 250, 36)

@@ -71,6 +71,16 @@ for m in (93.75, 94.75):
         if n.kind == 'FLK' and e.t(m) < n.tick <= e.t(m + .25):
             n.flick = 'L' if m == 93.75 else 'R'
 
+# 100.625-101: each centre tap leads to two plain traces. Follow
+# each guide once without rubbing into the next 16th. The opposite
+# gold strike at each tip and the left re-strike at 100.8125 stay.
+for m in (100.625, 100.875):
+    e.cut(m, 7)
+    e.clear(m + 1/16, m + 3/16, ('FLK',))
+    ground([n for n in notes(m, m + 1/8) if n.tick == e.t(m) or n.trace])
+# The hand arriving on the left can hit the same keys 75 ms early.
+e.kind(100.8125, 1, 'CHR')
+
 # m107-110. None of these three return guides starts with a
 # flick. Follow each trace on the ground. At 107.625 leave the
 # left release and its outward swipes alone. At 108.125 the

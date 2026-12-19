@@ -100,8 +100,16 @@ for l in heads(19.875):
     l.points.append(path(g)[-1])
     assert e.clear(g.tick/384, (g.last + 1)/384, ('FLK',)) == 2
 
-# 21: the final left trace flicks up with the right tap.
-lift(21, 1)
+# 20.625-21: two short guides among the alternating taps. Move
+# through the middle of each without rubbing into the next strike.
+# The last left trace lifts together with the real right-hand tap.
+for m, x, mid, tip in ((20.625, 7, 9, 12), (20.875, 5, 3, 0)):
+    e.cut(m, x)
+    e.cut(m + 1/16, mid)
+    e.cut(m + 1/8, tip)
+    e.glide(4, (m, x), (m + 1/16, mid), (m + 1/8, tip), air='AIR' if tip == 0 else '')
+# The right fingertip can catch this pickup while leaving the strip.
+e.kind(20.8125, 10, 'CHR')
 # 22.125: the short swipe moves to the right. The next three long
 # sweeps start on the rightmost tap while the other hand lifts from
 # the middle at 22.5 and 22.75, a quarter second apart.
@@ -419,9 +427,19 @@ ground([n for n in ns if n.tick < T(109.375) or n.cell >= 9])
 ground([n for n in ns if n.tick >= T(109.375) and n.cell < 7])
 e.long(109.625, 11).ex = True
 
-# 49-50 and 57.5-58.5: the short swipes travel left even when
-# starting on the right. At 58.375 they reverse. At 63 the first
-# trace follows the second hand leftward. The narrow critical steps
+# 58: four guided strokes each start with their own attack. Keep
+# the gold pickups and both short plain heads. A single held move
+# per stroke leaves the other hand free to start the next one.
+for i, (x, mid, tip) in enumerate(((7, 9, 12), (7, 4, 1), (11, 8, 5), (0, 3, 5))):
+    m = 58 + i/8
+    e.cut(m, x)
+    e.cut(m + 1/24, mid)
+    e.cut(m + 1/12, tip)
+    e.glide(4, (m, x), (m + 1/24, mid), (m + 1/12, tip), ex=i % 2 == 0)
+
+# 49-50 and 57.5-58: the short swipes travel left even when
+# starting on the right. At 63 the first trace follows the
+# second hand leftward. The narrow critical steps
 # between the inward swipes at 68, 92 and 109 take their direction.
 def swipe(m, end, way):
     for n in e.c.notes:
@@ -432,8 +450,6 @@ def swipe(m, end, way):
 
 swipe(49.5, 50.25, 'L')
 swipe(57.5, 58, 'L')
-swipe(58.25, 58.375, 'L')
-swipe(58.375, 58.5, 'R')
 swipe(63, 63.04, 'L')
 for i in range(8):
     swipe(68.25 + i/8, 68.25 + (i + 1)/8, 'RL'[i % 2])

@@ -2,7 +2,7 @@
 from song import *
 from draft import path, span, trail
 e = start()
-source = load_pjsk(sys.argv[1])
+source = e.source
 # 5, 13, 21, 29, 35 and 44: all nine guides start on ordinary or gold taps,
 # never on lifts. Put their missing traces back under the fingers.
 e.c.lines.clear()
@@ -10,7 +10,7 @@ for g in source.longs:
     if g.kind != 'GUIDE': continue
     m, end = g.tick / 384, g.last / 384
     pts = path(g)
-    if m in (5.5, 5.75, 13.5, 13.75, 44.125):
+    if m in (5.5, 5.75, 13.5, 13.75):
         # The 16ths sweep left, 73 ms apart. Keep each stroke and the other
         # hand's taps, including the new pickup on the right at 5.75 and 13.75.
         e.cut(end, pts[-1][1])
@@ -18,6 +18,48 @@ for g in source.longs:
         for n in source.notes:
             if n.trace and g.tick < n.tick <= g.last:
                 e.add('FLK', n.tick / 384, *span(n.cell, n.width), flick='L')
+    elif m in (7.25, 7.5, 7.75, 44.125, 44.5, 52.75, 53, 53.5):
+        # 7, 44, 52-53: follow the guide without rubbing into the
+        # other hand's taps. Keep the turn at 7 + 5/6, the widening
+        # round trip at 53 and the left-hand rhythm under both runs at 44.
+        e.cut(m, pts[0][1])
+        if m == 44.125:
+            e.cut(end, pts[-1][1])  # the two gold anchors of the draft AIR line
+        else:
+            e.clear(m + 1/384, end + 1/384, ('FLK',))
+        if m in (44.125, 44.5):
+            nodes = [(n.tick / 384, round(n.cell)) for n in source.notes
+                     if n.trace and g.tick < n.tick <= g.last]
+            e.glide(4, (m, pts[0][1]), *nodes)
+        else:
+            # The visible corner is the relay on a return. On the straight
+            # guides finish() places the relay on the fitted edges.
+            e.c.longs.append(Long('SLD', pts, ex=m == 7.75))
+    elif (60 <= m < 60.75 or 62.75 <= m < 63.75 or 65.75 <= m < 66.25
+          or 66.75 <= m < 67.25 or 69.875 <= m <= 71.375 or 118 <= m < 118.5):
+        # 60, 62-63, 65-67, 70-71, 118: each hand travels only a few
+        # keys. Rubbing twice per eighth catches the other hand's taps.
+        # Keep the actual strike at each pickup and the trace halfway
+        # along it. The last left-hand release at 60.75 goes up.
+        mid, = [n for n in source.notes if n.trace and g.tick < n.tick < g.last]
+        e.clear(m + 1/384, end + 1/384, ('FLK',))
+        # 65-67 and 118: leave a key between the releasing hand
+        # and the simultaneous pickup. Both original attacks stay
+        # distinct even where the strips would meet edge to edge.
+        start = {65.75: 2, 118.375: 5}.get(m, pts[0][1])
+        tip = {65.875: 9, 66.125: 10, 66.75: 7, 67: 4,
+               67.125: 5, 118: 2}.get(m, pts[-1][1])
+        step = 2 if m == 67 else round(mid.cell)
+        e.glide(4, (m, start), (mid.tick / 384, step), (end, tip),
+                air='AIR' if end == 60.75 else '')
+        if m == 118:
+            # The previous slide already turns here. Follow its guide
+            # through the corner without a second head or a duplicate trail.
+            l = e.long(118, 8, end=True)
+            l.points += e.c.longs.pop().points[1:]
+            for z in trail(g): e.c.crushes.remove(z)
+        else:
+            e.cut(m, pts[0][1])
     elif m in (21.125, 29.125):
         # The hold begins with a trace on the return. Follow
         # the entire guide and pause there without a new hit.
@@ -35,16 +77,16 @@ for g in source.longs:
         # 76-83: each lone gold tap splits into two curves in the jump.
         # Keep the forks visible as trails without a single midair judgement.
         e.c.crushes.extend(trail(g))
-    elif m in (7.25, 7.5, 23.25, 33, 44.5, 52.75) or 63 <= m < 72:
-        # 7, 23, 33, 44, 52 and 63-71: a short swipe often stays entirely
-        # on one half. Follow its guide, even on the way in towards the centre.
-        direction = 'R' if pts[-1][1] > pts[0][1] else 'L'
+    elif m in (23.25, 33, 68.625):
+        # 23, 33, 68: clear sweeps to the left even on the right half.
         for n in e.c.notes:
-            if n.kind == 'FLK' and g.tick < n.tick <= g.last: n.flick = direction
-# 7.75 and 53 are round trips, with one reversal each.
-e.note(7 + 5/6, 5).flick = 'R'
-e.note(53 + 1/12, 5).flick = 'R'
-e.note(53 + 1/3, 6).flick = 'L'
+            if n.kind == 'FLK' and g.tick < n.tick <= g.last: n.flick = 'L'
+
+# 8, 62-63, 66: the next strike is real, but the previous hand can
+# still be leaving these keys 73-98 ms after the tip. Keep the strikes
+# as gold taps, including the wide right lift at 8.
+for m, k in ((8, 1), (62.9375, 0), (63.125, 12), (63.3125, 5), (63.5, 7), (66.3125, 11)):
+    e.kind(m, k, 'CHR')
 
 # 27: four genuine attacks on successively wider holds. Fingers can stay
 # down on the left as each new hand position opens up to their right.

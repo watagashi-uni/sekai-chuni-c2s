@@ -1,7 +1,7 @@
 """A c2s chart beside the PJSK chart it is made from, and beside the game's own
 chart of the song.
 
-  compare.py append.json ours.c2s [official.c2s --offset 2] [--from 85 --to 110]
+  compare.py append.json ours.c2s [official.c2s --offset 2] [--from 85 --to 110] [--flick-taps]
 
 First every PJSK note nothing in ours is hit for: a key that went missing, or
 one changed on purpose (say so in songs/<name>.py). Every long note that ours
@@ -14,9 +14,10 @@ chart, what each measure is made of in both. --offset: official measure minus
 PJSK measure. Measures are PJSK's, from 0, which is also what ours count.
 """
 import argparse
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from c2s import RES, Long, load_c2s, load_pjsk
-from draft import SWEEP_SECONDS, over, span, sweep_paths, sweep_relays, tail_traces
+from draft import FLK_SECONDS, SWEEP_SECONDS, SWEPT_SECONDS, over, span, sweep_paths, sweep_relays, tail_traces
 from settings import early_master
 
 
@@ -158,6 +159,44 @@ def sweep_landings(p, c):
     return out
 
 
+def flick_taps(p, c):
+    """Pairs to inspect by hand. A FLK can run into a later TAP on
+    the same keys. In short steps along a guide, rubbing to trigger
+    each FLK can also catch a neighbouring TAP (メモリア m60)."""
+    flicks = sorted((n for n in c.notes if n.kind == 'FLK'), key=lambda n: n.tick)
+    if not flicks: return
+    times = [c.seconds(n.tick) for n in flicks]
+    traces = {}
+    for n in p.notes:
+        if n.trace and not n.flick:
+            traces.setdefault(n.tick, []).append(span(n.cell, n.width))
+    slow = set()
+    for g in p.longs:
+        if g.kind != 'GUIDE': continue
+        prev = None
+        for i in range(bisect_right(times, c.seconds(g.tick)), bisect_right(times, c.seconds(g.last))):
+            n = flicks[i]
+            if not over(n.cell, n.width, *g.at(n.tick)): continue
+            if not any(over(n.cell, n.width, x, w) for x, w in traces.get(n.tick, ())): continue
+            if prev is not None:
+                dt = times[i] - times[prev]
+                a = flicks[prev]
+                dx = abs(n.cell + n.width / 2 - a.cell - a.width / 2)
+                # A three-key step in a 205 BPM 16th is about 41 keys/s.
+                # Leave quick single sweeps out of the adjacent-key search.
+                if FLK_SECONDS <= dt <= SWEPT_SECONDS and dx <= 3 and dx <= 42 * dt:
+                    slow.update((prev, i))
+            prev = i
+    for tap in c.notes:
+        if tap.kind != 'TAP': continue
+        t = c.seconds(tap.tick)
+        for i in range(bisect_left(times, t - SWEPT_SECONDS - 1e-9), bisect_right(times, t)):
+            n = flicks[i]
+            overlap = min(n.cell + n.width, tap.cell + tap.width) - max(n.cell, tap.cell)
+            if (overlap > 0 and n.tick < tap.tick) or (i in slow and overlap >= -1):
+                yield n, tap
+
+
 def long_trace_rubs(p, c):
     """Flag sustained rubbing made from traces with no flick of their
     own. A short pause or an accent can fall inside a continuous run.
@@ -294,6 +333,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('source'); ap.add_argument('ours'); ap.add_argument('official', nargs='?')
     ap.add_argument('--offset', type=int, default=0)
+    ap.add_argument('--flick-taps', action='store_true', help='also list FLKs near ordinary TAPs for manual review')
     ap.add_argument('--from', dest='first', type=int, default=0); ap.add_argument('--to', type=int, default=9999)
     a = ap.parse_args()
     source, ours = load_pjsk(a.source), load_c2s(a.ours)
@@ -305,6 +345,12 @@ if __name__ == '__main__':
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  original MASTER long note lost its head')
     for t, x, w in relay_taps(source, ours):
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  original tap has only a SLIDE step')
+    if a.flick_taps:
+        for f, tap in flick_taps(source, ours):
+            if not inside(tap.tick / RES): continue
+            dt = ours.seconds(tap.tick) - ours.seconds(f.tick)
+            print(f'  {tap.tick / RES:8.4f}  TAP {tap.cell}+{tap.width} near FLK {f.cell}+{f.width} '
+                  f'{f.flick} at {f.tick / RES:.4f} ({dt * 1000:.0f} ms)')
     for t, x, w in trace_restarts(source, ours):
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  trace head after a long note: check for a held path')
     for t, x, w in sweep_restarts(source, ours):
