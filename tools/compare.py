@@ -17,6 +17,7 @@ import argparse
 from collections import Counter
 from c2s import RES, Long, load_c2s, load_pjsk
 from draft import SWEEP_SECONDS, over, span, sweep_paths, sweep_relays, tail_traces
+from settings import early_master
 
 
 def hit(c):
@@ -44,6 +45,24 @@ def missing(p, c, slack=5):
         q = l.points[0]
         if l.kind != 'GUIDE' and l.head and not covered(*q[:3]): out.append((*q[:3], 'head of a long note'))
     return sorted(out)
+
+
+def lost_attacks(p, c):
+    """In pre-Trace MASTER every judged long head is a separate strike.
+    A step can satisfy missing() but cannot replace that strike."""
+    if not early_master(p.name): return
+    heads = {}
+    for l in c.longs:
+        if l.head: heads.setdefault(l.tick, []).append(l.points[0][1:3])
+    for l in p.longs:
+        if not l.head or l.kind == 'GUIDE' or l.last - l.tick < 2: continue
+        x, w = span(*l.points[0][1:3])
+        row = heads.get(l.tick, [])
+        best = max(row, key=lambda q: min(q[0]+q[1], x+w) - max(q[0], x), default=None)
+        if best and over(x, w, *best):
+            row.remove(best)
+        else:
+            yield l.tick, x, w
 
 
 def relay_taps(p, c):
@@ -259,6 +278,8 @@ if __name__ == '__main__':
     gone = [m for m in missing(source, ours) if inside(m[0] / RES)]
     print(len(gone), 'PJSK notes nothing is hit for')
     for t, cell, w, what in gone: print(f'  {t / RES:8.3f}  keys {cell:.0f}-{cell + w - 1:.0f}  {what}')
+    for t, x, w in lost_attacks(source, ours):
+        if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  original MASTER long note lost its head')
     for t, x, w in relay_taps(source, ours):
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  original tap has only a SLIDE step')
     for t, x, w in sweep_restarts(source, ours):

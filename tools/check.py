@@ -15,6 +15,7 @@ each of them somewhere).
 from bisect import bisect_left, bisect_right
 import sys
 from c2s import RES, load_c2s
+from settings import early_master
 
 HAND = 11           # keys one hand covers (official charts ask for that much)
 HALF = 8            # keys a hand plays with its fingers while some of them hold: half the field
@@ -64,6 +65,7 @@ def slide_links(chart):
     """SLIDE releases that read like steps into another SLIDE. The short
     window includes offset tips. At a larger gap look for the same keys,
     including gaps that the scroll compresses to a few frames."""
+    direct = early_master(chart.name)
     slides = [l for l in chart.longs if l.kind == 'SLD']
     ends = sorted(slides, key=lambda l: l.last)
     times = [chart.seconds(l.last) for l in ends]
@@ -73,6 +75,9 @@ def slide_links(chart):
         start = chart.seconds(t)
         for a in ends[bisect_left(times, start - .2):bisect_right(times, start)]:
             u, y, v, _ = a.points[-1]
+            # Early MASTER has distinct ground attacks on either side
+            # of a rest (magic number m29/37). Keep the rest intact.
+            if direct and t != u: continue
             overlap = min(x + w, y + v) - max(x, y)
             if overlap <= 0: continue
             stop = chart.seconds(u)
@@ -86,18 +91,6 @@ def slide_links(chart):
                 yield a, b
             elif not a.air and start - stop <= .06 + 1e-9:
                 yield a, b
-            elif not a.air and same and t - u <= RES // 16 and start - stop <= .15 + 1e-9:
-                # m29/37 of magic number: the same hand carries on
-                # after a sixteenth, even at the slower tempo.
-                yield a, b
-            elif not a.air and start - stop <= .125 + 1e-9 and 2 * (t - u) <= min(u - a.tick, b.last - t):
-                # On a longer rest, look for two sustained strips with
-                # identical edges or a diagonal already in motion. Leave
-                # alternating short presses and side changes alone.
-                d = 1 if x + w/2 > y + v/2 else -1
-                if (x, w) == (y, v) or (min(d*(x-y), d*(x+w-y-v)) >= 0 and
-                        moving_part(a.points[::-1], -d) and moving_part(b.points, d)):
-                    yield a, b
 
 
 def moving_part(points, direction):
@@ -119,6 +112,9 @@ def diagonal_links(chart):
     """Two diagonals meet at a corner, with no shared key. Only
     continue if both edges run in the same direction. A stationary
     strip, a fan or a lift is a different gesture."""
+    # These charts have no trace handoffs. Neighbouring keys are
+    # separate attacks even when the two diagonals point the same way.
+    if early_master(chart.name): return
     starts = {}
     for b in chart.longs:
         if b.kind == 'SLD': starts.setdefault(b.tick, []).append(b)

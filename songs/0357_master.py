@@ -2,8 +2,8 @@
 from song import *
 
 e = start()
-# m18.875: the right arc continues into the left through a
-# visible step. Keep the opposite taps and switch hands at m19.875.
+# m18.875: the left arc has a separate head. Keep the opposite
+# taps and the change of hands at m19.875.
 # m39 and 73: three outward flicks move towards the middle
 # while the other hand taps on the outside. Adjacent lifts on
 # this hand are 242 ms apart. Keep the first and third.

@@ -18,16 +18,8 @@ for m, step, way in ((26, 1/32, 'LLL'), (26.25, 1/32, 'RRR'),
 e.place(40.875, 6, 5, 2)
 e.place(44.875, 9, 9, 2)
 
-# m41/45: the inner tip and the return share a lane. Wait
-# there for the second outside tap, then follow the step back.
-for m, x in ((41, 8), (45, 6)):
-    out = e.long(m + 1/4, x, end=True)
-    back = e.long(m + 3/8, x)
-    assert out.points[-1][1:3] == back.points[0][1:3]
-    t, cell, w, _ = out.points[-1]
-    out.points[-1] = (t, cell, w, False)
-    out.points.extend(back.points)
-    e.c.longs.remove(back)
+# m41/45: keep the two distinct arcs. There is an eighth
+# rest on the inside while the outside hand repeats its tap.
 
 # m53/57: the hand free of the curve lifts in the middle,
 # then the sliding hand takes the second up as the first

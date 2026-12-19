@@ -839,7 +839,7 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
     # held() consumes repeated traces and the long-note pass inserts nodes.
     # Keep the source intact for checking the final sweeps after hand edits.
     p = deepcopy(p)
-    c = Chart(bpms=list(p.bpms), mets=list(p.mets), sfl=list(p.sfl))
+    c = Chart(bpms=list(p.bpms), mets=list(p.mets), sfl=list(p.sfl), name=p.name)
     trace_heads = held(p)
     # Without a head and an end it is held all the same; a flash of it is not.
     # A long note of no length is one to strike, if it has a head.
