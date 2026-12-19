@@ -60,6 +60,10 @@ for m in (56.25, 56.75):
     e.slide((m, 0, 5), *((n.tick / 384, *span(n.cell, n.width), n.tick == e.t(m) + 18)
             for n in source.notes if n.trace and e.t(m) < n.tick <= e.t(m) + 18), ex=True)
 
+# 52.25, 53.25 and 76: the two curves meet across the field.
+# Stay down through the full-width turn instead of reattacking it.
+for m in (52.25, 53.25, 76): e.long(m, 8, end=True).air = ''
+
 # 57.5 and 67.5: two and four descending guides respectively across
 # a moving strip. At each reset PJSK gives the outgoing end and next
 # pickup together. Keep the step within two ticks. The other hand

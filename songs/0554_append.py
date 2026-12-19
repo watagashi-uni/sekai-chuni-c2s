@@ -2,16 +2,17 @@
 from song import *
 e = start()
 pjsk = load_pjsk(sys.argv[1])
-# 0, 2: each full gold tap starts two headless branches. Share the
-# yellow head and show the actual second downbeat clear of both
-# unjudged left-hand releases.
+# 0, 2: the first gold tap starts two branches. The left strip runs
+# on at 2. Put the second downbeat on the free right half, then open
+# both paths to their original width without stacking their heads.
 for m in (0, 2):
     e.cut(m, 8)
     for l in e.c.longs:
         if l.tick == e.t(m): l.ex = True
-for key in (1, 5):
-    l = e.long(2, key, end=True)
-    l.points[-1] = (e.t(2) - 6, *l.points[-1][1:])
+for l in e.c.longs:
+    if l.tick == e.t(2):
+        x = 0 if l.last == e.t(3) else 8
+        l.points[:1] = [(l.tick, x, 8, True), (l.tick + 2, 0, 16, False)]
 
 # 17.625, 23: check.py's 3 hands are two. 17.625: a slide narrowed to the middle with keys at both edges
 # (one hand holds it and strikes its own edge, as hands.py finds). 23: a slide head 8 keys wide between

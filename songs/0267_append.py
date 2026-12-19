@@ -42,9 +42,10 @@ for m in (67, 69, 71, 75, 77, 79):
         l.air = r.air
         e.c.longs.remove(r)
     else:
-        # A full-width flick and a new full-width slide: one hand
-        # lifts while the other takes the protected head.
-        e.long(m + .875, 8).ex = True
+        # The slide continues through the full-width flick. Give
+        # the free hand its half of the accent beside the step.
+        n = e.note(m + .875, 8)
+        n.cell, n.width = 8 - a, 8
 # 82.953125: four wide flicked traces run across the two held
 # strips. Sweep to the right as they release, without a third hold.
 e.swipe(83 - 3/64, 1, 'R')

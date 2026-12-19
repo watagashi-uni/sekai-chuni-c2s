@@ -34,6 +34,14 @@ for m, key in ((14.25, 10), (14.75, 8), (15.75, 8), (25.4375, 2), (27.4375, 13),
 # pairs that cross back and forth every tick: effects, kept. The critical tap is the halves' heads.
 e.cut(19.875, 8)
 for key in (5, 9): e.long(19.875, key).ex = True
+# 20.8125: two shaking strips converge on one flash and diverge
+# again. Give each hand half of the flash as a step. The narrow
+# middle branch starts inside it, without a third press.
+for l in e.c.longs:
+    if l.tick == e.t(20.8125):
+        x = 8 if l.air == 'AUR' else 0
+        if l.points[1][0] > l.tick + 2: l.points.insert(1, (l.tick + 2, 7, 2, False))
+        l.points[0] = (l.tick, x, 8, True)
 
 # 25-28: a full-width critical flick sideways that pulls two slides that way: the hand goes along them,
 # it does not lift (no AIR). The right half of the tap is the slides' heads.

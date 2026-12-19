@@ -3,9 +3,9 @@ from song import *
 from draft import drawing
 e = start()
 pjsk = load_pjsk(sys.argv[1])
-# 4-12: the hand free of the expanding full-width slide lifts at 4,
-# then alternates taps and short holds over it. Keep the undulating
-# edges and the entire eight-bar strip.
+# 4-12: the full-width strip continues one tick after the expansion.
+# Stay down through the join and lift at 12. Keep the undulating sides.
+e.long(4, 8, end=True).air = ''
 # 12.875-15.625, 20-23, 30-33, 36-40: branches depart from a
 # common press to draw loops and crescents. They keep their individual
 # curves and releases. Protect the shared starting positions.
@@ -30,6 +30,14 @@ for m, keys in ((16.75, (4, 9)), (17.125, (0, 7))):
 # 26 and 45: one critical tap supplies the narrow head while the
 # full-width strips spread underneath. At 29.25 keep all four
 # distinct taps as the chord that catches the flickering strip.
+# At 26 the right HOLD ends under the same tip. Keep the lift on
+# that release while the SLIDE continues into the full-width strip.
+e.long(25, 5).air = ''
+e.long(25.5, 13).air = 'AIR'
+# Fan into the right half at 26 so the other hand can take over
+# at the centre. Restore the full strip right behind the chord.
+wide = e.long(26, 13)
+wide.points[:1] = [(wide.tick, 8, 8, True), (wide.tick + 2, 0, 16, False)]
 for m, key in ((26, 0), (45, 6)):
     e.cut(m, key)
 for l in e.c.longs:

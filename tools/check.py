@@ -12,6 +12,7 @@ note; an AIR line or AIR CRUSH in the air that arrives while the scroll is fast
 (it rushes into the face). A finding is a place to look at, not always a fault (real charts have
 each of them somewhere).
 """
+from bisect import bisect_left, bisect_right
 import sys
 from c2s import RES, load_c2s
 
@@ -57,6 +58,50 @@ def scrolled(chart):
     """How far the scroll has gone at a time, both in seconds."""
     parts = [(chart.seconds(t), chart.seconds(t + d), v) for t, d, v in chart.sfl]
     return lambda s: s + sum((min(s, b) - a) * (v - 1) for a, b, v in parts if a < s)
+
+
+def slide_links(chart):
+    """SLIDE releases that read like steps into another SLIDE. The short
+    window includes offset tips. At a larger gap look for the same keys,
+    including gaps that the scroll compresses to a few frames."""
+    slides = [l for l in chart.longs if l.kind == 'SLD']
+    ends = sorted(slides, key=lambda l: l.last)
+    times = [chart.seconds(l.last) for l in ends]
+    way = scrolled(chart)
+    for b in slides:
+        t, x, w, _ = b.points[0]
+        start = chart.seconds(t)
+        for a in ends[bisect_left(times, start - .2):bisect_right(times, start)]:
+            u, y, v, _ = a.points[-1]
+            overlap = min(x + w, y + v) - max(x, y)
+            if overlap <= 0: continue
+            stop = chart.seconds(u)
+            same = 2 * overlap >= min(w, v)
+            # A lifted hand flicking out past a different start is a
+            # separate motion (Hibana APPEND 46-51). Keep both hands.
+            if a.air and (x, w) != (y, v) and any(n.kind == 'FLK' and u <= n.tick <= t
+                    and n.cell < max(x + w, y + v) and n.cell + n.width > min(x, y) for n in chart.notes):
+                continue
+            if same and min(start - stop, abs(way(start) - way(stop))) <= .1 + 1e-9:
+                yield a, b
+            elif not a.air and start - stop <= .06 + 1e-9:
+                yield a, b
+
+
+def overlapping_tips(chart):
+    """A pickup at the edge can arrive just before the release it
+    belongs to (0647 MASTER 130-131). Review the two paths by hand."""
+    starts = {}
+    for l in chart.longs:
+        if l.kind == 'SLD': starts.setdefault(l.tick, []).append(l)
+    for a in chart.longs:
+        if a.kind != 'SLD': continue
+        u, x, w, _ = a.points[-1]
+        for t in range(u - 4, u):
+            for b in starts.get(t, ()):
+                y, v = b.points[0][1:3]
+                if a.tick < t and u < b.last and min(x + w, y + v) > max(x, y):
+                    yield a, b
 
 
 STAIR_ON_SLIDE = 'narrow TAP stairs follow the same SLIDE'
@@ -114,6 +159,14 @@ def check(chart):
     def say(t, text): found.append((t, f'{at(t)} {text}'))
     for t, what in doubled(chart): say(t, what)
     for t in rapid_lifts(chart): say(t, RAPID_LIFT)
+    for a, b in slide_links(chart):
+        say(b.tick, f'SLIDE starts on a SLIDE tail after {S(b.tick) - S(a.last):.3f}s')
+    for a, b in overlapping_tips(chart):
+        say(b.tick, f'SLIDE starts {a.last - b.tick} ticks before an overlapping SLIDE tail')
+    for n in chart.notes:
+        if n.kind == 'AIR' and any(l.kind == 'SLD' and l.tick < n.tick < l.last and
+                                   any(q[:3] == (n.tick, n.cell, n.width) for q in l.points) for l in chart.longs):
+            say(n.tick, 'AIR left on a SLIDE step without its release')
     heads = {}
     for n in chart.notes:
         if n.kind != 'AIR': heads.setdefault(n.tick, []).append((n.cell, n.cell + n.width, n.kind))

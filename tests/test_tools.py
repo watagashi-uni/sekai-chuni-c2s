@@ -15,11 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
 import build, marks, publish, settings   # noqa: E401,E402
 from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
-from check import check   # noqa: E402
+from check import check, overlapping_tips, slide_links   # noqa: E402
 from compare import (forgiven, long_trace_rubs, made_up, missing, repeated_sweeps,
                      sweep_landings, sweep_restarts)   # noqa: E402
 from demo import Score, demo   # noqa: E402
-from draft import draft, finish, guard, sweep_paths, tail_traces   # noqa: E402
+from draft import draft, finish, guard, sweep_paths, sweep_relays, tail_traces   # noqa: E402
 from edit import Edit   # noqa: E402
 from hands import play   # noqa: E402
 
@@ -68,16 +68,142 @@ class Draft(Charts):
                              [(0, 3), (3, 2), (5, 3), (8, 3), (11, 2), (13, 3)])])
         self.assertEqual([(n.tick, n.kind) for n in c.notes], [(432, 'TAP'), (768, 'TAP')])
 
-    def test_curved_slide_gives_way_to_the_next_head(self):
+    def test_curved_slides_keep_both_bends_and_one_step(self):
         s = Score()
         s.chain((1, 0, 3, 1), (1.125, 3, 3))
         s.chain((1.125, 3, 3, 2), (1.25, 6, 3))
         s.tap(2, 8)
-        a, b = self.again(draft(self.pjsk(s))[0]).longs
-        self.assertEqual(b.tick, 432)
-        self.assertLess(a.last, b.tick)
-        self.assertGreaterEqual(a.last, b.tick - 6)
-        self.assertGreater(len(a.points), 2)
+        p = self.pjsk(s)
+        c, _ = draft(p)
+        a, b = c.longs
+        self.assertEqual(a.last, b.tick)
+        self.assertEqual(list(slide_links(c)), [(a, b)])
+        self.assertTrue(any('SLIDE starts on a SLIDE tail' in msg for _, msg in check(c)))
+        before = a.points[:-1] + b.points
+        result = self.again(finish(p, c))
+        l, = result.longs
+        self.assertEqual(l.points, before)
+        self.assertEqual([t for t, _, _, v in l.points if v], [384, 432, 480])
+        self.assertEqual(missing(p, result), [])
+        self.assertEqual(list(slide_links(result)), [])
+
+    def test_short_gaps_become_one_path_with_the_original_attack_and_lift(self):
+        s = Score(bpm=200)
+        for m, x, y in ((1, 0, 4), (1.15625, 4, 8), (1.3125, 7, 3)):
+            s.chain((m, x, 3), (m + .125, y, 3))
+        p = self.pjsk(s)
+        c, _ = draft(p)
+        c.longs[0].ex = True
+        c.longs[-1].air = 'AUL'
+        result = self.again(finish(p, c))
+        l, = result.longs
+        self.assertEqual((l.ex, l.air), (True, 'AUL'))
+        self.assertEqual([t for t, _, _, v in l.points if v], [384, 444, 504, 552])
+        self.assertEqual(self.again(finish(p, result)), result)
+
+    def test_wide_step_carries_the_trace_beside_the_following_head(self):
+        s = Score()
+        s.chain((1, 4, 3), (1.25, 0, 12))
+        s.trace(1.25, 5, 7, crit=True)
+        s.chain((1.25, 0, 4), (1.5, 4, 4))
+        p = self.pjsk(s)
+        c = self.again(finish(p, draft(p)[0]))
+        l, = c.longs
+        self.assertIn((480, 0, 16, True), l.points)
+        self.assertEqual(l.at(482), (0, 5))
+        self.assertEqual(missing(p, c), [])
+        self.assertFalse(c.notes)
+
+    def test_adjacent_hands_holds_and_real_gaps_remain_separate(self):
+        s = Score()
+        s.chain((1, 0, 3), (1.25, 1, 3))
+        s.chain((1.25, 4, 3), (1.5, 6, 3))
+        s.chain((1.625, 6, 3), (1.75, 4, 3))
+        s.chain((1.75, 4, 3), (2, 4, 3))
+        p = self.pjsk(s)
+        result = self.again(finish(p, draft(p)[0]))
+        self.assertEqual([l.kind for l in result.longs], ['SLD', 'SLD', 'SLD', 'HLD'])
+        self.assertEqual(list(slide_links(result)), [])
+
+    def test_a_slow_scroll_can_hide_a_same_key_gap(self):
+        s = Score()
+        s.chain((1, 0, 3), (1.25, 3, 3))
+        s.chain((1.328125, 3, 3), (1.5, 6, 3))
+        p = self.pjsk(s)
+        c, _ = draft(p)
+        self.assertEqual(list(slide_links(c)), [])
+        c.sfl = [(480, 30, .5)]
+        self.assertEqual(len(list(slide_links(c))), 1)
+        self.assertEqual(len(self.again(finish(p, c)).longs), 1)
+
+    def test_a_side_tap_stays_clear_when_a_slide_opens_across_it(self):
+        s = Score()
+        s.chain((1, 0, 2), (1.25, 0, 3))
+        s.chain((1.25, 0, 6), (1.5, 0, 3))
+        s.tap(1.25, 3, 3)
+        p = self.pjsk(s)
+        result = self.again(finish(p, draft(p)[0]))
+        l, = result.longs
+        self.assertEqual(l.at(480), (0, 4))
+        self.assertEqual(l.at(482), (0, 8))
+        self.assertEqual(result.notes, [Note('TAP', 480, 4, 4)])
+
+    def test_branch_keeps_the_other_hand_and_a_lift_protects_its_release(self):
+        s = Score()
+        s.chain((1, 0, 3), (1.125, 3, 6))
+        s.chain((1.125, 3, 3), (1.25, 0, 3))
+        s.chain((1.125, 6, 3), (1.25, 9, 3))
+        p = self.pjsk(s)
+        c, _ = draft(p)
+        c.longs[0].air = 'AUL'
+        self.assertEqual(len(finish(p, c).longs), 3)
+        c.longs[0].air = ''
+        result = self.again(finish(p, c))
+        self.assertEqual(len(result.longs), 2)
+        self.assertEqual({l.points[-1][1:3] for l in result.longs}, {(0, 4), (12, 4)})
+
+    def test_lift_and_outward_flick_are_a_different_hand(self):
+        s = Score()
+        s.chain((1, 0, 3), (1.25, 4, 3))
+        s.chain((1.28125, 2, 3), (1.5, 0, 3))
+        p = self.pjsk(s)
+        c, _ = draft(p)
+        c.longs[0].air = 'AUR'
+        c.notes.append(Note('FLK', 486, 8, 4, flick='R'))
+        self.assertEqual(list(slide_links(c)), [])
+        self.assertEqual(len(self.again(finish(p, c)).longs), 2)
+
+    def test_an_early_pickup_and_an_air_on_an_internal_step_need_review(self):
+        s = Score()
+        s.chain((1, 0, 3), (1.25, 4, 3))
+        s.chain((1.25 - 3/RES, 5, 3), (1.5, 8, 3))
+        p = self.pjsk(s)
+        c, _ = draft(p)
+        self.assertEqual(len(list(overlapping_tips(c))), 1)
+        self.assertTrue(any('3 ticks before' in msg for _, msg in check(c)))
+        c.longs[0].air = 'AIR'
+        c.longs[1].points[0] = c.longs[0].points[-1]
+        self.assertTrue(any('without its release' in msg for _, msg in check(self.again(c))))
+
+    def test_straight_guide_carries_alternating_trace_widths(self):
+        # A single four-key sweep, sampled with tiles three and two
+        # lanes wide. No dents or changes of width between the ends.
+        s = Score(bpm=200)
+        s.chain((1, 0, 3), (1.25, 9, 3), guide=True)
+        for i, x in enumerate((0, 2, 3, 5, 6, 8, 9)): s.trace(1 + i/24, x, 3 - i % 2)
+        p = self.pjsk(s)
+        l, = self.again(finish(p, draft(p)[0])).longs
+        self.assertEqual(l.points, [(384 + 16*i, 2*i, 4, i in (0, 3, 6)) for i in range(7)])
+
+    def test_a_trace_crossing_a_real_slide_does_not_mark_its_curve(self):
+        s = Score()
+        s.chain((1, 0, 3, 1), (1.25, 8, 3))
+        s.trace(1.125, 6, 3)
+        s.trace(1.25, 8, 3)
+        p = self.pjsk(s)
+        e = Edit(Chart())
+        e.slide((1, 0, 4), (1.125, 8, 4, False), (1.25, 11, 4))
+        self.assertEqual(list(sweep_relays(p, e.c)), [])
 
     def test_sweep_edges_meet_at_the_turn(self):
         # Two-key and three-key tiles belong to one even-width stroke.
@@ -92,7 +218,7 @@ class Draft(Charts):
         c.longs[0].ex, c.longs[0].air = True, 'AUL'
         chart = self.again(finish(p, c))
         l, = chart.longs
-        self.assertEqual(l.points, [(RES + 16*i, round(2.6 * min(i, 10-i), 3), 3, i in (0, 10))
+        self.assertEqual(l.points, [(RES + 16*i, round(2.6 * min(i, 10-i), 3), 3, i in (0, 5, 10))
                                     for i in range(11)])
         self.assertEqual((l.ex, l.air), (True, 'AUL'))
         self.assertEqual((missing(p, chart), list(sweep_paths(p, chart))), ([], []))
@@ -106,10 +232,39 @@ class Draft(Charts):
         c = self.again(finish(p, draft(p)[0]))
         l, = c.longs
         self.assertTrue({n.tick for n in p.notes if n.trace} <= {q[0] for q in l.points})
-        self.assertTrue(all(not q[3] for q in l.points[1:-1]))
-        self.assertEqual(l.at(RES + 16), (4.75, 4))
+        self.assertEqual([q for q in l.points[1:-1] if q[3]], [(RES + 32, 8, 4, True)])
+        # Follow the eased guide up to the integral step, not a straight chord.
+        self.assertAlmostEqual(l.at(RES + 16)[0], 4.75 * 8 / (8 + 1/6), places=3)
         self.assertGreater(len(l.points), 5)
         self.assertEqual(missing(p, c), [])
+
+    def test_step_follows_the_line_even_without_intermediate_control_points(self):
+        # Brand New Day APPEND m0: two straight guides side by side.
+        s = Score()
+        e = Edit(Chart())
+        for m, x in ((0, 8), (.25, 6)):
+            s.tap(m, x, 4)
+            for i in range(1, 7): s.trace(m + i/24, x - i, 4)
+            a = 11 if not m else 8
+            e.slide((m, a, 5), (m + .25, a - 8, 5))
+        p = self.pjsk(s)
+        self.assertEqual(len(list(sweep_relays(p, e.c))), 2)
+        c = self.again(finish(p, e.c))
+        self.assertEqual(list(sweep_relays(p, c)), [])
+        left, right = c.longs
+        for l, x in ((left, 11), (right, 8)):
+            self.assertEqual(l.points, [(l.tick + 16*i, round(x - 8*i/6, 3), 5, i in (0, 3, 6))
+                                        for i in range(7)])
+
+    def test_fractional_step_keeps_both_edges_parallel(self):
+        s = Score()
+        s.tap(1, 3, 5)
+        s.trace(1 + 4/RES, 5, 5)
+        s.trace(1 + 8/RES, 7, 5)
+        e = Edit(Chart())
+        e.slide((1, 4, 7), (1 + 4/RES, 6.5, 7, False), (1 + 8/RES, 9, 7))
+        c = self.again(finish(self.pjsk(s), e.c))
+        self.assertEqual(c.longs[0].points[1], (RES + 4, 7, 7, True))
 
     def test_a_turn_at_every_trace_stays_sharp(self):
         s = Score(bpm=200)

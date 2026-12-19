@@ -155,6 +155,9 @@ for m, key in ((67, 13), (68, 1)):
     l.air = 'AIR'
     e.cut(m + .75, 8)
     e.long(m + .75, 8).ex = True
+    # 67.75 and 68.75: the other path goes from the middle into
+    # the next full-width block. No lift on those two joins.
+    e.long(m + .75, 8, end=True).air = ''
 
 # 69: the releases and the five pairs all flick apart, 182 ms per pair.
 # Lift on the releases, the second pair and the last. Strike all the others.
@@ -189,7 +192,7 @@ for i in range(16):
 # 74.75: lift from that corner as the left takes over. Follow every
 # trace, including repeated widths, up to the next full-width strike.
 # The left edge never moves. Stay down as the strip contracts,
-# then strike the full key at 75 with the returning hand.
+# then strike the right half at 75 with the returning hand.
 e.clear(74.375, 75)
 e.drop(74.9375, 1)
 e.add('CHR', 74.375, 0, 4, air='AIR')
@@ -204,19 +207,24 @@ for m, x, until in ((74.375, 4, 74.75), (74.75, 0, 75)):
         points[-1] = (*points[-1][:3], True)
     e.slide(*points, ex=True, air='AIR' if x else '')
 
-# 75 and 83: retain both shaking paths. The taps already give them
-# their starts. At 83 keep the two separate halves of the chord.
+# 75 and 83: retain both shaking paths. At 75 continue the left
+# sweep under the right attack. At 83 keep both halves of the chord.
 e.cut(75, 8)
 for l in e.c.longs:
     if l.tick == T(75):
         l.ex = True
+        x = 8 if l.last == T(76) else 0
+        l.points[:1] = [(l.tick, x, 8, True), (l.tick + 2, 0, 16, False)]
     if l.tick == T(83):
         x = 0 if l.last == T(84) else 8
         e.cut(83, x)
         l.points[0] = (T(83), x, 8, True)
         l.ex = x == 0
-gold(76, 2)
-gold(84, 11)
+# 76 and 84: keep the narrow strip down. The real gold tap to
+# its side is clear of the strip, so lift with that hand.
+for m, x in ((76, 2), (84, 11)):
+    e.long(m, 7, end=True).air = ''
+    e.note(m, x).air = 'AIR'
 
 # 78: a short outward swipe shares the next slide's keys. The other
 # flicks at 80.375 all run left. At 80.875, 87.3125 and 88.3125 the

@@ -15,8 +15,8 @@ e.plates(*((33.25 + i / 16, 8, 8, 5) for i in range(1, 5)))
 # and the keys between lie against the note it holds, for the thumb. The wide ones in the middle:
 for m, cell, w in ((38.875, 4, 8), (38.9375, 5, 6), (39.0625, 5, 6), (39.125, 4, 8)): e.place(m, 8, cell, w)
 # 49.5-58 (PJSK 47.5-56): the trace ribbon lasts nearly ten
-# seconds. Start on each real gold attack and carry the hand to
-# the next release. Keep the independent keys under the other hand.
+# seconds. Follow the gold attacks, marking the two same-side
+# turns as steps. Keep the independent keys under the other hand.
 removed = e.clear(49.5, 58 + 1/384, ('FLK',))
 assert removed == 133
 e.cut(49.8125, 7)       # a narrow critical trace inside the fan
@@ -45,20 +45,30 @@ for m in (52, 52.5, 53, 53.5, 56, 56.5):
     e.glide(4, *((m + i / 8, y if x == 0 else 12 - y)
                  for i, y in enumerate((0, step, 8, step, 0))), ex=True)
 
-# 54-55: two narrow straight runs per side. Let go on the last
-# trace, a sixteenth before the next tap on the starting side.
+# 54-55: the runs narrow towards the middle. At 55 and 56 the
+# next attack is right at the tip. Open both sides evenly into
+# the step, keeping the corner sharp. Release only for a jump
+# back across the field to the other edge.
 for m in (54, 54.5, 55, 55.5):
     left = m < 55
     e.cut(m, 0 if left else 12)
-    e.slide((m, 0 if left else 12, 4), (m + 1/16, 3 if left else 11, 2, False),
+    e.slide((m, 0 if left else 12, 4), (m + 1/16, 1.75 if left else 10.75, 3.5, False),
             (m + .25, 7, 2), (m + 7/16, 11 if left else 3, 2), ex=True)
+for m, key, x in ((55, 13, 10.75), (56, 1, 1.75)):
+    before, after = e.long(m - .5, 0 if key == 13 else 12), e.long(m, key)
+    before.points[-1] = (e.t(m - 1/16), x, 3.5, False)
+    before.points.extend(after.points)
+    e.c.longs.remove(after)
 
 # 57: four rightward answers. Only the last goes all the way to
 # the right flick at 58, as the left hand starts two real slides.
 for i, (x, end) in enumerate(((4, 13), (3, 12), (1, 11), (0, 9))):
     m = 57 + i/4
     e.cut(m, x)
-    pts = [(m, x, 4), (m + 1/16, x + 4, 3, False), (m + 3/16, end, 3, i < 3)]
+    # One step on the eighth, both edges straight through the sixteenth.
+    mid = x + round((end - x) * 2/3)
+    pts = [(m, x, 4), (m + 1/16, (x + mid)/2, 3.5, False),
+           (m + 1/8, mid, 3), (m + 3/16, end, 3, i < 3)]
     if i == 3: pts.append((58, 12, 4))
     e.slide(*pts, ex=True, air='AUR' if i == 3 else '')
 

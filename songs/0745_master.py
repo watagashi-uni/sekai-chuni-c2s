@@ -32,14 +32,18 @@ for g in source.longs:
             middle = x + w/2
 
 # m49.75, 75.5 and 84.625. Each fast sweep starts on a trace.
-# Follow every change of width to the left edge, including the
-# simultaneous end and restart on opposite sides at 75.75.
+# The alternating tile widths sample a straight guide. Follow it to
+# the edge and keep the opposite hand's separate start at 75.75.
 for m, k, end in ((49.75, 13, 49.917), (75.5, 13, 75.75), (75.75, 14, 76), (84.625, 14, 84.834)):
     rail = e.long(m, k)
     run = [n for n in source.notes if n.trace and e.t(m) <= n.tick <= e.t(end)
            and (n.tick != e.t(75.75) or (n.cell < 8) == (m == 75.5))]
     rail.ex = True
     rail.points = [(n.tick, *span(n.cell, n.width), n in (run[0], run[-1])) for n in run]
+    if m == 75.75:
+        # The guide tapers only after reaching the edge. The last trace
+        # is five ticks before the guide ends, so finish on that trace.
+        rail.points = [(n.tick, 12 * (1-i/18), 4, i % 6 == 0) for i, n in enumerate(run[:-1])] + rail.points[-1:]
 
 # m54-57, 66-68 and 76-77. The guides start on gold taps without
 # flicks. Keep contact through each trace. Preserve the opposite

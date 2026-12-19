@@ -156,24 +156,32 @@ for base in (124, 126, 128):
         e.slide(*((n.tick/384, *span(n.cell, n.width), n in (run[0], run[-1])) for n in run),
                 ex=True, air='AUL' if base != 126 else 'AUR')
 
-# m130-131. The last twelve swipes hit a gold pickup, cross the
-# middle and stay down one step short of the edge. The edge
-# flick can be rubbed with the same hand. Keep the outer tip of
-# the final run in the slide itself, as it has no following hold.
+# m130-131. Each new pickup overlaps the previous strip for three
+# ticks. Show the change of side as a step, then pass through the
+# original tip on the return. Keep the independent flicks farther
+# out. Only the last sweep goes all the way to the left and lifts.
+points = []
 for tap in [n for n in source.notes if n.tick >= e.t(130) and not n.trace]:
     t = tap.tick
-    steps = [n for n in source.notes if t <= n.tick <= t + 12]
-    last = steps[-1]
+    run = [n for n in source.notes if t <= n.tick <= t + 12]
+    if points:
+        end, x, w, _ = points.pop()
+        assert end == t + 3
+        points.extend([(t - 3, x, w, False), (t, 8 if x == 8 else 0, 8, True), (end, x, w, False)])
+    else:
+        points.append((t, *span(tap.cell, tap.width), True))
+    last = run[-1]
     if t == e.t(131.875):
-        e.slide(*((n.tick/384, *span(n.cell, n.width), n in (tap, last)) for n in steps), ex=True, air='AUL')
+        points.extend([(t + 6, 5.333, 5, False), (t + 9, 2.667, 5, False), (last.tick, 0, 5, True)])
         continue
     hold = next(g for g in source.longs if g.tick == t + 9)
-    # Some tails are split to change colour for the last three
-    # ticks. Rejoin that cap only, with no new head to strike.
-    end = hold.last
-    if not hold.end:
-        end = next(g.last for g in source.longs if g.tick == end and g.end)
-    e.slide(*((n.tick/384, *span(n.cell, n.width), n in (tap, steps[-2])) for n in steps[:-1]),
-            (end/384, *span(*hold.points[-1][1:3])), ex=True)
+    x, w = span(*hold.points[-1][1:3])
+    start, left, _, _ = points[-1]
+    for n in run[1:-2]:
+        u = (n.tick - start) / (t + 9 - start)
+        points.append((n.tick, round(left + (x - left)*u, 3), w, False))
+    end = hold.last if hold.end else next(g.last for g in source.longs if g.tick == hold.last and g.end)
+    points.extend([(t + 9, x, w, True), (end, x, w, False)])
     e.add('FLK', last.tick/384, *span(last.cell, last.width), flick=last.flick)
+e.c.longs.append(Long('SLD', points, ex=True, air='AUL'))
 save(e, 647, 32)

@@ -53,6 +53,8 @@ e.slide(*[(n.tick/384, *span(n.cell, n.width), n.tick in (e.t(35.5), e.t(36 + 5/
 # m44.5 and 52.5: the headless fan already shares an attack
 # with the middle slide. m45 and 53: both final outward traces
 # land four ticks after the unjudged ends. Lift on those traces.
+# Keep the left edge down into the fan at 52.5 and lift at 52.75.
+e.long(52.5, 2, end=True).air = ''
 for m in (45, 53):
     for x, side in ((0, 'AUL'), (12, 'AUR')):
         l = e.long(m, x)

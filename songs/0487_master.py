@@ -30,6 +30,19 @@ for g in source.longs:
         first = [p]
         e.cut(b, q[1])
     mid = [(n.tick, *span(n.cell, n.width), False) for n in traces(a, b) if n.tick < g.last]
+    if a < 16:
+        # 12-13: keep the two straight legs the same width. At 14-16
+        # the hand slows just before each reversal. Mark the quarters
+        # without cutting into alternating tile edges.
+        mid = []
+        for n in traces(a, b):
+            if n.tick == g.last: continue
+            distance = min(n.tick - g.tick, g.last - n.tick)
+            if a < 14:
+                x = 6 * distance / 96 if distance <= 96 else 6 + 5 * (distance - 96) / 96
+            else:
+                x = (0, 2.5, 5, 7.5, 9)[distance // 24]
+            mid.append((n.tick, 16 - p[2] - x if p[1] else x, p[2], n.tick % 96 == 0))
     e.c.longs.append(Long('SLD', first + mid + [q], ex=True))
 
 # 25: the rightward hits grow from the centre. Alternate hands,

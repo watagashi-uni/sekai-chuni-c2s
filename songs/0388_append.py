@@ -38,6 +38,9 @@ for m, key, key2 in ((68.5, 1, 12), (69.5, 12, 1), (70.5, 1, 12), (76.5, 13, 3),
 # 119.125: a flick across the field while the right hand holds two holds on the right: it cannot
 # lift, so its half is an ExTAP alone; the left hand flicks.
 e.air(119.125, 12, '')
+# 219.25: both hands are holding. The full-width release runs
+# straight into the next curve, so stay down through its step.
+e.long(218.75, 1).air = ''
 # 224-225: holds stacked on the left slide (0-4, 0-8, 0-12) and traces flicking right over them.
 # Left hand: the slide and 0-8; the right one strikes the free part of 0-12 with 12-16 and holds
 # it (a hand over its half). 224.5: the flick over the whole field comes while both hands hold:
