@@ -55,4 +55,15 @@ for m in (55, 56, 56.5, 57):
     n = e.note(m, 7, ('FLK',))
     n.kind, n.flick, n.air = 'CHR', '', 'AIR'
     e.long(m, 7).ex = True
+
+# m21/23: five stationary traces lead straight into the
+# trace head of the moving strip. One press, then a visible
+# relay where the hand starts following the original steps.
+for m, x in ((21, 4), (23, 0)):
+    stem = e.long(m+.5, x)
+    arm = e.long(m+.625, x)
+    stem.kind = 'SLD'
+    stem.points[-1:] = arm.points
+    stem.air = arm.air
+    e.c.longs.remove(arm)
 save(e, 105, 27)

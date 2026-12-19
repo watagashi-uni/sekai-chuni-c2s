@@ -19,11 +19,12 @@ for g in source.longs:
             if n.trace and g.tick < n.tick <= g.last:
                 e.add('FLK', n.tick / 384, *span(n.cell, n.width), flick='L')
     elif m in (21.125, 29.125):
-        # Out and back into a real HOLD head. Give it room and protect it.
+        # The hold begins with a trace on the return. Follow
+        # the entire guide and pause there without a new hit.
         e.cut(m, pts[0][1])
-        e.long(end, pts[-1][1]).ex = True
-        pts[-1] = (g.last - 6, *pts[-1][1:3], True)
-        e.c.longs.append(Long('SLD', pts))
+        hold = e.long(end, pts[-1][1])
+        e.c.longs.append(Long('SLD', pts[:-1] + hold.points, air=hold.air))
+        e.c.longs.remove(hold)
     elif m == 35.5:
         # Both gold guides weave across and back three times. Return to the
         # outside traces on each eighth without asking for a new press.

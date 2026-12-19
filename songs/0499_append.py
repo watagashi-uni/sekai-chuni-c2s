@@ -39,4 +39,32 @@ e.slide((43, 0, 4), (43 + 1/384, 0, 16, False), *((m, 0, 16) for m in links), (4
 # them; either hand takes the AIR and the other starts the run (PJSK has it so).
 # 84-85.75: a slide opening to the full width with keys and full-width flicks up on it: the hand that
 # holds it plays the keys beside it, the free one the rest and the AIRs.
+
+# m44-53: a fresh gold key on the opposite side starts the
+# next swipe. These short holds are separate landings. Follow
+# the whole brush, including the first trace across the centre.
+for m, way in ((44, 'L'), (45, 'R'), (48, 'R'), (49, 'L'), (52, 'R'), (53, 'L')):
+    for t in (m, m+.25):
+        for n in e.c.notes:
+            if e.t(t) < n.tick < e.t(t+1/16) and n.kind == 'FLK':
+                n.flick = way
+        e.long(t+1/16, 1 if way == 'L' else 14).ex = True
+
+# m52/53: the four alternating trace heads are reached from
+# the other half of the surface in 30 ms. Keep both traces
+# of each crossing. They were hidden by the adjacent holds.
+for m in (52, 53):
+    for t, way in zip((m+.5, m+77/128, m+.75, m+109/128), 'RLRL' if m == 52 else 'LRLR'):
+        for i, x in enumerate((3, 5) if way == 'R' else (5, 3), 1):
+            e.add('FLK', t+i/128, x, 8, flick=way)
+        e.long(t+3/128, 14 if way == 'R' else 1).ex = True
+
+# m68/69 and 72/73: keep the outer lift, but the hand moving
+# into that side stays on the keys. Follow the three shrinking
+# flicks back out from the wide tip to the second gold head.
+for m, x, other in ((68, 1, 14), (69, 14, 1), (72, 14, 1), (73, 1, 14)):
+    e.air(m, other, '')
+    l = e.long(m+1/16, x)
+    l.ex, l.air = True, ''
+    e.long(m+5/16, other).ex = True
 save(e, 499, 33)

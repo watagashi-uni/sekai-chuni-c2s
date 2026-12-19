@@ -81,4 +81,13 @@ e.clear(87.375, 87.51)
 for x, k, y in ((4, 3, 1), (8, 9, 11)):
     e.glide(4, (87.375, x), (87.4375, k), (87.5, y))
 
+
+# m25: the gold tap on the left covers four stationary
+# traces. The narrowing slide that follows also starts on a
+# trace. Keep the hand down all the way to the actual lift.
+e.cut(25.75, 2)
+e.drop(25.875, 2)
+arm = e.long(26, 2)
+arm.points[:0] = [(e.t(25.75), 0, 7, True), (e.t(25.875), 0, 8, True)]
+arm.ex = True
 save(e, 795, 31)

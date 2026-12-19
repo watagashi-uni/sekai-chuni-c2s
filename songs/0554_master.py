@@ -66,8 +66,11 @@ for m, way in ((35, 'L'), (35.5, 'R'), (35.6875, 'L'), (35.875, 'R')):
 # on the inward guide to the central hold. The other hand takes
 # the zigzag of gold traces over it, then lifts on the right
 # together with the hold release. Both final guides coincide.
-sweep(37, 72, 12, ex=False)
-e.long(37.25, 7).ex = True
+# The hold itself starts on a trace. Keep its head and
+# the preceding trace at 37.1875 on the same inward stroke.
+e.cut(37, 12)
+e.drop(37.25, 7)
+e.slide((37, 11, 5), (37.1875, 7, 5), (37.25, 5, 6), (37.5, 5, 6), air='AIR')
 e.clear(37.25, 37.51)
 pts = [(n.tick/384, *span(n.cell, n.width), n.tick in (e.t(37.25), e.t(37.5)))
        for n in source.notes if e.t(37.25) <= n.tick <= e.t(37.5)]

@@ -17,7 +17,7 @@ import build, marks, publish, settings   # noqa: E401,E402
 from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
 from check import check, overlapping_tips, slide_links   # noqa: E402
 from compare import (forgiven, long_trace_rubs, lost_attacks, made_up, missing, relay_taps, repeated_sweeps,
-                     scrub_slides, sweep_landings, sweep_restarts)   # noqa: E402
+                     scrub_slides, sweep_landings, sweep_restarts, trace_restarts)   # noqa: E402
 from demo import Score, demo   # noqa: E402
 from draft import approach, draft, finish, guard, sweep_paths, sweep_relays, tail_traces   # noqa: E402
 from edit import Edit   # noqa: E402
@@ -41,6 +41,41 @@ class Charts(unittest.TestCase):
 
 
 class Draft(Charts):
+    def test_trace_head_on_a_dotted_strip_is_not_a_new_attack(self):
+        s = Score(bpm=200)
+        s.chain((1, 3, 3), (1.25, 3, 3))
+        s.chain((1.3125, 3, 3), (1.5, 3, 3))
+        s.notes[-2].update(category=6, noteBaseType=8)
+        p = self.pjsk(s)
+        self.assertFalse(p.longs[0].trace_head)
+        self.assertTrue(p.longs[1].trace_head)
+        e = Edit(Chart(bpms=p.bpms))
+        e.hold(1, 1.25, 4, 4)
+        e.hold(1.3125, 1.5, 4, 4, ex=True)
+        c = self.again(e.c)
+        self.assertEqual(list(trace_restarts(p, c)), [(504, 4, 4)])
+        joined = Edit(Chart(bpms=p.bpms))
+        joined.slide((1, 4, 4), (1.3125, 4, 4), (1.5, 4, 4))
+        self.assertFalse(list(trace_restarts(p, self.again(joined.c))))
+        self.assertFalse(missing(p, joined.c))
+        s.notes[-2].update(category=1, noteBaseType=2)
+        self.assertFalse(list(trace_restarts(self.pjsk(s), c)))
+
+    def test_trace_head_review_leaves_separate_gestures_alone(self):
+        s = Score()
+        s.chain((1, 3, 3), (1.25, 3, 3))
+        s.chain((1.3125, 3, 3), (1.5, 3, 3))
+        s.notes[-2].update(category=6, noteBaseType=8)
+        p = self.pjsk(s)
+        for bpm, x, air, swipe in ((120, 4, '', False), (200, 1, '', False),
+                                    (200, 4, 'AIR', False), (200, 4, '', True)):
+            with self.subTest(bpm=bpm, x=x, air=air, swipe=swipe):
+                e = Edit(Chart(bpms=[(0, bpm)]))
+                e.hold(1, 1.25, x, 4, air=air)
+                if swipe: e.add('FLK', 1.28125, 7, 3)
+                e.hold(1.3125, 1.5, 4, 4, ex=True)
+                self.assertFalse(list(trace_restarts(p, self.again(e.c))))
+
     def test_demo(self):
         p = self.pjsk(demo())
         c, left = draft(p); guard(c); c = self.again(c)

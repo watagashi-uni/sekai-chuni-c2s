@@ -1,5 +1,6 @@
 """ちがう!!! MASTER"""
 from song import *
+from draft import glide_points
 e = start()
 # m0-1: the opening count is drawn with three playable slides.
 # Keep the changing widths and turns of the digits.
@@ -14,13 +15,20 @@ for m in (42.875, 70.875):
 
 # m56 and 60: a guide catches the slide end and takes it back
 # across the field. Follow every trace without reattacking 41 ms
-# after the release. Keep the separate short hold in m56 and
-# lift right on the actual last trace of the return trip in m60.
+# after the release. In m56 the guide runs right into a
+# trace-headed hold. Mark that landing and stay down. In m60
+# lift right on the actual last trace of the return trip.
 for m, end in ((56, 56.375), (60, 60.25)):
     run = e.long(end + 1/32, 4 if m == 56 else 10)
-    e.long(m, 12 if m == 56 else 6).points.extend(run.points)
+    body = e.long(m, 12 if m == 56 else 6)
     e.c.longs.remove(run)
-e.long(56.625, 12).ex = True
+    if m == 56:
+        rest = e.long(56.625, 12)
+        link = glide_points([(e.t(end), 0), (e.t(56.5), 5), (rest.tick, 11)], 5, set())
+        body.points.extend(link[1:] + rest.points[1:])
+        e.c.longs.remove(rest)
+    else:
+        body.points.extend(run.points)
 e.long(60, 6).air = 'AUR'
 
 # m81-82: right flicks on the outside, left takes the full up.

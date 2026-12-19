@@ -55,4 +55,13 @@ e.c.crushes = [q for q in e.c.crushes if q.tick//384 != 98]
 for x, mid, head in ((1, 4, 4), (12, 8, 10)):
     e.long(98, x).points.append((e.t(98 + 7/24), mid, 4, True))
     e.long(98 + 1/3, head).ex = True
+
+# m27/31: the staircase starts at the outside hold. The first
+# moving step, like the later ones, has a trace head. Keep the
+# hand down until the actual release after the width changes.
+for m, x in ((27, 12), (31, 0)):
+    hold = e.long(m, x)
+    steps = e.long(m+.25, x)
+    steps.points[:0] = [hold.points[0], (steps.tick-2, x, 4, False)]
+    e.c.longs.remove(hold)
 save(e, 587, 31)

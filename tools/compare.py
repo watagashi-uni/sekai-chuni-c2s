@@ -83,6 +83,29 @@ def relay_taps(p, c):
             yield n.tick, x, w
 
 
+def trace_restarts(p, c):
+    """Review a trace-headed long that became a new press on held keys.
+    Include short gaps in dotted strips. Keep deliberate lifts, separate
+    ground swipes and barely touching sides out of this diagnostic."""
+    heads = {}
+    for l in p.longs:
+        if l.kind != 'GUIDE' and l.trace_head:
+            heads.setdefault(l.tick, []).append(span(*l.points[0][1:3]))
+    if not heads: return
+    for l in c.longs:
+        t, x, w, _ = l.points[0]
+        if (x, w) not in heads.get(t, ()): continue
+        for prev in c.longs:
+            u, y, v, _ = prev.points[-1]
+            if prev.air or not 0 <= t-u <= RES//16: continue
+            if min(x+w, y+v) - max(x, y) <= min(w, v)/2: continue
+            if c.seconds(t) - c.seconds(u) > .1 + 1e-9: continue
+            if any(u <= n.tick <= t and n.kind == 'FLK' and over(x, w, n.cell, n.width)
+                   for n in c.notes): continue
+            yield t, x, w
+            break
+
+
 def sweep_restarts(p, c, slack=4):
     """Trace sweeps starting on keys just released, for a person to
     review. A genuine tap or a new long note is a separate gesture."""
@@ -282,6 +305,8 @@ if __name__ == '__main__':
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  original MASTER long note lost its head')
     for t, x, w in relay_taps(source, ours):
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  original tap has only a SLIDE step')
+    for t, x, w in trace_restarts(source, ours):
+        if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  trace head after a long note: check for a held path')
     for t, x, w in sweep_restarts(source, ours):
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  trace sweep starts on a long note tail')
     for t, x, w in sweep_landings(source, ours):

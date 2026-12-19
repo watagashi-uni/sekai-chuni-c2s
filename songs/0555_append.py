@@ -12,5 +12,9 @@ e.cut(61.390625, 8)
 # 25, 55, 57, 67-70: check.py's notes on long notes are PJSK's own: holds and slides with keys struck
 # across them (55, 57: two holds in one half with the middle key between them, one hand).
 # 86.75: a critical tap swept left through two critical traces 1/64 apart into a slide's head: the FLKs
-# lie on the hand's way, kept.
+# follow the leftward motion. Keep the other hand's outside lift
+# and let the moving hand reach the gold head without stopping.
+for t in (86.765625, 86.78125):
+    e.note(t, 9).flick = 'L'
+e.long(86.796875, 7).ex = True
 save(e, 555, 34)

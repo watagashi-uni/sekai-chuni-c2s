@@ -74,4 +74,16 @@ for m in (55.375, 55.5):
 # tick later are one full-width lift. Keep the JUMP drawing under it.
 e.clear(55.75, 55.76, ('FLK',))
 e.long(55.75, 8, end=True).air = 'AIR'
+
+# m19: two slides meet at the right edge. The right hand
+# stays there through a trace-headed hold while the left
+# releases its branch to play the three separate taps.
+# End the unjudged left tip two ticks early so the reader
+# cannot attach the continuation to the wrong branch.
+left = e.long(19.375, 8)
+left.points[-1] = (e.t(19.5)-2, 9, 6, True)
+right = e.long(19.4375, 13)
+tail = e.long(19.5, 10)
+right.points.append(tail.points[-1])
+e.c.longs.remove(tail)
 save(e, 756, 29)

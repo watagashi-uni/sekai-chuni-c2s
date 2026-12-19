@@ -39,6 +39,7 @@ class Long:
     end: bool = True
     ease: list = field(default_factory=list)
     flick: str = ''
+    trace_head: bool = False  # PJSK: judged by contact, no fresh press
 
     @property
     def tick(self): return self.points[0][0]
@@ -287,7 +288,8 @@ def load_pjsk(path):
         guide = any(x['category'] == 9 or x['noteBaseType'] in (10, 13) for x in chain)
         path = [x for i, x in enumerate(chain) if i in (0, len(chain) - 1) or not x['isSkip']]
         L = Long('GUIDE' if guide else 'SLD', [(s(x['ticks']), *pos(x), x['noteBaseType'] == 5 or i in (0, len(path) - 1)) for i, x in enumerate(path)],
-            ex=bool(n['type']), ease=[x['noteLineType'] for x in path], head=n['noteBaseType'] not in (9, 10), end=chain[-1]['noteBaseType'] not in (12, 13), flick=flick(chain[-1]))
+            ex=bool(n['type']), ease=[x['noteLineType'] for x in path], head=n['noteBaseType'] not in (9, 10),
+            end=chain[-1]['noteBaseType'] not in (12, 13), flick=flick(chain[-1]), trace_head=trace(n))
         if not guide and len(path) == 2 and path[0]['laneStart'] == path[1]['laneStart'] and path[0]['laneEnd'] == path[1]['laneEnd']: L.kind = 'HLD'
         chart.longs.append(L)
     return chart.sort()
