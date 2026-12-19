@@ -101,6 +101,41 @@ class Draft(Charts):
         self.assertEqual([t for t, _, _, v in l.points if v], [384, 444, 504, 552])
         self.assertEqual(self.again(finish(p, result)), result)
 
+    def test_sixteenth_gaps_in_a_slow_diagonal_keep_each_pickup_visible(self):
+        s = Score(bpm=120)
+        for i in range(3):
+            m = 1 + i * 3/16
+            s.chain((m, i*3, 3), (m + 1/8, i*3 + 3, 3))
+        s.tap(1.125, 6, 3)
+        p = self.pjsk(s)
+        c, _ = draft(p)
+        self.assertEqual(len(list(slide_links(c))), 2)
+        result = self.again(finish(p, c))
+        l, = result.longs
+        self.assertEqual([(t, x) for t, x, _, v in l.points if v],
+                         [(384, 0), (456, 4), (528, 8), (576, 12)])
+        self.assertEqual([(n.tick, n.cell) for n in result.notes], [(432, 8)])
+        self.assertEqual(missing(p, result), [])
+        self.assertEqual(self.again(finish(p, self.again(result))), result)
+
+    def test_only_sustained_matching_paths_continue_over_an_eighth(self):
+        s = Score(bpm=240)
+        for m, length, left, right in ((1, .25, 3, 3), (2, .25, 3, 5),
+                                       (3, .125, 3, 3), (4, .25, 5, 3)):
+            s.chain((m, 0, 3), (m + length, left, 3))
+            s.chain((m + length + .125, right, 3), (m + 2*length + .125, 9, 3))
+        p = self.pjsk(s)
+        c, _ = draft(p)
+        self.assertEqual([a.tick for a, b in slide_links(c)], [RES, 2*RES])
+        self.assertEqual(len(self.again(finish(p, c)).longs), 6)
+
+    def test_a_sixteenth_can_be_long_enough_to_release(self):
+        s = Score(bpm=80)
+        s.chain((1, 0, 3), (1.125, 3, 3))
+        s.chain((1.1875, 3, 3), (1.3125, 6, 3))
+        p = self.pjsk(s)
+        self.assertEqual(len(finish(p, draft(p)[0]).longs), 2)
+
     def test_wide_step_carries_the_trace_beside_the_following_head(self):
         s = Score()
         s.chain((1, 4, 3), (1.25, 0, 12))
@@ -190,11 +225,11 @@ class Draft(Charts):
     def test_a_slow_scroll_can_hide_a_same_key_gap(self):
         s = Score()
         s.chain((1, 0, 3), (1.25, 3, 3))
-        s.chain((1.328125, 3, 3), (1.5, 6, 3))
+        s.chain((1.359375, 3, 3), (1.5, 6, 3))
         p = self.pjsk(s)
         c, _ = draft(p)
         self.assertEqual(list(slide_links(c)), [])
-        c.sfl = [(480, 30, .5)]
+        c.sfl = [(480, 42, .5)]
         self.assertEqual(len(list(slide_links(c))), 1)
         self.assertEqual(len(self.again(finish(p, c)).longs), 1)
 
@@ -465,6 +500,21 @@ class Draft(Charts):
         p, c = self.pjsk(s), draft(self.pjsk(s))[0]
         self.assertEqual(forgiven(p, c), [])
         c.notes[0].width += 1
+        self.assertEqual(len(forgiven(p, c)), 1)
+
+    def test_a_relay_does_not_claim_the_tap_beside_it(self):
+        s = Score(bpm=128)
+        s.chain((1, 0, 3), (1.1875, 4, 3))
+        s.tap(1.1875, 7, 3)
+        s.chain((1.25, 4, 3), (1.5, 0, 3))
+        s.tap(1.25, 7, 3)
+        p = self.pjsk(s)
+        c = self.again(finish(p, draft(p)[0]))
+        self.assertEqual(len(c.longs), 1)
+        self.assertEqual(len(c.notes), 2)
+        self.assertEqual(forgiven(p, c), [])
+        # A genuinely overlapping attack must still be reported.
+        c.notes.append(Note('TAP', 480, 5, 5))
         self.assertEqual(len(forgiven(p, c)), 1)
 
     def test_a_tap_a_slide_is_swept_into_is_an_extap(self):

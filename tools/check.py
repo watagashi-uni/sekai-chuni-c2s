@@ -86,6 +86,18 @@ def slide_links(chart):
                 yield a, b
             elif not a.air and start - stop <= .06 + 1e-9:
                 yield a, b
+            elif not a.air and same and t - u <= RES // 16 and start - stop <= .15 + 1e-9:
+                # m29/37 of magic number: the same hand carries on
+                # after a sixteenth, even at the slower tempo.
+                yield a, b
+            elif not a.air and start - stop <= .125 + 1e-9 and 2 * (t - u) <= min(u - a.tick, b.last - t):
+                # On a longer rest, look for two sustained strips with
+                # identical edges or a diagonal already in motion. Leave
+                # alternating short presses and side changes alone.
+                d = 1 if x + w/2 > y + v/2 else -1
+                if (x, w) == (y, v) or (min(d*(x-y), d*(x+w-y-v)) >= 0 and
+                        moving_part(a.points[::-1], -d) and moving_part(b.points, d)):
+                    yield a, b
 
 
 def moving_part(points, direction):
