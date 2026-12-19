@@ -1,0 +1,45 @@
+"""ショウタイム×オーディエンス MASTER"""
+from song import *
+from draft import glide_points
+
+e = start()
+# m37: the superimposed guides spell one question mark on
+# the full-width hold. Follow the centre of the hook and dot.
+write(e, 37 + 11/24, 1/384,
+      [arc(0, 71, 4, 29, 1, -.34, 14) + [(.7, 37), (0, 32), (0, 22)],
+       arc(0, 0, .65, 6, 0, 2, 12)], x=8)
+
+# m53.5: the right tap and three traces move in on a single
+# straight guide, with no upward flick. m56/57: both hands
+# follow short parallel strokes, first left and then right.
+e.c.lines = [l for l in e.c.lines if l.points[0][0] != e.t(53.5)]
+e.clear(53.5, 53.76, keys=(9, 16))
+e.glide(3, (53.5, 13), (53 + 7/12, 12), (53.75, 9))
+for m, d in ((56.75, -1), (57.25, 1)):
+    e.clear(m, m + 1/6 + 1/384)
+    for x in (3, 11):
+        e.slide((m, x, 2), (m + 1/12, x+d, 2), (m + 1/6, x+2*d, 2), ex=d < 0)
+
+# m72-75.5: gold taps supply the missing heads at the start
+# and the fork. At the three unjudged seams the original gold
+# attacks stay on the incoming side beside the shared step.
+for m, x in ((72, 9), (75.5, 14), (93, 2), (95, 12)):
+    e.cut(m, x)
+    e.long(m, x).ex = True
+for m, x in ((73, 5), (74, 9), (75, 5)):
+    e.place(m, 7, x, 2)
+
+# m50 and 92-95: keep the widening taps over the shrinking
+# strip. At m93/95 the full-width gold hit starts a headless
+# arc on the free side, clear of the opposite tail.
+# m103-104: all the flashing traces are held by the two
+# vibrating strips. Keep the double lift on the original ends.
+# m108.6875: all three traces lie on the fast straight return.
+# Keep its visible beats on one five-key strip. The turning
+# point stays hidden and distinct from the other hand's end.
+last = e.long(107.75, 12)
+tip, *steps = last.points[-5:]
+assert tip[0] == e.t(108.6875)
+knots = [(tip[0], tip[1])] + [(q[0], x) for q, x in zip(steps, (8, 6, 3, 0))]
+last.points[-4:] = glide_points(knots, 5, set())[1:]
+save(e, 440, 30)
