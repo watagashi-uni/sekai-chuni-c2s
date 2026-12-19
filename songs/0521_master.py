@@ -39,8 +39,11 @@ for bar in (35, 39, 43, 47):
         for t, x, w, _ in traces(m, 9):
             e.add('FLK', t/384, x, w, flick='L' if n.cell + n.width/2 < 8 else 'R')
 # m45: the centre attack starts the two branches, no third tap.
-# m49: the paired headless strips start on one wide trace. Keep
-# the width constant between the steps instead of drifting across.
+# m49: one real press, then a widening trace head and two
+# branches. Keep the original abrupt width changes, and do
+# not ask for another press either at the step or the fork.
+e.drop(49, 8)
+e.drop(49.375, 8)
 e.cut(45, 7)
 for l in e.c.longs:
     if l.tick == e.t(45) and l.points[1][1] > 5:
@@ -53,6 +56,14 @@ for l in e.c.longs:
             if (x, w) != pt[1:3]:
                 l.points.append((pt[0]-2, x, w, False))
             l.points.append(pt)
+        # The two arms start together. Stagger only the hidden
+        # controls so the c2s reader keeps the two paths apart.
+        left = l.points[0][1] < 8
+        l.ex = not left
+        l.points[:0] = [(e.t(49), 5, 6, True),
+                        (e.t(49.375) - (2 if left else 3), 5, 6, False),
+                        (e.t(49.375) + (0 if left else 1), 4, 8, left),
+                        (e.t(49.5) - (2 if left else 3), 4, 8, False)]
 
 # m50-56: all four short swipes run onto a hold. The first
 # two point inwards. Protect the heads under the moving hands.

@@ -20,4 +20,11 @@ for i in range(17):
 for m, key, cell in ((54.125, 4, 3), (54.25, 9, 8), (54.375, 1, 0), (54.5, 13, 11)):
     e.drop(m, key)
     e.add('CHR', m, cell, 5)
+
+# m11: YES and NO share the centre. Only the right-hand hold
+# starts anew at 11.25; the middle starts on a trace under
+# the fingers. Keep its beat as a relay between the drawings.
+e.drop(11, 7)
+e.drop(11.25, 7)
+e.slide((11, 5, 6), (11.25, 5, 6), (11.5, 5, 6))
 save(e, 227, 33)

@@ -68,15 +68,19 @@ e.air(74.75, 1, 'AUL')
 e.cut(75, 14)
 sweep(74.75, 75, 7, 4, air='AIR')
 
-# m82 and 90: incoming swipes land on gold heads. The first
-# four left traces at m90 move inward in 59 ms before the two
-# hands meet. Keep all three short holds as separate attacks.
+# m82 and 90: the four left traces at m90 move inward in 59 ms.
+# The right hand has already reached the centre. Keep it down
+# through the trace-headed hold, then swipe both hands out
+# onto the two separate gold heads.
 e.long(82 + 35/64, 13).ex = True
 e.clear(90.25, 90.31)
 for n in source.notes:
     if n.trace and e.t(90.25) <= n.tick < e.t(90.3125):
         e.add('FLK', n.tick/384, *span(n.cell, n.width), flick='R')
-for m, x in ((90.3125, 7), (90.5625, 1), (90.5625, 12)):
+middle = e.long(90.3125, 7)
+e.long(90, 12).points.append(middle.points[-1])
+e.c.longs.remove(middle)
+for m, x in ((90.5625, 1), (90.5625, 12)):
     e.long(m, x).ex = True
 
 # m97: the gold tap and eight overlapping traces form a single

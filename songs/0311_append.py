@@ -36,4 +36,12 @@ e.cut(33.5, 8)
 for g in guides:
     air = 'AIR' if g.points[0][1] == 0 else ''
     e.c.longs.append(Long('SLD', path(g), ex=True, air=air))
+
+# m12: a four-tick guide connects the right release to a
+# trace-headed hold. Stay on the right through the bend,
+# with no second press before the two separate left swipes.
+arc = e.long(12.125, 10)
+rest = e.long(12.25 + 4/384, 13)
+arc.points.extend(rest.points)
+e.c.longs.remove(rest)
 save(e, 311, 24)

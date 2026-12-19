@@ -11,13 +11,31 @@ e = start()
 e.air(38, 1, ''); e.air(38.375, 9, '')
 for m, keys, air in ((38.875, (1, 5), 'AUL'), (39.25, (9, 13), 'AUR'), (39.5, (1, 5), 'AUL'), (39.5, (9, 13), 'AUR')):
     for key in keys: e.air(m, key, air)
-# 81-81.5: three times a critical flick left on the right, critical traces swept on 1/128 apart into a
-# slide (a hold at the end) that opens to the left. A flick to the side that runs into a long note is a
-# swipe along the floor, not a lift: no AIR on the flicks, the swept traces flick left with the hand.
-# 81.5: the hold on the keys the two slides already hold is PJSK's own (check.py: a HOLD on a SLIDE's
-# stationary part); the hand that swept in takes it.
-for m, key in ((81, 14), (81.25, 13), (81.5, 12)): e.air(m, key, '')
-for m, key in ((81.015625, 9), (81.265625, 7)): e.note(m, key).flick = 'L'
+# m81: the left hand is already down. Its strip expands
+# twice, not three new attacks on top of a held lane. Put
+# the original trace heads on that strip as visible steps
+# and leave the two independent taps in the space it opens.
+hold = e.long(80.875, 6)
+body = e.long(81 + 3/128, 6)
+e.drop(81.25 + 3/128, 4)
+e.drop(81.5 + 3/128, 4)
+e.c.longs.remove(hold)
+body.points.insert(0, hold.points[0])
+body.points = [q for q in body.points if q[0] != e.t(81.5 + 2/128)]
+for m, x, w in ((81.25, 3, 5), (81.5, 0, 8)):
+    body.points.append((e.t(m + 3/128), x, w, True))
+body.points.sort()
+
+# On the right, three quick leftward brushes run up to
+# the held keys. Keep their leading edges wide enough to catch
+# the fast stroke even when a single finger crosses the lane.
+e.clear(81, 81.6, keys=(5, 16))
+for m, x, w, first, second in ((81, 13, 3, (10, 4), (8, 5)),
+                               (81.25, 11, 5, (8, 5), (7, 5)),
+                               (81.5, 8, 8, (8, 5), (7, 5))):
+    e.add('CHR', m, x, w)
+    e.add('FLK', m + 1/128, *first, flick='L')
+    e.add('FLK', m + 2/128, *second, flick='L')
 # 115.5: the last note is a full-width critical trace flicked up where the two edge holds end: both hands
 # lift off their holds. Not a FLK on the two ends.
 e.cut(115.5, 8)

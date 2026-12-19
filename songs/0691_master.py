@@ -121,4 +121,20 @@ for l in source.longs:
     if l.tick == e.t(145.25): e.drop(145.25, 7)
     if e.t(132.875) <= l.tick <= e.t(134.5) or l.tick == e.t(145.25):
         e.c.crushes.extend(trail(l))
+
+# m92-101: three strings of dotted strips have exactly one real
+# attack each. All later heads are traces, even the one that
+# grows into the last moving slide. Preserve each flash as a
+# visible step, then follow the original bend and its release.
+for m, last, x in ((92.25, 94.25, 7), (96 + 5/12, 97.25, 5), (100 + 1/12, 101, 8)):
+    base = e.long(m, x)
+    parts = sorted((l for l in e.c.longs if base.tick < l.tick <= e.t(last)
+                    and l.points[0][1] == x), key=lambda l: l.tick)
+    base.kind = 'SLD'
+    base.points.pop()
+    for l in parts:
+        base.points.append(l.points[0])
+        e.c.longs.remove(l)
+    base.points.extend(parts[-1].points[1:])
+    base.air = parts[-1].air
 save(e, 691, 34)
