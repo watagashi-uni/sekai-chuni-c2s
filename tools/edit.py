@@ -4,9 +4,8 @@ note it names is not there, so a script cannot silently miss.
   e = Edit(chart, offset=0)      offset: measures to take off the numbers given
   e.line(67, 13, 67.375, 13)     an AIR HOLD / SLIDE from one note to the next
 """
-from math import ceil
 from c2s import RES, Crush, Line, Long, Note
-from draft import APART, CURVE, STEP, stroke
+from draft import APART, STEP, glide_points, stroke
 
 
 class Edit:
@@ -107,27 +106,7 @@ class Edit:
         # A control point on another SLIDE's tip would splice both paths
         # together when the player reads the file (オーダーメイド 24.75).
         taken = {(t, round(x, 3), round(w, 3)) for l in self.c.longs if l.kind == 'SLD' for t, x, w, _ in l.points}
-        speeds = [(y - x) / (b - a) for (a, x), (b, y) in zip(knots, knots[1:])]
-        points = []
-        for i, ((a, x), (b, y)) in enumerate(zip(knots, knots[1:])):
-            points.append((a, x, width, True))
-            v = speeds[i]
-            if not v: continue
-            # Monotone cubic Hermite interpolation. Use the harmonic mean
-            # of like-signed slopes so a slow interval cannot overshoot.
-            def tangent(j):
-                if not 0 <= j < len(speeds) or speeds[j] * v < 0: return v
-                return 2 * speeds[j] * v / (speeds[j] + v)
-            l, r = ((tangent(j) - v) * (b - a) for j in (i - 1, i + 1))
-            curvature = max(abs(4*l + 2*r), abs(2*l + 4*r))
-            n = min((b - a) // STEP, ceil((curvature / (8 * CURVE)) ** .5))
-            for k in range(1, n):
-                t = a + round((b - a) * k / n)
-                u = (t - a) / (b - a)
-                cell = x + u * (y - x) + u * (1 - u) * ((1 - u)*l - u*r)
-                if (t, round(cell, 3), width) not in taken:
-                    points.append((t, round(cell, 3), width, False))
-        points.append((*knots[-1], width, True))
+        points = glide_points(knots, width, taken)
         self.c.longs.append(Long('SLD', points, ex=ex, air=air))
 
     def swipe(self, m, key, way, head='FLK'):

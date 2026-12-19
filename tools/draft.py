@@ -12,7 +12,7 @@ from bisect import bisect_left, bisect_right
 from copy import deepcopy
 from math import ceil
 from c2s import RES, Chart, Crush, Line, Long, Note, load_pjsk, save_c2s
-from check import pinned, slide_links
+from check import diagonal_links, pinned, slide_links
 
 SLACK = 4            # ticks: PJSK puts a trace or a guide a moment off its note
 APART = 6            # ticks before a real re-strike after a release (Edit.restrike)
@@ -593,6 +593,87 @@ def tail_traces(p, c):
             yield n, keys <= traces[t] and keys <= ends[t]
 
 
+def glide_points(knots, width, taken):
+    """Interpolate a constant-width strip through timed anchors."""
+    speeds = [(y - x) / (b - a) for (a, x), (b, y) in zip(knots, knots[1:])]
+    points = []
+    for i, ((a, x), (b, y)) in enumerate(zip(knots, knots[1:])):
+        points.append((a, x, width, True))
+        v = speeds[i]
+        if not v: continue
+        # Monotone cubic Hermite interpolation. Use the harmonic mean
+        # of like-signed slopes so a slow interval cannot overshoot.
+        def tangent(j):
+            if not 0 <= j < len(speeds) or speeds[j] * v < 0: return v
+            return 2 * speeds[j] * v / (speeds[j] + v)
+        l, r = ((tangent(j) - v) * (b - a) for j in (i - 1, i + 1))
+        curvature = max(abs(4*l + 2*r), abs(2*l + 4*r))
+        n = min((b - a) // STEP, ceil((curvature / (8 * CURVE)) ** .5))
+        for k in range(1, n):
+            t = a + round((b - a) * k / n)
+            u = (t - a) / (b - a)
+            cell = x + u * (y - x) + u * (1 - u) * ((1 - u)*l - u*r)
+            if (t, round(cell, 3), width) not in taken:
+                points.append((t, round(cell, 3), width, False))
+    points.append((*knots[-1], width, True))
+    return points
+
+
+def approach(points, cell, width, notes):
+    """Move the tip to a shared step. Fade the shift out towards
+    the preceding turn or stationary part. Stop even earlier if
+    the wider path would reach a previously clear tap."""
+    t, x, w, _ = points[0]
+    end = points[-1][0]
+    path = Long('SLD', sorted(points))
+    def moved(tick, a, v):
+        q = (end - tick) / (end - t)
+        return round(a + q*(cell-x), 3), round(v + q*(width-w), 3)
+    for n in notes:
+        if n.kind not in ('TAP', 'CHR') or not min(t, end) < n.tick < max(t, end): continue
+        a, v = path.at(n.tick)
+        if not over(n.cell, n.width, a, v) and over(n.cell, n.width, *moved(n.tick, a, v)):
+            end = n.tick
+    out = [(t, cell, width, True)]
+    for i, (u, a, v, _) in enumerate(points[1:], 1):
+        if abs(u - t) >= abs(end - t):
+            if u != end: out.append((end, *path.at(end), False))
+            out.extend(points[i:])
+            break
+        out.append((u, *moved(u, a, v), False))
+    return out
+
+
+def join_diagonals(p, c):
+    """At a corner-to-corner join, let a single visible step
+    cover parts of both tips. Keep any genuine tap beside it."""
+    for a, b, start, end, x, w in sorted(diagonal_links(c), key=lambda link: link[0].last, reverse=True):
+        t = a.last
+        if p is not None:
+            # A TAP may have provided an otherwise unjudged head.
+            # Keep it until the song script places the strike.
+            if any(n.tick == t and not n.trace and over(n.cell, n.width, *b.points[0][1:3])
+                   and not any(k.tick == t and over(k.cell, k.width, n.cell, n.width) for k in c.notes)
+                   for n in p.notes): continue
+        # Work in ticks: in a run of three the second join may
+        # already have added control points to the middle strip.
+        i = next(i for i, q in enumerate(a.points) if q[0] == start)
+        j = next(j for j, q in enumerate(b.points) if q[0] == end)
+        left = approach(a.points[i:][::-1], x, w, c.notes)[::-1]
+        right = approach(b.points[:j+1], x, w, c.notes)
+        # Ease the rounding of an odd width across the two
+        # approaches. Keep all existing beats and sharp turns.
+        corner = left + right[1:]
+        if all(q[2] == w for q in corner):
+            visible = {q[0] for q in corner if q[3]}
+            taken = {q[:3] for l in c.longs if l is not a and l is not b for q in l.points}
+            curve = glide_points([q[:2] for q in corner], w, taken)
+            corner = [(u, k, v, u in visible) for u, k, v, _ in curve]
+        a.points = a.points[:i] + corner + b.points[j+1:]
+        a.air = b.air
+        c.longs.remove(b)
+
+
 def continue_slides(c):
     """Join one incoming path to one outgoing path. Match the closest
     tips first at a fan or crossing. A lift or an AIR line needs a
@@ -648,6 +729,7 @@ def finish(p, c):
         for n, covered in list(tail_traces(p, c)):
             if covered: c.notes.remove(n)
     continue_slides(c)
+    join_diagonals(p, c)
     guard(c)
     return c.sort()
 

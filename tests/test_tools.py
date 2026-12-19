@@ -125,6 +125,68 @@ class Draft(Charts):
         self.assertEqual([l.kind for l in result.longs], ['SLD', 'SLD', 'SLD', 'HLD'])
         self.assertEqual(list(slide_links(result)), [])
 
+    def test_diagonals_meeting_at_one_corner_get_a_single_step(self):
+        # 0022 MASTER m22 and m39: the swipes keep going through
+        # the centre, although the old tips have no shared key.
+        for lo, hi in [(0, 9), (9, 0)]:
+            s = Score()
+            s.chain((1, lo, 3), (1.25, 3 if lo == 0 else 6, 3))
+            s.chain((1.25, 6 if lo == 0 else 3, 3), (1.5, hi, 3))
+            p = self.pjsk(s)
+            c, _ = draft(p)
+            a, b = c.longs
+            a.ex, b.air = True, 'AIR'
+            self.assertTrue(any('edge to edge' in msg for _, msg in check(c)))
+            l, = self.again(finish(p, c)).longs
+            self.assertEqual(l.points, [(384, lo*4//3, 4, True), (480, 6, 4, True),
+                                        (576, hi*4//3, 4, True)])
+            self.assertTrue(l.ex)
+            self.assertEqual(l.air, 'AIR')
+
+    def test_three_diagonals_preserve_all_steps_and_avoid_a_tap(self):
+        # 0183 MASTER m24: a neighbouring tap must stay clear of
+        # the stretched approach. The last bend stays sharp.
+        s = Score()
+        s.tap(1.1875, 5, 3)
+        e = Edit(Chart())
+        e.add('TAP', 1.1875, 7, 4)
+        e.slide((1, 0, 4), (1.25, 4, 4))
+        e.slide((1.25, 8, 4), (1.375, 12, 4), (1.5, 8, 4))
+        e.slide((1.5, 4, 4), (1.75, 0, 4))
+        c = self.again(finish(self.pjsk(s), e.c))
+        l, = c.longs
+        self.assertLessEqual(sum(l.at(456)), 7)
+        self.assertEqual([(t, x) for t, x, _, v in l.points if v],
+                         [(384, 0), (480, 6), (528, 12), (576, 6), (672, 0)])
+        self.assertTrue(all(w == 4 for _, _, w, _ in l.points))
+
+    def test_corner_join_waits_for_the_real_tap_beside_it(self):
+        # 0100 APPEND m41: a real tap provided the second head.
+        s = Score()
+        s.tap(1.25, 6, 3, crit=True)
+        p = self.pjsk(s)
+        e = Edit(Chart())
+        e.slide((1, 0, 4), (1.25, 4, 4))
+        e.slide((1.25, 8, 4), (1.5, 12, 4), ex=True)
+        self.assertEqual(len(finish(p, e.c).longs), 2)
+        e.add('CHR', 1.25, 10, 2)
+        c = self.again(finish(p, e.c))
+        self.assertEqual(len(c.longs), 1)
+        self.assertEqual(c.notes, [Note('CHR', 480, 10, 2)])
+        self.assertEqual(missing(p, c), [])
+
+    def test_edge_contacts_that_are_two_different_hands(self):
+        for case in ('lift', 'line', 'reverse', 'pulse', 'fan', 'flick'):
+            e = Edit(Chart())
+            e.slide((1, 0, 4), (1.25, 4, 4), air='AIR' if case == 'lift' else '')
+            end = {'reverse': (4, 4), 'pulse': (8, 8)}.get(case, (12, 4))
+            e.slide((1.25, 8, 4), (1.5, *end))
+            if case == 'line': e.line(1.25, 5, 1.5)
+            if case == 'fan': e.slide((1.25, 8, 4), (1.5, 9, 3))
+            if case == 'flick': e.add('FLK', 1.25, 5, 6)
+            count = len(e.c.longs)
+            self.assertEqual(len(finish(None, e.c).longs), count, case)
+
     def test_a_slow_scroll_can_hide_a_same_key_gap(self):
         s = Score()
         s.chain((1, 0, 3), (1.25, 3, 3))

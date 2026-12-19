@@ -13,6 +13,10 @@ for key in (6, 9):
 # TAP is its head (ExTAP), not a CHR on top of it.
 for m, key in ((36, 13), (37, 1), (38, 13), (38.5, 1), (40, 9), (41, 5), (42, 9), (42.5, 5)):
     e.cut(m, key); e.long(m, key).ex = True
+# m41/42: the diagonals now run through the middle. Give
+# the free hand the two outer keys of each real strike.
+for m, x in [(41, 4), (42, 10), (42.5, 4)]:
+    e.add('CHR', m, x, 2)
 # 39.5: two slides swap sides and back around a lens drawn in grey (the guide, draft).
 # 43.5-43.75: two slides open to the middle, narrow to the edges and open again, ending on the edges in
 # the same tick as the two critical traces in the middle (compare.py lists them): the slides cover them

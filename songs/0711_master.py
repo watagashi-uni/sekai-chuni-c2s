@@ -38,6 +38,11 @@ for m, x in ((26.625, 3), (30.625, 11), (36.625, 11), (37.125, 0),
     if 65 < m < 69:
         l.points[:1] = [(l.tick, hit.cell, hit.width, True), (l.tick + 2, 5, 6, False)]
 
+# m49/55/61: one curve now passes the centre uninterrupted.
+# Keep the real tap on its two free keys beside the relay.
+for m, x in [(49.375, 5), (55.375, 9), (61.375, 5)]:
+    e.add('CHR', m, x, 2)
+
 # 38.625: both traces are inside the keys already held. Close the
 # left strip on its trace and keep the right hit down for 12 ticks.
 e.cut(38.65625, 1)

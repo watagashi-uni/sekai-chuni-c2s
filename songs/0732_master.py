@@ -3,12 +3,16 @@ from song import *
 from draft import span
 e = start()
 source = load_pjsk(sys.argv[1])
-# 33.5 and 95.5: two traces between genuine release and attack.
-# Rub towards the new head and make it safe to brush 18 ms early.
-for m, way, k in ((33.5, 'R', 12), (95.5, 'L', 2)):
-    for n in e.c.notes:
-        if e.t(m) < n.tick < e.t(m) + 18: n.flick = way
-    e.long(m + 3/64, k).ex = True
+# m33/95: two half-width traces lead across the centre into
+# the next curve in 53 ms. One straight sweep. Mark both
+# changes of direction and lift only at the final edge.
+for m, key, side in ((33.5, 0, 12), (95.5, 12, 0)):
+    prev = e.long(m, key, end=True)
+    nxt = e.long(m + 3/64, side)
+    e.clear(m+1/64, m+3/64, ('FLK',))
+    prev.points.extend(nxt.points)
+    prev.air = nxt.air
+    e.c.longs.remove(nxt)
 
 # 37-38 and 99-100: the gold tap, three traces and incoming curve
 # form a single inward motion in 70 ms. Begin on the gold tap, keeping
