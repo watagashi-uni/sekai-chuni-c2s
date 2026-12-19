@@ -93,6 +93,7 @@ class Chart:
     lines: list = field(default_factory=list)
     crushes: list = field(default_factory=list)
     creator: str = ''
+    name: str = field(default='', compare=False, repr=False)  # file stem, not a chart record
 
     def seconds(self, tick):
         total, last, bpm = 0.0, 0, self.bpms[0][1]
@@ -129,7 +130,7 @@ def fmt(v): return f'{round(v, 3):g}'
 
 
 def load_c2s(path):
-    chart = Chart(bpms=[], mets=[])
+    chart = Chart(bpms=[], mets=[], name=Path(path).stem)
     airs, pieces, lines = [], [], []
     for raw in Path(path).read_text(encoding='utf-8-sig').split('\n'):
         p = raw.rstrip('\r\n').split('\t')
@@ -260,7 +261,7 @@ def load_pjsk(path):
     """sus_to_json's JSON of a PJSK chart."""
     J = json.loads(Path(path).read_text(encoding='utf-8'))
     s = lambda t: round(t * RES / 1920)
-    chart = Chart(bpms=[], mets=[])
+    chart = Chart(bpms=[], mets=[], name=Path(path).stem)
     for e in J['MusicScoreEventDataList']:
         if e['eventType'] == 0: chart.bpms.append((s(e['ticks']), float(e['changeValue'])))
         if e['eventType'] == 3:

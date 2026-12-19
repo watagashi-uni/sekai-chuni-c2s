@@ -16,7 +16,7 @@ sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
 import build, marks, publish, settings   # noqa: E401,E402
 from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
 from check import check, overlapping_tips, slide_links   # noqa: E402
-from compare import (forgiven, long_trace_rubs, made_up, missing, relay_taps, repeated_sweeps,
+from compare import (forgiven, long_trace_rubs, lost_attacks, made_up, missing, relay_taps, repeated_sweeps,
                      scrub_slides, sweep_landings, sweep_restarts)   # noqa: E402
 from demo import Score, demo   # noqa: E402
 from draft import approach, draft, finish, guard, sweep_paths, sweep_relays, tail_traces   # noqa: E402
@@ -101,7 +101,8 @@ class Draft(Charts):
         self.assertEqual([t for t, _, _, v in l.points if v], [384, 444, 504, 552])
         self.assertEqual(self.again(finish(p, result)), result)
 
-    def test_sixteenth_gaps_in_a_slow_diagonal_keep_each_pickup_visible(self):
+    def test_visible_sixteenth_rests_keep_the_three_original_attacks(self):
+        # magic number m29: the 125 ms rests are easy to read.
         s = Score(bpm=120)
         for i in range(3):
             m = 1 + i * 3/16
@@ -109,16 +110,15 @@ class Draft(Charts):
         s.tap(1.125, 6, 3)
         p = self.pjsk(s)
         c, _ = draft(p)
-        self.assertEqual(len(list(slide_links(c))), 2)
+        self.assertEqual(list(slide_links(c)), [])
         result = self.again(finish(p, c))
-        l, = result.longs
-        self.assertEqual([(t, x) for t, x, _, v in l.points if v],
-                         [(384, 0), (456, 4), (528, 8), (576, 12)])
+        self.assertEqual([(l.tick, l.last, l.points[0][1]) for l in result.longs],
+                         [(384, 432, 0), (456, 504, 4), (528, 576, 8)])
         self.assertEqual([(n.tick, n.cell) for n in result.notes], [(432, 8)])
         self.assertEqual(missing(p, result), [])
         self.assertEqual(self.again(finish(p, self.again(result))), result)
 
-    def test_only_sustained_matching_paths_continue_over_an_eighth(self):
+    def test_sustained_slides_also_keep_a_visible_eighth_rest(self):
         s = Score(bpm=240)
         for m, length, left, right in ((1, .25, 3, 3), (2, .25, 3, 5),
                                        (3, .125, 3, 3), (4, .25, 5, 3)):
@@ -126,8 +126,45 @@ class Draft(Charts):
             s.chain((m + length + .125, right, 3), (m + 2*length + .125, 9, 3))
         p = self.pjsk(s)
         c, _ = draft(p)
-        self.assertEqual([a.tick for a, b in slide_links(c)], [RES, 2*RES])
-        self.assertEqual(len(self.again(finish(p, c)).longs), 6)
+        self.assertEqual(list(slide_links(c)), [])
+        self.assertEqual(len(self.again(finish(p, c)).longs), 8)
+
+    def test_early_master_keeps_distinct_heads_but_append_uses_new_rules(self):
+        s = Score(bpm=180)
+        s.chain((1, 0, 3), (1.25, 3, 3))
+        s.chain((1.3125, 3, 3), (1.5, 6, 3))
+        s.chain((2, 0, 3), (2.25, 3, 3))
+        s.chain((2.25, 6, 3), (2.5, 9, 3))
+        # An early song, a later low ID, and two charts from
+        # opposite sides of the September 30 boundary.
+        for name, count in (('0161_master', 4), ('0161_append', 2),
+                            ('0341_master', 2), ('0366_master', 2),
+                            ('0415_master', 4), ('0415_append', 2)):
+            with self.subTest(name=name):
+                source = self.dir / (name + '.json')
+                source.write_text(json.dumps(s.json()))
+                p = load_pjsk(source)
+                c = finish(p, draft(p)[0])
+                out = source.with_suffix('.c2s')
+                save_c2s(c, out)
+                result = load_c2s(out)
+                self.assertEqual(len(result.longs), count)
+                self.assertEqual(list(lost_attacks(p, result)), [])
+                self.assertEqual(list(slide_links(result)), [])
+                self.assertFalse(any('edge to edge' in msg for _, msg in check(result)))
+
+    def test_step_cannot_replace_an_original_early_master_head(self):
+        s = Score(bpm=120)
+        s.chain((1, 0, 3), (1.125, 3, 3))
+        s.chain((1.1875, 3, 3), (1.3125, 6, 3))
+        p = self.pjsk(s)
+        e = Edit(Chart())
+        e.slide((1, 0, 4), (1.1875, 4, 4), (1.3125, 8, 4))
+        self.assertEqual(missing(p, e.c), [])
+        p.name = '0161_master'
+        self.assertEqual(list(lost_attacks(p, e.c)), [(456, 4, 4)])
+        p.name = '0161_append'
+        self.assertEqual(list(lost_attacks(p, e.c)), [])
 
     def test_a_sixteenth_can_be_long_enough_to_release(self):
         s = Score(bpm=80)
@@ -528,7 +565,7 @@ class Draft(Charts):
         self.assertEqual(len(forgiven(p, c)), 1)
 
     def test_a_relay_does_not_claim_the_tap_beside_it(self):
-        s = Score(bpm=128)
+        s = Score(bpm=180)
         s.chain((1, 0, 3), (1.1875, 4, 3))
         s.tap(1.1875, 7, 3)
         s.chain((1.25, 4, 3), (1.5, 0, 3))

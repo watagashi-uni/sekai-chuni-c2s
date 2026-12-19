@@ -7,7 +7,4 @@ e = start()
 # full-width and single keys (96-111, 135) are as fast as PJSK's and two hands play them: nothing goes.
 # 136-140.5: the last slide (6.7-9.3) flickers between 2 lanes and the whole field every 12 ticks while it
 # narrows back, flicked up at the end: an effect, kept as PJSK draws it.
-# m53.75: strike the centre at the rightmost reach of
-# the joined wave. Keep the inner tap protected.
-e.kind(53.75, 8, 'CHR')
 save(e, 49, 35)
