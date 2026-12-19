@@ -5,7 +5,9 @@ e = start()
 source = load_pjsk(sys.argv[1])
 
 # 15-19: each three-note brush runs left, even on the right half.
-# The two longer guides at 18 and 18.375 both double back.
+# The two longer guides at 18 and 18.375 both double back. Each
+# starts on its own tap. At 18.75 the rapid brushes reset on the
+# right after each trip left, so keep them separate.
 n = e.note(19.125, 12)
 n.kind = 'FLK'
 for n in e.c.notes:
@@ -103,13 +105,15 @@ for g in source.longs:
         e.c.crushes.extend(trail(g))
 e.long(119.75, 14).ex = True
 
-# 132.875-134.5: a full-width rub with alternating flashes. One hand
-# lifts while the other starts the rub. Keep the short pair at 133.354
-# and 133.375. The moving wedges have no attacks or releases of their own.
-e.add('FLK', 133.375, 0, 16)
-for i, n in enumerate(sorted((n for n in e.c.notes if e.t(132.875) < n.tick <= e.t(134.5)),
-                             key=lambda n: n.tick)):
-    n.flick = 'L' if i % 2 else 'R'
+# 132.875-134.5: one full up before the 10000x jump. Left lifts
+# while right holds all 39 plain traces through the flashing wedges.
+# Keep both steps at 133.354 and 133.375, with no blind reattacks.
+e.place(132.875, 1, 0, 8)
+e.clear(132.9, 134.51, ('FLK',))
+flashes = [n for n in source.notes if e.t(132.875) < n.tick <= e.t(134.5)]
+assert len(flashes) == 39 and all(n.trace and not n.flick and n.width == 16 for n in flashes)
+e.slide((132.875, 8, 8), (132.875 + 2/384, 0, 16, False),
+        *((n.tick/384, 0, 16) for n in flashes), ex=True)
 # 145.25: after the real hold, two unjudged gold curves cross into
 # the final trails. Draw both without two new heads on the release.
 for l in source.longs:

@@ -1,14 +1,19 @@
 """生命性シンドロウム APPEND"""
 from song import *
+from draft import path
 e = start()
-# 30.25-36.25: one hand holds a slide that opens over the whole field, the other goes to and fro
-# along a guide, a trace every 1/8, out over the slide and back. The draft made those on the slide
-# steps of it and broke the wave: every one is a FLK of the hand that goes.
-l = e.long(30.25, 8); l.points = [q for q in l.points if q[0] <= e.t(30.75)] + [(e.t(33.5), 0, 16, False), (e.t(36.25), 11, 5, True)]
-e.clear(30.8, 33.4, ('FLK',)); e.clear(33.6, 36.2, ('FLK',))
-for m, cells in ((30.875, (8, 6, 8, 11)), (33.625, (3, 6, 3, 0))):
-    for i in range(21): e.add('FLK', m + i/8, cells[i % 4], 5)
-e.add('FLK', 33.5, 6, 5)
+# 30.25-36.25: one strip opens across the field. The other hand
+# follows two mirrored guides, with a fresh gold hit at 33.5.
+# Keep the width constant through each wave, using the guide's
+# easing between eighths. The 44 traces have no flicks.
+strip = next(g for g in e.source.longs if g.tick == e.t(30.25) and g.kind == 'SLD')
+e.long(30.25, 8).points = path(strip)
+e.clear(30.8, 36.26, ('FLK',))
+for m, x, step in ((30.75, 11, -3), (33.5, 0, 3)):
+    g = next(g for g in e.source.longs if g.tick == e.t(m) and g.kind == 'GUIDE')
+    e.cut(m, x)
+    points = [(e.t(m + i/8), x + step * (2 - abs(i % 4 - 2)), 5, True) for i in range(23)]
+    e.c.longs.append(Long('SLD', path(Long('SLD', points, ease=g.ease[:22])), ex=True))
 # 40.69-42.25: a slide that narrows, with traces all the way up it, 1/32 apart: a picture on what is
 # held. One smooth slide, and the traces drawn on it.
 l = e.long(40.6875, 8); l.points = [l.points[0], (l.tick + 2, 0, 16, False), l.points[-1]]
