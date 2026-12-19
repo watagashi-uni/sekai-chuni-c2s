@@ -4,16 +4,16 @@ from draft import span
 e = start()
 source = load_pjsk(sys.argv[1])
 
-# 8-11, 31, 38-39, 57, 60-66, 74 and 90: a lift on one side
+# 8-11, 31, 38-39, 57, 62-63, 66 and 74: a lift on one side
 # leaves the other hand free to brush inwards. Follow the actual
 # travel of each burst, even before it crosses the centre.
 for m, length, way in (
         (8.875, 12, 'L'), (9.125, 12, 'L'), (10.875, 12, 'R'), (11.125, 12, 'R'),
         (31.375, 48, 'R'), (38.875, 12, 'L'), (39.125, 12, 'L'),
-        (57, 12, 'L'), (57.25, 12, 'L'), (60, 48, 'L'), (60.1875, 48, 'R'),
-        (60.375, 48, 'L'), (62, 72, 'L'), (62.5, 72, 'R'), (63, 96, 'L'),
+        (57, 12, 'L'), (57.25, 12, 'L'),
+        (62, 72, 'L'), (62.5, 72, 'R'), (63, 96, 'L'),
         (63.25, 96, 'L'), (66.5, 48, 'L'), (66.6875, 48, 'R'),
-        (74.875, 12, 'R'), (75.125, 12, 'R'), (90.5, 96, 'R')):
+        (74.875, 12, 'R'), (75.125, 12, 'R')):
     for n in e.c.notes:
         if n.kind == 'FLK' and e.t(m) < n.tick <= e.t(m) + length: n.flick = way
 # 63.25 and 77.875-78.75: even a narrow critical trace between
@@ -134,4 +134,20 @@ e.air(93.25, 8, '')
 # 56: the free hand takes three traces to the right each time
 # the opposite curve lifts. Keep the two attacks and both lifts.
 for m in (56.25, 56.75): e.swipe(m, 1, 'R', head='CHR')
+
+# 60 and 64: three separate pickups, each followed by two plain
+# traces. Slide to the middle step and release without rubbing
+# across the 16ths that start beside the last tip.
+for m, start, mid, end in ((60, 12, 9, 7), (60.1875, 1, 4, 7), (60.375, 11, 8, 5),
+                           (64, 5, 3, 0), (64.1875, 7, 9, 12), (64.375, 5, 3, 0)):
+    e.cut(m, start)
+    e.cut(m + 1/16, mid)
+    e.cut(m + 1/8, end)
+    e.glide(4, (m, start), (m + 1/16, mid), (m + 1/8, end))
+
+# 90.5: the gold guide fans out right up to the other hand's tap.
+# Follow its two edges and keep the offbeat tap and the 16ths after it.
+e.cut(90.5, 1)
+e.clear(90.5625, 90.8125, ('FLK',))
+e.slide((90.5, 0, 3), (90.625, 3, 5), (90.75, 5, 8), ex=True)
 save(e, 588, 33)

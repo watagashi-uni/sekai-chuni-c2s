@@ -59,12 +59,17 @@ for m in (52, 53):
             e.add('FLK', t+i/128, x, 8, flick=way)
         e.long(t+3/128, 14 if way == 'R' else 1).ex = True
 
-# m68/69 and 72/73: keep the outer lift, but the hand moving
-# into that side stays on the keys. Follow the three shrinking
-# flicks back out from the wide tip to the second gold head.
+# m68/69 and 72/73: keep the outer lift. Each run of three critical
+# traces shrinks towards one side every 20 ms. Follow it into the
+# gold head on gold taps without rubbing. The free hand still
+# strikes the ordinary middle tap on each offbeat.
 for m, x, other in ((68, 1, 14), (69, 14, 1), (72, 14, 1), (73, 1, 14)):
     e.air(m, other, '')
     l = e.long(m+1/16, x)
     l.ex, l.air = True, ''
     e.long(m+5/16, other).ex = True
+    for t, key in ((m, x), (m + 1/4, other)):
+        for i in (1, 2, 3):
+            n = e.note(t + i/64, key, ('FLK',), slack=0)
+            n.kind, n.flick = 'CHR', ''
 save(e, 499, 33)

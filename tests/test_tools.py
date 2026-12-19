@@ -16,7 +16,7 @@ sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
 import build, marks, publish, settings   # noqa: E401,E402
 from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
 from check import check, overlapping_tips, slide_links   # noqa: E402
-from compare import (forgiven, long_trace_rubs, lost_attacks, made_up, missing, relay_taps, repeated_sweeps,
+from compare import (flick_taps, forgiven, long_trace_rubs, lost_attacks, made_up, missing, relay_taps, repeated_sweeps,
                      scrub_slides, sweep_landings, sweep_restarts, trace_restarts)   # noqa: E402
 from demo import Score, demo   # noqa: E402
 from draft import approach, draft, finish, guard, sweep_paths, sweep_relays, tail_traces   # noqa: E402
@@ -833,6 +833,40 @@ class Edits(Charts):
         self.assertEqual(scrub_slides(self.pjsk(s), e.c), [])
         e.unhold(1, 0, 'CHR')
         self.assertEqual(scrub_slides(p, e.c), [])
+
+    def test_flick_tap_review_uses_time_and_unprotected_keys(self):
+        # folern MASTER m100: a separate attack on the departing hand's keys.
+        s = Score(bpm=200)
+        s.trace(1, 0, 3)
+        s.tap(1.0625, 0, 3)
+        p = self.pjsk(s)
+        e = Edit(Chart(bpms=p.bpms))
+        e.add('FLK', 1, 0, 4, flick='L')
+        e.add('TAP', 1.0625, 0, 4)
+        e.add('TAP', 1.0625, 4, 4)  # a lone FLK beside the other hand
+        e.add('TAP', 1.125, 0, 4)   # too late for this stroke
+        self.assertEqual(list(flick_taps(p, e.c)), [(e.c.notes[0], e.c.notes[1])])
+        e.kind(1.0625, 1, 'CHR')
+        self.assertFalse(list(flick_taps(p, self.again(e.c))))
+
+    def test_short_guided_rub_beside_a_tap(self):
+        # メモリア MASTER m60: the other hand is only one key away.
+        # A quick pass through the same keys needs no extra rub.
+        for step, guided, flag in ((1/16, True, True), (1/32, True, False), (1/16, False, False)):
+            with self.subTest(step=step, guided=guided):
+                s = Score(bpm=205)
+                s.tap(1, 4, 3)
+                if guided: s.chain((1, 4, 3), (1 + 2*step, 1, 3), guide=True)
+                s.trace(1 + step, 3, 3)
+                s.trace(1 + 2*step, 1, 3)
+                s.tap(1 + 2*step, 7, 3)
+                p = self.pjsk(s)
+                e = Edit(Chart(bpms=p.bpms))
+                e.add('FLK', 1 + step, 4, 4, flick='L')
+                e.add('FLK', 1 + 2*step, 1, 4, flick='L')
+                e.add('TAP', 1 + 2*step, 9, 4)
+                hits = [(f.cell, t.cell) for f, t in flick_taps(p, self.again(e.c))]
+                self.assertEqual(hits, [(4, 9)] if flag else [])
 
     def test_long_trace_rub_is_a_review_hint(self):
         # 0503 APPEND m48-55: each step is too slow to be grouped

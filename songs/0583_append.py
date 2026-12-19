@@ -20,4 +20,13 @@ n.kind, n.flick, n.air = 'CHR', '', 'AIR'
 # 29, 57: long notes that shake several keys to and fro every few ticks: an effect, kept as PJSK draws it.
 # 29.375: a guide that only leads the hand over the three flicks: no line
 e.c.crushes = []
+# 41: four centre taps each open into three narrowing traces.
+# Follow the guide out to the edge without rubbing across the
+# next pickup. Keep all four attacks and the fast stairs at 41.5.
+for i in range(4):
+    m = 41 + i/8
+    e.cut(m, 7)
+    e.clear(m + 1/32, m + 1/8, ('FLK',))
+    e.slide((m, 4, 8), (m + 1/16, 1 if i % 2 else 11, 4),
+            (m + 3/32, 0 if i % 2 else 13, 3))
 save(e, 583, 32)

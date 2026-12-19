@@ -13,14 +13,12 @@ def sweep(m, last, x, *, ex=True, air=''):
            for q in source.notes if a < q.tick <= a+last and q.trace]
     e.slide((m, n.cell, n.width), *pts, ex=ex, air=air)
 
-# 14: take all three traces after the gold tap, including the narrow
-# first step. Keep the fresh centre taps at the ends of the swipes.
-for m, way in ((14, 'R'), (14.1875, 'L'), (14.5, 'R')):
-    e.cut(m + 1/48, 3 if way == 'L' else 11)
-    e.clear(m + 1/384, m + 25/384, ('FLK',))
-    for n in source.notes:
-        if n.trace and e.t(m) < n.tick <= e.t(m) + 24:
-            e.add('FLK', n.tick/384, *span(n.cell, n.width), flick=way)
+# 14: each gold tap narrows into three traces on the outside.
+# Keep the narrow first step on the same strip. The other hand
+# keeps striking the centre even on the exact beat of each tip.
+for m, key in ((14, 11), (14.1875, 3), (14.5, 11)):
+    e.cut(m + 1/48, key)
+    sweep(m, 24, 7)
 # 15: each answer leads inwards.
 for m in (15, 15.25, 15.625):
     for n in e.c.notes:

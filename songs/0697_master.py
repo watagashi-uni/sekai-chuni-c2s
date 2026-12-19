@@ -31,6 +31,21 @@ e.air(90.75, 7, '')
 n = e.note(10 + 97/128, 12)
 n.kind, n.flick = 'FLK', 'R'
 
+# 17, 92 and 94: pairs of plain traces move only a few keys while
+# the other hand strikes or lifts. Keep each pickup, follow the
+# narrow guides at 17 and their wider answers at 92 and 94.
+for m, width, x, mid, tip in (
+        (17.125, 3, 8, 11, 13), (17.375, 3, 5, 2, 0),
+        (17.625, 3, 8, 11, 13), (17.875, 3, 5, 2, 0),
+        (92.125, 5, 4, 7, 9), (92.375, 5, 7, 4, 2),
+        (94.125, 5, 4, 7, 9), (94.375, 5, 7, 4, 2)):
+    e.cut(m, x)
+    e.clear(m + 1/16, m + 3/16, ('FLK',))
+    e.glide(width, (m, x), (m + 1/16, mid), (m + 1/8, tip))
+# The right hand reaches these wide offbeats a 16th early at
+# the end of the slide. Keep the strikes there as gold taps.
+for m in (17.3125, 92.3125, 94.3125): e.kind(m, 12, 'CHR')
+
 # 30.375: the free hand closes to the left and both hands lift.
 # 31.5 and 33.5: the trace side is on a held strip. Keep its
 # flick as a rub while the other hand takes the gold tap.
