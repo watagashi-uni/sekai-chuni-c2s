@@ -10,11 +10,12 @@ for m, x, edge in ((6.5, 8, 12), (79.5, 4, 0)):
     l.kind = 'SLD'
     l.points[:0] = [(e.t(m), x, 4, True), (e.t(m+1/16), edge, 4, True)]
 
-# m9-11: the traces reverse at every step in a single patch.
-# Keep the rub in place, showing both directions.
-for n in e.c.notes:
-    if n.kind == 'FLK' and e.t(9) < n.tick <= e.t(11):
-        n.flick = 'L' if n.cell == 11 else 'R'
+# m9-11: one tap, then 32 plain traces. Both positions cover
+# keys 12-14. Keep the small reversals as sixteenth steps on
+# one strip so the right hand can stay down while the left lifts.
+e.cut(9, 13)
+assert e.clear(9, 11 + 1/384, ('FLK',), keys=(11, 16)) == 32
+e.slide(*((9 + i/16, 12 - i % 2, 4) for i in range(33)))
 
 # m13-14: each tap leads to one up trace, with the left
 # hand busy on the shaking strip. Carry right along the
