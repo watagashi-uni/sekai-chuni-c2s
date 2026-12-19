@@ -19,4 +19,10 @@ e.air(34.25, 1, '')
 e.air(50, 14)
 e.air(50.125, 7, '')
 e.air(50.5, 14)
+
+# m51 and 85: the gold accents lead into the same three-beat
+# break. Lift for two beats, first both sides, later the centre.
+for key in (1, 14):
+    e.line(51, key, 51.5)
+e.line(85, 8, 85.5)
 save(e, 281, 31)
