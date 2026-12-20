@@ -480,6 +480,7 @@
 | `0570_master` | [スター](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0570_master.c2s&title=%E3%82%B9%E3%82%BF%E3%83%BC) | 0 | 2、43、51 小节分叉各留半边起手，12 小节连打旁短弧接入长条。31、33 小节四趟直扫带中继，45 小节折回上抬，53～60 小节交叠重拍移到空指侧 |
 | `0571_master` | [偽物人間40号](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0571_master.c2s&title=%E5%81%BD%E7%89%A9%E4%BA%BA%E9%96%9340%E5%8F%B7) | 0 | 1 小节沿引导内收换手，27 小节同位起手去重，28 小节高速五段接回原条留拍。39～45 小节依原方向快划，47～48 小节只随尾抬，保留结尾抖动 |
 | `0574_master` | [SToRY](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0574_master.c2s&title=SToRY) | 0 | 4 小节沿原引导渐宽折返，28、53、67 小节分叉分指，38 小节宽键改在短条旁落指，40 小节同位起手去重，65 小节按到定点 |
+| `0575_master` | [FUN!!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0575_master.c2s&title=FUN%21%21) | 0 | 4 小节地面折返，10～16、24、46、54 小节无头阶梯从第一段起滑，23 小节前三趟滑入停点、末趟右划。33～37 小节四弧在中央接中继 |
 | `0581_master` | [厨病激発ボーイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0581_master.c2s&title=%E5%8E%A8%E7%97%85%E6%BF%80%E7%99%BA%E3%83%9C%E3%83%BC%E3%82%A4) | 0 | 9 小节全宽来回搓，21.5～22.5 右手重复上划挂 13 块板，金键经短引导直接接抖动条，73～79 交替贴地弧，94.5 双手收放；59 小节保留左右两段抖动，之间改用五颗 FLK 向右划；93～94.25 小节保留抖动条和对侧抬手，空闲手直接横划 |
 | `0583_append` | [アクセラレイト](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0583_append.c2s&title=%E3%82%A2%E3%82%AF%E3%82%BB%E3%83%A9%E3%83%AC%E3%82%A4%E3%83%88) | 0 | 29、57 小节抖动长条是特效，照原谱留着；去掉 29.375 小节多余引导线；9.125 小节三处描点沿一条滑动，末三颗向右划后上抬；41 小节四次从中间向外跟线，保留起手和后半节的楼梯 |
 | `0583_master` | [アクセラレイト](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0583_master.c2s&title=%E3%82%A2%E3%82%AF%E3%82%BB%E3%83%A9%E3%83%AC%E3%82%A4%E3%83%88) | 0 | 8、10.75、50.5 小节用金头接分叉，26.875 保留两条之间的拇指键，68 小节搓完抬手；42～43 小节全宽按住，瞬移接缝画线，保留尾抬 |
@@ -741,6 +742,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0575_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0574_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0571_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0570_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
