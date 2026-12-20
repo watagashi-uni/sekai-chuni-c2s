@@ -165,6 +165,7 @@
 | `0182_append` | [Flyer!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0182_append.c2s&title=Flyer%21) | 0 | 无手改（15、84 小节一掌压住四条重叠的 SLIDE，另一手打第五个头） |
 | `0182_master` | [Flyer!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0182_master.c2s&title=Flyer%21) | 0 | 38、52、55、68 小节上划等到原谱落点，71 小节右侧先举、左手接中间 |
 | `0183_master` | [フィクサー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0183_master.c2s&title=%E3%83%95%E3%82%A3%E3%82%AF%E3%82%B5%E3%83%BC) | 0 | 6.75 小节正中上划换手补回第一下，开头和 58～61 小节等处 24 分连打分用原键左右两半 |
+| `0184_master` | [Hello,world!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0184_master.c2s&title=Hello%2Cworld%21) | 0 | 15、67、68 小节两手轮流举着接中央单键，41～45 小节原位或向内落键，65～66 小节每次地面连打都保留 |
 | `0185_master` | [しっくおぶはうす！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0185_master.c2s&title=%E3%81%97%E3%81%A3%E3%81%8F%E3%81%8A%E3%81%B6%E3%81%AF%E3%81%86%E3%81%99%EF%BC%81) | 0 | 无手改，46～48 小节圆环、交叉和两次抖动之间的膨胀照留，57 小节闪动长条换边 |
 | `0186_master` | [初音天地開闢神話](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0186_master.c2s&title=%E5%88%9D%E9%9F%B3%E5%A4%A9%E5%9C%B0%E9%96%8B%E9%97%A2%E7%A5%9E%E8%A9%B1) | 0 | 无手改 |
 | `0187_append` | [ロウワー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0187_append.c2s&title=%E3%83%AD%E3%82%A6%E3%83%AF%E3%83%BC) | 0 | 15.58、28.08、51.58、53.58、55.58 小节按实际的手补回被删的 AIR；44.23 小节左扫的 FLK 改朝左；56～57 小节中路四段关键 HOLD 接成的 SLIDE 恢复每 1/4 的错位台阶（草稿成了斜折线） |
@@ -649,6 +650,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0184_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0182_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0170_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0158_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
