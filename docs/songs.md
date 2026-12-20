@@ -485,6 +485,7 @@
 | `0795_master` | [一億年恋してる](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0795_master.c2s&title=%E4%B8%80%E5%84%84%E5%B9%B4%E6%81%8B%E3%81%97%E3%81%A6%E3%82%8B) | 0 | 10、28～29、37 小节地面引导留转折，35 和 67 同一条斜线收尾上抬，40.5 新头贴着 HOLD 外侧，58、71、87 小节按住过描点；37.5 小节右侧真实打键由空手接；25.75 小节从左边金键按住四颗 Trace，接收窄条直到抬手 |
 | `0796_master` | [ジグソーパズル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0796_master.c2s&title=%E3%82%B8%E3%82%B0%E3%82%BD%E3%83%BC%E3%83%91%E3%82%BA%E3%83%AB) | 0 | 装饰长条：拼图块接回一条 SLIDE，按住的长条上用黑色彩带画 1、2、3；十字和碎掉的爱心手改 |
 | `0797_master` | [ラプラスショコラ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0797_master.c2s&title=%E3%83%A9%E3%83%97%E3%83%A9%E3%82%B9%E3%82%B7%E3%83%A7%E3%82%B3%E3%83%A9) | 0 | 1 小节两手起头，内层只画线。13～14 小节随条尾抬手，29、41、49 小节保留地面折返，46 小节五颗 Trace 原地按住，54～55 小节两手同向顺划 |
+| `0802_master` | [君に贈る未来](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0802_master.c2s&title=%E5%90%9B%E3%81%AB%E8%B4%88%E3%82%8B%E6%9C%AA%E6%9D%A5) | 0 | 27～41 和 75 小节划键并入同拍起手或条尾。47～50、83～87 小节两手各走一条，原地段按住，折返按原拍。59～62 小节保留瞬移细线 |
 | `0804_master` | [正解](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0804_master.c2s&title=%E6%AD%A3%E8%A7%A3) | 0 | 5、71 小节原地描点按住，9、13、75 小节眼形画彩带，26～28 小节沿引导交叉后双抬，36.75 左手抬右手不断，57 小节横扫保留 FLK |
 | `0813_append` | [at](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0813_append.c2s&title=at) | 0 | 5～9 小节故障特效和 52 小节边框照原谱画出（无判定的乱跳长条画成黑色彩带）；长条尾关键 Trace 去掉、不写 ExTAP；19、34 小节抖动长条是特效，照原谱留着；20、52 小节和弦直接起条，汇合后只抬一次；85、86 小节让出另一只手的空间；44.69 小节借全宽闪动换手，右侧接着按 |
 | `0813_master` | [at](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0813_master.c2s&title=at) | 0 | 6～9、24、56 小节故障画面补回彩带，18、62～68 小节改贴地横滑，73～76 小节保留六层长条，78～79 小节分五次右扫，重合上划还原原宽；24、56 小节闪动时左手沿原条滑出，保留另一手起键；87～88 小节四组金头接横划，另一手照常抬 |
@@ -605,6 +606,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0802_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0797_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0788_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0784_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
