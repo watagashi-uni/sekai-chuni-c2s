@@ -449,6 +449,7 @@
 | `0536_master` | [Fire◎Flower (Rerec)](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0536_master.c2s&title=Fire%E2%97%8EFlower%20%28Rerec%29) | 0 | 1～9 小节减速段依引导接条，34～40 小节分开起手。43 小节定点，44、54、70 小节烟花画线。53 小节去掉叠在条头的划键，64、66 小节分开滑入和快扫 |
 | `0538_master` | [オールセーブチャレンジ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0538_master.c2s&title=%E3%82%AA%E3%83%BC%E3%83%AB%E3%82%BB%E3%83%BC%E3%83%96%E3%83%81%E3%83%A3%E3%83%AC%E3%83%B3%E3%82%B8) | 0 | 12、16、56、60 小节尾后外划保留，25 贴键处走短条，35、37、39 保留全宽金键，48 连接两手换位，62 从中央分开 |
 | `0540_master` | [虚無さん](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0540_master.c2s&title=%E8%99%9A%E7%84%A1%E3%81%95%E3%82%93) | 0 | 15 小节短扫保留。22～23 小节连续按中间过变速。32～37 小节新头错开抖动条。38 小节 30 次原谱上划接 AIR 线和同拍板，40、42 小节连抬落回原键 |
+| `0541_master` | [メインキャラクター](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0541_master.c2s&title=%E3%83%A1%E3%82%A4%E3%83%B3%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC) | 0 | 10～15 小节换手的三次打键错开长条中央，47 小节举左手配右边抖动条，51 小节留换手空隙，77 小节分头前快扫保留 |
 | `0542_master` | [Blackjack](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0542_master.c2s&title=Blackjack) | 0 | 4～7 小节条尾接住描点，19、44 两条共用一次起手，35～36 引导回地面，45～47 外侧按住、中间照打 |
 | `0543_append` | [生命性シンドロウム](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0543_append.c2s&title=%E7%94%9F%E5%91%BD%E6%80%A7%E3%82%B7%E3%83%B3%E3%83%89%E3%83%AD%E3%82%A6%E3%83%A0) | 0 | 30～36 小节一手按宽条，另一手跟随两段波形；40～42 小节长条上密集 Trace 改画彩带；62～65 小节引导线改画分隔线、不转 AIR 线；29 小节金头接左划再落到短 HOLD，47.75～48.5 小节四组向外横扫；12.78125 小节从左向右划，28.75 小节反向，101.75～102.25 小节四次金键向右扫 |
 | `0543_master` | [生命性シンドロウム](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0543_master.c2s&title=%E7%94%9F%E5%91%BD%E6%80%A7%E3%82%B7%E3%83%B3%E3%83%89%E3%83%AD%E3%82%A6%E3%83%A0) | 0 | 12、66 小节双扫回到地面，37～38、95 小节金键后四连横划；114.5 小节末键后两条长特效画成连续轮廓 |
@@ -732,6 +733,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0541_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0540_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0536_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0533_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
