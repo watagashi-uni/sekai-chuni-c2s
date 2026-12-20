@@ -498,6 +498,7 @@
 | `0592_master` | [クイーンオブハート](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0592_master.c2s&title=%E3%82%AF%E3%82%A4%E3%83%BC%E3%83%B3%E3%82%AA%E3%83%96%E3%83%8F%E3%83%BC%E3%83%88) | 0 | 16、17 小节条尾接出划，23～25、50、95 小节按手修正划向，58 小节接回双弧，111～117 小节还原左手慢移和双手收尾 |
 | `0595_master` | [エンヴィキャットウォーク](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0595_master.c2s&title=%E3%82%A8%E3%83%B3%E3%83%B4%E3%82%A3%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF) | 0 | 开头描点保留停顿和折返，60～61 小节短按接出横扫，77 双手接两次收放，83 第一趟快划、第二趟接入抖动条 |
 | `0596_master` | [D/N/A](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0596_master.c2s&title=D%2FN%2FA) | 0 | 8 小节去尾重判，24 小节保留收窄左划，51～53 小节去除盖住金键的重复全宽按，39、57、59、77 小节连续上划挂 10 块板 |
+| `0600_master` | [征け](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0600_master.c2s&title=%E5%BE%81%E3%81%91) | 0 | 1、3 小节双手直接起条，8 小节减速逐拍扩张，19～20 小节外划去重，31～38 小节分手定点和小回摆。41～47 小节滑入侧条，55 小节带宽度折返，59 小节一手持条一手空中换向 |
 | `0601_master` | [ルマ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0601_master.c2s&title=%E3%83%AB%E3%83%9E) | 0 | 16 小节左手沿线滑到头再抬，27、29、74 小节描点接原条，30、34 小节保留闪光，45 小节补双抬，56～57 小节近位双描点各用一颗黄键 |
 | `0603_append` | [ドレミファロンド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0603_append.c2s&title=%E3%83%89%E3%83%AC%E3%83%9F%E3%83%95%E3%82%A1%E3%83%AD%E3%83%B3%E3%83%89) | 0 | 1～2 小节交替 Trace 改抖动条接上抬；11、49 小节闪动笔画补彩带；条尾同位 Trace 去重；45 小节四次全宽上抬；48.5 沿线折返，51～59 同位关键键改黄头；16.75 小节两条的内侧接住中间宽 Trace |
 | `0605_append` | [Sympathy](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0605_append.c2s&title=Sympathy) | 0 | 28、43 小节 FLK 向内划；32 小节四条 SLIDE 共用关键 TAP 起黄头；39.86 小节贴地右划；28.91、56.75、58.75、59.75、68.75 小节补黄头 |
@@ -745,6 +746,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0600_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0591_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0589_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0576_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
