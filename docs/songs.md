@@ -487,6 +487,7 @@
 | `0797_master` | [ラプラスショコラ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0797_master.c2s&title=%E3%83%A9%E3%83%97%E3%83%A9%E3%82%B9%E3%82%B7%E3%83%A7%E3%82%B3%E3%83%A9) | 0 | 1 小节两手起头，内层只画线。13～14 小节随条尾抬手，29、41、49 小节保留地面折返，46 小节五颗 Trace 原地按住，54～55 小节两手同向顺划 |
 | `0802_master` | [君に贈る未来](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0802_master.c2s&title=%E5%90%9B%E3%81%AB%E8%B4%88%E3%82%8B%E6%9C%AA%E6%9D%A5) | 0 | 27～41 和 75 小节划键并入同拍起手或条尾。47～50、83～87 小节两手各走一条，原地段按住，折返按原拍。59～62 小节保留瞬移细线 |
 | `0804_master` | [正解](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0804_master.c2s&title=%E6%AD%A3%E8%A7%A3) | 0 | 5、71 小节原地描点按住，9、13、75 小节眼形画彩带，26～28 小节沿引导交叉后双抬，36.75 左手抬右手不断，57 小节横扫保留 FLK |
+| `0810_master` | [ノーモアフィクション](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0810_master.c2s&title=%E3%83%8E%E3%83%BC%E3%83%A2%E3%82%A2%E3%83%95%E3%82%A3%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3) | 0 | 34～50、72～82 小节按轨迹合并缓移段，45、71、77 小节由另一手的打键接入长条。54 小节原地上划挂三块板，62 小节地面折返配中央上划 |
 | `0813_append` | [at](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0813_append.c2s&title=at) | 0 | 5～9 小节故障特效和 52 小节边框照原谱画出（无判定的乱跳长条画成黑色彩带）；长条尾关键 Trace 去掉、不写 ExTAP；19、34 小节抖动长条是特效，照原谱留着；20、52 小节和弦直接起条，汇合后只抬一次；85、86 小节让出另一只手的空间；44.69 小节借全宽闪动换手，右侧接着按 |
 | `0813_master` | [at](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0813_master.c2s&title=at) | 0 | 6～9、24、56 小节故障画面补回彩带，18、62～68 小节改贴地横滑，73～76 小节保留六层长条，78～79 小节分五次右扫，重合上划还原原宽；24、56 小节闪动时左手沿原条滑出，保留另一手起键；87～88 小节四组金头接横划，另一手照常抬 |
 | `0814_append` | [こわれちゃった！！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0814_append.c2s&title=%E3%81%93%E3%82%8F%E3%82%8C%E3%81%A1%E3%82%83%E3%81%A3%E3%81%9F%EF%BC%81%EF%BC%81) | 0 | 1、38.5、90 小节抖动、交叉的双长条和多处抖动长条是特效，照原谱留着（关键 TAP 作它们的 ExTAP 头，各分一半）；长条头上叠的 TAP 并成长条头；长条尾的关键 Trace 去掉，20.5、24.5 小节尾上划改成长条带 AIR；73.5、73.75 小节两排阶梯从左向右划；43 小节两手按两边、中间给拇指照原样留着；77.5、77.75 小节保留金头后向右划 |
@@ -606,6 +607,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0810_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0802_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0797_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0788_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
