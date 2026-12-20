@@ -336,6 +336,7 @@
 | `0401_master` | [まにまに](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0401_master.c2s&title=%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB) | 0 | 9～10 小节左手沿八颗 Trace 来回滑，右手跟渐窄长条。12、20 小节闪电画成无判定线，50、66 小节滑后短音防蹭 |
 | `0405_append` | [MOTTO!!!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0405_append.c2s&title=MOTTO%21%21%21) | 0 | 2～5、39～42、72～73 小节共 21 个关键 TAP 作无头长条的黄头；62 小节三条鼓起后分开的 SLIDE 照留 |
 | `0406_master` | [ARQETYPE](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0406_master.c2s&title=ARQETYPE) | 0 | 6～10、87～95 小节短划沿引导向内，44 小节折返外划，56 小节三个右侧起手各接三颗左划，78～81 小节四次折返贴地 |
+| `0407_master` | [初めての恋が終わる時](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0407_master.c2s&title=%E5%88%9D%E3%82%81%E3%81%A6%E3%81%AE%E6%81%8B%E3%81%8C%E7%B5%82%E3%82%8F%E3%82%8B%E6%99%82) | 0 | 开场两组三颗顺势右划，4 小节最后一颗 Trace 接进左条。47、72 小节双举，56～57 小节交替回外侧，70 小节全宽抬手留两秒 |
 | `0408_master` | [CIRCUS PANIC!!!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0408_master.c2s&title=CIRCUS%20PANIC%21%21%21) | 0 | 12、44、46 小节按外侧单键换手，补回每组第一下抬手 |
 | `0411_append` | [世界を照らすテトラッド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0411_append.c2s&title=%E4%B8%96%E7%95%8C%E3%82%92%E7%85%A7%E3%82%89%E3%81%99%E3%83%86%E3%83%88%E3%83%A9%E3%83%83%E3%83%89) | 0 | 4.75 小节长条尾上的关键 Trace 并入尾，左划 FLK 改朝左、下一条 SLIDE 头写 ExTAP；10.75 小节补回左手 AUL；11.5～12 小节普通 TAP 拉引导线的 AIR 线改沿线 SLIDE；15、23、24.25 小节横划 FLK 按手的方向、SLIDE 头写 ExTAP；45、45.5、49.875、50.25、66～66.75 小节关键 TAP＋Trace＋SLIDE 头合成从 TAP 起的一条 SLIDE；48.75 小节两手接力的横扫拆成两条 SLIDE；34 小节中间上划 Trace 并入两侧尾的 AIR；62.75 小节向外展开的 FLK 保留、去掉同手 AIR；43 小节两格关键 Trace 写 FLK；72 小节首组从前一条尾旁直接左划 |
 | `0411_master` | [世界を照らすテトラッド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0411_master.c2s&title=%E4%B8%96%E7%95%8C%E3%82%92%E7%85%A7%E3%82%89%E3%81%99%E3%83%86%E3%83%88%E3%83%A9%E3%83%83%E3%83%89) | 0 | 5.5 小节原地搓八下按左右折返，72 小节八次起手各接三颗同向 FLK，73 小节两条回弯照留 |
@@ -698,6 +699,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0407_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0401_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0397_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0387_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
