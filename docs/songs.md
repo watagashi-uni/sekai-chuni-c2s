@@ -52,6 +52,7 @@
 | `0072_master` | [ブレス・ユア・ブレス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0072_master.c2s&title=%E3%83%96%E3%83%AC%E3%82%B9%E3%83%BB%E3%83%A6%E3%82%A2%E3%83%BB%E3%83%96%E3%83%AC%E3%82%B9) | 0 | 6、10 小节左手连划，46、50 小节右手连划，52 小节三组向外双抬。8 小节条尾接打用黄键 |
 | `0076_append` | [セカイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0076_append.c2s&title=%E3%82%BB%E3%82%AB%E3%82%A4) | 0 | 30、38 小节分支补黄头；32～35、40～43 小节短引导线补向外 FLK；37.25～38 小节三次右扫改贴地 SLIDE；47～48、53～55 小节同位关键 TAP 作黄头；52 小节无判定笔画改彩带；59 小节三条收在中间，窄 Trace 不再出红键 |
 | `0077_append` | [ワーワーワールド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0077_append.c2s&title=%E3%83%AF%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89) | 0 | 1～9 小节 沿引导线等宽折返，每 1/8 一个可见节点，8、8.5、9 小节尾上侧划 AIR；18.375～18.75、22.375～22.75、47 小节无头长条由关键 TAP 起头（黄头）；28.875、36.875 小节三连 Trace 横扫改 SLIDE；30.75 小节无尾抖动 SLIDE 接上横扫；54.75 小节重叠的无尾 SLIDE 在关键 SLIDE 起头处截止、头写黄头；56 小节被划到的四个头写黄头 |
+| `0077_master` | [ワーワーワールド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0077_master.c2s&title=%E3%83%AF%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89) | 0 | 7 小节左手上划后原位举到下一组双押，8 小节双手交叉照原谱 |
 | `0078_master` | [ぼうけんのしょがきえました！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0078_master.c2s&title=%E3%81%BC%E3%81%86%E3%81%91%E3%82%93%E3%81%AE%E3%81%97%E3%82%87%E3%81%8C%E3%81%8D%E3%81%88%E3%81%BE%E3%81%97%E3%81%9F%EF%BC%81) | 0 | 无手改 |
 | `0081_master` | [夜咄ディセイブ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0081_master.c2s&title=%E5%A4%9C%E5%92%84%E3%83%87%E3%82%A3%E3%82%BB%E3%82%A4%E3%83%96) | 0 | 51～52 小节两组镜像双押都在第二拍抬手，53.5 小节闪动照留，56.75、67～68 小节斜线各自起头 |
 | `0082_append` | [alive](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0082_append.c2s&title=alive) | 0 | 20 颗同位关键 Trace 并作长条尾；8.5 两次右扫及 10～12.5 原地变宽改 SLIDE；16、26、28、60 小节补黄头；40.75 小节中间宽键直接上抬 |
@@ -625,6 +626,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0077_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0072_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0063_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0062_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
