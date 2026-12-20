@@ -458,6 +458,7 @@
 | `0745_append` | [ANiMA](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0745_append.c2s&title=ANiMA) | 0 | 10 小节三头错开不重叠；17 小节无头长条由关键 TAP 起头；35～44 小节交叉引导线改 SLIDE；74.95 小节鼓起互换的长条是特效，照原谱留着；49.75、75.5 小节波浪横扫的密集 Trace 改成随宽度变化的 SLIDE |
 | `0745_master` | [ANiMA](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0745_master.c2s&title=ANiMA) | 0 | 39、42～48 小节顺引导线折返，54～57、66～68、76～77 小节金键起手贴地滑，75 小节补齐两次横扫，83 小节左手重复上划走一条 AIR 线挂 16 块板 |
 | `0746_append` | [Masquerade](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0746_append.c2s&title=Masquerade) | 0 | 25.625～41.625、63.625～65.625 小节条尾接住 15 颗关键 Trace |
+| `0746_master` | [Masquerade](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0746_master.c2s&title=Masquerade) | 0 | 开场滑到真上划，1～4 小节七次交替 AIR 线，30、38、62 小节按住向内滑，46 小节三处延长条尾 |
 | `0749_master` | [99 Glooms](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0749_master.c2s&title=99%20Glooms) | 0 | 30、81 小节三条引导贴地，43～49 接回短引导，55、63 小节双手沿两段对称折线会合，82.5 恢复两手交错 |
 | `0750_master` | [ロスタイムメモリー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0750_master.c2s&title=%E3%83%AD%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%A1%E3%83%A2%E3%83%AA%E3%83%BC) | 0 | 4 小节三次上划接一条 AIR 线，45～55、66～70、82 小节顺势外划再抬手，85 小节保留抖动和交叉彩带，100 小节双抬 |
 | `0751_master` | [アディショナルメモリー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0751_master.c2s&title=%E3%82%A2%E3%83%87%E3%82%A3%E3%82%B7%E3%83%A7%E3%83%8A%E3%83%AB%E3%83%A1%E3%83%A2%E3%83%AA%E3%83%BC) | 0 | 1～3 小节 16 颗描点连成随拍收放的长条，6.875 左手不断、右手起条，28 小节接回折返，40、56 小节双抬；46.75 小节真实金键留在交接点左边 |
@@ -597,6 +598,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0746_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0737_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0733_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0727_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
