@@ -8,6 +8,7 @@
 | --- | --- | ---: | --- |
 | `0001_append` | [Tell Your World](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0001_append.c2s&title=Tell%20Your%20World) | 0 | 17.5 小节同位 Trace 改 HOLD；37、61 小节双弧共用黄头；65～73 小节两两换边的抖动长条照留；24.375 小节右侧汇合后按住同一条，跟着原谱的 Trace 展宽 |
 | `0002_append` | [ロキ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0002_append.c2s&title=%E3%83%AD%E3%82%AD) | 0 | 1.5、18.75、19、37.875、38.125 小节划键 FLK 改朝手移动的方向；1.56、19.16、20.28～21.78 小节划进 HOLD 的头写黄头；11.875 小节 X 形四条长条尾上的上划 Trace 改成四个尾一起 AIR；39.5、40 小节三条扇形 SLIDE 尾上的上划改成三尾 AIR，第三个头写黄头 |
+| `0002_master` | [ロキ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0002_master.c2s&title=%E3%83%AD%E3%82%AD) | 0 | 24～25 小节两次双抬一起向左换位，51 小节右手接打，左手两次外抬，地面起止照原谱 |
 | `0003_master` | [テオ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0003_master.c2s&title=%E3%83%86%E3%82%AA) | 0 | 无手改 |
 | `0006_append` | [ヒバナ -Reloaded-](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0006_append.c2s&title=%E3%83%92%E3%83%90%E3%83%8A%20-Reloaded-) | 0 | 无手改 |
 | `0006_master` | [ヒバナ -Reloaded-](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0006_master.c2s&title=%E3%83%92%E3%83%90%E3%83%8A%20-Reloaded-) | 0 | 36.75 小节全宽上划接两拍 AIR 线，留一拍落手 |
@@ -611,6 +612,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0002_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0841_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0828_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0824_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
