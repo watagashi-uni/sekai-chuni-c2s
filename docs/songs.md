@@ -238,6 +238,7 @@
 | `0272_append` | [ジェヘナ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0272_append.c2s&title=%E3%82%B8%E3%82%A7%E3%83%98%E3%83%8A) | 0 | 2、4、33～35、55～57、72～79 小节 Trace 划进短 HOLD：HOLD 写黄头，FLK 朝手走的方向；4.875 小节右手、45.875 小节左扫的 FLK 改朝左，45.92 小节被扫到的中间键写黄键 |
 | `0272_master` | [ジェヘナ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0272_master.c2s&title=%E3%82%B8%E3%82%A7%E3%83%98%E3%83%8A) | 0 | 29、37、60 小节等处 24 分连打分手，69 小节全宽条收至正中两格再接 AIR 线 |
 | `0273_master` | [フューチャー・イヴ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0273_master.c2s&title=%E3%83%95%E3%83%A5%E3%83%BC%E3%83%81%E3%83%A3%E3%83%BC%E3%83%BB%E3%82%A4%E3%83%B4) | 0 | 54、96、97 小节窄键和宽键分手反向划，补回每组第一次抬手 |
+| `0274_master` | [それでもいいんだよ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0274_master.c2s&title=%E3%81%9D%E3%82%8C%E3%81%A7%E3%82%82%E3%81%84%E3%81%84%E3%82%93%E3%81%A0%E3%82%88) | 0 | 6、10 小节双举左移，19 小节保留两次右划，22 和 47 小节双手错开落进连打，43 小节齐落 |
 | `0276_master` | [シャンティ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0276_master.c2s&title=%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%86%E3%82%A3) | 0 | 无手改。64.25 小节全宽上划保留停顿，72～74 小节右侧波浪不断，75.625 小节两段斜线分开 |
 | `0280_append` | [虚ろを扇ぐ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0280_append.c2s&title=%E8%99%9A%E3%82%8D%E3%82%92%E6%89%87%E3%81%90) | 0 | 28.97～29.09 小节关键 Trace 划键 FLK 改成手走的方向、接着的关键 SLIDE 黄头；29.25、64.375、74.625 小节按换手补回 AIR；67.5 小节瞬移后全宽 HOLD 上的四根扇骨用黑彩带画出 |
 | `0281_master` | [気まぐれメルシィ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0281_master.c2s&title=%E6%B0%97%E3%81%BE%E3%81%90%E3%82%8C%E3%83%A1%E3%83%AB%E3%82%B7%E3%82%A3) | 0 | 10、92～94 小节补回外侧划，34 小节双押第二下双抬，50 小节按外侧右左右和末尾正中分手；51 小节两侧双抬、85 小节中央单抬各接两拍 AIR 线 |
@@ -667,6 +668,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0274_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0271_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0266_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0260_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
