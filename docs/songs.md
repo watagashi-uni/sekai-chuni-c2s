@@ -58,6 +58,7 @@
 | `0082_append` | [alive](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0082_append.c2s&title=alive) | 0 | 20 颗同位关键 Trace 并作长条尾；8.5 两次右扫及 10～12.5 原地变宽改 SLIDE；16、26、28、60 小节补黄头；40.75 小节中间宽键直接上抬 |
 | `0083_master` | [Gimme×Gimme](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0083_master.c2s&title=Gimme%C3%97Gimme) | 0 | 7、14 小节抬手接下一击，23、39 小节外侧落键时换另一手举起，31 小节两组上划分手做 |
 | `0084_master` | [ジャンキーナイトタウンオーケストラ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0084_master.c2s&title=%E3%82%B8%E3%83%A3%E3%83%B3%E3%82%AD%E3%83%BC%E3%83%8A%E3%82%A4%E3%83%88%E3%82%BF%E3%82%A6%E3%83%B3%E3%82%AA%E3%83%BC%E3%82%B1%E3%82%B9%E3%83%88%E3%83%A9) | 0 | 20、24 小节一手跟锯齿，另一手四次上划补回第二下，第三下留地面 |
+| `0085_master` | [Leia - Remind](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0085_master.c2s&title=Leia%20-%20Remind) | 0 | 7、48、76～79、90 小节条尾后 79 毫秒的接打局部用黄键，91 小节左手抬到右条结束 |
 | `0088_master` | [チュルリラ・チュルリラ・ダッダッダ！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0088_master.c2s&title=%E3%83%81%E3%83%A5%E3%83%AB%E3%83%AA%E3%83%A9%E3%83%BB%E3%83%81%E3%83%A5%E3%83%AB%E3%83%AA%E3%83%A9%E3%83%BB%E3%83%80%E3%83%83%E3%83%80%E3%83%83%E3%83%80%EF%BC%81) | 0 | 110 小节保留开头双抬，中间第一下落地，再按右左右交替抬手 |
 | `0089_append` | [Color of Drops](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0089_append.c2s&title=Color%20of%20Drops) | 0 | 42.26 小节减速结束后的八条水滴状引导线用黄彩带画出；59 小节关键 TAP 沿 Trace 接黄头 SLIDE |
 | `0090_master` | [限りなく灰色へ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0090_master.c2s&title=%E9%99%90%E3%82%8A%E3%81%AA%E3%81%8F%E7%81%B0%E8%89%B2%E3%81%B8) | 0 | 无手改 |
@@ -627,6 +628,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0085_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0083_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0077_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0072_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
