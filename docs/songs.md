@@ -443,6 +443,7 @@
 | `0718_master` | [幕を下ろそう、パレードへ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0718_master.c2s&title=%E5%B9%95%E3%82%92%E4%B8%8B%E3%82%8D%E3%81%9D%E3%81%86%E3%80%81%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89%E3%81%B8) | 0 | 开头三段阶梯接回短按，6 小节另一只手加入分叉，19 小节共尾只抬一次，27、30 小节图案不另判，54 小节双臂收中 |
 | `0719_master` | [SHIAWASE FOR YOU!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0719_master.c2s&title=SHIAWASE%20FOR%20YOU%21) | 0 | 16、24 小节中继点旁留给另一手，28～34 小节删去 15 处条尾叠划并补 10 条 AIR 线，61、66 小节还原快速横划 |
 | `0722_master` | [ダイダイダイダイダイキライ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0722_master.c2s&title=%E3%83%80%E3%82%A4%E3%83%80%E3%82%A4%E3%83%80%E3%82%A4%E3%83%80%E3%82%A4%E3%83%80%E3%82%A4%E3%82%AD%E3%83%A9%E3%82%A4) | 0 | 8 小节左右收中，17～20 小节长串 Trace 接成带折返的交叉条，26、28 小节中间按住、两边横划，46 小节补图案，57 小节双手按过瞬移 |
+| `0723_master` | [ラヴィ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0723_master.c2s&title=%E3%83%A9%E3%83%B4%E3%82%A3) | 0 | 16、38、64、81 小节字形移到条内做装饰，24～28 小节双手同向扫，56、60 小节金键直接带入瞬移抖动条，78 小节按住不重敲 |
 | `0730_append` | [エメラルド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0730_append.c2s&title=%E3%82%A8%E3%83%A1%E3%83%A9%E3%83%AB%E3%83%89) | 0 | 31.86 小节三连右划从条尾起，后两颗写 FLK，扇形引导线画成黄色彩带；38.375 小节保留另一手 HOLD 并用四颗 FLK 向左扫过，54.5、55.5 小节横划越过条尾；39.25 小节 HOLD 接进右扫 SLIDE；59 小节无判定的爆开长条去掉头、画成彩带；28～29 小节双手按着互换长条时 HOLD 尾的上划去掉 FLK、不加 AIR；无判定尾上的关键 Trace 并入尾；46.4、47.4 小节 FLK 方向照手的走向；24.875、36、52 小节无头长条头写 ExTAP；64 小节左侧宽条接住关键 Trace，保留右侧两键 |
 | `0732_master` | [天藍のアイスヘヴン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0732_master.c2s&title=%E5%A4%A9%E8%97%8D%E3%81%AE%E3%82%A2%E3%82%A4%E3%82%B9%E3%83%98%E3%83%B4%E3%83%B3) | 0 | 37～38、99～100 小节从金键接三描点入弧，59.75 小节拆回双手内扫，60.5 小节保留窄幅抖动；97 小节去掉首拍重头；67.75 小节七颗 FLK 一路左划接入黄头；33.5、95.5 小节两条宽弧顺势横扫接上 |
 | `0735_append` | [傀儡のうつつ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0735_append.c2s&title=%E5%82%80%E5%84%A1%E3%81%AE%E3%81%86%E3%81%A4%E3%81%A4) | 0 | 34 小节中间上划后双手马上展开接两条 SLIDE：去掉 AIR、SLIDE 头写 ExTAP；36 小节全宽上划 Trace 并入两条 SLIDE 尾的 AIR；49.375 小节第三次横扫同前两次写成 SLIDE |
@@ -592,6 +593,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0723_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0722_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0719_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0718_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
