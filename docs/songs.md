@@ -253,6 +253,7 @@
 | `0291_append` | [フェレス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0291_append.c2s&title=%E3%83%95%E3%82%A7%E3%83%AC%E3%82%B9) | 0 | 57、91 小节一手按中间、另一手两侧短 HOLD 换手（中间三连划过），被划到的 HOLD 写黄头，换手 FLK 朝下一条；66～79、100～113 小节每 3/4 拍三连划键落到的长条头写黄头 |
 | `0291_master` | [フェレス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0291_master.c2s&title=%E3%83%95%E3%82%A7%E3%83%AC%E3%82%B9) | 0 | 56、90 小节两组镜像七连划按原方向左右交替，补回八次抬手，64～65 小节锯齿交叉照留 |
 | `0292_append` | [いちにのさんで](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0292_append.c2s&title=%E3%81%84%E3%81%A1%E3%81%AB%E3%81%AE%E3%81%95%E3%82%93%E3%81%A7) | 0 | 无手改 |
+| `0296_master` | [カンタレラ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0296_master.c2s&title=%E3%82%AB%E3%83%B3%E3%82%BF%E3%83%AC%E3%83%A9) | 0 | 31、63 小节双举分别齐落和错落，35、39 小节滑后 69 毫秒的短音防蹭，47 小节四次交替抬手后右手留到下一条 |
 | `0298_master` | [ネトゲ廃人シュプレヒコール](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0298_master.c2s&title=%E3%83%8D%E3%83%88%E3%82%B2%E5%BB%83%E4%BA%BA%E3%82%B7%E3%83%A5%E3%83%97%E3%83%AC%E3%83%92%E3%82%B3%E3%83%BC%E3%83%AB) | 0 | 无手改 |
 | `0299_master` | [エゴイスト](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0299_master.c2s&title=%E3%82%A8%E3%82%B4%E3%82%A4%E3%82%B9%E3%83%88) | 0 | 无手改 |
 | `0300_append` | [ザムザ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0300_append.c2s&title=%E3%82%B6%E3%83%A0%E3%82%B6) | 0 | 4.25～10.75 小节键后 1/192 外移的 Trace 补成 FLK；25.56 小节沿折返引导线的 Trace 改回地面 FLK（草稿的 AIR SLIDE 下面两手跨全场）；27.75～28.81 小节原地全宽连续上划改成一条 AIR 线挂 9 块板；29.13～29.44 小节内外扫键 FLK 朝手走的方向，中间短 HOLD 照原谱写黄头，扫到的 HOLD 黄头；55.94 小节被截成 1 格的宽键恢复成 5～13 |
@@ -672,6 +673,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0296_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0289_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0282_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0278_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
