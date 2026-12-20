@@ -306,6 +306,7 @@
 | `0363_master` | [UNDERWATER](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0363_master.c2s&title=UNDERWATER) | 0 | 10～23 小节按窄键落点留线，47 小节最后一次左抬跨过空拍再落回左条。80～87 小节双手轮流抬，保留两段波纹。23 小节条头和尾段右半宽键防蹭 |
 | `0364_master` | [エターナルアリア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0364_master.c2s&title=%E3%82%A8%E3%82%BF%E3%83%BC%E3%83%8A%E3%83%AB%E3%82%A2%E3%83%AA%E3%82%A2) | 0 | 无手改。51.25 小节左条铺满全场时左手原位按住，右手另按中间短 HOLD，52 小节右手上抬 |
 | `0366_append` | [NEO](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0366_append.c2s&title=NEO) | 0 | 20.25～20.625 小节右手持续按住中间，20.5 小节只留中继点；53、55 小节边缘抖动的长条是特效，照原谱留着；25.156 小节跟随渐宽的 Trace 一路向左划；20.4375 小节左手向右划，保留原宽 |
+| `0366_master` | [NEO](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0366_master.c2s&title=NEO) | 0 | 22 小节宽键接无头短按，30、41～42、49～51 和 89 小节缓移留滑条中继，37、81 小节快扫留 FLK。69～72 小节原地按住，77、85 小节从真打键直接滑进折返 |
 | `0367_master` | [すきなことだけでいいです](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0367_master.c2s&title=%E3%81%99%E3%81%8D%E3%81%AA%E3%81%93%E3%81%A8%E3%81%A0%E3%81%91%E3%81%A7%E3%81%84%E3%81%84%E3%81%A7%E3%81%99) | 0 | 11.75 小节第五下金键延续成短 HOLD，补回金头，开头四小节闪动不动 |
 | `0368_append` | [アイムマイン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0368_append.c2s&title=%E3%82%A2%E3%82%A4%E3%83%A0%E3%83%9E%E3%82%A4%E3%83%B3) | 0 | 8～11、20～25、33～34、42～44、48～51、78～86 小节文字改无判定彩带，保留下方原键；44.875 全宽上划接 AIR 线，45.125、45.375 两次原地上划挂两块板；80～81 双侧外划去重 |
 | `0370_expert` | [人生](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0370_expert.c2s&title=%E4%BA%BA%E7%94%9F) | 0 | 11.4375 两手上划接线，54 小节慢速只抬手，100～102 小节保留三次独立起手和末尾的原位金键，47、76 小节两侧收条后的打键用黄键防擦 |
@@ -689,6 +690,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0366_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0363_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0359_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0356_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
