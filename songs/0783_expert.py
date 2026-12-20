@@ -137,4 +137,11 @@ n.kind, n.flick, n.air = 'CHR', '', 'AIR'
 for g in e.source.longs:
     if g.kind == 'GUIDE' and g.tick == e.t(110.875):
         e.c.crushes.extend(trail(g))
+
+# 22, 25, 31 and 41: the moving edge reaches a separate attack
+# only 62 ms later. Keep the widths, slides and simultaneous accents,
+# protecting the repeat tap against a premature hit.
+for m, k in ((22.3125, 0), (25.3125, 8), (31.6875, 7), (41.6875, 7)):
+    e.kind(m, k, 'CHR')
+
 save(e, 783, 32)
