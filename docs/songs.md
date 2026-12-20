@@ -110,6 +110,7 @@
 | `0132_append` | [「１」](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0132_append.c2s&title=%E3%80%8C%EF%BC%91%E3%80%8D) | 0 | 16.5 小节 FLK 顺手向右；26、28 小节划进 HOLD 改黄头；35～37 小节由关键 TAP 滑过 Trace 后按住；55.25 小节三颗黄键起四条 SLIDE |
 | `0133_master` | [悪魔の踊り方](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0133_master.c2s&title=%E6%82%AA%E9%AD%94%E3%81%AE%E8%B8%8A%E3%82%8A%E6%96%B9) | 0 | 7、11 小节等处的 24 分单键连打分给两指，50 小节末尾金键左右各错一格，17、20、24 小节两次双押不动 |
 | `0134_append` | [テレキャスタービーボーイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0134_append.c2s&title=%E3%83%86%E3%83%AC%E3%82%AD%E3%83%A3%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%93%E3%83%BC%E3%83%9C%E3%83%BC%E3%82%A4) | 0 | 0.75 小节开头无判定的装饰长条（圈、斜笔、两道横）用黑彩带画在 SLIDE 周围；22 小节中键左划、23.875 小节三连右划按换手补回 AIR；36.75、61.75、61.875 小节从右侧打键接四颗左划 |
+| `0134_master` | [テレキャスタービーボーイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0134_master.c2s&title=%E3%83%86%E3%83%AC%E3%82%AD%E3%83%A3%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%93%E3%83%BC%E3%83%9C%E3%83%BC%E3%82%A4) | 0 | 18、22 小节双划接弧线，47 小节接打防擦，48～49 小节按原方向左右轮划 |
 | `0135_append` | [六兆年と一夜物語](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0135_append.c2s&title=%E5%85%AD%E5%85%86%E5%B9%B4%E3%81%A8%E4%B8%80%E5%A4%9C%E7%89%A9%E8%AA%9E) | 0 | 重拍拆成左右手；33 小节双手抬起、落在楼梯第一个键上；61.75 小节左扫的两格关键 Trace 并入 SLIDE；22.625～25.125 小节六次双条收口和 45.375 小节左右条尾去掉共 8 颗重复金键 |
 | `0135_master` | [六兆年と一夜物語](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0135_master.c2s&title=%E5%85%AD%E5%85%86%E5%B9%B4%E3%81%A8%E4%B8%80%E5%A4%9C%E7%89%A9%E8%AA%9E) | 0 | 43、67 小节折线旁的四下侧划按原方向来回搓，91～92 小节三组连打各在末键抬手 |
 | `0136_append` | [チルドレンレコード](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0136_append.c2s&title=%E3%83%81%E3%83%AB%E3%83%89%E3%83%AC%E3%83%B3%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89) | 0 | 10 小节无头的关键长条在另一条展宽的滑条下起头，头改黄头；22 小节右侧金键起条，停顿中双手按到 23.375 一起抬；32.25、36.25 小节金头后横划过长条，108 小节五颗 Trace 向右划；49 小节两条一起接住两颗 Trace，65.5 小节从条尾左侧起划 |
@@ -638,6 +639,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0134_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0125_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0120_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0118_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
