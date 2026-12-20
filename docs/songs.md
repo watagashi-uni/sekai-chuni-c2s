@@ -469,6 +469,7 @@
 | `0558_append` | [のだ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0558_append.c2s&title=%E3%81%AE%E3%81%A0) | 0 | 装饰细线改画彩带；10.5、12、12.5、20.5 小节抖动、闪宽的长条是特效，照原谱留着；23 小节中路长条与横扫分离；26、34～36、67 小节重叠多条长条按左右手合并与收尾；24 小节保留两次展开及叠在上面的键，51.75 小节两条 SLIDE 逐步展开到全宽再收回；35 小节左手接全宽条，右手在原尾抬起；19.656、19.906 小节两段弧线间留侧划，下一条仍用金头 |
 | `0558_master` | [のだ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0558_master.c2s&title=%E3%81%AE%E3%81%A0) | 0 | 23 小节三层同形长条合一，26 变速段保持按住，38 外划留划键，62 和 64 恢复抬手，67 从中央双手展开 |
 | `0559_master` | [おどりゃんせ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0559_master.c2s&title=%E3%81%8A%E3%81%A9%E3%82%8A%E3%82%83%E3%82%93%E3%81%9B) | 0 | 10、12 小节两侧沿折线按住，41 小节双手向内搓，53、83 小节分叉各自起头，82 小节补画「壱弐参肆」 |
+| `0560_master` | [アイリッド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0560_master.c2s&title=%E3%82%A2%E3%82%A4%E3%83%AA%E3%83%83%E3%83%89) | 0 | 11 小节镜像改表演线，21、47 小节起手去重。24～26、50～52 小节从原打键滑入定点，39～42 小节移停带中继，43～45 小节接回弯。55 小节直边扫出 |
 | `0561_append` | [プロトディスコ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0561_append.c2s&title=%E3%83%97%E3%83%AD%E3%83%88%E3%83%87%E3%82%A3%E3%82%B9%E3%82%B3) | 0 | 3 小节引导线改短 HOLD；32～34、48～50 小节长条尾关键 Trace 归为尾判；44～72 小节大键带半边划键拆成左右两半；60.25、61.25 小节边缘抖动的长条是特效，照原谱留着 |
 | `0561_master` | [プロトディスコ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0561_master.c2s&title=%E3%83%97%E3%83%AD%E3%83%88%E3%83%87%E3%82%A3%E3%82%B9%E3%82%B3) | 0 | 23、38 小节校正抬手，48～58 小节从 TAP 滑进短条，保留 64 小节减速抖动及 65～70 的金头分支 |
 | `0562_append` | [アンヘル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0562_append.c2s&title=%E3%82%A2%E3%83%B3%E3%83%98%E3%83%AB) | 0 | 43、83 小节 ExTAP 上的十字改画彩带；52～59 小节全宽引导线改成两侧 HOLD；60～68、92 小节原地引导线改成带节点的长条 |
@@ -736,6 +737,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0560_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0557_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0547_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0546_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
