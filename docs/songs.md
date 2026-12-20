@@ -517,6 +517,7 @@
 | `0623_master` | [とうほう☆ワンダーランド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0623_master.c2s&title=%E3%81%A8%E3%81%86%E3%81%BB%E3%81%86%E2%98%86%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89) | 0 | 7 小节沙漏只画轮廓，9～12 小节保留窄条往返，34、55、65 小节贴地滑，45 小节全宽连搓按 16 分交替 |
 | `0624_append` | [チルノのパーフェクトさんすう学園](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0624_append.c2s&title=%E3%83%81%E3%83%AB%E3%83%8E%E3%81%AE%E3%83%91%E3%83%BC%E3%83%95%E3%82%A7%E3%82%AF%E3%83%88%E3%81%95%E3%82%93%E3%81%99%E3%81%86%E5%AD%A6%E5%9C%92) | 0 | 长条上写字：「Let's Go!」、脸、「ゆっくりしていってね」、「バカ⑨」都用黑色彩带；Trace 拼的 ①②⑨ 改成按住一条宽 HOLD、数字写在上面；50～54 小节叠在一起的五条长条改成一手一条；48.75 小节按六格截短，53～54 小节保留交叉和原宽，56～57 小节清掉数字上重复的 SLIDE；83～85 小节三次换手去掉旧条尾上的重复金键 |
 | `0624_master` | [チルノのパーフェクトさんすう学園](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0624_master.c2s&title=%E3%83%81%E3%83%AB%E3%83%8E%E3%81%AE%E3%83%91%E3%83%BC%E3%83%95%E3%82%A7%E3%82%AF%E3%83%88%E3%81%95%E3%82%93%E3%81%99%E3%81%86%E5%AD%A6%E5%9C%92) | 0 | 7、33、89 小节保留金头分叉，46 小节分段接扫，49 小节四组左滑，56～57 小节在原双条上重画 ①②⑨ |
+| `0625_master` | [このふざけた素晴らしき世界は、僕の為にある](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0625_master.c2s&title=%E3%81%93%E3%81%AE%E3%81%B5%E3%81%96%E3%81%91%E3%81%9F%E7%B4%A0%E6%99%B4%E3%82%89%E3%81%97%E3%81%8D%E4%B8%96%E7%95%8C%E3%81%AF%E3%80%81%E5%83%95%E3%81%AE%E7%82%BA%E3%81%AB%E3%81%82%E3%82%8B) | 0 | 1～4 小节无头阶梯接回原条，5～6、49 小节横划拉开末颗，25～28 小节各次短按接小滑。29～32 小节只划过尾外，61 小节恢复左抬，65～66 小节四次渐宽折返 |
 | `0626_master` | [フィッシュアンドTips](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0626_master.c2s&title=%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%A5%E3%82%A2%E3%83%B3%E3%83%89Tips) | 0 | 25、33、59 小节快速横扫保留 FLK，26、34、60 小节抖动条直接接停顿，28、72、77～78 小节沿原折返走地面 |
 | `0627_append` | [テトリス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0627_append.c2s&title=%E3%83%86%E3%83%88%E3%83%AA%E3%82%B9) | 0 | 24～25、54.75～55.55 小节无判定闪动笔画用黑彩带照原时刻画出；43.625 小节十二阶按轨道边界排，首键黄头 |
 | `0631_master` | [天才ロック](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0631_master.c2s&title=%E5%A4%A9%E6%89%8D%E3%83%AD%E3%83%83%E3%82%AF) | 0 | 2、6、52～56 小节沿原线交叉，67 小节保留往返和换手，77～80 小节两手轮流停住，97 小节左手按条、右手抬起落到抖动条 |
@@ -749,6 +750,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0625_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0616_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0614_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0611_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
