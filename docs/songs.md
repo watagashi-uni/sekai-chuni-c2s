@@ -415,6 +415,7 @@
 | `0494_master` | [ポッピンキャンディ☆フィーバー！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0494_master.c2s&title=%E3%83%9D%E3%83%83%E3%83%94%E3%83%B3%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%87%E3%82%A3%E2%98%86%E3%83%95%E3%82%A3%E3%83%BC%E3%83%90%E3%83%BC%EF%BC%81) | 0 | 3～7 小节保留地面折返，24 小节双弧合流后右手接扫，53、61 小节交替抬，74、90、97 小节还原双手分工；90.25 小节左手向右扫四颗 FLK，右手滑到中间继续按住，再一起向外划；0.75、40.75 小节连续左划，保留全部 Trace；7.25 小节右手真打键留在中继点旁 |
 | `0495_master` | [スーパーヒーロー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0495_master.c2s&title=%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%92%E3%83%BC%E3%83%AD%E3%83%BC) | 0 | 1～8 小节缓划贴 TAP，逐趟加中继。21、46 小节分头，28 小节短条只需一次起手，45 小节两次续抬保留，58～61 小节滑入定点后换手 |
 | `0496_master` | [シルバーコレクター](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0496_master.c2s&title=%E3%82%B7%E3%83%AB%E3%83%90%E3%83%BC%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%BF%E3%83%BC) | 0 | 49、53、56、58 小节从原键滑入无头长条，53、56 小节两段连续上划挂 18 块板，54.625 留在线上让出落地视线 |
+| `0498_master` | [はしる! とおく! とどく!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0498_master.c2s&title=%E3%81%AF%E3%81%97%E3%82%8B%21%20%E3%81%A8%E3%81%8A%E3%81%8F%21%20%E3%81%A8%E3%81%A9%E3%81%8F%21) | 0 | 1～4、31～35 小节外侧定点，36～41 小节沿地面折返。47 小节续到变速结束，71、73 小节原条回折，75、77 小节一手划出一手重按 |
 | `0499_append` | [混沌ブギ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0499_append.c2s&title=%E6%B7%B7%E6%B2%8C%E3%83%96%E3%82%AE) | 0 | 8～13、56～57 小节同侧接续、对侧手沿原方向划入金头，13、57、73 小节双押上方的折线画彩带；43 小节全宽闪色长条串（无头接续）由草稿的 8 个 1/32 连续全宽 HOLD 头改为一条 SLIDE，接口留可见节点；44～53 小节从对侧划进金头短条，52、53 小节四次换边一笔划完；68、69、72、73 小节两组三连各改为顺手划过的金键，一共 24 颗，后面的 8 颗普通 TAP 原样保留 |
 | `0499_master` | [混沌ブギ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0499_master.c2s&title=%E6%B7%B7%E6%B2%8C%E3%83%96%E3%82%AE) | 0 | 29、31、33 小节折返后留出再按，36～43 小节连续按住，60～73 小节顺着横划，90 小节四组 TAP 接四颗 FLK |
 | `0501_append` | [Bad Apple!! feat.SEKAI](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0501_append.c2s&title=Bad%20Apple%21%21%20feat.SEKAI) | 0 | 4～7、47 小节抖动的长条是特效，照原谱留着，中间旋律给拇指；结尾全宽上划改双手抬起；16、20 小节密集 Trace 连成 SLIDE，72.25、76.875 小节孤立关键 Trace 保持两格 TAP；62 小节两趟单轨楼梯全向右划 |
@@ -721,6 +722,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0498_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0495_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0491_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0489_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
