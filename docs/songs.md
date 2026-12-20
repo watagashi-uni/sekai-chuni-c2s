@@ -174,6 +174,7 @@
 | `0189_append` | [ノマド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0189_append.c2s&title=%E3%83%8E%E3%83%9E%E3%83%89) | 0 | 3 小节收放的描点合成尾抬弧线并补两支金线，19 小节右划接金头，24 小节四条合拢不重敲，31 小节从金键接入长条 |
 | `0193_append` | [ワールドワイドワンダー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0193_append.c2s&title=%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89%E3%83%AF%E3%82%A4%E3%83%89%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC) | 0 | 无手改（2.125、10.625～11、11.375、13.375、48.625～48.875 小节同一只手 1/8 连续上划，只留最后一次 AIR） |
 | `0194_append` | [妄想感傷代償連盟](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0194_append.c2s&title=%E5%A6%84%E6%83%B3%E6%84%9F%E5%82%B7%E4%BB%A3%E5%84%9F%E9%80%A3%E7%9B%9F) | 0 | 59～62.9375 小节左右两侧轮流按住，23 颗原地 Trace 作可见节点，另一手宽黄键照留 |
+| `0195_master` | [PaⅢ.SENSATION](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0195_master.c2s&title=Pa%E2%85%A2.SENSATION) | 0 | 54 小节两次中间上划斜着落向左边，保留交替抖动、短按和末段渐宽连打 |
 | `0196_append` | [オーダーメイド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0196_append.c2s&title=%E3%82%AA%E3%83%BC%E3%83%80%E3%83%BC%E3%83%A1%E3%82%A4%E3%83%89) | 0 | 14.375、34 小节无头长条由关键键起头，24.625 小节落地等宽右滑，在交叉处加快，避开 24.75 小节另一条的尾，保留后两个描点 |
 | `0197_master` | [ラストスコア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0197_master.c2s&title=%E3%83%A9%E3%82%B9%E3%83%88%E3%82%B9%E3%82%B3%E3%82%A2) | 0 | 37～38 小节小菱形依次展开，52 小节右手外移四连上划保留第二、第四次 |
 | `0198_append` | [グッバイ宣言](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0198_append.c2s&title=%E3%82%B0%E3%83%83%E3%83%90%E3%82%A4%E5%AE%A3%E8%A8%80) | 0 | 25、29、33、37、55、81、83 小节划键随手移动；32、68 小节从 TAP 滑进叠条；55.75 引导线改地面 SLIDE；74.375～75 两侧交替外划；83.75 右手条尾补侧抬 |
@@ -650,6 +651,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0195_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0184_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0182_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0170_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
