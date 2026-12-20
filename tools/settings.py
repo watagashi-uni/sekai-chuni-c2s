@@ -5,9 +5,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CHARTS = ROOT / 'charts'             # what build.py writes; not committed
+CHARTS = ROOT / 'charts'             # generated conversions, one per script
 SONGS = ROOT / 'songs'
-PICTURES = ROOT / 'docs/charts'      # each chart as a picture, and versions.json: of which version
 SCORES = ROOT / '.cache/scores'      # PJSK's charts, .sus and .json; not committed
 VERSIONS = ROOT / '.cache/versions'  # every chart build.py ever wrote here, by its hash
 NAME = re.compile(r'(\d{4,})_(easy|normal|hard|expert|master|append)')

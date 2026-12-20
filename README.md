@@ -6,7 +6,7 @@
 
 ![チルノのパーフェクトさんすう学園 APPEND 转换结果的一段](docs/showcase.webp)
 
-*图中是チルノのパーフェクトさんすう学園 APPEND 的第 48～73 小节，每列两小节。所有已转谱面的整谱图见[谱面列表](docs/songs.md#预览图)。*
+*图中是チルノのパーフェクトさんすう学園 APPEND 的第 48～73 小节，每列两小节。在[谱面列表](docs/songs.md)点击歌名即可预览整谱。*
 
 ## 典型对照
 
@@ -29,6 +29,7 @@
 ```text
 tools/      转换、修改、检查、对照、出图、发布的脚本
 songs/      每首歌一份，写明在草稿上改了哪里、为什么
+charts/     手改脚本生成的 c2s，网页预览直接读取这里的文件
 docs/       转谱规矩、c2s 写法、谱面列表
 examples/   自制的示例谱和对应的修改脚本
 tests/      单元测试，只用自制谱面
@@ -36,9 +37,9 @@ tests/      单元测试，只用自制谱面
 
 - [转谱规矩](docs/charting.md)：什么时候写 AIR 线、AIR CRUSH 为什么默认不加、哪些配置要改。想写中二谱的人可以只看这一篇。
 - [c2s 写法](docs/format.md)：用到的记录，和这里的小数格扩展。
-- [谱面列表](docs/songs.md)：转了哪些歌、试打到哪一步，以及每张谱的[整谱预览图](docs/songs.md#预览图)。
+- [谱面列表](docs/songs.md)：按歌曲 ID 查谱、点歌名在线预览、查看手改和试打记录。
 
-**仓库不包含谱面文件。** PJSK 原谱、生成的 c2s 和官方中二谱都不提交，只放转换结果的预览图和上面几小段对照；生成时需要自己准备 PJSK 的 `.sus`。
+[在线预览器](https://chuni-chart-rs.pages.dev/)可以直接打开 GitHub 上的 C2S 或本地文件。仓库只收录与修改脚本对应的转换成品。PJSK 原谱和官方中二谱不提交，重新生成时需要自己准备 PJSK 的 `.sus`。
 
 ## 使用
 
@@ -88,7 +89,8 @@ python3 tools/render.py out.png --from 60 --to 68 --cell 9 .cache/scores/0447_ap
 1. `python3 tools/build.py <ID>_<难度>`，没有脚本时只准备好 JSON。
 2. 用 `draft.py` 出草稿，用 `render.py` 和原谱并排从头看到尾。
 3. 照 `songs/` 里现有的写一份 `songs/<ID>_<难度>.py`。常用动作在 `tools/edit.py`，找不到指定的键会直接报错。
-4. 再运行 `build.py`，按 [规矩里的检查](docs/charting.md#9-检查) 过一遍，最后在 [谱面列表](docs/songs.md) 里加一行。
+4. 再运行 `build.py`，按 [规矩里的检查](docs/charting.md#9-检查) 过一遍，最后在 [谱面列表](docs/songs.md) 的第一张表里加一行，歌名先写纯文字。
+5. 运行 `python3 tools/preview.py --write` 给歌名加上预览链接，把脚本、对应的 `charts/<ID>_<难度>.c2s` 和列表一起提交。
 
 不要直接改 `charts/` 里的 c2s，下次生成会丢。
 
@@ -127,7 +129,7 @@ print(len(broken), 'not playable,', len(tight), 'tight,', len(rubbed(chart)), 'b
 PY
 ```
 
-手法分析不判断变速时能否看清下一键，也不会发现所有多余的重按。还要对照原谱和[整谱预览图](docs/songs.md#预览图)，按[检查步骤](docs/charting.md#9-检查)回放、试打。
+手法分析不判断变速时能否看清下一键，也不会发现所有多余的重按。还要对照原谱和[整谱预览](docs/songs.md)，按[检查步骤](docs/charting.md#9-检查)回放、试打。
 
 ### 其他工具
 
@@ -135,11 +137,13 @@ PY
 - `marks.py`：读取网页播放器「标记」按钮复制出来的清单，列出每个位置附近的键。
 - `publish.py`：把 `charts/` 发布到 S3 兼容的桶，先测试文件夹、再正式文件夹。地址写在 `local.json`（照 `local.example.json` 填，不提交）。
 
-### 整谱预览图
+### 在线预览
 
-`docs/charts/` 里的图由 [chuni-chart-rs](https://github.com/watagashi-uni/chuni-chart-rs) 渲染。从它的 Releases 下载一份，把程序放到 `.cache/chuni-chart-rs`，`build.py` 就会在谱面变化后自动重画。没有它也能生成谱面，只是不更新图。
+点击[谱面列表](docs/songs.md)里的歌名即可打开对应的整谱，例如[チルノのパーフェクトさんすう学園 APPEND 第 48 小节](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0624_append.c2s&m=48)。预览器从 GitHub 读取当前 `main` 的 C2S，由 [chuni-chart-rs 的 WebAssembly 版](https://github.com/watagashi-uni/chuni-chart-rs/tree/web-preview/web) 在浏览器里绘图。推送到 GitHub 后就能预览，游戏站的正式发布仍由 `publish.py` 单独控制。
 
-本页的图用 `PYTHONPATH=tools python3 examples/pictures.py` 重画，另外需要 Node.js 和装好依赖的 Uni-PJSK-Viewer-Frontend（位置写在 `local.json` 的 `viewer`）。
+[打开预览器](https://chuni-chart-rs.pages.dev/)后可以粘贴 GitHub 文件页或允许跨域读取的 HTTPS 地址，也可以拖入本地 C2S。切换判定范围、跳到指定小节后可复制链接。需要整张图时点「保存整谱」下载 PNG。
+
+本页的几张示意图用 `PYTHONPATH=tools python3 examples/pictures.py` 重画。需要在 `.cache/chuni-chart-rs` 放置 [Rust 渲染器](https://github.com/watagashi-uni/chuni-chart-rs)，另外需要 Node.js 和装好依赖的 Uni-PJSK-Viewer-Frontend（位置写在 `local.json` 的 `viewer`）。
 
 ## 测试
 

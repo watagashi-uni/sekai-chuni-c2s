@@ -5,8 +5,7 @@
 Left, PJSK's chart as the SUS renderer of Uni-PJSK-Viewer-Frontend draws it
 (`viewer` in local.json: its checkout, with node_modules; original.mjs runs it);
 right, charts/ as chuni-chart-rs does. Both to the same scale: a second is as
-high, the field as wide. docs/showcase.webp, at the top, is cut out of a picture
-in docs/charts.
+high, the field as wide. docs/showcase.webp, at the top, is cut from a temporary render.
 """
 import re
 import subprocess
@@ -16,7 +15,7 @@ from pathlib import Path
 from PIL import Image
 from build import original
 from c2s import RES, load_c2s
-from settings import CHARTS, PICTURES, ROOT, local
+from settings import CHARTS, ROOT, local
 
 OUT = ROOT / 'docs/examples'
 # What is shown: file, chart, measures from and to (PJSK's, within four from a multiple of four).
@@ -57,10 +56,15 @@ def piece(chart, first, last, folder):
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
-    with Image.open(PICTURES / '0624_append.webp') as whole:
-        w, h = whole.size
-        whole.convert('RGB').crop((round(w * .5222), round(h * .495), round(w * .822), round(h * .978))).save(ROOT / 'docs/showcase.webp', lossless=True, method=6)
     with tempfile.TemporaryDirectory() as folder:
+        if not sys.argv[1:] or 'showcase' in sys.argv[1:]:
+            tool = ROOT / local().get('chuni_chart_rs', '.cache/chuni-chart-rs')
+            png = Path(folder) / 'showcase.png'
+            subprocess.run([str(tool), 'render', str(CHARTS / '0624_append.c2s'), '-o', str(png)], check=True)
+            with Image.open(png) as whole:
+                w, h = whole.size
+                whole.convert('RGB').crop((round(w * .5222), round(h * .495), round(w * .822), round(h * .978))).save(
+                    ROOT / 'docs/showcase.webp', lossless=True, method=6)
         for name, chart, first, last in PIECES:
             if sys.argv[1:] and name not in sys.argv[1:]: continue
             image = piece(chart, first, last, Path(folder))

@@ -1,0 +1,2 @@
+# Preserve the empty final field of the tab-separated CREATOR record.
+charts/*.c2s text eol=lf whitespace=-blank-at-eol

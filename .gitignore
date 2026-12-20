@@ -1,8 +1,12 @@
-# The game's charts, and what is made from them: never committed
-/charts/
+# Only the generated c2s next to a matching conversion script belongs in Git.
 /.cache/
 *.sus
+*.json
+!/local.example.json
 *.c2s
+/charts/*
+!/charts/[0-9][0-9][0-9][0-9]*_*.c2s
+/docs/charts/
 
 # Where this machine publishes to
 /local.json

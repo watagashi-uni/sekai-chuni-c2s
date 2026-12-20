@@ -7,12 +7,8 @@
 A name is <music id, 4 digits>_<difficulty>. PJSK's chart is read from
 .cache/scores/<name>.json; where that is missing it is made of <name>.sus there
 with sus_to_json (https://github.com/watagashi-uni/Sekai-SUS-Parser), and the
-.sus is asked for at `scores` in local.json, if that is set. Neither is
-committed, and the charts are not: they hold the game's content.
-
-With chuni-chart-rs (https://github.com/watagashi-uni/chuni-chart-rs) at
-.cache/chuni-chart-rs, or where `chuni_chart_rs` in local.json says, each chart
-is drawn into docs/charts as well, which is committed.
+.sus is asked for at `scores` in local.json, if that is set. Only the resulting conversions
+in charts/ are committed, never the source files.
 """
 import argparse
 import json
@@ -21,9 +17,7 @@ import subprocess
 import sys
 import urllib.request
 from collections import Counter
-from settings import CHARTS, NAME, PICTURES, ROOT, SCORES, SONGS, VERSIONS, digest, local
-
-WEBP_MAX = 16383   # pixels a side
+from settings import CHARTS, NAME, ROOT, SCORES, SONGS, VERSIONS, digest, local
 
 
 def original(name):
@@ -62,31 +56,7 @@ def changes(old, new):
     return [(m, *out[m]) for m in sorted(out)]
 
 
-def picture(name):
-    """Draws charts/<name>.c2s whole, unless the picture is of this version already."""
-    chart, index = CHARTS / f'{name}.c2s', PICTURES / 'versions.json'
-    drawn = json.loads(index.read_text()) if index.exists() else {}
-    version, out = digest(chart.read_bytes()), PICTURES / f'{name}.webp'
-    if drawn.get(name) == version and out.exists(): return
-    tool = ROOT / local().get('chuni_chart_rs', '.cache/chuni-chart-rs')
-    if not tool.exists(): print(f'  its picture is of another version: no {tool} to draw it with (README)'); return
-    from PIL import Image
-    PICTURES.mkdir(parents=True, exist_ok=True)
-    part = CHARTS / f'{name}.png'
-    subprocess.run([str(tool), 'render', str(chart), '-o', str(part)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    with Image.open(part) as image:
-        image = image.convert('RGB')
-        # WebP holds at most 16383 pixels a side: a long medley is drawn wider, so it is made smaller
-        if max(image.size) > WEBP_MAX:
-            k = WEBP_MAX / max(image.size)
-            image = image.resize((min(WEBP_MAX, round(image.width * k)), min(WEBP_MAX, round(image.height * k))), Image.LANCZOS)
-        image.save(out, 'WEBP', lossless=True, method=6)
-    part.unlink()
-    index.write_text(json.dumps(dict(sorted({**drawn, name: version}.items())), indent=2) + '\n')
-    print(f'  drew {out.relative_to(ROOT)}')
-
-
-def build(name, show=False, draw=True):
+def build(name, show=False):
     script, out = SONGS / f'{name}.py', CHARTS / f'{name}.c2s'
     source = score(name)
     if not script.exists():
@@ -103,14 +73,14 @@ def build(name, show=False, draw=True):
     for m, gone, come in changes(old.decode(), new.decode()) if old else ():
         print(f'  measure {m}: {len(gone)} records gone, {len(come)} new' if m >= 0 else '  header')
         if show: print('\n'.join([f'    - {r}' for r in gone] + [f'    + {r}' for r in come]).replace('\t', ' '))
-    if draw: picture(name)
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('names', nargs='*'); ap.add_argument('--diff', action='store_true', help='print the records that changed')
-    ap.add_argument('--no-picture', action='store_true', help='leave docs/charts alone: for several people at once, each on songs of their own')
+    # Accepted by older local build scripts. Preview links no longer require a renderer.
+    ap.add_argument('--no-picture', action='store_true', help=argparse.SUPPRESS)
     a = ap.parse_args()
     for name in a.names or sorted(p.stem for p in SONGS.glob('*.py')):
         if not NAME.fullmatch(name): sys.exit(f'not <music id, 4 digits>_<difficulty>: {name}')
-        build(name, a.diff, not a.no_picture)
+        build(name, a.diff)

@@ -13,7 +13,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
-import build, marks, publish, settings   # noqa: E401,E402
+import build, marks, preview, publish, settings   # noqa: E401,E402
 from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
 from check import check, overlapping_tips, slide_links   # noqa: E402
 from compare import (flick_taps, forgiven, long_trace_rubs, lost_attacks, made_up, missing, relay_taps, repeated_sweeps,
@@ -1054,7 +1054,7 @@ class Build(Charts):
         (self.dir / 'scores/9999_append.json').write_text(json.dumps(demo()))
         places = {'SONGS': self.dir / 'songs', 'SCORES': self.dir / 'scores', 'CHARTS': self.dir / 'charts', 'VERSIONS': self.dir / 'versions'}
         said = io.StringIO()
-        with mock.patch.multiple(build, **places, picture=lambda name: None), contextlib.redirect_stdout(said):
+        with mock.patch.multiple(build, **places), contextlib.redirect_stdout(said):
             build.build('9999_append'); build.build('9999_append')
             chart = self.dir / 'charts/9999_append.c2s'; old = chart.read_bytes()
             chart.write_bytes(old.replace(b'TAP\t0\t0\t', b'TAP\t0\t1\t', 1)); build.build('9999_append')
@@ -1111,20 +1111,47 @@ class Publish(Charts):
 
 
 class Repository(unittest.TestCase):
-    def test_no_game_data_is_committed(self):
+    def test_only_matching_conversions_are_committed(self):
         listed = subprocess.run(['git', '-C', str(ROOT), 'ls-files'], capture_output=True, text=True)
         if listed.returncode: self.skipTest('not a git checkout')
-        files = listed.stdout.split('\n')
-        self.assertEqual([f for f in files if f.endswith(('.c2s', '.sus')) or f.startswith(('charts/', '.cache/')) or f == 'local.json'], [])
+        files = set(listed.stdout.splitlines())
+        expected = {'charts/' + Path(f).stem + '.c2s' for f in files if f.startswith('songs/') and f.endswith('.py')}
+        actual = {f for f in files if f.lower().endswith('.c2s') or f.startswith('charts/')}
+        self.assertEqual(expected, actual)
+        private = [f for f in files if f.startswith(('.cache/', 'docs/charts/')) or
+                   (f.lower().endswith(('.sus', '.json')) and f != 'local.example.json')]
+        self.assertEqual(private, [])
 
-    def test_every_script_has_a_name_build_knows(self):
-        self.assertEqual([p.name for p in (ROOT / 'songs').glob('*.py') if not settings.NAME.fullmatch(p.stem)], [])
-        listed = (ROOT / 'docs/songs.md').read_text(encoding='utf-8')
-        drawn = json.loads((settings.PICTURES / 'versions.json').read_text())
-        for p in (ROOT / 'songs').glob('*.py'):
-            self.assertTrue((settings.PICTURES / f'{p.stem}.webp').exists() and p.stem in drawn, f'{p.stem} has no picture')
-            self.assertIn(f'](charts/{p.stem}.webp)', listed)
-        self.assertEqual([p.stem for p in (ROOT / 'songs').glob('*.py') if f'`{p.stem}`' not in listed], [])
+    def test_every_script_has_a_generated_chart_and_one_preview(self):
+        scripts = {p.stem for p in settings.SONGS.glob('*.py')}
+        self.assertFalse([name for name in scripts if not settings.NAME.fullmatch(name)])
+        listed = preview.LIST.read_text(encoding='utf-8')
+        linked, names = preview.linked(listed)
+        self.assertEqual(names, scripts)
+        self.assertEqual(linked, listed)
+        self.assertNotIn('](charts/', listed)
+        for name in names:
+            chart = settings.CHARTS / (name + '.c2s')
+            self.assertTrue(chart.is_file() and not chart.is_symlink(), name)
+            header = chart.read_bytes().splitlines()[:3]
+            self.assertEqual(header, [b'VERSION\t1.13.00\t1.13.00', f'MUSIC\t{int(name.split("_")[0])}'.encode(),
+                                      b'SEQUENCEID\t0'], name)
+
+    def test_preview_links_round_trip(self):
+        from urllib.parse import parse_qs, urlparse
+        title = '歌 [edit] #1 & ? + /'
+        row = '| `9999_append` | ' + title + ' | 0 | demo\n'
+        sample = '| --- | --- | ---: | --- |\n' + row + '\n' + row
+        linked, names = preview.linked(sample)
+        self.assertEqual(names, {'9999_append'})
+        self.assertEqual(preview.linked(linked)[0], linked)
+        self.assertTrue(linked.endswith('\n' + row))
+        url = linked.split('](', 1)[1].split(')', 1)[0]
+        params = parse_qs(urlparse(url).query)
+        self.assertEqual(params['title'], [title])
+        self.assertEqual(params['url'], [preview.RAW + '9999_append.c2s'])
+        self.assertRaises(ValueError, preview.link, '../a.c2s', title)
+        self.assertRaises(ValueError, preview.linked, sample.replace('\n\n', '\n'))
 
 
 class Hands(unittest.TestCase):
