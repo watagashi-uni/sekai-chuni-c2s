@@ -29,5 +29,11 @@ for m, k, direction in ((110.25, 10, 'AUR'), (110 + 5/12, 2, 'AUL'), (110.5, 10,
 # 35.625: the scroll slows, but there is still a 167 ms rest
 # before the new full-width attack. Keep both original strips
 # separate, including the pulsing edges after the gap.
+
+# 28.0625 and 122.3125: keep the real attacks 75 and 50 ms after
+# the two inward tips. Gold avoids an early hit from the moving hand.
+e.kind(28.0625, 5, 'CHR')
+e.kind(122.3125, 7, 'CHR')
+
 guard(e.c)
 save_c2s(e.c.sort(), sys.argv[2], 329, level=32)
