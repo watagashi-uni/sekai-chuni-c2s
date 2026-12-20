@@ -234,6 +234,7 @@
 | `0267_append` | [仮死化](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0267_append.c2s&title=%E4%BB%AE%E6%AD%BB%E5%8C%96) | 0 | 12.25 小节 FLK 朝折返方向；16.5 横扫补黄头；24.5、90.5 小节双线贴地折返后上抬；67～71、75～79 小节一手起黄头一手侧抬，前组三处顺势接回程；82.953 小节四颗宽 Trace 随长条松手向右划 |
 | `0268_append` | [ノンブレス・オブリージュ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0268_append.c2s&title=%E3%83%8E%E3%83%B3%E3%83%96%E3%83%AC%E3%82%B9%E3%83%BB%E3%82%AA%E3%83%96%E3%83%AA%E3%83%BC%E3%82%B8%E3%83%A5) | 0 | 20～23 小节乱跳的中路长条是特效，照原谱留着；40、71 小节长条上保留猫形彩带；69 小节腾出一手接宽长条；68 小节恢复两条 SLIDE 的逐次换边，71.86 小节按原宽收尾，猫形彩带下保留两侧凹口 |
 | `0268_master` | [ノンブレス・オブリージュ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0268_master.c2s&title=%E3%83%8E%E3%83%B3%E3%83%96%E3%83%AC%E3%82%B9%E3%83%BB%E3%82%AA%E3%83%96%E3%83%AA%E3%83%BC%E3%82%B8%E3%83%A5) | 0 | 无手改 |
+| `0271_master` | [あったかいと](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0271_master.c2s&title=%E3%81%82%E3%81%A3%E3%81%9F%E3%81%8B%E3%81%84%E3%81%A8) | 0 | 13 小节单手跨整节留线，43、83 小节双手先后举起一起落地。48、56、88、96 小节补滑尾外抬，68、70 小节保留抖动 |
 | `0272_append` | [ジェヘナ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0272_append.c2s&title=%E3%82%B8%E3%82%A7%E3%83%98%E3%83%8A) | 0 | 2、4、33～35、55～57、72～79 小节 Trace 划进短 HOLD：HOLD 写黄头，FLK 朝手走的方向；4.875 小节右手、45.875 小节左扫的 FLK 改朝左，45.92 小节被扫到的中间键写黄键 |
 | `0272_master` | [ジェヘナ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0272_master.c2s&title=%E3%82%B8%E3%82%A7%E3%83%98%E3%83%8A) | 0 | 29、37、60 小节等处 24 分连打分手，69 小节全宽条收至正中两格再接 AIR 线 |
 | `0273_master` | [フューチャー・イヴ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0273_master.c2s&title=%E3%83%95%E3%83%A5%E3%83%BC%E3%83%81%E3%83%A3%E3%83%BC%E3%83%BB%E3%82%A4%E3%83%B4) | 0 | 54、96、97 小节窄键和宽键分手反向划，补回每组第一次抬手 |
@@ -666,6 +667,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0271_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0266_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0260_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0253_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
