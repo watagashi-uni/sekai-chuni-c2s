@@ -189,6 +189,7 @@
 | `0213_master` | [ヴァンパイア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0213_master.c2s&title=%E3%83%B4%E3%82%A1%E3%83%B3%E3%83%91%E3%82%A4%E3%82%A2) | 0 | 36 小节锯齿伸进右侧 HOLD，53～54 小节沿锯齿交替打金键，87 小节两手从外向内接力；38.5、86.5 小节双手上划各延长一拍 |
 | `0216_master` | [ルカルカ★ナイトフィーバー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0216_master.c2s&title=%E3%83%AB%E3%82%AB%E3%83%AB%E3%82%AB%E2%98%85%E3%83%8A%E3%82%A4%E3%83%88%E3%83%95%E3%82%A3%E3%83%BC%E3%83%90%E3%83%BC) | 0 | 1、49、77 小节全宽条尾举一拍，33、53、61 小节双条同抬，85 小节左右手分走空中和地面 |
 | `0220_append` | [ドーナツホール 2024](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0220_append.c2s&title=%E3%83%89%E3%83%BC%E3%83%8A%E3%83%84%E3%83%9B%E3%83%BC%E3%83%AB%202024) | 0 | 无手改；75～77、125～127、133～135 小节中间长条上两侧打键是原谱设计；139～140 小节四次双条收口只打旁边的金键 |
+| `0220_master` | [ドーナツホール 2024](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0220_master.c2s&title=%E3%83%89%E3%83%BC%E3%83%8A%E3%83%84%E3%83%9B%E3%83%BC%E3%83%AB%202024) | 0 | 开头双抬后举到原位，2～8 小节各自从外侧举起接下一拍，91～93 小节全宽上划和末段短按分开保留 |
 | `0221_master` | [マトリョシカ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0221_master.c2s&title=%E3%83%9E%E3%83%88%E3%83%AA%E3%83%A7%E3%82%B7%E3%82%AB) | 0 | 无手改。18 小节双阶梯交换，68.75 小节两段斜线各自起头，79 小节两组数字照留 |
 | `0222_master` | [ピアノ×フォルテ×スキャンダル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0222_master.c2s&title=%E3%83%94%E3%82%A2%E3%83%8E%C3%97%E3%83%95%E3%82%A9%E3%83%AB%E3%83%86%C3%97%E3%82%B9%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%80%E3%83%AB) | 0 | 无手改。8、12、20、65 小节斜线各自起头，10.375 小节锯齿和旁边的钢琴打键照留 |
 | `0224_append` | [88☆彡](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0224_append.c2s&title=88%E2%98%86%E5%BD%A1) | 0 | 22 小节单格连移 Trace 改成 SLIDE；88 小节全宽大星手画成彩带；21.40625 小节六颗 Trace 右划越过另一手的长条 |
@@ -655,6 +656,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0220_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0216_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0210_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0205_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
