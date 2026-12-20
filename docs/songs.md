@@ -465,6 +465,7 @@
 | `0554_master` | [snooze](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0554_master.c2s&title=snooze) | 0 | 35 小节金键后向外划，21、23 小节合并重头，30.75 小节双手往里搓再分开两次，共用的中间 FLK 各留一颗，37 小节沿引导滑到中间按住，另一手带锯齿越过，两手一起抬；14 小节三条从金键向外收窄的短 SLIDE，另一手照常打中间 |
 | `0555_append` | [フュージョン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0555_append.c2s&title=%E3%83%95%E3%83%A5%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3) | 0 | 59.39、61.39 小节长条尾后 1/64、半压在尾上的普通 Trace 不另出 FLK（手指还在尾上）；10 小节同位连续上划照草稿留 FLK 原地搓；86.75 小节右手两颗 FLK 朝左接金头，左手照常抬 |
 | `0555_master` | [フュージョン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0555_master.c2s&title=%E3%83%95%E3%83%A5%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3) | 0 | 20、22 小节描点接入两手长条，21 保留中间按住，35、82 无判定闪动改表演线，51～57 用原打键起条，83～85 快划按原方向 |
+| `0557_master` | [花溺れ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0557_master.c2s&title=%E8%8A%B1%E6%BA%BA%E3%82%8C) | 0 | 1、10、14～17 小节定点按住，8、40、60 小节两手续回地面交叉。26～27 小节中央分手，48 小节五颗右扫，56 小节镜像表演线 |
 | `0558_append` | [のだ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0558_append.c2s&title=%E3%81%AE%E3%81%A0) | 0 | 装饰细线改画彩带；10.5、12、12.5、20.5 小节抖动、闪宽的长条是特效，照原谱留着；23 小节中路长条与横扫分离；26、34～36、67 小节重叠多条长条按左右手合并与收尾；24 小节保留两次展开及叠在上面的键，51.75 小节两条 SLIDE 逐步展开到全宽再收回；35 小节左手接全宽条，右手在原尾抬起；19.656、19.906 小节两段弧线间留侧划，下一条仍用金头 |
 | `0558_master` | [のだ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0558_master.c2s&title=%E3%81%AE%E3%81%A0) | 0 | 23 小节三层同形长条合一，26 变速段保持按住，38 外划留划键，62 和 64 恢复抬手，67 从中央双手展开 |
 | `0559_master` | [おどりゃんせ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0559_master.c2s&title=%E3%81%8A%E3%81%A9%E3%82%8A%E3%82%83%E3%82%93%E3%81%9B) | 0 | 10、12 小节两侧沿折线按住，41 小节双手向内搓，53、83 小节分叉各自起头，82 小节补画「壱弐参肆」 |
@@ -735,6 +736,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0557_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0547_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0546_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0541_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
