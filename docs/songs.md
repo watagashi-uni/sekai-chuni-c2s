@@ -428,6 +428,7 @@
 | `0505_master` | [コールボーイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0505_master.c2s&title=%E3%82%B3%E3%83%BC%E3%83%AB%E3%83%9C%E3%83%BC%E3%82%A4) | 0 | 9 小节定点续到上抬。15、19、36 小节双手地面交叉后向外举，30、48 小节直线扫出。21、38、54 小节顺原宽度渐收，49 小节双臂分头 |
 | `0506_master` | [QUEEN](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0506_master.c2s&title=QUEEN) | 0 | 12、16、52、56、94、98 小节六趟折返统一直边，原拍转向处显示中继。16～18 小节接长举，32、47、89 小节补回连抬 |
 | `0507_append` | [エンパープル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0507_append.c2s&title=%E3%82%A8%E3%83%B3%E3%83%91%E3%83%BC%E3%83%97%E3%83%AB) | 0 | 25.5、52.5 小节沿引导线贴地滑，保留金头与 1/24 节点，前段中间加快，后段保留 V 形转角；33.56～33.81 小节 SLIDE 尾上的关键 Trace 并入尾；38.53 小节被划入的 HOLD 头写 ExTAP；34.5、60.5 小节用六颗 FLK 直接扫过收窄的条尾 |
+| `0507_master` | [エンパープル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0507_master.c2s&title=%E3%82%A8%E3%83%B3%E3%83%91%E3%83%BC%E3%83%97%E3%83%AB) | 0 | 15 小节快扫保留，20 小节中央按住再抬。25 小节从原尾续到右边，52 小节独立横扫。34、60 小节双滑分头，46 小节从重叠长条外侧打键 |
 | `0508_master` | [ヘイヴン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0508_master.c2s&title=%E3%83%98%E3%82%A4%E3%83%B4%E3%83%B3) | 0 | 21、55 小节分叉共用金头，26、28 小节慢引导接回条尾，50 小节双按穿过变速，59 小节向外划进金头 |
 | `0509_master` | [ライアーダンサー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0509_master.c2s&title=%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%BC%E3%83%80%E3%83%B3%E3%82%B5%E3%83%BC) | 0 | 34 小节金键贴地分叉，58 小节前补回变速小字；67～72 小节双手同向扫到尾再抬，4、50、53、74 小节连过变速处的 Trace 头，保留收放、抖动和尾抬；29 小节三次 TAP 后直接向外划，另一手的抬手照留 |
 | `0512_master` | [合成するミライ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0512_master.c2s&title=%E5%90%88%E6%88%90%E3%81%99%E3%82%8B%E3%83%9F%E3%83%A9%E3%82%A4) | 0 | 9、13 小节两手轮流折返，49、63、65、66 小节从上划接 AIR 线，67 小节按住穿过变速 |
@@ -725,6 +726,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0507_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0506_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0505_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0501_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
