@@ -317,6 +317,7 @@
 | `0374_master` | [チームメイト](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0374_master.c2s&title=%E3%83%81%E3%83%BC%E3%83%A0%E3%83%A1%E3%82%A4%E3%83%88) | 0 | 无手改。46 小节两弧分别起手，54.5～55.5 小节保留左右交替的四次条尾外抬 |
 | `0375_append` | [星を繋ぐ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0375_append.c2s&title=%E6%98%9F%E3%82%92%E7%B9%8B%E3%81%90) | 0 | 21.75 小节关键 Trace 并作四条的尾；25、33、35、41、42 小节 FLK 顺着手走，划进长条用黄头；59.375 小节右手沿原弧接左扫 |
 | `0376_master` | [我儘姫](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0376_master.c2s&title=%E6%88%91%E5%84%98%E5%A7%AB) | 0 | 23 小节普通 TAP 后的四条引导线改为平行滑条，每条经过首颗 Trace 的中继点，随后单独上划 |
+| `0377_master` | [悪役にキスシーンを](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0377_master.c2s&title=%E6%82%AA%E5%BD%B9%E3%81%AB%E3%82%AD%E3%82%B9%E3%82%B7%E3%83%BC%E3%83%B3%E3%82%92) | 0 | 39、71 小节一手外抬一手向内直接划，48 小节回折沿直边留中继。恢复 6、25～30、65 小节连抬，41～44 小节滑尾回内侧 |
 | `0378_master` | [スロウダウナー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0378_master.c2s&title=%E3%82%B9%E3%83%AD%E3%82%A6%E3%83%80%E3%82%A6%E3%83%8A%E3%83%BC) | 0 | 69～82 小节一条按到底，中央 12 颗 Trace 留中继点，72 和 100.5 小节前的四个变速闪光用彩带复原 |
 | `0379_master` | [ずんだパーリナイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0379_master.c2s&title=%E3%81%9A%E3%82%93%E3%81%A0%E3%83%91%E3%83%BC%E3%83%AA%E3%83%8A%E3%82%A4) | 0 | 42、46、98、102 小节金头让开宽条边缘，半速图案留全，105 小节末四划按右左交替；37、39 小节中间的上划接短 AIR 线，末拍回手 |
 | `0380_master` | [スターダストメドレー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0380_master.c2s&title=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%80%E3%82%B9%E3%83%88%E3%83%A1%E3%83%89%E3%83%AC%E3%83%BC) | 0 | 无手改。48.25、51.25 小节保留原来的斜线起头，29～30 小节右边抖动时左边四条短键仍分开 |
@@ -693,6 +694,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0377_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0373_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0372_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0368_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
