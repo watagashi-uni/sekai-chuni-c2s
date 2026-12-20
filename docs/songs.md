@@ -352,6 +352,7 @@
 | `0423_master` | [レグルス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0423_master.c2s&title=%E3%83%AC%E3%82%B0%E3%83%AB%E3%82%B9) | 0 | 15～18 小节短移从真打键起滑，31、56、60 小节快扫照留。36 和 65 小节分叉把新臂标在抬手侧，39 小节两手轮流起 |
 | `0424_append` | [インテグラル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0424_append.c2s&title=%E3%82%A4%E3%83%B3%E3%83%86%E3%82%B0%E3%83%A9%E3%83%AB) | 0 | 54.375 小节从长条沿四颗 Trace 向左滑到尾再侧抬；81.48 小节右手贴地外划，两条 HOLD 改黄头 |
 | `0425_master` | [Cool Me Down](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0425_master.c2s&title=Cool%20Me%20Down) | 0 | 16、88 小节原地渐宽，26～29、98～101 小节外侧七次脉冲按住过。50～53 小节两侧锯齿走地面，29、61、101 小节短回折接抬手 |
+| `0427_master` | [幽光、1/fのゆらめき](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0427_master.c2s&title=%E5%B9%BD%E5%85%89%E3%80%811%2Ff%E3%81%AE%E3%82%86%E3%82%89%E3%82%81%E3%81%8D) | 0 | 2 小节慢回弯，30、32 小节快划向内。44 小节双举保留两次，53～57 小节四次轮换，旧手向外抬、另一手接住中间条 |
 | `0428_master` | [ときめきジェットコースター](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0428_master.c2s&title=%E3%81%A8%E3%81%8D%E3%82%81%E3%81%8D%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%E3%82%B3%E3%83%BC%E3%82%B9%E3%82%BF%E3%83%BC) | 0 | 12 小节左右内扫分两手，44、51 小节短搓改方向，49～50、53～54 小节中间打键后向外划，保留另一手的抬手，52、77、85 小节恢复折返金头 |
 | `0429_append` | [はぐ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0429_append.c2s&title=%E3%81%AF%E3%81%90) | 0 | 6.75 小节宽黄头接短条；27、51 小节全宽上划由条尾抬手；34.21 小节沿线折返改 SLIDE；56.625 小节左划配右半黄键；61 小节长条改黄头 |
 | `0433_master` | [ヒアソビ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0433_master.c2s&title=%E3%83%92%E3%82%A2%E3%82%BD%E3%83%93) | 0 | 36～38 小节金键沿 Trace 接住条头，47 小节两条各自按原时刻松手，62～64 小节侧划后补齐散搓，70 小节两条尾分别延伸 |
@@ -705,6 +706,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0427_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0425_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0423_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0418_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
