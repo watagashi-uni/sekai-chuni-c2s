@@ -75,6 +75,7 @@
 | `0100_append` | [ECHO](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0100_append.c2s&title=ECHO) | 0 | 36、37、38、38.5、40 小节无头长条由关键 TAP 起头，41、42、42.5 小节两侧的金键留在中继点旁；19 小节沙漏颈部两条关键 SLIDE 头写黄头；7 小节 IDK 字样、32 小节 10000 倍速抖动、39.5 小节透镜照草稿 |
 | `0101_append` | [RAD DOGS](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0101_append.c2s&title=RAD%20DOGS) | 0 | 57～59 小节抖动长条是特效，照原谱留着，上面的关键 Trace 楼梯是它的节点；74～77 小节结尾先停住再沿引导线滑出，按原拍逐步减速；54.5、55.5 小节弧线交接处提前收尾，保留下一条 SLIDE 的头 |
 | `0101_master` | [RAD DOGS](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0101_master.c2s&title=RAD%20DOGS) | 0 | 无手改，57.875～59.5 小节宽条闪动，扫到的右侧打键用金键，77.14 小节右侧长条两次变宽照留 |
+| `0103_master` | [ニジイロストーリーズ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0103_master.c2s&title=%E3%83%8B%E3%82%B8%E3%82%A4%E3%83%AD%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E3%82%BA) | 0 | 40 小节两条错开进、同时抬，原位接回两侧双押，92～95 小节保留双条抖动 |
 | `0105_append` | [ワンスアポンアドリーム](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0105_append.c2s&title=%E3%83%AF%E3%83%B3%E3%82%B9%E3%82%A2%E3%83%9D%E3%83%B3%E3%82%A2%E3%83%89%E3%83%AA%E3%83%BC%E3%83%A0) | 0 | 16.75、17.125 小节无判定图形改彩带，短条尾一起抬；共用起点的弧线补黄头；42.625 小节中间按住；55～57 小节一手按叠条，另一手按原谱四次上抬；21、23 小节左手按住五颗 Trace，跟着同一条向外走 |
 | `0106_append` | [お気に召すまま](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0106_append.c2s&title=%E3%81%8A%E6%B0%97%E3%81%AB%E5%8F%AC%E3%81%99%E3%81%BE%E3%81%BE) | 0 | 16 小节全宽 SLIDE 沿引导线收到中间、尾上抬手（去掉 FLK 和彩带）；37.375 小节两条环形 SLIDE 的尾加 AIR、去掉上面的 FLK；47 小节长条尾上的关键 Trace 并作尾；64 小节结尾两个 Trace 改成黄头短 HOLD、尾上抬手，不再用落地的 AIR 线 |
 | `0107_append` | [ミルククラウン・オン・ソーネチカ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0107_append.c2s&title=%E3%83%9F%E3%83%AB%E3%82%AF%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%BB%E3%82%AA%E3%83%B3%E3%83%BB%E3%82%BD%E3%83%BC%E3%83%8D%E3%83%81%E3%82%AB) | 0 | 无手改；0～3、15、47、50～51 小节抖动、鼓起、喇叭形的长条照原谱留着；17.4、19.4 小节 HOLD 上的脸画成黑色彩带，57.375 小节两次 1/48 关键 Trace 横扫改 SLIDE（草稿） |
@@ -630,6 +631,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0103_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0091_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0089_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0085_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
