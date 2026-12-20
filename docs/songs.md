@@ -312,6 +312,7 @@
 | `0368_master` | [アイムマイン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0368_master.c2s&title=%E3%82%A2%E3%82%A4%E3%83%A0%E3%83%9E%E3%82%A4%E3%83%B3) | 0 | 22 小节第四次全宽敲击成为分叉起手，23 小节去掉与闪动臂重合的无头按条。26 小节两侧定点按，36～38 小节快扫留 FLK，68～70、75～76 小节沿 Trace 接续到尾 |
 | `0370_expert` | [人生](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0370_expert.c2s&title=%E4%BA%BA%E7%94%9F) | 0 | 11.4375 两手上划接线，54 小节慢速只抬手，100～102 小节保留三次独立起手和末尾的原位金键，47、76 小节两侧收条后的打键用黄键防擦 |
 | `0370_master` | [人生](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0370_master.c2s&title=%E4%BA%BA%E7%94%9F) | 0 | 83～85 小节边缘抖宽的 SLIDE 是特效，照原谱留着；62～65 小节中间宽 HOLD 加两边关键键照原样留着（一手半边，内侧手指按长条、外侧打边） |
+| `0372_master` | [天樂](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0372_master.c2s&title=%E5%A4%A9%E6%A8%82) | 0 | 56～68 小节七次长条交接，一手向外抬，另一手从短按滑进无头条，去掉叠在尾上的 FLK。82、103、131 小节长抬留到下个落点 |
 | `0374_master` | [チームメイト](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0374_master.c2s&title=%E3%83%81%E3%83%BC%E3%83%A0%E3%83%A1%E3%82%A4%E3%83%88) | 0 | 无手改。46 小节两弧分别起手，54.5～55.5 小节保留左右交替的四次条尾外抬 |
 | `0375_append` | [星を繋ぐ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0375_append.c2s&title=%E6%98%9F%E3%82%92%E7%B9%8B%E3%81%90) | 0 | 21.75 小节关键 Trace 并作四条的尾；25、33、35、41、42 小节 FLK 顺着手走，划进长条用黄头；59.375 小节右手沿原弧接左扫 |
 | `0376_master` | [我儘姫](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0376_master.c2s&title=%E6%88%91%E5%84%98%E5%A7%AB) | 0 | 23 小节普通 TAP 后的四条引导线改为平行滑条，每条经过首颗 Trace 的中继点，随后单独上划 |
@@ -691,6 +692,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0372_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0368_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0366_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0363_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
