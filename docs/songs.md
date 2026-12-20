@@ -286,6 +286,7 @@
 | `0333_master` | [Mr. Showtime](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0333_master.c2s&title=Mr.%20Showtime) | 0 | 33.25 小节双弧和 34.25 小节双 HOLD 的条尾抬手各接一拍 AIR 线 |
 | `0334_master` | [Vampire's ∞ pathoS](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0334_master.c2s&title=Vampire%27s%20%E2%88%9E%20pathoS) | 0 | 15、39 小节等处弧线旁的窄连打由外向内交替，28 小节全宽红金分手接左划再双抬 |
 | `0335_master` | [トラッシュ・アンド・トラッシュ！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0335_master.c2s&title=%E3%83%88%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%82%A2%E3%83%B3%E3%83%89%E3%83%BB%E3%83%88%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%EF%BC%81) | 0 | 无手改 |
+| `0336_master` | [Be The MUSIC!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0336_master.c2s&title=Be%20The%20MUSIC%21) | 0 | 20 小节五组双手外挥补齐，31、64 小节各四次全宽打键配方向抬手，用金键保护底下走弧的手。32、65 小节双手回外侧 |
 | `0337_master` | [METEOR](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0337_master.c2s&title=METEOR) | 0 | 84.875 小节双条内沿照原谱起伏，87.625 小节右手重新按下，左手三颗键照打；73 小节宽条尾的上划持续一小节，后两小节留空 |
 | `0339_append` | [glow](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0339_append.c2s&title=glow) | 0 | 11.5 小节双弧共用起键，右弧改金头，39.75 小节关键键由短 HOLD 起头 |
 | `0341_master` | [難聴系男子が倒せない](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0341_master.c2s&title=%E9%9B%A3%E8%81%B4%E7%B3%BB%E7%94%B7%E5%AD%90%E3%81%8C%E5%80%92%E3%81%9B%E3%81%AA%E3%81%84) | 0 | 32、36 小节短条上补问号。39 小节双手沿交叉 Trace 滑过各两个中继点，64、72 小节往里划进金头再向外抬 |
@@ -679,6 +680,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0336_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0331_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0323_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0320_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
