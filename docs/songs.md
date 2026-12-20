@@ -330,6 +330,7 @@
 | `0392_master` | [春嵐](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0392_master.c2s&title=%E6%98%A5%E5%B5%90) | 0 | 三次同手侧划抬首尾，四连划按下一拍的双抬或条尾抬手错开。61～66 小节右手原位按住，左手打渐宽楼梯 |
 | `0396_append` | [東京テディベア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0396_append.c2s&title=%E6%9D%B1%E4%BA%AC%E3%83%86%E3%83%87%E3%82%A3%E3%83%99%E3%82%A2) | 0 | 5、13 小节锯齿抖动的长条是特效，照原谱留着；46.5 小节修直「I D K」里的 D；52、53、92、93 小节中路旋律写 4 格跨缝；58 小节五连划键补回双手交替 AIR |
 | `0396_master` | [東京テディベア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0396_master.c2s&title=%E6%9D%B1%E4%BA%AC%E3%83%86%E3%83%87%E3%82%A3%E3%83%99%E3%82%A2) | 0 | 16、96 小节条尾沿引导外划，39、47、87 小节给无头条留出金头，51～52 小节一手按住中央长条，另一手横划四颗 FLK 再抬手，91、92 小节从外侧接住弧线 |
+| `0397_master` | [フィラメントフィーバー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0397_master.c2s&title=%E3%83%95%E3%82%A3%E3%83%A9%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A3%E3%83%BC%E3%83%90%E3%83%BC) | 0 | 开场瞬移处按住过渡，27 小节无判定填充改画细线，43 小节原图案照留。9、37～43、55～56 小节补回交替和成对抬手 |
 | `0398_append` | [Beyond the way](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0398_append.c2s&title=Beyond%20the%20way) | 0 | 4、8、16、25～30、43、49～50、53 小节划进长条改黄头，FLK 顺着手走；8、24 小节按左右手交替补回 AIR；53 小节两手贴地外扫，去掉同拍上抬；48 小节四指原位接上弧线，瞬移中无需重按 |
 | `0399_master` | [Disco No.39](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0399_master.c2s&title=Disco%20No.39) | 0 | 地面直转。2、6 小节金键上划接两拍 AIR 线，5、9 小节扇形条尾后轮流抬，25 小节中间划键按右左右左 |
 | `0405_append` | [MOTTO!!!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0405_append.c2s&title=MOTTO%21%21%21) | 0 | 2～5、39～42、72～73 小节共 21 个关键 TAP 作无头长条的黄头；62 小节三条鼓起后分开的 SLIDE 照留 |
@@ -696,6 +697,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0397_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0387_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0385_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0377_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
