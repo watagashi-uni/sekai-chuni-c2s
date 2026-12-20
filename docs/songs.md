@@ -299,6 +299,7 @@
 | `0353_master` | [キティ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0353_master.c2s&title=%E3%82%AD%E3%83%86%E3%82%A3) | 0 | 9～16、42～52 小节分清轮流上划和同手连抬，36 小节新头让开长斜条，57.875 小节全宽上划接一拍 AIR 线 |
 | `0354_master` | [セツナトリップ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0354_master.c2s&title=%E3%82%BB%E3%83%84%E3%83%8A%E3%83%88%E3%83%AA%E3%83%83%E3%83%97) | 0 | 10、12、42、84 小节连划改首尾抬，49、58 小节按左右手修抬手，60～64 小节宽长按上的键照留 |
 | `0355_master` | [白い雪のプリンセスは](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0355_master.c2s&title=%E7%99%BD%E3%81%84%E9%9B%AA%E3%81%AE%E3%83%97%E3%83%AA%E3%83%B3%E3%82%BB%E3%82%B9%E3%81%AF) | 0 | 44～45 小节完整双条随原谱减速，70 小节滑后短按用金头，77～79 小节单手长抬接力，99～105 小节跨锯齿的滑尾接线 |
+| `0356_master` | [リアライズ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0356_master.c2s&title=%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA) | 0 | 4～5 小节双手轮流抬，8 小节双举错落。45 小节两个全宽滑条的头分别标右半、左半，2 tick 后恢复全宽，双向分开收尾 |
 | `0357_master` | [ブループラネット](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0357_master.c2s&title=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%97%E3%83%A9%E3%83%8D%E3%83%83%E3%83%88) | 0 | 18.875 小节两弧分开，39、73 小节同手三划抬首尾，77 小节中央划键按左右左交替 |
 | `0361_master` | [きゅうくらりん](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0361_master.c2s&title=%E3%81%8D%E3%82%85%E3%81%86%E3%81%8F%E3%82%89%E3%82%8A%E3%82%93) | 0 | 无手改 |
 | `0364_master` | [エターナルアリア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0364_master.c2s&title=%E3%82%A8%E3%82%BF%E3%83%BC%E3%83%8A%E3%83%AB%E3%82%A2%E3%83%AA%E3%82%A2) | 0 | 无手改。51.25 小节左条铺满全场时左手原位按住，右手另按中间短 HOLD，52 小节右手上抬 |
@@ -686,6 +687,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0356_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0355_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0349_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0346_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
