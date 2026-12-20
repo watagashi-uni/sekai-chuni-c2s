@@ -226,6 +226,7 @@
 | `0257_append` | [てらてら](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0257_append.c2s&title=%E3%81%A6%E3%82%89%E3%81%A6%E3%82%89) | 0 | 21、23 小节高频互换的长条是特效，照原谱留着；42～51、89 小节重叠双长条合并成一手一条；去掉划键旁多余 Trace |
 | `0257_master` | [てらてら](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0257_master.c2s&title=%E3%81%A6%E3%82%89%E3%81%A6%E3%82%89) | 0 | 无手改，5 小节双条绕出三环，38.625、66.375 小节受滑条影响的打键用金键，73.75 小节保留双押 |
 | `0259_master` | [the WALL](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0259_master.c2s&title=the%20WALL) | 0 | 无手改，20、38 小节右侧停八分再双押，57～58 小节交替弧线用黄头接，66、74 小节两侧大弧照留 |
+| `0260_master` | [ラブカ？](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0260_master.c2s&title=%E3%83%A9%E3%83%96%E3%82%AB%EF%BC%9F) | 0 | 6 小节双手左移，18、43 小节补齐连续上划，47～48 小节左右交替接逐渐变宽的五连抬，最后一个全宽留线 |
 | `0261_master` | [星屑ユートピア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0261_master.c2s&title=%E6%98%9F%E5%B1%91%E3%83%A6%E3%83%BC%E3%83%88%E3%83%94%E3%82%A2) | 0 | 无手改，60～61 小节两条弧线相交后同时抬，74.5 小节金头接住中间滑动，127.25 小节双条收成环 |
 | `0264_master` | [パラソルサイダー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0264_master.c2s&title=%E3%83%91%E3%83%A9%E3%82%BD%E3%83%AB%E3%82%B5%E3%82%A4%E3%83%80%E3%83%BC) | 0 | 2～5 小节左右宽条交替抬手，12、60 小节逐渐收窄的四连划保留第二和第四次抬手 |
 | `0266_append` | [YY](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0266_append.c2s&title=YY) | 0 | 32、56 小节横跨两颗关键 TAP 的交叉 SLIDE 改黄头；33、57 小节两次横扫沿引导线贴地滑，第二条尾侧抬 |
@@ -664,6 +665,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0260_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0253_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0252_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0246_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
