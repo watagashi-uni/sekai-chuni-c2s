@@ -249,6 +249,7 @@
 | `0284_master` | [インビジブル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0284_master.c2s&title=%E3%82%A4%E3%83%B3%E3%83%93%E3%82%B8%E3%83%96%E3%83%AB) | 0 | 109 小节连双押四次，八个金键照留，第一对和最后一对向外抬 |
 | `0285_master` | [ÅMARA(大未来電脳)](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0285_master.c2s&title=%C3%85MARA%28%E5%A4%A7%E6%9C%AA%E6%9D%A5%E9%9B%BB%E8%84%B3%29) | 0 | 10、11、27、28 小节收向场边的四连划按箭头换手，变速段换位及尾段抖动照留 |
 | `0288_master` | [アンハッピーリフレイン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0288_master.c2s&title=%E3%82%A2%E3%83%B3%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%83%AA%E3%83%95%E3%83%AC%E3%82%A4%E3%83%B3) | 0 | 无手改 |
+| `0289_master` | [天ノ弱](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0289_master.c2s&title=%E5%A4%A9%E3%83%8E%E5%BC%B1) | 0 | 10、14 小节双手左移，25、50、66 小节双举错开落地，41～43 小节一手回位另一手沿弧线走。尾奏锯齿照留 |
 | `0291_append` | [フェレス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0291_append.c2s&title=%E3%83%95%E3%82%A7%E3%83%AC%E3%82%B9) | 0 | 57、91 小节一手按中间、另一手两侧短 HOLD 换手（中间三连划过），被划到的 HOLD 写黄头，换手 FLK 朝下一条；66～79、100～113 小节每 3/4 拍三连划键落到的长条头写黄头 |
 | `0291_master` | [フェレス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0291_master.c2s&title=%E3%83%95%E3%82%A7%E3%83%AC%E3%82%B9) | 0 | 56、90 小节两组镜像七连划按原方向左右交替，补回八次抬手，64～65 小节锯齿交叉照留 |
 | `0292_append` | [いちにのさんで](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0292_append.c2s&title=%E3%81%84%E3%81%A1%E3%81%AB%E3%81%AE%E3%81%95%E3%82%93%E3%81%A7) | 0 | 无手改 |
@@ -671,6 +672,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0289_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0282_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0278_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0277_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
