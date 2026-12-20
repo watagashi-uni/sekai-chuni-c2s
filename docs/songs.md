@@ -282,6 +282,7 @@
 | `0328_master` | [星界ちゃんと可不ちゃんのおつかい合騒曲](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0328_master.c2s&title=%E6%98%9F%E7%95%8C%E3%81%A1%E3%82%83%E3%82%93%E3%81%A8%E5%8F%AF%E4%B8%8D%E3%81%A1%E3%82%83%E3%82%93%E3%81%AE%E3%81%8A%E3%81%A4%E3%81%8B%E3%81%84%E5%90%88%E9%A8%92%E6%9B%B2) | 0 | 112 小节补回双押最后一次右抬，113 小节八格宽的左划由双手交替抬；93 小节双条图案和 97、105 小节阶梯照留 |
 | `0329_expert` | [ヤミナベ!!!!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0329_expert.c2s&title=%E3%83%A4%E3%83%9F%E3%83%8A%E3%83%99%21%21%21%21) | 0 | 16～17 小节全宽键交替抬，49 和 62 小节从上划接三条 AIR 线，103～105 小节左右换手，35.625 小节保留变速中的空拍，28 和 122 小节内滑后的两次重按用黄键防擦 |
 | `0329_master` | [ヤミナベ!!!!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0329_master.c2s&title=%E3%83%A4%E3%83%9F%E3%83%8A%E3%83%99%21%21%21%21) | 0 | 35.75、47.25、47.75、48.125、58.75、82.125 小节抖动的长条是特效，照原谱留着（35.75 小节第二条 ExTAP 起头）；102.25 小节同一只手过密的 AIR 只留后一个；数字 1～10、闪电、蛇形长条照原样；67.25 小节右手重拍改黄键，给 65 毫秒后的同侧连打腾手；77.25 小节两手按着两侧长条时中间上划去掉 AIR、写 CHR（`hands.py`） |
+| `0331_master` | [39](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0331_master.c2s&title=39) | 0 | 7 小节双手外开，23、45 小节一手走弧另一手留线，31～39 和 48 小节双线跟着下一拍位置落地，39、70 小节图案照留 |
 | `0333_master` | [Mr. Showtime](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0333_master.c2s&title=Mr.%20Showtime) | 0 | 33.25 小节双弧和 34.25 小节双 HOLD 的条尾抬手各接一拍 AIR 线 |
 | `0334_master` | [Vampire's ∞ pathoS](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0334_master.c2s&title=Vampire%27s%20%E2%88%9E%20pathoS) | 0 | 15、39 小节等处弧线旁的窄连打由外向内交替，28 小节全宽红金分手接左划再双抬 |
 | `0335_master` | [トラッシュ・アンド・トラッシュ！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0335_master.c2s&title=%E3%83%88%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%82%A2%E3%83%B3%E3%83%89%E3%83%BB%E3%83%88%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%EF%BC%81) | 0 | 无手改 |
@@ -678,6 +679,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0331_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0323_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0320_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0313_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
