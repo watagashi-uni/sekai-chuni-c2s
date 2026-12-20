@@ -471,6 +471,7 @@
 | `0766_master` | [アブノーマリティ･ダンシンガール](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0766_master.c2s&title=%E3%82%A2%E3%83%96%E3%83%8E%E3%83%BC%E3%83%9E%E3%83%AA%E3%83%86%E3%82%A3%EF%BD%A5%E3%83%80%E3%83%B3%E3%82%B7%E3%83%B3%E3%82%AC%E3%83%BC%E3%83%AB) | 0 | 46、84 小节交叉时分开 S 形和左扫，48、86 小节描回蝶翼，54 小节画 1～3，75～78 小节跟锯齿向外划，97 小节全宽上划接线挂 84 块板 |
 | `0773_master` | [ダーリン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0773_master.c2s&title=%E3%83%80%E3%83%BC%E3%83%AA%E3%83%B3) | 0 | 开头五颗 Trace 原地按住，11、55 小节各留四次抖动短条，13、57 小节扇形条收尾再抬。32～33、53、91 小节快速横扫用 FLK，58～59 小节沿弧线展宽再外抬 |
 | `0774_master` | [ラビットホール](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0774_master.c2s&title=%E3%83%A9%E3%83%93%E3%83%83%E3%83%88%E3%83%9B%E3%83%BC%E3%83%AB) | 0 | 2～9、81～85 小节一笔走完连续弧线，61、69 小节双层键合成单次上划，73、75、77 小节补回另一手 12 次外抬 |
+| `0776_master` | [推定ラブソング](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0776_master.c2s&title=%E6%8E%A8%E5%AE%9A%E3%83%A9%E3%83%96%E3%82%BD%E3%83%B3%E3%82%B0) | 0 | 7～10 小节十二条短按在原处收尾，24、28、45～46、49～50 小节从中间分开，一手沿条走、另一手外划。31、61 小节地面跟线到尾外抬，6、14、43、44 小节补回原划 |
 | `0777_append` | [レグルス（REMIX）](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0777_append.c2s&title=%E3%83%AC%E3%82%B0%E3%83%AB%E3%82%B9%EF%BC%88REMIX%EF%BC%89) | 0 | 1 小节四条抖动扇形长条、22.9 小节“眼睛”四条是特效，照原谱留着，关键 TAP 作它们的 ExTAP 头；一个键起头的多条长条把头分给左右手；无头长条上的关键 TAP 并成 ExTAP 头；40～41、78～79 小节全宽划键：长条那一半作 ExTAP 头，划键留给另一只手；60 小节全宽 HOLD 接上连刷后抬手；去掉长条尾上的 FLK 和尾后的彩带；60 小节延长全宽 HOLD 后去掉 60.14 小节重复的短 HOLD；8.4375、8.625 小节两侧条尾接住 Trace，中间金键照留 |
 | `0777_master` | [レグルス（REMIX）](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0777_master.c2s&title=%E3%83%AC%E3%82%B0%E3%83%AB%E3%82%B9%EF%BC%88REMIX%EF%BC%89) | 0 | 23、70 小节从两边收到正中再分开，24～25 小节横扫贴地，58、62 小节窄键沿原位折返，48、88 小节两次万倍速保留展开和闪动 |
 | `0782_append` | [プシ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0782_append.c2s&title=%E3%83%97%E3%82%B7) | 0 | 9、13、81～83 小节抖动长条是特效，照原谱留着；11.875 小节长条尾 Trace 去掉、不写成 FLK |
@@ -601,6 +602,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0776_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0773_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0760_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0757_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
