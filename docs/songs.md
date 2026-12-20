@@ -61,6 +61,7 @@
 | `0085_master` | [Leia - Remind](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0085_master.c2s&title=Leia%20-%20Remind) | 0 | 7、48、76～79、90 小节条尾后 79 毫秒的接打局部用黄键，91 小节左手抬到右条结束 |
 | `0088_master` | [チュルリラ・チュルリラ・ダッダッダ！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0088_master.c2s&title=%E3%83%81%E3%83%A5%E3%83%AB%E3%83%AA%E3%83%A9%E3%83%BB%E3%83%81%E3%83%A5%E3%83%AB%E3%83%AA%E3%83%A9%E3%83%BB%E3%83%80%E3%83%83%E3%83%80%E3%83%83%E3%83%80%EF%BC%81) | 0 | 110 小节保留开头双抬，中间第一下落地，再按右左右交替抬手 |
 | `0089_append` | [Color of Drops](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0089_append.c2s&title=Color%20of%20Drops) | 0 | 42.26 小节减速结束后的八条水滴状引导线用黄彩带画出；59 小节关键 TAP 沿 Trace 接黄头 SLIDE |
+| `0089_master` | [Color of Drops](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0089_master.c2s&title=Color%20of%20Drops) | 0 | 1～8 小节外侧长条旁抬手接原键，16、58 小节全宽重拍举到下一组，50 小节恢复连续两组双抬 |
 | `0090_master` | [限りなく灰色へ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0090_master.c2s&title=%E9%99%90%E3%82%8A%E3%81%AA%E3%81%8F%E7%81%B0%E8%89%B2%E3%81%B8) | 0 | 无手改 |
 | `0091_append` | [ドラマツルギー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0091_append.c2s&title=%E3%83%89%E3%83%A9%E3%83%9E%E3%83%84%E3%83%AB%E3%82%AE%E3%83%BC) | 0 | 1～7.875 小节钟形：TAP 起头的 SLIDE 沿引导线收窄到细 Trace 为止（去掉草稿从普通 Trace 抬手的 AIR 线）；52.625 小节圆环收口的上划改成环尾 AIR，不出 FLK；39、47 小节扫键 FLK 朝扫的方向；33～34 小节交叉 SLIDE 的收口不再叠金键 |
 | `0093_append` | [青く駆けろ！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0093_append.c2s&title=%E9%9D%92%E3%81%8F%E9%A7%86%E3%81%91%E3%82%8D%EF%BC%81) | 0 | 13.875～15.125 小节边缘抖动的长条是特效，照原谱留着；67 小节贴地滑向下一个长条去掉 AIR、写 FLK，落点长条写 ExTAP |
@@ -628,6 +629,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0089_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0085_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0083_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0077_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
