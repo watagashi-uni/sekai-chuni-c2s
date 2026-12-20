@@ -432,6 +432,7 @@
 | `0508_master` | [ヘイヴン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0508_master.c2s&title=%E3%83%98%E3%82%A4%E3%83%B4%E3%83%B3) | 0 | 21、55 小节分叉共用金头，26、28 小节慢引导接回条尾，50 小节双按穿过变速，59 小节向外划进金头 |
 | `0509_master` | [ライアーダンサー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0509_master.c2s&title=%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%BC%E3%83%80%E3%83%B3%E3%82%B5%E3%83%BC) | 0 | 34 小节金键贴地分叉，58 小节前补回变速小字；67～72 小节双手同向扫到尾再抬，4、50、53、74 小节连过变速处的 Trace 头，保留收放、抖动和尾抬；29 小节三次 TAP 后直接向外划，另一手的抬手照留 |
 | `0510_master` | [失敗作少女](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0510_master.c2s&title=%E5%A4%B1%E6%95%97%E4%BD%9C%E5%B0%91%E5%A5%B3) | 0 | 12 小节四次起手分明，16 小节闪动接双抬，19 小节清掉条尾重复金键。25、47 小节直入原条，27 小节两臂分头，43～45 小节连续过变速 |
+| `0511_master` | [如月アテンション](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0511_master.c2s&title=%E5%A6%82%E6%9C%88%E3%82%A2%E3%83%86%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%B3) | 0 | 3 小节右折，11 小节从条尾回扫，46 小节左侧可定点。49～50 小节三颗条尾改左抬，56 小节双弧，69 小节原地展开，75 小节连打靠左，77、78 小节补抬 |
 | `0512_master` | [合成するミライ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0512_master.c2s&title=%E5%90%88%E6%88%90%E3%81%99%E3%82%8B%E3%83%9F%E3%83%A9%E3%82%A4) | 0 | 9、13 小节两手轮流折返，49、63、65、66 小节从上划接 AIR 线，67 小节按住穿过变速 |
 | `0515_master` | [イガク](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0515_master.c2s&title=%E3%82%A4%E3%82%AC%E3%82%AF) | 0 | 8 处「ユ！」和瞬移扇形用彩带画，39、47、72、80 小节全宽按住，瞬移时用表演线标节拍，82 小节双条接回原路径，73.75 小节沿十级收窄；滑出和末尾上划照原谱走 |
 | `0516_master` | [あちこちデートさん](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0516_master.c2s&title=%E3%81%82%E3%81%A1%E3%81%93%E3%81%A1%E3%83%87%E3%83%BC%E3%83%88%E3%81%95%E3%82%93) | 0 | 开头左手按住近九秒，19～20 小节划进短 HOLD，减速最后一对接成带中继的 SLIDE，44～45 小节左右交接 |
@@ -727,6 +728,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0511_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0510_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0507_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0506_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
