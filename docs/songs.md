@@ -492,6 +492,7 @@
 | `0586_master` | [ヤンキーボーイ・ヤンキーガール](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0586_master.c2s&title=%E3%83%A4%E3%83%B3%E3%82%AD%E3%83%BC%E3%83%9C%E3%83%BC%E3%82%A4%E3%83%BB%E3%83%A4%E3%83%B3%E3%82%AD%E3%83%BC%E3%82%AC%E3%83%BC%E3%83%AB) | 0 | 14、55 小节地面锯齿，27、31 小节首尾抬，46、54 小节仅画三角轮廓，53.875 双抬后贴地向外划；0～3 小节中间四颗 Trace 连续向右扫两次，镜像向左扫两次 |
 | `0587_master` | [ルルブ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0587_master.c2s&title=%E3%83%AB%E3%83%AB%E3%83%96) | 0 | 10、34 小节全宽搓完抬，17 小节沿窄键交叉，50 小节全宽三连交替抬，85、98 小节保留两手路线；42、67 小节双条穿过变速持续按住，左右仍各自向外抬；27、31 小节从外侧按住接进阶梯，宽度变化照留 |
 | `0588_master` | [プラネットヒーロー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0588_master.c2s&title=%E3%83%97%E3%83%A9%E3%83%8D%E3%83%83%E3%83%88%E3%83%92%E3%83%BC%E3%83%AD%E3%83%BC) | 0 | 10、38、74、94 小节金键分起双弧，57、67 小节沿中央条接阶梯回扫，71.75 小节双线交叉后保留两个新头，93 小节一手抬一手搓；56.25、56.75 小节一手抬起，另一手从金键向右划；15 小节两手从各自的弧线滑到中间，两格描点一手接一半；60、64 小节各三次短移，90.5 小节保留向右变宽的引导和右侧单键 |
+| `0589_master` | [バレリーコ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0589_master.c2s&title=%E3%83%90%E3%83%AC%E3%83%AA%E3%83%BC%E3%82%B3) | 0 | 5、76 小节沿引导轻移后右抬，11、28、58、66 小节从实拍滑入停点，13 小节定点续按。24、38、62 小节贴原引导折返，39～40 小节抖动换手，45 小节补交替上抬 |
 | `0590_master` | [マンハッタン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0590_master.c2s&title=%E3%83%9E%E3%83%B3%E3%83%8F%E3%83%83%E3%82%BF%E3%83%B3) | 0 | 开头保留中央短按和两侧抖动，34～35、74 小节瞬移图形照画，55.75 恢复独立金头，56～59 接回交叉扫，60～63 去掉叠头，68～71 向外滑完再抬；34～36 小节双手覆盖 48 个同位 Trace，瞬移图案用表演线画 |
 | `0592_master` | [クイーンオブハート](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0592_master.c2s&title=%E3%82%AF%E3%82%A4%E3%83%BC%E3%83%B3%E3%82%AA%E3%83%96%E3%83%8F%E3%83%BC%E3%83%88) | 0 | 16、17 小节条尾接出划，23～25、50、95 小节按手修正划向，58 小节接回双弧，111～117 小节还原左手慢移和双手收尾 |
 | `0595_master` | [エンヴィキャットウォーク](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0595_master.c2s&title=%E3%82%A8%E3%83%B3%E3%83%B4%E3%82%A3%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF) | 0 | 开头描点保留停顿和折返，60～61 小节短按接出横扫，77 双手接两次收放，83 第一趟快划、第二趟接入抖动条 |
@@ -743,6 +744,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0589_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0576_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0575_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0574_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
