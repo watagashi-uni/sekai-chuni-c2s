@@ -508,6 +508,7 @@
 | `0610_master` | [Polar Star](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0610_master.c2s&title=Polar%20Star) | 0 | 21、25 小节从中间分开沿弧折返，35 小节双手交叉，46、54 小节分配两手，65.5 贴地划开接金头 |
 | `0611_master` | [好き！雪！本気マジック](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0611_master.c2s&title=%E5%A5%BD%E3%81%8D%EF%BC%81%E9%9B%AA%EF%BC%81%E6%9C%AC%E6%B0%97%E3%83%9E%E3%82%B8%E3%83%83%E3%82%AF) | 0 | 把开头和副歌的地面引导接成带中继的滑条。18～19 小节定点渐宽，34 小节收拢后分开按到上抬，47 小节装饰改表演线，65～66 小节打在空侧，75 小节双弧接回原条 |
 | `0614_master` | [スターナイトスノウ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0614_master.c2s&title=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%8A%E3%82%A4%E3%83%88%E3%82%B9%E3%83%8E%E3%82%A6) | 0 | 10～11 小节双手沿地面左滑再轮流折返，49 小节汇合前分指，55 小节全宽条保留四朵雪花。56、58、64、66 小节宽键从空侧接，74、78 小节实拍滑入原条 |
+| `0616_master` | [アイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0616_master.c2s&title=%E3%82%A2%E3%82%A4) | 0 | 16、53 小节直边扫到左抬，17～23 小节由中心向两侧快划，35 小节保留渐宽条上重拍，37、45 小节条尾仅保留外侧划键，51～53 小节双手同步移位 |
 | `0620_master` | [紗痲](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0620_master.c2s&title=%E7%B4%97%E7%97%B2) | 0 | 23 小节贴着左手打键的小幅描点改右手内滑，40～42 小节由真键接到两侧短按，46 小节防擦并补抬，56 小节沙漏只起一次，开头 0.25 小节的上划落点也用黄键防擦 |
 | `0621_master` | [東京サマーセッション](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0621_master.c2s&title=%E6%9D%B1%E4%BA%AC%E3%82%B5%E3%83%9E%E3%83%BC%E3%82%BB%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3) | 0 | 11～23 小节地面折返和停顿按原拍走，32、34 小节清掉重复 HOLD，45 小节五次换位合成一条，56、60 小节右手划到边上停到抬手 |
 | `0622_append` | [超ナイト・オブ・ナイツ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0622_append.c2s&title=%E8%B6%85%E3%83%8A%E3%82%A4%E3%83%88%E3%83%BB%E3%82%AA%E3%83%96%E3%83%BB%E3%83%8A%E3%82%A4%E3%83%84) | 0 | 抖动、交叉的特效长条照原谱留着；22.625 小节同键 1/32 连打改成左右两半交替；51～57 小节时停的飞刀用黑色彩带画在全宽长条上；78.5 小节关键 Trace 拼的圆盘改成中间 HOLD、圆用彩带画；被静止长条按住的键上的 TAP 和头写 ExTAP；9～11、43～47 小节一手盖半边照原样；42.75 小节保留中间重拍，后面八个 Trace 用 FLK 直接左划 |
@@ -748,6 +749,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0616_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0614_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0611_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0600_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
