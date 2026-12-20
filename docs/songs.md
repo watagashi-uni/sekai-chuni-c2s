@@ -323,6 +323,7 @@
 | `0380_master` | [スターダストメドレー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0380_master.c2s&title=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%80%E3%82%B9%E3%83%88%E3%83%A1%E3%83%89%E3%83%AC%E3%83%BC) | 0 | 无手改。48.25、51.25 小节保留原来的斜线起头，29～30 小节右边抖动时左边四条短键仍分开 |
 | `0381_master` | [新人類](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0381_master.c2s&title=%E6%96%B0%E4%BA%BA%E9%A1%9E) | 0 | 73、77 小节开头还原左右同时外划，89 小节字形和向右收窄的抖动长条照留 |
 | `0384_append` | [トワイライトライト](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0384_append.c2s&title=%E3%83%88%E3%83%AF%E3%82%A4%E3%83%A9%E3%82%A4%E3%83%88%E3%83%A9%E3%82%A4%E3%83%88) | 0 | 15.635 小节两格 Trace 并入右划；18.875、22.875 同位 Trace 作尾；20 小节两条弧形 AIR 线落点改黄头；35.958 小节两侧关键 TAP 起四条弧线 |
+| `0385_master` | [神っぽいな](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0385_master.c2s&title=%E7%A5%9E%E3%81%A3%E3%81%BD%E3%81%84%E3%81%AA) | 0 | 22～23 小节回弯加中继，27、49 小节能顺势划的保留 FLK。53 小节两手按住穿过闪动，54 小节一起外抬。63、64、67 小节双手随 Trace 同移 |
 | `0388_append` | [初音ミクの激唱](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0388_append.c2s&title=%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%E3%81%AE%E6%BF%80%E5%94%B1) | 0 | 抖动、闪动、互换的特效长条照原谱留着；68.5～71、76.5～79 小节从划键越过中路 SLIDE 的引导线改成 AIR 线；去掉拖在键后的彩带；224.5～225 小节双手按着叠放 HOLD 时的 Trace 划键去掉；4.75、6.75、63.75、224.25 小节一手管半边照原样 |
 | `0391_master` | [キュートなカノジョ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0391_master.c2s&title=%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%88%E3%81%AA%E3%82%AB%E3%83%8E%E3%82%B8%E3%83%A7) | 0 | 26 小节三次横扫和 40、44 小节六连划顺着手走，折返点各收两格。41、45 小节两段弧线间保留八分休止 |
 | `0392_master` | [春嵐](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0392_master.c2s&title=%E6%98%A5%E5%B5%90) | 0 | 三次同手侧划抬首尾，四连划按下一拍的双抬或条尾抬手错开。61～66 小节右手原位按住，左手打渐宽楼梯 |
@@ -694,6 +695,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0385_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0377_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0373_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0372_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
