@@ -494,6 +494,7 @@
 | `0814_append` | [こわれちゃった！！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0814_append.c2s&title=%E3%81%93%E3%82%8F%E3%82%8C%E3%81%A1%E3%82%83%E3%81%A3%E3%81%9F%EF%BC%81%EF%BC%81) | 0 | 1、38.5、90 小节抖动、交叉的双长条和多处抖动长条是特效，照原谱留着（关键 TAP 作它们的 ExTAP 头，各分一半）；长条头上叠的 TAP 并成长条头；长条尾的关键 Trace 去掉，20.5、24.5 小节尾上划改成长条带 AIR；73.5、73.75 小节两排阶梯从左向右划；43 小节两手按两边、中间给拇指照原样留着；77.5、77.75 小节保留金头后向右划 |
 | `0814_expert` | [こわれちゃった！！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0814_expert.c2s&title=%E3%81%93%E3%82%8F%E3%82%8C%E3%81%A1%E3%82%83%E3%81%A3%E3%81%9F%EF%BC%81%EF%BC%81) | 0 | 4～10 小节双手引导回地面，26～27 横划滑进长条，35～40、77 补回抬手，50 合流只抬一次，91、100～103 改按住 |
 | `0814_master` | [こわれちゃった！！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0814_master.c2s&title=%E3%81%93%E3%82%8F%E3%82%8C%E3%81%A1%E3%82%83%E3%81%A3%E3%81%9F%EF%BC%81%EF%BC%81) | 0 | 51、61 小节金键与上划合为一次抬手，67 小节拆回三次脉冲，77、85 小节保留交替短按，81、89 小节接回锯齿，105.25 小节尾抬后用彩带画闪动；27.375 小节六颗右划，30.5 小节金头带回程左划；77.5 小节两次向内划再折回，第二次在左端抬手 |
+| `0824_master` | [Palette](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0824_master.c2s&title=Palette) | 0 | 7～10 小节按住中心，边缘照原谱逐格闪动。18～27 小节八个贴外侧的 Trace 随条尾顺划，41、63、65 小节保留左右交接，62.75 小节的打键避开条尾 |
 
 ## Trace 合并后的边线
 
@@ -608,6 +609,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0824_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0811_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0810_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0802_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
