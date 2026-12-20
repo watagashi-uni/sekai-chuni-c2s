@@ -37,4 +37,9 @@ back = next(l for l in e.source.longs if l.tick == e.t(56) and not l.end)
 e.c.crushes.extend(trail(back))
 e.long(56, 7).ex = True
 e.line(56.25, 7, 56.5, 7)
+
+# 0.25: the opening right arc can also catch the first lift early.
+# Keep the 94 ms gap and the original AIR, guarding just its tap.
+e.kind(.25, 12, 'CHR')
+
 save(e, 620, 30)
