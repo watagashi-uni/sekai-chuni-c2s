@@ -150,6 +150,7 @@
 | `0167_master` | [オルターエゴ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0167_master.c2s&title=%E3%82%AA%E3%83%AB%E3%82%BF%E3%83%BC%E3%82%A8%E3%82%B4) | 0 | 无手改 |
 | `0168_master` | [ダーリンダンス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0168_master.c2s&title=%E3%83%80%E3%83%BC%E3%83%AA%E3%83%B3%E3%83%80%E3%83%B3%E3%82%B9) | 0 | 22、23 小节交错双弧从内侧抬手，29 小节逐渐变宽的四次中间划键恢复左右交替 |
 | `0169_append` | [少女レイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0169_append.c2s&title=%E5%B0%91%E5%A5%B3%E3%83%AC%E3%82%A4) | 0 | 8.75 小节划进 HOLD 改黄头；28 小节补闪光彩带；43～47 小节中线分叉时只补另一只手，瞬移处双条不断；63.75 四条同抬，64～67 沿线贴地折返；69～82 小节关键 TAP 作黄头 |
+| `0170_master` | [ヴィラン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0170_master.c2s&title=%E3%83%B4%E3%82%A3%E3%83%A9%E3%83%B3) | 0 | 5、7、28 小节抬到外侧落点，36、40 小节一手往里滑、另一手举起向外落。26、54～55 小节三处接打防擦 |
 | `0171_append` | [カゲロウデイズ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0171_append.c2s&title=%E3%82%AB%E3%82%B2%E3%83%AD%E3%82%A6%E3%83%87%E3%82%A4%E3%82%BA) | 0 | 38.75～39.5 小节补回草稿漏掉的半边划键（每对只在第二下抬手）；81 小节左手一次起条后逐级展宽，右手三次左扫，两颗独立 TAP 照留；115.5 小节结尾全宽上划改成两条 HOLD 尾抬手，不出 FLK |
 | `0171_master` | [カゲロウデイズ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0171_master.c2s&title=%E3%82%AB%E3%82%B2%E3%83%AD%E3%82%A6%E3%83%87%E3%82%A4%E3%82%BA) | 0 | 无手改 |
 | `0172_append` | [Happy Halloween](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0172_append.c2s&title=Happy%20Halloween) | 0 | 2.75 小节从 TAP 沿四颗窄 Trace 向左滑到中间，后面的左键单独保留 |
@@ -647,6 +648,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0170_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0158_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0157_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0156_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
