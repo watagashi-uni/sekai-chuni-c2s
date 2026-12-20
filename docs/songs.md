@@ -128,6 +128,7 @@
 | `0151_append` | [泡沫未来](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0151_append.c2s&title=%E6%B3%A1%E6%B2%AB%E6%9C%AA%E6%9D%A5) | 0 | 7、47.5、55.5、63.9～72.75 小节 19 个划键 FLK 改成手走的方向；64、66、68 小节划进的 HOLD 和 72.8 小节最后的 SLIDE 写黄头；67.25 小节两侧 HOLD 向内滑进中间、72.75 小节滑条尾横扫进最后的 SLIDE，去掉 AIR |
 | `0151_master` | [泡沫未来](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0151_master.c2s&title=%E6%B3%A1%E6%B2%AB%E6%9C%AA%E6%9D%A5) | 0 | 无手改。32～35 小节阶梯照留，39 小节左手另按抖动条，39.5 小节只抬右手 |
 | `0152_master` | [だれかの心臓になれたなら](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0152_master.c2s&title=%E3%81%A0%E3%82%8C%E3%81%8B%E3%81%AE%E5%BF%83%E8%87%93%E3%81%AB%E3%81%AA%E3%82%8C%E3%81%9F%E3%81%AA%E3%82%89) | 0 | 63、67 小节一手沿锯齿条走，另一手外、内、外连续三次上抬 |
+| `0153_master` | [Miku](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0153_master.c2s&title=Miku) | 0 | 5～8 小节双手轮流抬起接下一拍，14、35、39 小节原位落条，57 小节左手打中间、右手连抬 |
 | `0154_append` | [地球最後の告白を](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0154_append.c2s&title=%E5%9C%B0%E7%90%83%E6%9C%80%E5%BE%8C%E3%81%AE%E5%91%8A%E7%99%BD%E3%82%92) | 0 | 53～55 小节 1/48 来回 Trace 改成 1/16 左右连刷；90 小节连划只在最后抬手；49.375、50.375 小节长条上方的四个键恢复五格原宽；68 小节三次折返都保留下一条 SLIDE 的头 |
 | `0154_master` | [地球最後の告白を](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0154_master.c2s&title=%E5%9C%B0%E7%90%83%E6%9C%80%E5%BE%8C%E3%81%AE%E5%91%8A%E7%99%BD%E3%82%92) | 0 | 20.5 小节中间侧划跟着外侧键换手，补回左划 AIR |
 | `0156_append` | [Beat Eater](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0156_append.c2s&title=Beat%20Eater) | 0 | 22 小节改贴地左滑；25～29 小节两侧沿引导线鼓起收窄，右条尾侧抬；40.25 小节菱形分支补黄头；48、50、52 小节从关键 TAP 滑入弧线 |
@@ -643,6 +644,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0153_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0152_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0150_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0146_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
