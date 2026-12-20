@@ -387,6 +387,7 @@
 | `0465_append` | [嬢王](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0465_append.c2s&title=%E5%AC%A2%E7%8E%8B) | 0 | 1.875 小节原地连续 Trace 改成短 HOLD；43 小节两侧照原谱的短 HOLD、ExTAP 头；24～26 小节两侧短长条交替时去掉压在按住长条上的划键；27.5 小节分叉抖动的 SLIDE 是特效，照原谱留着；53.75～56.5 小节 HOLD 照原宽；66.8～67.75、77 小节慢慢挪的窄 Trace 改成窄 SLIDE；80 小节 1/32 折返的密集 Trace 改成一条 SLIDE；88 小节刷进长条的头写 ExTAP |
 | `0465_expert` | [嬢王](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0465_expert.c2s&title=%E5%AC%A2%E7%8E%8B) | 0 | 4～7 小节左手沿地面折返，右手按拍抬，66.75 小节四个金头各走一趟，87 小节补两次抬手，结尾全宽描点按住到最后上抬 |
 | `0465_master` | [嬢王](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0465_master.c2s&title=%E5%AC%A2%E7%8E%8B) | 0 | 36～44 小节在键间补回两组交叉金线，77 小节沿地面扫到尾抬，85、107 小节补回抬手 |
+| `0467_master` | [あいのうた](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0467_master.c2s&title=%E3%81%82%E3%81%84%E3%81%AE%E3%81%86%E3%81%9F) | 0 | 2～4、37 小节双抬补全。5、41、45 小节地面折返和交叉带中继，9、42～43 小节接入原位停顿。44 小节两手分开向内滑 |
 | `0468_master` | [十六歳の心臓](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0468_master.c2s&title=%E5%8D%81%E5%85%AD%E6%AD%B3%E3%81%AE%E5%BF%83%E8%87%93) | 0 | 14、45、47 小节左右镜像等距贴地滑，短划按引导方向接金头，85 小节同拍分叉，87 小节三组 FLK 向右、向左、再向右扫过收窄的长条 |
 | `0469_append` | [ラグトレイン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0469_append.c2s&title=%E3%83%A9%E3%82%B0%E3%83%88%E3%83%AC%E3%82%A4%E3%83%B3) | 0 | 25.75 小节全宽上划给右条尾，52、60 小节闪变续段接回四列，57.625 小节补尾抬，64～65 小节划向中央 |
 | `0472_master` | [成敗いたAAAAAす！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0472_master.c2s&title=%E6%88%90%E6%95%97%E3%81%84%E3%81%9FAAAAA%E3%81%99%EF%BC%81) | 0 | 开头英文、笑脸和 72～79 小节的字用彩带描回，80 小节照原速闪现；39 小节双手抬起接 26 块板，51、88 小节双手从金键向内划，88 小节共用的中央 Trace 只出一颗 FLK |
@@ -712,6 +713,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0467_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0462_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0461_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0458_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
