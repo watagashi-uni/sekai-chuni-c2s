@@ -341,6 +341,7 @@
 | `0410_master` | [マーシャル・マキシマイザー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0410_master.c2s&title=%E3%83%9E%E3%83%BC%E3%82%B7%E3%83%A3%E3%83%AB%E3%83%BB%E3%83%9E%E3%82%AD%E3%82%B7%E3%83%9E%E3%82%A4%E3%82%B6%E3%83%BC) | 0 | 开头双手滑进 Trace 条头。5、9、21 小节保留同向快扫，36～38 小节左手按住抖动条、右手敲击，65～66 小节慢移接进地面折线 |
 | `0411_append` | [世界を照らすテトラッド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0411_append.c2s&title=%E4%B8%96%E7%95%8C%E3%82%92%E7%85%A7%E3%82%89%E3%81%99%E3%83%86%E3%83%88%E3%83%A9%E3%83%83%E3%83%89) | 0 | 4.75 小节长条尾上的关键 Trace 并入尾，左划 FLK 改朝左、下一条 SLIDE 头写 ExTAP；10.75 小节补回左手 AUL；11.5～12 小节普通 TAP 拉引导线的 AIR 线改沿线 SLIDE；15、23、24.25 小节横划 FLK 按手的方向、SLIDE 头写 ExTAP；45、45.5、49.875、50.25、66～66.75 小节关键 TAP＋Trace＋SLIDE 头合成从 TAP 起的一条 SLIDE；48.75 小节两手接力的横扫拆成两条 SLIDE；34 小节中间上划 Trace 并入两侧尾的 AIR；62.75 小节向外展开的 FLK 保留、去掉同手 AIR；43 小节两格关键 Trace 写 FLK；72 小节首组从前一条尾旁直接左划 |
 | `0411_master` | [世界を照らすテトラッド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0411_master.c2s&title=%E4%B8%96%E7%95%8C%E3%82%92%E7%85%A7%E3%82%89%E3%81%99%E3%83%86%E3%83%88%E3%83%A9%E3%83%83%E3%83%89) | 0 | 5.5 小节原地搓八下按左右折返，72 小节八次起手各接三颗同向 FLK，73 小节两条回弯照留 |
+| `0412_master` | [デビルじゃないもん](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0412_master.c2s&title=%E3%83%87%E3%83%93%E3%83%AB%E3%81%98%E3%82%83%E3%81%AA%E3%81%84%E3%82%82%E3%82%93) | 0 | 3～6 小节瞬移短条只画闪光，18、26 小节慢滑收在原位，53 小节地面回弯。75 小节沿左条尾向右接入 Trace 条头，中间不重按 |
 | `0413_master` | [さよならプリンセス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0413_master.c2s&title=%E3%81%95%E3%82%88%E3%81%AA%E3%82%89%E3%83%97%E3%83%AA%E3%83%B3%E3%82%BB%E3%82%B9) | 0 | 17.75 小节原地描点按黄头短条，70、90 小节等宽往返在中继点尖折，86.75 小节两个无头短按用金头 |
 | `0414_master` | [HERO](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0414_master.c2s&title=HERO) | 0 | 44.25 小节跳位落在正拍，防止读回时两弧接错尾，45、47、78、80 小节脉冲边缘按时给金键让位 |
 | `0416_master` | [limbo](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0416_master.c2s&title=limbo) | 0 | 开头八小节按住两侧锯齿，在第 4 小节换手，44～45 小节八条短按分开，46～48 小节折返连到右划 |
@@ -700,6 +701,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0412_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0410_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0407_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0401_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
