@@ -295,6 +295,7 @@
 | `0343_master` | [スノーマン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0343_master.c2s&title=%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%9E%E3%83%B3) | 0 | 8 小节双举依次回中，10、25、35、72 小节单手留线，43 小节短按交替和 59 小节抖动保留，70 小节全宽收线 |
 | `0344_master` | [脳内革命ガール](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0344_master.c2s&title=%E8%84%B3%E5%86%85%E9%9D%A9%E5%91%BD%E3%82%AC%E3%83%BC%E3%83%AB) | 0 | 无手改 |
 | `0346_master` | [嗚呼、素晴らしきニャン生](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0346_master.c2s&title=%E5%97%9A%E5%91%BC%E3%80%81%E7%B4%A0%E6%99%B4%E3%82%89%E3%81%97%E3%81%8D%E3%83%8B%E3%83%A3%E3%83%B3%E7%94%9F) | 0 | 开头和 33～39 小节两手留线接一滑一敲。27、55、75 小节成对双挥与 115 小节双外挥补齐，摇摆短滑保持分开 |
+| `0349_master` | [悪食娘コンチータ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0349_master.c2s&title=%E6%82%AA%E9%A3%9F%E5%A8%98%E3%82%B3%E3%83%B3%E3%83%81%E3%83%BC%E3%82%BF) | 0 | 5～6 小节抬手错开接交替，8、12 小节滑后短音防蹭，43 小节双举向左。62～64 小节长抖动原样保留，结尾三连中间一颗防蹭 |
 | `0353_master` | [キティ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0353_master.c2s&title=%E3%82%AD%E3%83%86%E3%82%A3) | 0 | 9～16、42～52 小节分清轮流上划和同手连抬，36 小节新头让开长斜条，57.875 小节全宽上划接一拍 AIR 线 |
 | `0354_master` | [セツナトリップ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0354_master.c2s&title=%E3%82%BB%E3%83%84%E3%83%8A%E3%83%88%E3%83%AA%E3%83%83%E3%83%97) | 0 | 10、12、42、84 小节连划改首尾抬，49、58 小节按左右手修抬手，60～64 小节宽长按上的键照留 |
 | `0357_master` | [ブループラネット](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0357_master.c2s&title=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%97%E3%83%A9%E3%83%8D%E3%83%83%E3%83%88) | 0 | 18.875 小节两弧分开，39、73 小节同手三划抬首尾，77 小节中央划键按左右左交替 |
@@ -684,6 +685,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0349_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0346_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0343_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0342_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
