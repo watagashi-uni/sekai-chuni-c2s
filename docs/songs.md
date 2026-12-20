@@ -455,6 +455,7 @@
 | `0543_master` | [生命性シンドロウム](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0543_master.c2s&title=%E7%94%9F%E5%91%BD%E6%80%A7%E3%82%B7%E3%83%B3%E3%83%89%E3%83%AD%E3%82%A6%E3%83%A0) | 0 | 12、66 小节双扫回到地面，37～38、95 小节金键后四连横划；114.5 小节末键后两条长特效画成连续轮廓 |
 | `0544_master` | [妄想アスパルテーム](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0544_master.c2s&title=%E5%A6%84%E6%83%B3%E3%82%A2%E3%82%B9%E3%83%91%E3%83%AB%E3%83%86%E3%83%BC%E3%83%A0) | 0 | 6、80 小节按住再上抬，12、76 抖动留在地面，16 快划后的打键换金，23、51 保留三次横扫，60 接条向右抬，82 从中间分两支 |
 | `0546_master` | [その音が鳴るなら](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0546_master.c2s&title=%E3%81%9D%E3%81%AE%E9%9F%B3%E3%81%8C%E9%B3%B4%E3%82%8B%E3%81%AA%E3%82%89) | 0 | 开头中央定点，14～18、30 小节换手错开落点。19～20 小节边抬边打，41～43 小节抖动改表演线，67、75 小节快扫保留，83～86 小节镜像折返接尾弧 |
+| `0547_master` | [終焉逃避行](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0547_master.c2s&title=%E7%B5%82%E7%84%89%E9%80%83%E9%81%BF%E8%A1%8C) | 0 | 10 小节同位起手去重，15 小节二次大折返，22 小节分头。50 小节慢移配打键改短滑，57 小节变速段四个闪条合成一条带中继的定点 |
 | `0548_append` | [ぼくのかみさま](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0548_append.c2s&title=%E3%81%BC%E3%81%8F%E3%81%AE%E3%81%8B%E3%81%BF%E3%81%95%E3%81%BE) | 0 | 20、24 小节三条短 HOLD 分别起黄头，56、58、60 小节关键 TAP 作 SLIDE 黄头，60 小节中间两键照留 |
 | `0549_master` | [化けの花](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0549_master.c2s&title=%E5%8C%96%E3%81%91%E3%81%AE%E8%8A%B1) | 0 | 9、48 小节原位按住，24 小节补故障线，28、36、64、71 小节金键分叉，84 小节连打后用彩带收幕 |
 | `0551_master` | [ロストアンブレラ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0551_master.c2s&title=%E3%83%AD%E3%82%B9%E3%83%88%E3%82%A2%E3%83%B3%E3%83%96%E3%83%AC%E3%83%A9) | 0 | 8～11 小节双条从中央分出再收回，20～25、40、55～60 无头条用原金键起头，43 两手在中央接住，62 还原两对侧抬 |
@@ -734,6 +735,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0547_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0546_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0541_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0540_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
