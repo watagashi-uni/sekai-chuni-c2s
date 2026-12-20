@@ -427,6 +427,7 @@
 | `0703_master` | [バイオレンストリガー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0703_master.c2s&title=%E3%83%90%E3%82%A4%E3%82%AA%E3%83%AC%E3%83%B3%E3%82%B9%E3%83%88%E3%83%AA%E3%82%AC%E3%83%BC) | 0 | 7、39 小节补外划，14 小节右侧镜像改彩带，102 小节金头分出两条 |
 | `0704_master` | [黒塗り世界宛て書簡](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0704_master.c2s&title=%E9%BB%92%E5%A1%97%E3%82%8A%E4%B8%96%E7%95%8C%E5%AE%9B%E3%81%A6%E6%9B%B8%E7%B0%A1) | 0 | 金键直接起短条，17 小节左条接全宽中继点，25 小节尾抬，28 小节沿台阶抬手，61.625、65.125 小节每步一格左滑，74～76 小节全宽按住，四次变速闪动和 92 小节故障画面只画彩带 |
 | `0705_master` | [ラズベリー＊モンスター](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0705_master.c2s&title=%E3%83%A9%E3%82%BA%E3%83%99%E3%83%AA%E3%83%BC%EF%BC%8A%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC) | 0 | 17 小节双条交叉后向外划，36～84 小节八组连抬跟 AIR 线走，86 小节双手按到尾再抬，94 小节瞬移两手按住贯穿闪动 |
+| `0706_master` | [永遠甚だしい](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0706_master.c2s&title=%E6%B0%B8%E9%81%A0%E7%94%9A%E3%81%A0%E3%81%97%E3%81%84) | 0 | 24～30 小节中键滑进两侧短条，32 小节双抬留到落点，51、52 小节镜像支线只画不判，80 小节九颗向左一划 |
 | `0707_append` | [さいたま2000](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0707_append.c2s&title=%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE2000) | 0 | 34 小节滞后半边普通 Trace 去掉；42～49 小节滞后半边划键分到两侧；50～52 小节宽键对齐两条长条；68.75 小节双押后按到 69，停顿后的换色只画线 |
 | `0708_append` | [幽玄ノ乱](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0708_append.c2s&title=%E5%B9%BD%E7%8E%84%E3%83%8E%E4%B9%B1) | 0 | 保留原谱 2 格窄楼梯；50、98 小节重叠头并入长条；56 小节五条长条一起抬手，去掉尾端多余 Trace |
 | `0708_expert` | [幽玄ノ乱](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0708_expert.c2s&title=%E5%B9%BD%E7%8E%84%E3%83%8E%E4%B9%B1) | 0 | 33、35、37 小节描点横扫用金头，76 保留内划、后接打键换金，121 两次侧抬，133～139 补全交替三抬 |
@@ -586,6 +587,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0706_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0705_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0692_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0687_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
