@@ -615,6 +615,7 @@
 | `0601_master` | [ルマ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0601_master.c2s&title=%E3%83%AB%E3%83%9E) | 0 | 16 小节左手沿线滑到头再抬，27、29、74 小节描点接原条，30、34 小节保留闪光，45 小节补双抬，56～57 小节近位双描点各用一颗黄键 |
 | `0603_append` | [ドレミファロンド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0603_append.c2s&title=%E3%83%89%E3%83%AC%E3%83%9F%E3%83%95%E3%82%A1%E3%83%AD%E3%83%B3%E3%83%89) | 0 | 1～2 小节交替 Trace 改抖动条接上抬；11、49 小节闪动笔画补彩带；条尾同位 Trace 去重；45 小节四次全宽上抬；48.5 沿线折返，51～59 同位关键键改黄头；16.75 小节两条的内侧接住中间宽 Trace |
 | `0605_append` | [Sympathy](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0605_append.c2s&title=Sympathy) | 0 | 28、43 小节 FLK 向内划；32 小节四条 SLIDE 共用关键 TAP 起黄头；39.86 小节贴地右划；28.91、56.75、58.75、59.75、68.75 小节补黄头 |
+| `0605_master` | [Sympathy](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0605_master.c2s&title=Sympathy) | 0 | 36 小节全宽条尾改上抬，67、68 小节金键直接滑进弯条，8、61 小节前和 37、38 小节双抬接 AIR 线，落到下一组双押 |
 | `0606_append` | [スーサイドパレヱド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0606_append.c2s&title=%E3%82%B9%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%83%91%E3%83%AC%E3%83%B1%E3%83%89) | 0 | 72.625、72.75 小节关键 TAP 带四个 3 tick 一个的同向 Trace 划出：并成从 TAP 起的黄头 SLIDE，尾上 AUR / AUL |
 | `0606_master` | [スーサイドパレヱド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0606_master.c2s&title=%E3%82%B9%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%83%91%E3%83%AC%E3%83%B1%E3%83%89) | 0 | 6、79 小节沿引导往返接短按，13～14 滑到尾抬手；25～37、61、65 从原键滑入无头短按，29、37 双弧同头；9～11 小节右手按住，左手沿弧线抬 |
 | `0608_master` | [星宙メランコリア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0608_master.c2s&title=%E6%98%9F%E5%AE%99%E3%83%A1%E3%83%A9%E3%83%B3%E3%82%B3%E3%83%AA%E3%82%A2) | 0 | 1、3、10 小节折返留在地面，39 小节双手收拢再分开，57～60 小节从真键起弧，66.75 小节分支一起起手 |
@@ -902,6 +903,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0605_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0594_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0582_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0580_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
