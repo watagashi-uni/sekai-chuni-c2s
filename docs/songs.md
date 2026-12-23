@@ -531,6 +531,7 @@
 | `0638_master` | [花弁、それにまつわる音声](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0638_master.c2s&title=%E8%8A%B1%E5%BC%81%E3%80%81%E3%81%9D%E3%82%8C%E3%81%AB%E3%81%BE%E3%81%A4%E3%82%8F%E3%82%8B%E9%9F%B3%E5%A3%B0) | 0 | 12、26 小节双手向内快划，13～15 小节抬手接回同侧，19～20 小节渐宽长条上另一手沿金色折线走，38、44 小节划进条头，48 小节闪动长条由实键起头 |
 | `0639_master` | [マリオネットダンサー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0639_master.c2s&title=%E3%83%9E%E3%83%AA%E3%82%AA%E3%83%8D%E3%83%83%E3%83%88%E3%83%80%E3%83%B3%E3%82%B5%E3%83%BC) | 0 | 14.2～14.5 小节六个宽条头各自重新起手，不再连成一条；11 小节问号、36.5 小节图形画在长条上；49.25 小节抖动引导写成按住的滑条；25、36.75、40.75、49 小节抬手接 AIR 线 |
 | `0641_master` | [君が飛び降りるのならば](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0641_master.c2s&title=%E5%90%9B%E3%81%8C%E9%A3%9B%E3%81%B3%E9%99%8D%E3%82%8A%E3%82%8B%E3%81%AE%E3%81%AA%E3%82%89%E3%81%B0) | 0 | 45～50 小节金头直接起抖动条，57～67 小节换手和抬手落在中继点旁，77～81 小节向内划，101 小节双抬接全宽描点 |
+| `0643_master` | [About me](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0643_master.c2s&title=About%20me) | 0 | 23、39、64、65 小节金键归分出去的那只手；28～33、56～57 小节八条 AIR 线；36～42、60～66 小节 TAP 滑进短按并成一条；46、50 小节右移改滑条；52～55 小节六个收窄图形描边 |
 | `0644_append` | [生きる](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0644_append.c2s&title=%E7%94%9F%E3%81%8D%E3%82%8B) | 0 | 去掉 16、40、83.5 小节无意义的尾随灰线；86 小节结尾长音一手举着 |
 | `0647_append` | [SAN値直葬](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0647_append.c2s&title=SAN%E5%80%A4%E7%9B%B4%E8%91%AC) | 0 | 左右交替的引导线改成单手 AIR SLIDE；空小节一手举着；18 小节右扫的两格关键 Trace 并入 SLIDE；64.75、72.75 小节一手接着滑，另一手从 AIR 线落在金键上 |
 | `0647_master` | [SAN値直葬](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0647_master.c2s&title=SAN%E5%80%A4%E7%9B%B4%E8%91%AC) | 0 | 18.5 连续上划用一条 AIR 线挂 32 块板，51.875 空拍只留线，54～90 小节另一侧的长条单独起手，93～117 小节宽键在中继点外侧打，99、115 换手抬，124～129 沿短楼梯换边，130～131 接成一条，外侧三格打金键，另一侧的 FLK 照留；91～92 小节三次右划，107～108、123 小节保留金头后向内扫 |
@@ -757,6 +758,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0643_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0639_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0638_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0632_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
