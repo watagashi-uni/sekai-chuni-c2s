@@ -521,6 +521,7 @@
 | `0626_master` | [フィッシュアンドTips](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0626_master.c2s&title=%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%A5%E3%82%A2%E3%83%B3%E3%83%89Tips) | 0 | 25、33、59 小节快速横扫保留 FLK，26、34、60 小节抖动条直接接停顿，28、72、77～78 小节沿原折返走地面 |
 | `0627_append` | [テトリス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0627_append.c2s&title=%E3%83%86%E3%83%88%E3%83%AA%E3%82%B9) | 0 | 24～25、54.75～55.55 小节无判定闪动笔画用黑彩带照原时刻画出；43.625 小节十二阶按轨道边界排，首键黄头 |
 | `0627_master` | [テトリス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0627_master.c2s&title=%E3%83%86%E3%83%88%E3%83%AA%E3%82%B9) | 0 | 11 小节防提前误触，12、25 小节保留字形并去重。39、43 小节出尾快划，44～47 小节内划接变宽中继，48 小节交叉汇合后划出。54～55 小节左手定点收窄，58～59 小节补 SOS |
+| `0628_master` | [モニタリング](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0628_master.c2s&title=%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0) | 0 | 43、44 小节实键起头的往返引导改沿地面折返，38 小节共用头左右分指后双抬，64、65 小节条尾快划接进下一条 |
 | `0631_master` | [天才ロック](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0631_master.c2s&title=%E5%A4%A9%E6%89%8D%E3%83%AD%E3%83%83%E3%82%AF) | 0 | 2、6、52～56 小节沿原线交叉，67 小节保留往返和换手，77～80 小节两手轮流停住，97 小节左手按条、右手抬起落到抖动条 |
 | `0633_master` | [庭師のおはなしによると](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0633_master.c2s&title=%E5%BA%AD%E5%B8%AB%E3%81%AE%E3%81%8A%E3%81%AF%E3%81%AA%E3%81%97%E3%81%AB%E3%82%88%E3%82%8B%E3%81%A8) | 0 | 1 小节闪动只画彩带，19 小节等宽慢移，末段沿原节点加快，87～88 小节四处尾抬接新条，92 小节接回横扫 |
 | `0635_append` | [ありのままのストーリーを](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0635_append.c2s&title=%E3%81%82%E3%82%8A%E3%81%AE%E3%81%BE%E3%81%BE%E3%81%AE%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E3%82%92) | 0 | 0.5 小节从 Trace 贴地滑到右边再抬；12.75、55.625 小节上划由长条尾抬手；50 小节闪动笔画补彩带；69、71 小节补黄头；73.75 小节双条外扫后抬；76.9 小节短条后五颗 FLK 直接左划 |
@@ -753,6 +754,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0628_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0778_append` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0778_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0627_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
