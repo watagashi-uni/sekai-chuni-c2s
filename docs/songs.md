@@ -80,6 +80,7 @@
 | `0092_master` | [乙女解剖](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0092_master.c2s&title=%E4%B9%99%E5%A5%B3%E8%A7%A3%E5%89%96) | 0 | 19.75、27.75 小节乐句末双手向外划后空一拍，各接一条 AIR 线到下一小节开头两键，其余照原谱 |
 | `0093_append` | [青く駆けろ！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0093_append.c2s&title=%E9%9D%92%E3%81%8F%E9%A7%86%E3%81%91%E3%82%8D%EF%BC%81) | 0 | 13.875～15.125 小节边缘抖动的长条是特效，照原谱留着；67 小节贴地滑向下一个长条去掉 AIR、写 FLK，落点长条写 ExTAP |
 | `0094_append` | [とても痛い痛がりたい](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0094_append.c2s&title=%E3%81%A8%E3%81%A6%E3%82%82%E7%97%9B%E3%81%84%E7%97%9B%E3%81%8C%E3%82%8A%E3%81%9F%E3%81%84) | 0 | 28.5625、28.8125 小节键后 1/96 外移的 Trace 补成 FLK（一下划键）；其余照草稿，开头鼓起的长条、41～49 小节七条汇成一束的 SLIDE 照原谱留着 |
+| `0094_master` | [とても痛い痛がりたい](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0094_master.c2s&title=%E3%81%A8%E3%81%A6%E3%82%82%E7%97%9B%E3%81%84%E7%97%9B%E3%81%8C%E3%82%8A%E3%81%9F%E3%81%84) | 0 | 57～60 小节一手按住摆动长条、另一手四次上划改 AIR 线落到下一颗，28.8 小节三连宽划补回中间一次抬手，其余照原谱 |
 | `0095_append` | [威風堂々](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0095_append.c2s&title=%E5%A8%81%E9%A2%A8%E5%A0%82%E3%80%85) | 0 | 25～28.75、38～41.5、58～60 小节经 Trace 横划到黄头 HOLD，61 小节四个交接一手一路按到底；41.53～42 小节 HOLD 接缓移 Trace（每 1/16 一个）改成一条 SLIDE；49.5～49.83 小节无判定尾上的关键 Trace 并作尾 |
 | `0097_master` | [霽れを待つ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0097_master.c2s&title=%E9%9C%BD%E3%82%8C%E3%82%92%E5%BE%85%E3%81%A4) | 0 | 无手改 |
 | `0098_master` | [ロストワンの号哭](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0098_master.c2s&title=%E3%83%AD%E3%82%B9%E3%83%88%E3%83%AF%E3%83%B3%E3%81%AE%E5%8F%B7%E5%93%AD) | 0 | 43、47 小节右手收外侧弧线抬手，中央划键交给左手，和 45 小节左右对称 |
@@ -802,6 +803,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0094_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0092_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0087_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0082_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
