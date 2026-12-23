@@ -505,6 +505,7 @@
 | `0490_master` | [ルーマー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0490_master.c2s&title=%E3%83%AB%E3%83%BC%E3%83%9E%E3%83%BC) | 0 | 1～4 小节两颗一组的 Trace 都改成顺向划，5～7、23～67 小节条尾的回划按手的走向，9.5、10.5、14.5、18.5 小节并成一条，22、26、41.75、43.75 小节两手各留起头，61、63 小节来回甩的引导线接成滑条，65.5～66.5 小节补回左手的波浪条，14.25、24.5、28.5、47.125、53.5 等处接 AIR 线 |
 | `0491_master` | [キャットラビング](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0491_master.c2s&title=%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%83%A9%E3%83%93%E3%83%B3%E3%82%B0) | 0 | 8、74 小节双滑分头。29 小节中间续到上抬，31、33、35 小节双抬接落点。49 小节四趟快划保留，62 小节六颗金键可顺着带过 |
 | `0492_master` | [私は雨](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0492_master.c2s&title=%E7%A7%81%E3%81%AF%E9%9B%A8) | 0 | 开头各段（0～2、4～6、8～9、12～13、16～17、20～21、61～62 小节）单键带两颗慢 Trace 改为沿引导线的短 SLIDE，10、48、64、71 小节双手抬起落到下一对键 |
+| `0493_master` | [きょうもハレバレ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0493_master.c2s&title=%E3%81%8D%E3%82%87%E3%81%86%E3%82%82%E3%83%8F%E3%83%AC%E3%83%90%E3%83%AC) | 0 | 7、61 小节扇形外划统一为 FLK，5、59 小节两条鼓起长条同时抬手，54～55 小节单键带进弧线合成一条 SLIDE，3、49、57 小节双手抬起接下一对键 |
 | `0494_master` | [ポッピンキャンディ☆フィーバー！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0494_master.c2s&title=%E3%83%9D%E3%83%83%E3%83%94%E3%83%B3%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%87%E3%82%A3%E2%98%86%E3%83%95%E3%82%A3%E3%83%BC%E3%83%90%E3%83%BC%EF%BC%81) | 0 | 3～7 小节保留地面折返，24 小节双弧合流后右手接扫，53、61 小节交替抬，74、90、97 小节还原双手分工；90.25 小节左手向右扫四颗 FLK，右手滑到中间继续按住，再一起向外划；0.75、40.75 小节连续左划，保留全部 Trace；7.25 小节右手真打键留在中继点旁 |
 | `0495_master` | [スーパーヒーロー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0495_master.c2s&title=%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%92%E3%83%BC%E3%83%AD%E3%83%BC) | 0 | 1～8 小节缓划贴 TAP，逐趟加中继。21、46 小节分头，28 小节短条只需一次起手，45 小节两次续抬保留，58～61 小节滑入定点后换手 |
 | `0496_master` | [シルバーコレクター](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0496_master.c2s&title=%E3%82%B7%E3%83%AB%E3%83%90%E3%83%BC%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%BF%E3%83%BC) | 0 | 49、53、56、58 小节从原键滑入无头长条，53、56 小节两段连续上划挂 18 块板，54.625 留在线上让出落地视线 |
@@ -882,6 +883,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0493_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0492_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0490_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0485_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
