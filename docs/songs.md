@@ -561,6 +561,7 @@
 | `0548_append` | [ぼくのかみさま](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0548_append.c2s&title=%E3%81%BC%E3%81%8F%E3%81%AE%E3%81%8B%E3%81%BF%E3%81%95%E3%81%BE) | 0 | 20、24 小节三条短 HOLD 分别起黄头，56、58、60 小节关键 TAP 作 SLIDE 黄头，60 小节中间两键照留 |
 | `0548_master` | [ぼくのかみさま](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0548_master.c2s&title=%E3%81%BC%E3%81%8F%E3%81%AE%E3%81%8B%E3%81%BF%E3%81%95%E3%81%BE) | 0 | 38、39、42、44、45、48、49 小节条尾旁的划键收到尾外、改成顺手的方向，46、47、50、51 小节条尾弹回后按住合成一条 SLIDE，57 小节长条里的爱心按轮廓重画，5、9、43、52、53 小节抬手接下一拍 |
 | `0549_master` | [化けの花](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0549_master.c2s&title=%E5%8C%96%E3%81%91%E3%81%AE%E8%8A%B1) | 0 | 9、48 小节原位按住，24 小节补故障线，28、36、64、71 小节金键分叉，84 小节连打后用彩带收幕 |
+| `0550_master` | [shake it!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0550_master.c2s&title=shake%20it%21) | 0 | 32、34、45～46 小节短扫照引导方向改向，55～58 小节两格金色 Trace 改划键，46、65 小节打键直接滑进长条，44、52、62、64 小节前双手抬落 |
 | `0551_master` | [ロストアンブレラ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0551_master.c2s&title=%E3%83%AD%E3%82%B9%E3%83%88%E3%82%A2%E3%83%B3%E3%83%96%E3%83%AC%E3%83%A9) | 0 | 8～11 小节双条从中央分出再收回，20～25、40、55～60 无头条用原金键起头，43 两手在中央接住，62 还原两对侧抬 |
 | `0552_master` | [M@GICAL☆CURE! LOVE ♥ SHOT!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0552_master.c2s&title=M%40GICAL%E2%98%86CURE%21%20LOVE%20%E2%99%A5%20SHOT%21) | 0 | 28～31 小节保留变宽和叠敲，39、47、83 抬到下一组双押，41、49、85 补回交替侧抬，64 闪动条照留 |
 | `0553_master` | [パリィ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0553_master.c2s&title=%E3%83%91%E3%83%AA%E3%82%A3) | 0 | 4～6 小节普通 Trace 收进条尾，15 小节双弧只画线，11.625 小节四连左划，17 小节第二次右扫用三颗 FLK 穿过长条，44～45 小节短条尾去重，66～68 小节按换手留侧划 |
@@ -892,6 +893,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0550_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0548_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0537_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0530_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
