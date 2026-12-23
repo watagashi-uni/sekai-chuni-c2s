@@ -5,7 +5,7 @@ note it names is not there, so a script cannot silently miss.
   e.line(67, 13, 67.375, 13)     an AIR HOLD / SLIDE from one note to the next
 """
 from c2s import RES, Crush, Line, Long, Note
-from draft import APART, SLACK, STEP, glide_points, over, path, span, stroke
+from draft import AIRS, APART, SLACK, STEP, glide_points, over, path, span, stroke
 
 
 class Edit:
@@ -176,6 +176,63 @@ class Edit:
                 self.c.longs.append(Long('HLD' if still else 'SLD', [points[0], points[-1]] if still else points, ex=not first or first.trace or first.crit))
             done.append(t / RES + self.off)
         return done
+
+    def carry(self, m, key, *points, air=None):
+        """The hand on the note, or on the end of the long note, at (m, key)
+        stays down and goes on through (measure, cell[, width]): one SLIDE, a
+        visible step at each. FLKs and keys made of traces there go away. A
+        long note with its head at the last point is the same hand's: it
+        becomes the rest of this one."""
+        t, cell, w, kind, obj = self.any(m, key)
+        if isinstance(obj, Note):
+            self.c.notes.remove(obj)
+            obj = Long('SLD', [(t, cell, w, True)], ex=kind == 'CHR', air=obj.air)
+            self.c.longs.append(obj)
+        elif t != obj.last: raise ValueError(f'a long note starts at {m} key {key}: name its end')
+        obj.kind = 'SLD'
+        for p in points:
+            k, x, v = self.t(p[0]), p[1], p[2] if len(p) > 2 else obj.points[-1][2]
+            if k <= obj.last: raise ValueError(f'{p[0]} is not after {obj.last / RES + self.off}')
+            struck = [n for n in self.source.notes if not n.trace and abs(n.tick - k) <= SLACK] if self.source else []
+            self.c.notes = [n for n in self.c.notes if abs(n.tick - k) > SLACK or not over(n.cell, n.width, x, v) or n.kind != 'FLK' and (
+                not self.source or any(over(q.cell, q.width, n.cell, n.width) for q in struck))]
+            obj.points.append((k, x, v, True))
+        rest = next((l for l in self.c.longs if l is not obj and l.tick == obj.last and over(*l.points[0][1:3], x, v)), None)
+        if rest:
+            self.c.longs.remove(rest)
+            obj.points[-1] = (*rest.points[0][:3], True)
+            obj.points += rest.points[1:]
+            obj.air = rest.air
+        if air is not None: obj.air = air
+        return obj
+
+    def follow(self, m, key, air=None):
+        """carry() along the source guide that starts at the note, or at the
+        end of the long note, at (m, key), through every trace on it. A flick
+        on the last trace lifts the hand."""
+        t, cell, w = self.any(m, key)[:3]
+        found = [g for g in self.source.longs if g.kind == 'GUIDE' and abs(g.tick - t) <= SLACK and g.last > t + SLACK and over(*g.points[0][1:3], cell, w)]
+        if not found: raise LookupError(f'no guide from {m} key {key}')
+        g = min(found, key=lambda g: abs(g.points[0][1] + g.points[0][2] / 2 - cell - w / 2))
+        on = {}
+        for n in self.source.notes:
+            if not n.trace or not t + 1 < n.tick <= g.last + SLACK: continue
+            x, v = g.at(min(n.tick, g.last)); off = abs(n.cell + n.width / 2 - x - v / 2)
+            if off < on.get(n.tick, (2,))[0]: on[n.tick] = off, n
+        if not on: raise LookupError(f'no traces on the guide from {m} key {key}')
+        marks = [n for _, (_, n) in sorted(on.items())]
+        if air is None and marks[-1].flick: air = AIRS[marks[-1].flick]
+        return self.carry(m, key, *((n.tick / RES + self.off, *span(n.cell, n.width)) for n in marks), air=air)
+
+    def outline(self, m, key, color='GRY'):
+        """Both edges of the source guide over (m, key), as lines to look at:
+        a shape that is broader than a hand and that the draft leaves out."""
+        t = self.t(m)
+        found = [g for g in self.source.longs if g.kind == 'GUIDE' and g.tick <= t <= g.last and g.at(t)[0] <= key < sum(g.at(t))]
+        if not found: raise LookupError(f'no guide at {m} key {key}')
+        g = max(found, key=lambda g: g.at(t)[1])
+        ticks = sorted({q[0] for q in path(Long('GUIDE', g.points, ease=g.ease))})
+        for side in (0, 1): self.draw(*((k / RES + self.off, min(16, max(0, g.at(k)[0] + side * g.at(k)[1]))) for k in ticks), color=color)
 
     def flow(self, m=0, m2=9999):
         """FLKs from traces on a moving guide go the way it moves there. The

@@ -1008,6 +1008,51 @@ class Edits(Charts):
         self.assertEqual((l.kind, l.tick, l.last, l.ex), ('HLD', 384, 480, True))
         self.assertEqual([n.tick for n in e.c.notes], [576, 3 * RES])
 
+    def test_carry_goes_on_through_traces_into_the_next_long_note(self):
+        s = Score(bpm=120)
+        s.tap(1, 5, 3); s.trace(1.0625, 8, 3)
+        s.chain((1.125, 5, 3), (1.5, 5, 3)); s.notes[-2].update(category=6, noteBaseType=8)
+        s.tap(1.0625, 2, 2); s.tap(3, 8)
+        p = self.pjsk(s)
+        e = Edit(Chart(bpms=p.bpms), 0, p)
+        e.add('TAP', 1, 7, 4); e.add('FLK', 1.0625, 11, 4); e.add('TAP', 1.0625, 3, 2); e.hold(1.125, 1.5, 7, 4, air='AIR')
+        e.carry(1, 8, (1.0625, 11), (1.125, 7))
+        l, = self.again(e.c).longs
+        self.assertEqual([p[:3] for p in l.points], [(384, 7, 4), (408, 11, 4), (432, 7, 4), (576, 7, 4)])
+        self.assertEqual((l.ex, l.air), (False, 'AIR'))
+        self.assertEqual([(n.tick, n.cell) for n in e.c.notes], [(408, 3)])     # the other hand's tap stays
+        e.carry(1.5, 8, (1.75, 3, 3), air='')
+        self.assertEqual((e.c.longs[0].points[-1], e.c.longs[0].air), ((672, 3, 3, True), ''))
+        with self.assertRaises(ValueError): e.carry(1.75, 4, (1.75, 5))
+        with self.assertRaises(LookupError): e.carry(2.5, 4, (2.75, 5))
+
+    def test_follow_goes_along_the_guide_and_lifts_off_its_last_trace(self):
+        s = Score(bpm=120)
+        s.chain((1, 4, 3), (1.5, 4, 3)); s.chain((1.5, 4, 3), (2, 0, 3), guide=True)
+        for i in range(1, 4): s.trace(1.5 + i / 8, 4 - i, 3)
+        s.trace(2, 0, 3, direction=1); s.notes[-1].update(category=5, noteBaseType=5)
+        s.tap(1.75, 9, 2); s.tap(3, 8)
+        p = self.pjsk(s)
+        p.notes = [n for n in p.notes if n.tick != 768] + [Note('TAP', 768, 0, 4, trace=True, flick='L')]
+        e = Edit(Chart(bpms=p.bpms), 0, p)
+        e.hold(1, 1.5, 5, 4); e.add('FLK', 1.75, 3, 4); e.add('TAP', 1.75, 12, 3)
+        e.follow(1.5, 6)
+        l, = self.again(e.c).longs
+        self.assertEqual([(t, x) for t, x, _, shown in l.points if shown], [(384, 5), (576, 5), (624, 4), (672, 3), (720, 1), (768, 0)])
+        self.assertEqual(l.air, 'AUL')
+        self.assertEqual([(n.kind, n.cell) for n in e.c.notes], [('TAP', 12)])
+        with self.assertRaises(LookupError): e.follow(1.75, 12)
+
+    def test_outline_draws_both_edges_of_a_guide(self):
+        s = Score(bpm=120)
+        s.tap(1, 0, 12); s.chain((1, 0, 12), (2, 5, 2), guide=True); s.tap(3, 8)
+        p = self.pjsk(s)
+        e = Edit(Chart(bpms=p.bpms), 0, p)
+        e.outline(1.5, 8)
+        self.assertEqual([(c.tick, round(c.cell + c.width / 2, 1), c.tick + c.duration, round(c.cell2 + c.width2 / 2, 1)) for c in e.c.crushes],
+                         [(384, 0.5, 768, 6.7), (384, 15.5, 768, 9.3)])
+        with self.assertRaises(LookupError): e.outline(1.99, 1)
+
     def test_flow_turns_flicks_the_way_their_guide_moves(self):
         s = Score(bpm=120)
         s.tap(1, 0, 2); s.chain((1, 0, 2), (1.5, 4, 2), guide=True)
