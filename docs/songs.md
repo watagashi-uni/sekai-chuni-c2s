@@ -312,6 +312,7 @@
 | `0303_master` | [リンちゃんなう！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0303_master.c2s&title=%E3%83%AA%E3%83%B3%E3%81%A1%E3%82%83%E3%82%93%E3%81%AA%E3%81%86%EF%BC%81) | 0 | 无手改。68～75 小节三条一组的短 HOLD 分别起手，110～117 小节短斜线后接双手外抬 |
 | `0304_append` | [Iなんです](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0304_append.c2s&title=I%E3%81%AA%E3%82%93%E3%81%A7%E3%81%99) | 0 | 17 小节互换的长条是特效，照原谱留着；32 小节连打前两侧长条提前松手；41 小节括号长条合并；49～53 小节叠放的 HOLD 一手一条；66 小节全宽 HOLD 上手画「愛」；34～38 小节单手横划过另一手的 HOLD，73 小节四颗 FLK 向左 |
 | `0304_master` | [Iなんです](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0304_master.c2s&title=I%E3%81%AA%E3%82%93%E3%81%A7%E3%81%99) | 0 | 26～27 小节半速段的三组 24 分单键各分两指，41 小节 I 字长条照原谱 |
+| `0305_master` | [ストロボラスト](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0305_master.c2s&title=%E3%82%B9%E3%83%88%E3%83%AD%E3%83%9C%E3%83%A9%E3%82%B9%E3%83%88) | 0 | 前奏 0、1 小节右手和 2、3 小节左手从边上举起、落在半小节后的中间键，19.5 小节左手举起到下一句 |
 | `0307_master` | [おこちゃま戦争](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0307_master.c2s&title=%E3%81%8A%E3%81%93%E3%81%A1%E3%82%83%E3%81%BE%E6%88%A6%E4%BA%89) | 0 | 1、48、64、80、94 小节按手补回七次抬手，80 小节四个渐宽金键左右交替 |
 | `0308_master` | [ももいろの鍵](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0308_master.c2s&title=%E3%82%82%E3%82%82%E3%81%84%E3%82%8D%E3%81%AE%E9%8D%B5) | 0 | 无手改 |
 | `0310_append` | [Flyway](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0310_append.c2s&title=Flyway) | 0 | 35.5 小节补全左侧对称宽 SLIDE 并与终点一起抬手；49～50、59 小节抖动长条是特效，照原谱留着；去掉无意义的引导线；24.698 小节从右侧短 HOLD 滑出后连续向左划九颗 |
@@ -837,6 +838,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0305_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0293_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0286_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0279_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
