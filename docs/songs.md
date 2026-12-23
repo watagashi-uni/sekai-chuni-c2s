@@ -465,6 +465,7 @@
 | `0456_append` | [幾望の月](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0456_append.c2s&title=%E5%B9%BE%E6%9C%9B%E3%81%AE%E6%9C%88) | 0 | 11.5、41.75 小节原地连续上划改成 AIR 线挂板；43、45 小节缓移窄 Trace 改成 SLIDE；41.75 小节左条尾接 AIR 线，去掉同一串描点重复生成的地面条，右条独立按到 42.25 |
 | `0456_master` | [幾望の月](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0456_master.c2s&title=%E5%B9%BE%E6%9C%9B%E3%81%AE%E6%9C%88) | 0 | 11、42 小节按直边保留折角，41 小节四颗左扫保留。46～47 小节三折接入原条，49、53 小节双举落到回弯，67～68 小节三趟四连抬补齐 |
 | `0457_append` | [Supernova](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0457_append.c2s&title=Supernova) | 0 | 13～15 小节一手按两条、另一手抬；21、27、43 小节双条合拢后沿 Trace 外扫再侧抬；37 小节扫入黄头；55 小节收尾两条 AIR 线沿引导线展开 |
+| `0457_master` | [Supernova](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0457_master.c2s&title=Supernova) | 0 | 21／27／43 小节两手汇合后沿 Trace 甩向两边，33 小节左右轮流的三条弧各留起头，37 小节从正中滑到两边按住，40.75 与 54 小节停住的引导线按住，32.7083、36.7083、48.7083、52.7083 四处双手抬起落到下一段 |
 | `0458_master` | [抜錨](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0458_master.c2s&title=%E6%8A%9C%E9%8C%A8) | 0 | 8、62 小节双抬和全宽上抬接落点。40～41 小节短扫顺入定点，45、68 小节两臂从中央分开起手，保留回弯和双抬 |
 | `0461_master` | [おどロボ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0461_master.c2s&title=%E3%81%8A%E3%81%A9%E3%83%AD%E3%83%9C) | 0 | 1、6、17 小节补图案。44、90 小节把无须重按的分支接回原条，62～64 小节小幅划动带中继，69～78 小节外扫保留。补齐 50、93 小节双抬 |
 | `0462_master` | [レッドランドマーカー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0462_master.c2s&title=%E3%83%AC%E3%83%83%E3%83%89%E3%83%A9%E3%83%B3%E3%83%89%E3%83%9E%E3%83%BC%E3%82%AB%E3%83%BC) | 0 | 2～9 小节中间闪点用金键，33、81 小节定点接回原条。51 小节快扫保留，57 小节右手按住看表演线，56、61 小节补齐侧抬 |
@@ -873,6 +874,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0457_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0455_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0445_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0443_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
