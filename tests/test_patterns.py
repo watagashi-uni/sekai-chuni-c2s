@@ -294,6 +294,9 @@ class Naming(unittest.TestCase):
         self.assertLessEqual({*patterns.EXPLAINS, *(k for v in patterns.EXPLAINS.values() for k in v), *patterns.GENERAL, *HINTS}, set(KINDS))
         self.assertEqual(set(patterns.ORDINARY), set(KINDS))
         self.assertEqual(set(patterns.RELIABLE), set(KINDS) - set(HINTS))
+        text = (Path(__file__).parents[1] / 'docs/rating.md').read_text(encoding='utf-8').split('## 每种配置的意思')[1].split('\n## ')[0]   # what each means, in the docs
+        told = [line.split('|')[1].strip() for line in text.splitlines() if line.startswith('|')][2:]
+        self.assertEqual(sorted(told), sorted([*(n for k, n in KINDS.items() if k not in HINTS), '慢速']))
         for x in patterns.RELIABLE.values(): self.assertTrue(0 < x <= 1)
 
 

@@ -41,9 +41,10 @@ GROUPS = {'手指': ('Trill', 'Split Trill', '4k', 'Rolls', 'Keyboard', 'speed')
 # as well; move, which is told poorly.
 AXES = {'键盘': ('4k', 'Rolls', 'Keyboard'), '交互': ('Trill', 'Split Trill'), '纵连': ('Jacks', 'Tateren'), '体力': ('Stamina', 'chords'),
     '手型': ('Anchor Hold', 'holds', 'Xhanding'), '米粒': ('Small Notes', 'Tap Slides', 'Train'), '抬手': ('AIR', 'USAO', 'Cyaegha')}
-# What a player can be told to be good or bad at. Not 布 and Cyaegha配置, which say little about how good a player is. 锁手 and 长条 are one: the two
+# What a player can be told to be good or bad at. Not 布 and Cyaegha配置, which say little about how good a player is; nor 变拍, which nobody is said to
+# be good at, and 多押, where one half of a player's scores says nothing of the other half (r .15). 锁手 and 长条 are one: the two
 # marks go together (r .83), so that a player weak in one of them seems weak in both.
-UNRATED, TOGETHER = ('USAO', 'Cyaegha'), ('Anchor Hold', 'holds')
+UNRATED, TOGETHER = ('USAO', 'Cyaegha', 'rhythm', 'chords'), ('Anchor Hold', 'holds')
 ITEMS = {'·'.join(KINDS[t] for t in ts): ts for g in GROUPS.values() for k in g if k not in (*UNRATED, *TOGETHER[1:]) for ts in [TOGETHER if k in TOGETHER else (k,)]}
 # Every technique, in the order around the polygon of card.py: those that go together side by side.
 AROUND = ('4k', 'Rolls', 'Keyboard', 'speed', 'Trill', 'Split Trill', 'rhythm', 'Jacks', 'Tateren', 'Stamina', 'chords', 'Anchor Hold', 'holds', 'Xhanding', 'move',

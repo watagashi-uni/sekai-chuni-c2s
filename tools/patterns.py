@@ -27,7 +27,7 @@ UP, DOWN = ('AIR', 'AUL', 'AUR'), ('ADW', 'ADL', 'ADR')
 TAPS = ('TAP', 'CHR', 'HLD', 'SLD')   # what a finger strikes; FLK is rubbed
 KINDS = {'4k': '4K', 'Keyboard': '键盘', 'Jacks': '叠', 'Xhanding': '出张', 'Trill': '交互', 'Rolls': '楼梯', 'Stamina': '体力', 'USAO': '布', 'Cyaegha': 'Cyaegha配置',
     'Small Notes': '米粒', 'Tap Slides': '米粒大划', 'Anchor Hold': '锁手', 'Split Trill': '单手交互', 'Tateren': '纵连', 'Train': '搓', 'Gimmick': '特效',
-    'speed': '速度', 'chords': '多押', 'AIR': '抬手', 'rhythm': '节奏', 'move': '大移动', 'holds': '长条'}
+    'speed': '手速', 'chords': '多押', 'AIR': '抬手', 'rhythm': '变拍', 'move': '大移动', 'holds': '长条'}
 HINTS = ('Gimmick',)   # something to read, not to do: no dimension
 # What one note of each is worth by the rules below, the middle one of official charts >= 12 (weighted by notes): strength 1.
 ORDINARY = {'4k': 0.722, 'Keyboard': 0.248, 'Jacks': 0.408, 'Xhanding': 1.73, 'Trill': 1.27, 'Rolls': 0.32, 'Stamina': 1.82, 'USAO': 0.636, 'Cyaegha': 0.792,
@@ -447,7 +447,7 @@ def scrolls(v):
 # ---- what the tags do not name ----
 
 def speed(v):
-    """速度: rows under a tenth of a second apart, and strokes of one hand under 0.16, which wear more."""
+    """手速: rows under a tenth of a second apart, and strokes of one hand under 0.16, which wear more."""
     marks, last, hands = [], None, [None, None]
     for r in v.rows:
         r = [h for h in r if id(h) not in v.rubbed]
@@ -489,7 +489,7 @@ def lifts(v):
 
 
 def rhythm(v):
-    """节奏: the spacing changes, most of all to one that is not half or double."""
+    """变拍: the spacing changes, most of all to one that is not half or double."""
     marks = []
     for o, p, q in zip(v.rows, v.rows[1:], v.rows[2:]):
         a, b, short, long = p[0].t - o[0].t, q[0].t - p[0].t, *sorted((p[0].s - o[0].s, q[0].s - p[0].s))
