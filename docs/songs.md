@@ -479,6 +479,7 @@
 | `0469_append` | [ラグトレイン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0469_append.c2s&title=%E3%83%A9%E3%82%B0%E3%83%88%E3%83%AC%E3%82%A4%E3%83%B3) | 0 | 25.75 小节全宽上划给右条尾，52、60 小节闪变续段接回四列，57.625 小节补尾抬，64～65 小节划向中央 |
 | `0471_master` | [ULTRA C](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0471_master.c2s&title=ULTRA%20C) | 0 | 8、44、48 小节两手汇合后直接滑开按住，26、36.8125～38.5625 小节快速起手并进后面的长条，39.5 小节右手来回扫三次成一条、中间另一手按住，7／43／47 小节划键改成顺着手走，8.75、31.875、40、44.25 小节双手抬手接 AIR 线 |
 | `0472_master` | [成敗いたAAAAAす！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0472_master.c2s&title=%E6%88%90%E6%95%97%E3%81%84%E3%81%9FAAAAA%E3%81%99%EF%BC%81) | 0 | 开头英文、笑脸和 72～79 小节的字用彩带描回，80 小节照原速闪现；39 小节双手抬起接 26 块板，51、88 小节双手从金键向内划，88 小节共用的中央 Trace 只出一颗 FLK |
+| `0473_master` | [マインドブランド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0473_master.c2s&title=%E3%83%9E%E3%82%A4%E3%83%B3%E3%83%89%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89) | 0 | 12.5、14.5、16 小节左右交接各留起头，13～17、19 小节的快速拐回改成顺向划，28.5～30 小节右手沿引导线走成一条滑条，75、77 小节按住等长条换边，结尾按住时画出两个叉，3、18、26.25、47.5、48.5 小节抬手接 AIR 线 |
 | `0474_append` | [キラー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0474_append.c2s&title=%E3%82%AD%E3%83%A9%E3%83%BC) | 0 | 0.125、0.625 小节单轨 TAP 拉出原地引导线、线尾三个 Trace，并成一条从 TAP 起的 HOLD；55.125、55.375 小节左侧 HOLD 接住关键 Trace，右侧双押照留 |
 | `0474_master` | [キラー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0474_master.c2s&title=%E3%82%AD%E3%83%A9%E3%83%BC) | 0 | 3 小节向左划，55、57、63、65 小节沿 Trace 滑到外侧再双手抬；26～29 小节保留抖动上的宽金键 |
 | `0475_master` | [ちがう!!!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0475_master.c2s&title=%E3%81%A1%E3%81%8C%E3%81%86%21%21%21) | 0 | 17、81、82 小节按手补抬，42、70 小节双手左划；56 小节折返后直接按到 56.875，60 小节顺条尾折返，83 小节划上金头 |
@@ -877,6 +878,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0473_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0471_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0466_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0460_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
