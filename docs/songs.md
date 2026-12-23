@@ -572,6 +572,7 @@
 | `0688_master` | [ウィーアーピコピコハンマーズ!!!!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0688_master.c2s&title=%E3%82%A6%E3%82%A3%E3%83%BC%E3%82%A2%E3%83%BC%E3%83%94%E3%82%B3%E3%83%94%E3%82%B3%E3%83%8F%E3%83%B3%E3%83%9E%E3%83%BC%E3%82%BA%21%21%21%21) | 0 | 16 小节补回圆环，41～42 小节重画 GET READY 和 1～4，43 小节短按接折返，64、84 小节两段抖动贴地收尾双抬 |
 | `0689_master` | [最愛人生ランナー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0689_master.c2s&title=%E6%9C%80%E6%84%9B%E4%BA%BA%E7%94%9F%E3%83%A9%E3%83%B3%E3%83%8A%E3%83%BC) | 0 | 26、62 小节中线按住，36～43、68～75 小节清除条尾重复判定，54～60 小节半边金头起宽条，另一手每步三格向内滑 |
 | `0690_append` | [惑星ループ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0690_append.c2s&title=%E6%83%91%E6%98%9F%E3%83%AB%E3%83%BC%E3%83%97) | 0 | 17.25 小节两侧抖动条改黄头；87 小节前一拍末端补两道闪光彩带；87.625 小节两手沿 Trace 合拢再展开 |
+| `0690_master` | [惑星ループ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0690_master.c2s&title=%E6%83%91%E6%98%9F%E3%83%AB%E3%83%BC%E3%83%97) | 0 | 47～55 小节两手先后沿引导滑到底、每半小节一个中继点，线圈用彩带画，14、57 小节 Trace 接起的 S 弧连成一条，3～9 小节第三拍上划接 AIR 线，31、39、47、56 小节长条上写「あ」，两处爱心照画 |
 | `0691_append` | [0.0000034](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0691_append.c2s&title=0.0000034) | 0 | 0～3.4、102～105 小节抖动长条是特效，照原谱留着；39 小节无头抖动续条接回前一条 SLIDE；94.5 小节叠在长条头上的关键 TAP 并成 ExTAP 头；97.5 小节沿引导线的关键 Trace 横扫由 AIR 线改回逐个 FLK；145 小节去掉重叠的无头双胞长条；101 小节两组阶梯从右向左逐个划出；78～79 小节四组右划保留扇形彩带 |
 | `0691_expert` | [0.0000034](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0691_expert.c2s&title=0.0000034) | 0 | 17～18、27 小节沿引导保留折返和交叉，95～96、98～99 各四趟横扫保留划键，104～106 接着条尾转向，145 画出两条引导 |
 | `0691_master` | [0.0000034](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0691_master.c2s&title=0.0000034) | 0 | 64 小节补回向左扫，69～74 小节按四个真头接回阶梯；78～119 小节侧划接地面折返，132～135、145 小节用彩带补回闪动和交叉；90.75 小节保留四颗真实左划，98.25 小节保持七格等宽右滑；132.875 小节上划后右手按住全宽闪动；92～101 小节三串虚线各起手一次，31 个 Trace 条头改成中继点 |
@@ -766,6 +767,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0690_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0683_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0682_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0679_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
