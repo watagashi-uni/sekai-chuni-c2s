@@ -395,6 +395,7 @@
 | `0391_master` | [キュートなカノジョ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0391_master.c2s&title=%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%88%E3%81%AA%E3%82%AB%E3%83%8E%E3%82%B8%E3%83%A7) | 0 | 26 小节三次横扫和 40、44 小节六连划顺着手走，折返点各收两格。41、45 小节两段弧线间保留八分休止 |
 | `0392_master` | [春嵐](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0392_master.c2s&title=%E6%98%A5%E5%B5%90) | 0 | 三次同手侧划抬首尾，四连划按下一拍的双抬或条尾抬手错开。61～66 小节右手原位按住，左手打渐宽楼梯 |
 | `0393_master` | [Un-Lock](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0393_master.c2s&title=Un-Lock) | 0 | 43～46 小节双手 0.23 秒一次的连续双划、60.875 和 68.875～69.375 小节宽划补回草稿减掉的抬手，30、46.5 小节双手抬到下一对条头，47～50 小节一手滑、另一手停在空中 |
+| `0394_master` | [ボトルケーキ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0394_master.c2s&title=%E3%83%9C%E3%83%88%E3%83%AB%E3%82%B1%E3%83%BC%E3%82%AD) | 0 | 8、12、28、48 小节全宽双划后双手停过空拍，两手先后落在下一组键，37～39 小节横移滑条的台阶对到拍上、不盖住同时的侧划 |
 | `0396_append` | [東京テディベア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0396_append.c2s&title=%E6%9D%B1%E4%BA%AC%E3%83%86%E3%83%87%E3%82%A3%E3%83%99%E3%82%A2) | 0 | 5、13 小节锯齿抖动的长条是特效，照原谱留着；46.5 小节修直「I D K」里的 D；52、53、92、93 小节中路旋律写 4 格跨缝；58 小节五连划键补回双手交替 AIR |
 | `0396_master` | [東京テディベア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0396_master.c2s&title=%E6%9D%B1%E4%BA%AC%E3%83%86%E3%83%87%E3%82%A3%E3%83%99%E3%82%A2) | 0 | 16、96 小节条尾沿引导外划，39、47、87 小节给无头条留出金头，51～52 小节一手按住中央长条，另一手横划四颗 FLK 再抬手，91、92 小节从外侧接住弧线 |
 | `0397_master` | [フィラメントフィーバー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0397_master.c2s&title=%E3%83%95%E3%82%A3%E3%83%A9%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A3%E3%83%BC%E3%83%90%E3%83%BC) | 0 | 开场瞬移处按住过渡，27 小节无判定填充改画细线，43 小节原图案照留。9、37～43、55～56 小节补回交替和成对抬手 |
@@ -856,6 +857,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0394_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0393_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0390_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0383_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
