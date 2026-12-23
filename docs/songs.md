@@ -391,6 +391,7 @@
 | `0385_master` | [神っぽいな](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0385_master.c2s&title=%E7%A5%9E%E3%81%A3%E3%81%BD%E3%81%84%E3%81%AA) | 0 | 22～23 小节回弯加中继，27、49 小节能顺势划的保留 FLK。53 小节两手按住穿过闪动，54 小节一起外抬。63、64、67 小节双手随 Trace 同移 |
 | `0387_master` | [Hello Builder](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0387_master.c2s&title=Hello%20Builder) | 0 | 2、4 小节随另一手收窄时留线，19 小节双举接双押。52～55 小节两条交错颤动保持原形，双抬后左手先落，尾奏收束照留 |
 | `0388_append` | [初音ミクの激唱](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0388_append.c2s&title=%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%E3%81%AE%E6%BF%80%E5%94%B1) | 0 | 抖动、闪动、互换的特效长条照原谱留着；68.5～71、76.5～79 小节从划键越过中路 SLIDE 的引导线改成 AIR 线；去掉拖在键后的彩带；224.5～225 小节双手按着叠放 HOLD 时的 Trace 划键去掉；4.75、6.75、63.75、224.25 小节一手管半边照原样 |
+| `0390_master` | [Dear](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0390_master.c2s&title=Dear) | 0 | 18、43 小节换手处分开两手的滑条头，45～49 小节金键带出的长折返照描点做成滑条，72、75、76 小节滑条接描点走到底，3、6、8、10、12 小节抬手停过空拍 |
 | `0391_master` | [キュートなカノジョ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0391_master.c2s&title=%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%88%E3%81%AA%E3%82%AB%E3%83%8E%E3%82%B8%E3%83%A7) | 0 | 26 小节三次横扫和 40、44 小节六连划顺着手走，折返点各收两格。41、45 小节两段弧线间保留八分休止 |
 | `0392_master` | [春嵐](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0392_master.c2s&title=%E6%98%A5%E5%B5%90) | 0 | 三次同手侧划抬首尾，四连划按下一拍的双抬或条尾抬手错开。61～66 小节右手原位按住，左手打渐宽楼梯 |
 | `0396_append` | [東京テディベア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0396_append.c2s&title=%E6%9D%B1%E4%BA%AC%E3%83%86%E3%83%87%E3%82%A3%E3%83%99%E3%82%A2) | 0 | 5、13 小节锯齿抖动的长条是特效，照原谱留着；46.5 小节修直「I D K」里的 D；52、53、92、93 小节中路旋律写 4 格跨缝；58 小节五连划键补回双手交替 AIR |
@@ -854,6 +855,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0390_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0383_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0382_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0375_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
