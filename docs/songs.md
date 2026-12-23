@@ -486,6 +486,7 @@
 | `0477_master` | [モザイクロール (Reloaded)](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0477_master.c2s&title=%E3%83%A2%E3%82%B6%E3%82%A4%E3%82%AF%E3%83%AD%E3%83%BC%E3%83%AB%20%28Reloaded%29) | 0 | 3 小节张开的大条内靠左点键起条，33 小节双抬接下拍，35、39 小节换手留缝。69 小节三趟外扫保留，去掉 73 小节条尾叠的金键 |
 | `0478_master` | [フューエル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0478_master.c2s&title=%E3%83%95%E3%83%A5%E3%83%BC%E3%82%A8%E3%83%AB) | 0 | 28、51 小节沿原曲线续滑。36、63 小节同位打键落到条头，37、41、46～49 和 56～60 小节快扫保留。38、42、44、49、62 小节滑入定点或原条 |
 | `0480_master` | [おちゃめ機能](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0480_master.c2s&title=%E3%81%8A%E3%81%A1%E3%82%83%E3%82%81%E6%A9%9F%E8%83%BD) | 0 | 12、74 小节地面双折，17、25 小节一手接条一手扫出。21 小节接成两条连续交叉，28、45、65 小节引导续入原条。55 小节双滑后保留四次松手 |
+| `0481_master` | [明鏡止水](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0481_master.c2s&title=%E6%98%8E%E9%8F%A1%E6%AD%A2%E6%B0%B4) | 0 | 3～8 小节左手的散 Trace 每句连成一条带中继点的滑条、右手按住停着的引导线，43～45 小节收放的两串划键各改成一条按住的滑条，52 小节正中的打键由右手另起一条，8.25、25、29、55、59 小节抬手接 AIR 线 |
 | `0482_master` | [だめにんげんだ!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0482_master.c2s&title=%E3%81%A0%E3%82%81%E3%81%AB%E3%82%93%E3%81%92%E3%82%93%E3%81%A0%21) | 0 | 7～8 小节右手留在宽条右侧，49、65 小节交叉外抬，58 小节按住，72～74 小节用金线画抖动 |
 | `0483_master` | [アコトバ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0483_master.c2s&title=%E3%82%A2%E3%82%B3%E3%83%88%E3%83%90) | 0 | 2～4 小节重画层保留外缘闪点。4～6、20～23 小节地面引导带中继，24～31 小节外侧抬手。45 小节十段闪动只起一次，55～65 小节隐藏条头按原拍接入 |
 | `0484_master` | [Henceforth](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0484_master.c2s&title=Henceforth) | 0 | 16～23 小节 31 趟慢划按原起手接短滑，37 小节三趟快扫保留。25、28、29、41 小节镜像画表演线，32、64 小节分头。57 小节过中央接回弯，尾奏保留渐收 |
@@ -878,6 +879,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0481_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0473_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0471_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0466_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
