@@ -127,6 +127,7 @@
 | `0128_append` | [Brand New Day](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0128_append.c2s&title=Brand%20New%20Day) | 0 | 特效长条照原谱留着（39.25 小节箭头、40、80 小节抖动、98.6 小节闪开）；52、92 小节连划只在最后抬手；开头两笔等宽且中点可见，40.5、80.5 接条不松手，56.75 小节扫出后不再忽宽忽窄，65.75～67 小节按原拍排齐可见节点，66.25 小节在最右侧折返 |
 | `0128_master` | [Brand New Day](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0128_master.c2s&title=Brand%20New%20Day) | 0 | 52、92 小节宽金键横移，双手交替补齐四次抬手；40 小节双手、80 小节单手的金键上划各延长一拍 |
 | `0129_master` | [ビターチョコデコレーション](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0129_master.c2s&title=%E3%83%93%E3%82%BF%E3%83%BC%E3%83%81%E3%83%A7%E3%82%B3%E3%83%87%E3%82%B3%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3) | 0 | 无手改 |
+| `0130_master` | [フロムトーキョー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0130_master.c2s&title=%E3%83%95%E3%83%AD%E3%83%A0%E3%83%88%E3%83%BC%E3%82%AD%E3%83%A7%E3%83%BC) | 0 | 20、22 小节双手抬手后落在下一对键，27、31 小节两条滑条尾同时上划，补回右手的一下，其余照原谱 |
 | `0131_expert` | [初音ミクの激唱](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0131_expert.c2s&title=%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%E3%81%AE%E6%BF%80%E5%94%B1) | 0 | 37、63～66 小节单手抬起，另一手走弯条，95 条尾后的打键换金，121 全宽上划接到左侧落点 |
 | `0131_master` | [初音ミクの激唱](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0131_master.c2s&title=%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF%E3%81%AE%E6%BF%80%E5%94%B1) | 0 | 摆动的 SLIDE（25 小节的 O、27 和 103.25 小节的 X、85.25～86.75 小节的双螺旋）和抖动的特效长条都照原谱留着；98～99.25 小节连打保留首尾两次 AIR，中间四个重拍落地打黄键；121.25 小节连打末尾的金键上划接两拍 AIR 线 |
 | `0132_append` | [「１」](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0132_append.c2s&title=%E3%80%8C%EF%BC%91%E3%80%8D) | 0 | 16.5 小节 FLK 顺手向右；26、28 小节划进 HOLD 改黄头；35～37 小节由关键 TAP 滑过 Trace 后按住；55.25 小节三颗黄键起四条 SLIDE |
@@ -811,6 +812,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0130_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0124_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0123_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0121_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
