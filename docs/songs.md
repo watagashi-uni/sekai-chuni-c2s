@@ -213,6 +213,7 @@
 | `0200_master` | [ガランド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0200_master.c2s&title=%E3%82%AC%E3%83%A9%E3%83%B3%E3%83%89) | 0 | 9、17 小节外侧手划起后停过空拍接连打，29.75 小节双手上划抬到 30 小节的第一对键，19.625 小节右侧条尾的左划补回 |
 | `0201_master` | [神のまにまに](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0201_master.c2s&title=%E7%A5%9E%E3%81%AE%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB) | 0 | 38 小节全宽上划接双押，63～65、67～69 小节一手举到另一条收尾，原拍落外侧新条 |
 | `0202_master` | [Q](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0202_master.c2s&title=Q) | 0 | 20.875 小节双手外划后抬过大半小节落在两侧宽键，36、44 小节宽条之间的空拍改为抬手接下一条 |
+| `0203_master` | [トリコロージュ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0203_master.c2s&title=%E3%83%88%E3%83%AA%E3%82%B3%E3%83%AD%E3%83%BC%E3%82%B8%E3%83%A5) | 0 | 7.875 小节右手抬过一小节、左手接抖动条，24、36 小节两条尾双抬后停过空拍依次落键，37、38 小节连续三次侧划补齐 |
 | `0205_master` | [踊](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0205_master.c2s&title=%E8%B8%8A) | 0 | 1、3、33、55 小节举手接对侧弧线，23、24 小节补外划，53～54 小节渐宽的六次上划保留六次起手 |
 | `0206_master` | [君色マリンスノウ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0206_master.c2s&title=%E5%90%9B%E8%89%B2%E3%83%9E%E3%83%AA%E3%83%B3%E3%82%B9%E3%83%8E%E3%82%A6) | 0 | 无手改 |
 | `0210_master` | [雨とペトラ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0210_master.c2s&title=%E9%9B%A8%E3%81%A8%E3%83%9A%E3%83%88%E3%83%A9) | 0 | 46、54、70、78 小节保护移动条尾后 77 毫秒的再击，66 小节闪动条收尾举到下一拍 |
@@ -821,6 +822,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0203_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0202_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0200_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0193_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
