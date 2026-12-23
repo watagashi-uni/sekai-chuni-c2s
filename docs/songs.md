@@ -26,6 +26,7 @@
 | `0022_master` | [命に嫌われている](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0022_master.c2s&title=%E5%91%BD%E3%81%AB%E5%AB%8C%E3%82%8F%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B) | 0 | 无手改。22.875、30.875、39～40、66、68 小节相邻的斜线分别起手，外侧打键照留 |
 | `0026_append` | [劣等上等](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0026_append.c2s&title=%E5%8A%A3%E7%AD%89%E4%B8%8A%E7%AD%89) | 0 | 9.125、28.25～28.75、33.5 小节划键 FLK 改成手走的方向；52 小节两手从两边滑进中间，FLK 朝内、中间 SLIDE 黄头；32.75～34.75 小节绕长条的螺旋引导线照草稿写 AIR 线；61.75 小节长条尾不抬手，全部用 FLK；40、41 小节双条松手后顺势横划，保留两组四颗 FLK；8、51 小节六次金键后各扫四颗 FLK |
 | `0026_master` | [劣等上等](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0026_master.c2s&title=%E5%8A%A3%E7%AD%89%E4%B8%8A%E7%AD%89) | 0 | 4.25 小节右手上划后左手接抬，29.625～30.375 小节三段弧线分开，52～55 小节双条抖动和 59 小节短 HOLD 照留 |
+| `0027_master` | [Just Be Friends](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0027_master.c2s&title=Just%20Be%20Friends) | 0 | 2.75 小节开场长条松手后双手抬到第 3 小节，43、51 小节双手平行甩出后抬到下一对键，共六条 AIR 线；其余照原谱 |
 | `0028_master` | [ドクター＝ファンクビート](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0028_master.c2s&title=%E3%83%89%E3%82%AF%E3%82%BF%E3%83%BC%EF%BC%9D%E3%83%95%E3%82%A1%E3%83%B3%E3%82%AF%E3%83%93%E3%83%BC%E3%83%88) | 0 | 10、74 小节渐宽四连上划按双手交替补回，59 小节八连只在首尾两对抬手 |
 | `0036_master` | [ミラクルペイント](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0036_master.c2s&title=%E3%83%9F%E3%83%A9%E3%82%AF%E3%83%AB%E3%83%9A%E3%82%A4%E3%83%B3%E3%83%88) | 0 | 14～15 小节四段弧线分别起手，51、86 小节左右手前后上划，84 小节从左划起交替抬手 |
 | `0038_master` | [ブリキノダンス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0038_master.c2s&title=%E3%83%96%E3%83%AA%E3%82%AD%E3%83%8E%E3%83%80%E3%83%B3%E3%82%B9) | 0 | 17、33 小节交错锯齿照留，56.625 小节补回左划，与下一拍的右划交替，60 小节双弧线之后一起抬 |
@@ -791,6 +792,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0027_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0019_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0010_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0826_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
