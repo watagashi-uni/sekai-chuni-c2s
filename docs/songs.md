@@ -528,6 +528,7 @@
 | `0635_append` | [ありのままのストーリーを](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0635_append.c2s&title=%E3%81%82%E3%82%8A%E3%81%AE%E3%81%BE%E3%81%BE%E3%81%AE%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E3%82%92) | 0 | 0.5 小节从 Trace 贴地滑到右边再抬；12.75、55.625 小节上划由长条尾抬手；50 小节闪动笔画补彩带；69、71 小节补黄头；73.75 小节双条外扫后抬；76.9 小节短条后五颗 FLK 直接左划 |
 | `0636_master` | [エクスプロウル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0636_master.c2s&title=%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%97%E3%83%AD%E3%82%A6%E3%83%AB) | 0 | 23、59 小节保留双条交换，47 小节三趟地面左滑，66 小节六次上划用划起和五块板，68 小节条尾只留引导线 |
 | `0637_master` | [笑えたらえーやん！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0637_master.c2s&title=%E7%AC%91%E3%81%88%E3%81%9F%E3%82%89%E3%81%88%E3%83%BC%E3%82%84%E3%82%93%EF%BC%81) | 0 | 5、8～9、15、21、47、55、85 小节补回图案，41.625 小节接住无头回弯，59 小节中间分手，79 小节保留八次折返 |
+| `0638_master` | [花弁、それにまつわる音声](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0638_master.c2s&title=%E8%8A%B1%E5%BC%81%E3%80%81%E3%81%9D%E3%82%8C%E3%81%AB%E3%81%BE%E3%81%A4%E3%82%8F%E3%82%8B%E9%9F%B3%E5%A3%B0) | 0 | 12、26 小节双手向内快划，13～15 小节抬手接回同侧，19～20 小节渐宽长条上另一手沿金色折线走，38、44 小节划进条头，48 小节闪动长条由实键起头 |
 | `0641_master` | [君が飛び降りるのならば](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0641_master.c2s&title=%E5%90%9B%E3%81%8C%E9%A3%9B%E3%81%B3%E9%99%8D%E3%82%8A%E3%82%8B%E3%81%AE%E3%81%AA%E3%82%89%E3%81%B0) | 0 | 45～50 小节金头直接起抖动条，57～67 小节换手和抬手落在中继点旁，77～81 小节向内划，101 小节双抬接全宽描点 |
 | `0644_append` | [生きる](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0644_append.c2s&title=%E7%94%9F%E3%81%8D%E3%82%8B) | 0 | 去掉 16、40、83.5 小节无意义的尾随灰线；86 小节结尾长音一手举着 |
 | `0647_append` | [SAN値直葬](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0647_append.c2s&title=SAN%E5%80%A4%E7%9B%B4%E8%91%AC) | 0 | 左右交替的引导线改成单手 AIR SLIDE；空小节一手举着；18 小节右扫的两格关键 Trace 并入 SLIDE；64.75、72.75 小节一手接着滑，另一手从 AIR 线落在金键上 |
@@ -755,6 +756,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0638_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0632_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0628_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0778_append` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
