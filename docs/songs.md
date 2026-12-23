@@ -581,6 +581,7 @@
 | `0695_master` | [花結び](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0695_master.c2s&title=%E8%8A%B1%E7%B5%90%E3%81%B3) | 0 | 9～15、37 小节的打键和紧跟的滑条接成一条，33、61 小节滑尾带过 Trace 直接接下一条，43～44、71～72 小节抬起的手在空中等到对侧滑条收尾，各处短划朝引导线方向 |
 | `0696_master` | [ドリーム・キス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0696_master.c2s&title=%E3%83%89%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%BB%E3%82%AD%E3%82%B9) | 0 | 0.46～0.5 小节停顿里闪过的开裂方块（两条无头无尾长条）用彩带画出外框和裂纹，12 小节最后两次上划、36.75 小节左手上划改 AIR 线接下一拍 |
 | `0697_master` | [Internet Junk Junkie](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0697_master.c2s&title=Internet%20Junk%20Junkie) | 0 | 6、62、70、82 小节原地上划用四条 AIR 线和 16 块板，51～59 小节还原慢速段金色轮廓，76.75 小节双手交叉后左手抬；17、92、94 小节短移用带中继点的 SLIDE，另一手的打键和抬手照留 |
+| `0698_master` | [鎖の少女-Re Alive-](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0698_master.c2s&title=%E9%8E%96%E3%81%AE%E5%B0%91%E5%A5%B3-Re%20Alive-) | 0 | 14、39、56 小节沿引导线两手轮流右划，21 小节两条斜线分归两手，22～23、58 小节锁链各接成一条长条，26～28 小节换手处改 AIR 线，31 小节长条不断开，48 小节汇合头左右分开 |
 | `0703_master` | [バイオレンストリガー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0703_master.c2s&title=%E3%83%90%E3%82%A4%E3%82%AA%E3%83%AC%E3%83%B3%E3%82%B9%E3%83%88%E3%83%AA%E3%82%AC%E3%83%BC) | 0 | 7、39 小节补外划，14 小节右侧镜像改彩带，102 小节金头分出两条 |
 | `0704_master` | [黒塗り世界宛て書簡](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0704_master.c2s&title=%E9%BB%92%E5%A1%97%E3%82%8A%E4%B8%96%E7%95%8C%E5%AE%9B%E3%81%A6%E6%9B%B8%E7%B0%A1) | 0 | 金键直接起短条，17 小节左条接全宽中继点，25 小节尾抬，28 小节沿台阶抬手，61.625、65.125 小节每步一格左滑，74～76 小节全宽按住，四次变速闪动和 92 小节故障画面只画彩带 |
 | `0705_master` | [ラズベリー＊モンスター](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0705_master.c2s&title=%E3%83%A9%E3%82%BA%E3%83%99%E3%83%AA%E3%83%BC%EF%BC%8A%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC) | 0 | 17 小节双条交叉后向外划，36～84 小节八组连抬跟 AIR 线走，86 小节双手按到尾再抬，94 小节瞬移两手按住贯穿闪动 |
@@ -770,6 +771,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0698_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0696_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0695_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0693_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
