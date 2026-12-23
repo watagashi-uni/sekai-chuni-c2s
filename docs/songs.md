@@ -544,6 +544,7 @@
 | `0653_master` | [パメラ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0653_master.c2s&title=%E3%83%91%E3%83%A1%E3%83%A9) | 0 | 5～8、17～24 小节定点接脉冲，45、49、61、65 小节真键接弧，53～55 小节分手走折返，66、74 小节一手直走另一手横划 |
 | `0655_master` | [リリィララ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0655_master.c2s&title=%E3%83%AA%E3%83%AA%E3%82%A3%E3%83%A9%E3%83%A9) | 0 | 0、41、43 小节原地的 Trace 改按住，10、42 小节金键滑进中间，32、53 小节全宽重拍与抖动条的尾分开起头，36 小节双手交叉，49～52 小节一手按中间窄条，57～63 小节全宽条左右分手抬起 |
 | `0656_master` | [ブラッドドール](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0656_master.c2s&title=%E3%83%96%E3%83%A9%E3%83%83%E3%83%89%E3%83%89%E3%83%BC%E3%83%AB) | 0 | 14 小节两侧上划各接四板，21～27 和 55 小节按原折线走地面，45～48 小节两手同向横扫，贴着连打的两趟改短滑 |
+| `0660_master` | [とびだせ！わんだぴょい](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0660_master.c2s&title=%E3%81%A8%E3%81%B3%E3%81%A0%E3%81%9B%EF%BC%81%E3%82%8F%E3%82%93%E3%81%A0%E3%81%B4%E3%82%87%E3%81%84) | 0 | 0～3、9～10、44～47、68 小节 0.21 秒一次的连续抬手全部补回，12、28、43 小节双手 AIR 线各接下一拍，44 小节引导线抖动改长条，48～49 小节横扫朝实际方向划、中间条按原谱张开，51 小节条尾按住到底 |
 | `0661_master` | [卑怯戦隊うろたんだー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0661_master.c2s&title=%E5%8D%91%E6%80%AF%E6%88%A6%E9%9A%8A%E3%81%86%E3%82%8D%E3%81%9F%E3%82%93%E3%81%A0%E3%83%BC) | 0 | 重描「卑怯」、爱心和两段「うろたんだー」，56 小节双抬接 33 块板，72 小节慢速改来回搓；42.75、43、60.75 小节 HOLD 提前 6 tick 收尾，保留原拍再按 |
 | `0662_append` | [告白](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0662_append.c2s&title=%E5%91%8A%E7%99%BD) | 0 | 1、35.25 小节从 TAP 沿线滑入弧线，3 小节划进黄头；10.625、23.625～24 小节引导线改贴地折返与右扫；39 小节中间按住 |
 | `0663_master` | [ヴィーナス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0663_master.c2s&title=%E3%83%B4%E3%82%A3%E3%83%BC%E3%83%8A%E3%82%B9) | 0 | 19～23 小节四条长线依次叠合，31～39、57～62、69～79 小节由打键直接接长条，42 小节全宽双开，98 小节沿线起长条 |
@@ -761,6 +762,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0660_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0655_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0646_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0645_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
