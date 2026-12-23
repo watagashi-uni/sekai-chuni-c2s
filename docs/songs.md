@@ -99,6 +99,7 @@
 | `0106_master` | [お気に召すまま](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0106_master.c2s&title=%E3%81%8A%E6%B0%97%E3%81%AB%E5%8F%AC%E3%81%99%E3%81%BE%E3%81%BE) | 0 | 12 小节右手连抬，55 小节左手抬到原位落键，59 小节两条右侧条尾后接打用黄键 |
 | `0107_append` | [ミルククラウン・オン・ソーネチカ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0107_append.c2s&title=%E3%83%9F%E3%83%AB%E3%82%AF%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%BB%E3%82%AA%E3%83%B3%E3%83%BB%E3%82%BD%E3%83%BC%E3%83%8D%E3%83%81%E3%82%AB) | 0 | 无手改；0～3、15、47、50～51 小节抖动、鼓起、喇叭形的长条照原谱留着；17.4、19.4 小节 HOLD 上的脸画成黑色彩带，57.375 小节两次 1/48 关键 Trace 横扫改 SLIDE（草稿） |
 | `0107_master` | [ミルククラウン・オン・ソーネチカ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0107_master.c2s&title=%E3%83%9F%E3%83%AB%E3%82%AF%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%BB%E3%82%AA%E3%83%B3%E3%83%BB%E3%82%BD%E3%83%BC%E3%83%8D%E3%83%81%E3%82%AB) | 0 | 4、6 小节两条分别从两侧滑向中间，补回右手起拍和左手收尾的划，27 小节五连划只在后三拍抬手 |
+| `0109_master` | [ヒビカセ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0109_master.c2s&title=%E3%83%92%E3%83%93%E3%82%AB%E3%82%BB) | 0 | 4.75、8.75 小节双手上划后空一拍，抬到下一段的第一对键落下，40 小节左手连续三次上划补齐 |
 | `0110_append` | [千本桜](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0110_append.c2s&title=%E5%8D%83%E6%9C%AC%E6%A1%9C) | 0 | 换边、交叉、抖动的长条是特效，照原谱留着；25.75、49.75 小节引导线上紧跟的关键 Trace 写成顺势的 FLK；44.5 小节全宽划键加两侧散开的彩带 |
 | `0110_master` | [千本桜](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0110_master.c2s&title=%E5%8D%83%E6%9C%AC%E6%A1%9C) | 0 | 68 小节八个金键照打，前后两对左右交替抬手，69 小节全宽键先落再双抬 |
 | `0111_master` | [カトラリー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0111_master.c2s&title=%E3%82%AB%E3%83%88%E3%83%A9%E3%83%AA%E3%83%BC) | 0 | 10、11、15、31 小节保留条尾后 93 毫秒的再击，26 小节外侧上划接下一条，27 小节双举，43 小节右左交替 |
@@ -806,6 +807,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0109_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0105_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0102_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0095_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
