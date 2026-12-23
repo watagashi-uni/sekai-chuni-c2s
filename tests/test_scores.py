@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools')]
 import scores   # noqa: E402
 from patterns import HINTS, KINDS, RELIABLE   # noqa: E402
-from scores import AXES, GROUPS, ITEMS, PLAYER_AXES, SLIGHT, TAGS, UNRATED, axes, fit, score, shown, tags, unusual   # noqa: E402
+from scores import AXES, GROUPS, ITEMS, SLIGHT, TAGS, UNRATED, axes, fit, score, shown, tags, unusual   # noqa: E402
 
 DIMENSIONS = [k for k in KINDS if k not in HINTS]
 RARE, COMMON, FLAT = 'USAO', 'speed', 'move'   # most charts have none; all have it, the more the higher; no matter how high
@@ -186,12 +186,8 @@ class Player(unittest.TestCase):
         self.assertEqual(sorted(t for ts in ITEMS.values() for t in ts), sorted(set(DIMENSIONS) - set(UNRATED)))
         self.assertEqual(ITEMS['锁手·长条'], ('Anchor Hold', 'holds')); self.assertEqual(max(len(ts) for n, ts in ITEMS.items() if n != '锁手·长条'), 1)
 
-    def test_his_radar(self):
-        self.assertNotIn('抬手', PLAYER_AXES); self.assertEqual(len(PLAYER_AXES), len(AXES) - 1)
-        self.assertFalse({t for ts in PLAYER_AXES.values() for t in ts} & {*UNRATED, 'AIR'})
-
     def test_equal_numbers_are_equally_unusual(self):
-        for sets in (ITEMS, PLAYER_AXES):
+        for sets in (ITEMS, AXES):
             marks = [unusual(score(r, c, TABLE), TABLE, sets) for c, r in ROWS]
             self.assertEqual(set(marks[0]), set(sets))
             for name, ts in sets.items():

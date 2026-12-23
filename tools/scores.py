@@ -45,7 +45,9 @@ AXES = {'键盘': ('4k', 'Rolls', 'Keyboard'), '交互': ('Trill', 'Split Trill'
 # marks go together (r .83), so that a player weak in one of them seems weak in both.
 UNRATED, TOGETHER = ('USAO', 'Cyaegha'), ('Anchor Hold', 'holds')
 ITEMS = {'·'.join(KINDS[t] for t in ts): ts for g in GROUPS.values() for k in g if k not in (*UNRATED, *TOGETHER[1:]) for ts in [TOGETHER if k in TOGETHER else (k,)]}
-PLAYER_AXES = {name: ts for name, ts in AXES.items() if name != '抬手'}   # the hexagon, in this order around it: of 抬手 two are unrated, and AIR is told poorly
+# Every technique, in the order around the polygon of card.py: those that go together side by side.
+AROUND = ('4k', 'Rolls', 'Keyboard', 'speed', 'Trill', 'Split Trill', 'rhythm', 'Jacks', 'Tateren', 'Stamina', 'chords', 'Anchor Hold', 'holds', 'Xhanding', 'move',
+    'AIR', 'USAO', 'Cyaegha', 'Train', 'Tap Slides', 'Small Notes')
 # A tag is given from this mean of score and relative + 50 on. So as many tagged official charts get it as have it in the sheet;
 # about two of three are the same ones, of Stamina, USAO, Cyaegha and Tateren one of two.
 TAGS = {'4k': 74, 'Keyboard': 71, 'Jacks': 54, 'Xhanding': 56, 'Trill': 44, 'Rolls': 67, 'Stamina': 87, 'USAO': 79, 'Cyaegha': 90, 'Small Notes': 74,
@@ -169,8 +171,8 @@ def axes(marks, table):
 
 
 def unusual(marks, table, sets=ITEMS):
-    """{name: how much more of it the chart has than others of its constant, in standard deviations} for a player's analysis, of each of ITEMS or
-    of PLAYER_AXES. relative by itself spreads less in some techniques than in others, so equal numbers are not equally unusual."""
+    """{name: how much more of it the chart has than others of its constant, in standard deviations} for a player's analysis, of each of ITEMS.
+    relative by itself spreads less in some techniques than in others, so equal numbers are not equally unusual."""
     return {name: sum(marks[t]['relative'] / table['kinds'][t]['spread'] for t in ts) / len(ts) for name, ts in sets.items() if all(t in marks for t in ts)}
 
 

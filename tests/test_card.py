@@ -1,4 +1,4 @@
-"""The card of a chart: its corners, its type and its spectrum. The charts are made up here."""
+"""The card of a chart: its corners, its type and its curve. The charts are made up here."""
 import sys
 import unittest
 from pathlib import Path
@@ -7,15 +7,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools')]
 from c2s import RES, Chart, Note
 from fingers import perform
+from patterns import KINDS
+from scores import AROUND
 try:
     import card
-    from PIL import Image, ImageDraw
+    from PIL import Image
 except ImportError: card = None
 
 
-def marks(**relative):
-    names = dict(zip(('fingers', 'trill', 'jacks', 'stamina', 'hands', 'small'), card.PLAYER_AXES))
-    return {a: {'relative': relative.get(k, 0)} for k, a in names.items()}
+def mark(relative, score=50): return {'relative': relative, 'score': score}
 
 
 def trills():
@@ -28,46 +28,41 @@ def trills():
 
 @unittest.skipIf(card is None, 'needs Pillow')
 class Card(unittest.TestCase):
-    def test_type_needs_more_than_others_have(self):
-        first, second = list(card.PLAYER_AXES)[:2]
-        self.assertEqual(card.kind_of(marks(fingers=19)), [])
-        self.assertEqual(card.kind_of(marks(fingers=40, trill=10)), [first])
-        self.assertEqual(card.kind_of(marks(fingers=30, trill=40)), [second, first])
-        self.assertEqual(card.kind_of(marks(fingers=40, trill=27)), [first])
+    def test_every_technique_has_a_corner(self): self.assertEqual(sorted(AROUND), sorted(set(KINDS) - {'Gimmick'}))   # that is not in the notes
 
-    def test_shares_stay_on_the_stone(self):
-        self.assertEqual([card.part_of({'relative': v}) for v in (-50, 0, 50)], [0.01, 0.5, 0.99])
+    def test_type_is_what_the_chart_has_most_of_beside_others(self):
+        kinds = lambda tags=(), **m: card.kind_of(list(tags), {k: mark(v) for k, v in m.items()})
+        self.assertEqual(kinds(Trill=28, Jacks=5, Rolls=40, speed=50), ['Rolls', 'Trill'])   # speed is told poorly
+        self.assertEqual(kinds(Trill=27, Rolls=40), ['Rolls'])
+        self.assertEqual(kinds(['Jacks', 'Trill'], Trill=49, Rolls=50, Jacks=49), ['Jacks', 'Trill'])   # all at .99: the clearer tags
+        self.assertEqual(kinds(['Trill'], Trill=19, move=50), []); self.assertEqual(kinds(), [])
+
+    def test_shares(self):
+        self.assertEqual([card.part_of(mark(v)) for v in (-50, 0, 50)], [0.01, 0.5, 0.99])
+        self.assertEqual(card.part_of(mark(-4, 0)), 0)   # most charts have none either: that makes it no 46
         self.assertEqual((card.reach(0), card.reach(1), card.reach(3), card.reach(-1)), (card.CORE, 1, 1, card.CORE))
-        x, y = card.at((100, 100), 50, 0)
+        x, y = card.at((100, 100), 50, 0, 21)
         self.assertAlmostEqual(x, 100); self.assertAlmostEqual(y, 50)   # the first corner is at the top
-        self.assertGreater(card.at((100, 100), 50, 1)[0], 100)          # and the next to the right
+        self.assertGreater(card.at((100, 100), 50, 1, 21)[0], 100)      # and the next to the right
 
     def test_a_high_corner_is_drawn_and_a_low_one_is_not(self):
-        img = Image.new('RGB', (400, 400), (0, 0, 0)); g = ImageDraw.Draw(img)
-        card.stone(g, (100, 100), 80, [0.99, 0, 0, 0, 0, 0])
-        def coloured(k):   # is there the stone's colour 0.4 of the way to the corner, beside the line in the middle?
-            x, y = card.at((100, 100), 80 * 0.4, k); p = img.getpixel((round(x * card.FINE) + 8, round(y * card.FINE)))
+        img = Image.new('RGB', (400, 400), (0, 0, 0)); n = 7
+        card.polygon(img, (100, 100), 80, [0.99] + [0] * (n - 1))
+        def coloured(k):   # is there the polygon's colour half of the way to the corner?
+            x, y = card.at((100, 100), 80 * 0.4, k, n); p = img.getpixel((round(x * card.FINE), round(y * card.FINE)))
             return max(p) - min(p) > 60
         self.assertTrue(coloured(0)); self.assertFalse(coloured(3))
 
-    def test_spectrum_shows_where_and_what(self):
-        chart = trills(); perf = perform(chart); parts = card.spectrum(chart, perf, 24)
-        self.assertEqual(len(parts), 24)
-        quiet, fast = parts[2:7], parts[10:15]
-        self.assertGreater(min(v for v, _ in fast), max(v for v, _ in quiet))
-        self.assertEqual({a for _, a in fast}, {'交互'}); self.assertEqual({a for _, a in quiet}, {None})
-
-    def test_every_axis_has_a_colour_and_a_picture(self):
-        self.assertEqual(list(card.COLORS), list(card.PLAYER_AXES)); self.assertEqual(set(card.PICTURES), set(card.PLAYER_AXES))
-        for notes in card.PICTURES.values():
-            for left, width, below, height in notes: self.assertTrue(left >= 0 and below >= 0 and left + width <= 7.01 and below + height <= 7.01)
+    def test_curve_shows_where(self):
+        chart = trills(); high = card.curve(chart, perform(chart), 24)
+        self.assertEqual(len(high), 24); self.assertGreater(min(high[10:15]), max(high[2:7]))
 
     def test_card_is_drawn_without_a_model(self):
-        facts = {'axes': marks(small=45, trill=40), 'constant': '14.6', 'level': 14.6, 'said': '', 'line': '900 键，2:00', 'spectrum': [(14.0, '米粒'), (0.0, None)] * 36, 'seconds': 120.0,
-                 'hard': [(118.0, 120.0, '米粒')], 'tags': [('配置', '很长的一串' * 40)], 'foot': ('一', '二')}
-        img = card.card(facts, '很长的曲名' * 30)
-        self.assertEqual(img.width, card.WIDTH)
-        r, g, b = img.getpixel((5, 5)); self.assertTrue(b > r and g > r)   # the card has the colour of its first axis
+        facts = {'shares': [(KINDS[k], i / 20) for i, k in enumerate(AROUND)], 'kind': '米粒＋米粒大划型', 'constant': '14.6', 'level': 14.6, 'said': '', 'line': '900 键，2:00',
+                 'curve': [14.0, 0.0] * 36, 'seconds': 120.0, 'hard': [(118.0, 120.0, '很长的一串' * 40)], 'tags': list(KINDS.values())}
+        for change in ({}, {'hard': [], 'tags': [], 'curve': [0.0] * 72}):
+            img = card.card({**facts, **change}, '很长的曲名' * 30)
+            self.assertEqual(img.size, (card.WIDTH, card.HEIGHT))
 
 
 if __name__ == '__main__': unittest.main()
