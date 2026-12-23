@@ -613,6 +613,7 @@
 | `0731_master` | [アルティメットセンパイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0731_master.c2s&title=%E3%82%A2%E3%83%AB%E3%83%86%E3%82%A3%E3%83%A1%E3%83%83%E3%83%88%E3%82%BB%E3%83%B3%E3%83%91%E3%82%A4) | 0 | 28～33、58～62、70 小节横穿全场的引导线接成滑条，17、65～67 小节沿弧线折返，43、72～74 小节两手轮流抬起和跟滑，56 小节全宽震动一直按住，75～76 小节停住时补画「センパイ」四个字 |
 | `0732_master` | [天藍のアイスヘヴン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0732_master.c2s&title=%E5%A4%A9%E8%97%8D%E3%81%AE%E3%82%A2%E3%82%A4%E3%82%B9%E3%83%98%E3%83%B4%E3%83%B3) | 0 | 37～38、99～100 小节从金键接三描点入弧，59.75 小节拆回双手内扫，60.5 小节保留窄幅抖动；97 小节去掉首拍重头；67.75 小节七颗 FLK 一路左划接入黄头；33.5、95.5 小节两条宽弧顺势横扫接上 |
 | `0733_master` | [いますぐ輪廻](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0733_master.c2s&title=%E3%81%84%E3%81%BE%E3%81%99%E3%81%90%E8%BC%AA%E5%BB%BB) | 0 | 条头借同拍金键，24、26、29 小节双尾抬手，55.5 小节保留右手起拍，56、57、61 小节沿引导线滑到真正上划 |
+| `0734_master` | [プロポーズ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0734_master.c2s&title=%E3%83%97%E3%83%AD%E3%83%9D%E3%83%BC%E3%82%BA) | 0 | 12 小节 HOLD 上画出带裂纹的爱心，20～22 小节分岔由跟着的手直接起条，36.125 小节长条突然张开处补回左手的打键，43～44 小节合拢后双手向外划，50～54 小节拆开误接的长条，五段乐句开头各一条 AIR 线 |
 | `0735_append` | [傀儡のうつつ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0735_append.c2s&title=%E5%82%80%E5%84%A1%E3%81%AE%E3%81%86%E3%81%A4%E3%81%A4) | 0 | 34 小节中间上划后双手马上展开接两条 SLIDE：去掉 AIR、SLIDE 头写 ExTAP；36 小节全宽上划 Trace 并入两条 SLIDE 尾的 AIR；49.375 小节第三次横扫同前两次写成 SLIDE |
 | `0737_master` | [導火愛](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0737_master.c2s&title=%E5%B0%8E%E7%81%AB%E6%84%9B) | 0 | 4 小节左划留一颗，13～16 小节恢复外扫，16.75 小节双手交叉合拢，18、46、51 小节分开共头，31 小节接回小幅抖动 |
 | `0740_append` | [羽歌](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0740_append.c2s&title=%E7%BE%BD%E6%AD%8C) | 0 | 33.5 小节普通 TAP 拉出的折返引导线（沿线 6 个 Trace）由 AIR 线改成沿线 SLIDE；37.9 小节依次松手时压在长条上的 Trace 不出 FLK；45.4、46.4 小节 FLK 方向照手的走向；55 小节关键 TAP、Trace 后 1/96 的 SLIDE 头写 ExTAP；60 小节无头的扇形 SLIDE 头写 ExTAP |
@@ -777,6 +778,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0734_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0731_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0729_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0724_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
