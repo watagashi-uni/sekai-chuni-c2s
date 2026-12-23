@@ -187,6 +187,7 @@
 | `0176_master` | [マシンガンポエムドール](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0176_master.c2s&title=%E3%83%9E%E3%82%B7%E3%83%B3%E3%82%AC%E3%83%B3%E3%83%9D%E3%82%A8%E3%83%A0%E3%83%89%E3%83%BC%E3%83%AB) | 0 | 14.625～15、106.5、112～112.5 小节抖动、宽度闪动的 SLIDE 是特效，照原谱留着；76.5 小节全宽上划按左右两只手补回 AIR；锯齿 SLIDE 和 S 形 SLIDE 照原样；92、100 小节每组只在最后一次重拍抬手，保留全部交替连打 |
 | `0177_master` | [右肩の蝶](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0177_master.c2s&title=%E5%8F%B3%E8%82%A9%E3%81%AE%E8%9D%B6) | 0 | 无手改 |
 | `0178_master` | [にっこり^^調査隊のテーマ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0178_master.c2s&title=%E3%81%AB%E3%81%A3%E3%81%93%E3%82%8A%5E%5E%E8%AA%BF%E6%9F%BB%E9%9A%8A%E3%81%AE%E3%83%86%E3%83%BC%E3%83%9E) | 0 | 29 小节末宽键右划接全宽左划，48 小节从左手条尾开始换手，补回四下 AIR |
+| `0180_master` | [ミライ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0180_master.c2s&title=%E3%83%9F%E3%83%A9%E3%82%A4) | 0 | 1 小节开场宽键抬手落到下一对键，72 小节右手连续两次外划补齐并双手停过空拍 |
 | `0182_append` | [Flyer!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0182_append.c2s&title=Flyer%21) | 0 | 无手改（15、84 小节一掌压住四条重叠的 SLIDE，另一手打第五个头） |
 | `0182_master` | [Flyer!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0182_master.c2s&title=Flyer%21) | 0 | 38、52、55、68 小节上划等到原谱落点，71 小节右侧先举、左手接中间 |
 | `0183_master` | [フィクサー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0183_master.c2s&title=%E3%83%95%E3%82%A3%E3%82%AF%E3%82%B5%E3%83%BC) | 0 | 6.75 小节正中上划换手补回第一下，开头和 58～61 小节等处 24 分连打分用原键左右两半 |
@@ -814,6 +815,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0180_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0174_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0143_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0130_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
