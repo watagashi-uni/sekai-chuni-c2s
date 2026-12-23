@@ -551,6 +551,7 @@
 | `0664_master` | [人マニア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0664_master.c2s&title=%E4%BA%BA%E3%83%9E%E3%83%8B%E3%82%A2) | 0 | 8～11 小节分开真键与尾上划，12～14 小节连续交叉，39.75 小节按住闪动条，48～50 小节补叉形，56、72 小节接住分支，74 小节双条缩放 |
 | `0665_master` | [ロケットサイダー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0665_master.c2s&title=%E3%83%AD%E3%82%B1%E3%83%83%E3%83%88%E3%82%B5%E3%82%A4%E3%83%80%E3%83%BC) | 0 | 开头按两条折线走地面，6、26 小节短条改黄头，36～39 小节向外划，100～102 小节内扫接短按 |
 | `0666_master` | [少女A](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0666_master.c2s&title=%E5%B0%91%E5%A5%B3A) | 0 | 32～35 小节抬手回中，56～61、112～117 小节各保留 42 条独立抖动，88～95 小节按住通过变速，后段十一处真键直接起条 |
+| `0667_master` | [㋰責任集合体](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0667_master.c2s&title=%E3%8B%B0%E8%B2%AC%E4%BB%BB%E9%9B%86%E5%90%88%E4%BD%93) | 0 | 9～16 小节长条上的字按笔画画出，32～34 小节 Trace 条头接成一条到底，41 小节补抬手，42、44、46 小节圆里的字改为只画不按，51～52、55～56 小节轮流抬手 |
 | `0668_append` | [ネクラチューンサーカス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0668_append.c2s&title=%E3%83%8D%E3%82%AF%E3%83%A9%E3%83%81%E3%83%A5%E3%83%BC%E3%83%B3%E3%82%B5%E3%83%BC%E3%82%AB%E3%82%B9) | 0 | 4、47.75、95.75 小节起头抖动的长条是特效，照原谱留着；21～33 小节全宽键带半边划键拆成左右；70.5 小节八格宽条过中线时加快，74.64 小节手画猫头轮廓；65、75、82、113 小节密集全宽 Trace 改 1/16 左右连刷，75.75 恢复四键起手，移除搓键下重复的 SLIDE；34～42、67～75 小节恢复跳位背景长条和换边，46.5、46.75 小节两排 Trace 直接右划，89 小节尾端恢复全宽闪动 |
 | `0668_expert` | [ネクラチューンサーカス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0668_expert.c2s&title=%E3%83%8D%E3%82%AF%E3%83%A9%E3%83%81%E3%83%A5%E3%83%BC%E3%83%B3%E3%82%B5%E3%83%BC%E3%82%AB%E3%82%B9) | 0 | 56、60、104、108、112 小节双手沿引导连续换位，88～89 回到地面，快扫留划，51、63、76、99 补齐侧抬 |
 | `0668_master` | [ネクラチューンサーカス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0668_master.c2s&title=%E3%83%8D%E3%82%AF%E3%83%A9%E3%83%81%E3%83%A5%E3%83%BC%E3%83%B3%E3%82%B5%E3%83%BC%E3%82%AB%E3%82%B9) | 0 | 21、25、55、103 小节双手等距外展，29 小节向内收至同一颗 Trace，46、59、107 小节接回双手横扫和交叉；63、86 小节按原宽收放，95、105、109 小节分开上划和另一手起键；75 小节双条穿过闪动，76 小节一起抬 |
@@ -762,6 +763,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0667_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0660_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0655_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0646_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
