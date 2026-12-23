@@ -594,6 +594,7 @@
 | `0579_master` | [Worlders](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0579_master.c2s&title=Worlders) | 0 | 0、50、58、63 小节一键拉开成左右各半，13 小节三条短条各自起手，38 小节轮流按住后滑到下一处，39 小节右手一条台阶，59～62 小节条尾接到边上，64 小节中央换手，四处双抬接 AIR 线 |
 | `0580_master` | [三日月ステップ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0580_master.c2s&title=%E4%B8%89%E6%97%A5%E6%9C%88%E3%82%B9%E3%83%86%E3%83%83%E3%83%97) | 0 | 2～6 小节六处原位 Trace 改短按接上抬，13、15 小节交替短条各自起手，44、48 小节连续上划改 AIR 线挂板，34、57 小节左右各半，64 小节打键直接滑进长条 |
 | `0581_master` | [厨病激発ボーイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0581_master.c2s&title=%E5%8E%A8%E7%97%85%E6%BF%80%E7%99%BA%E3%83%9C%E3%83%BC%E3%82%A4) | 0 | 9 小节全宽来回搓，21.5～22.5 右手重复上划挂 13 块板，金键经短引导直接接抖动条，73～79 交替贴地弧，94.5 双手收放；59 小节保留左右两段抖动，之间改用五颗 FLK 向右划；93～94.25 小节保留抖动条和对侧抬手，空闲手直接横划 |
+| `0582_master` | [アンチユー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0582_master.c2s&title=%E3%82%A2%E3%83%B3%E3%83%81%E3%83%A6%E3%83%BC) | 0 | 11、15、46、50 小节边键经 Trace 扫到对侧按住再划回，接成一条滑条，18、19 小节打键滑到短按处，34 小节两条各自起手，43 小节一键拉开成左右各半，4、17、29 小节上抬接 AIR 线 |
 | `0583_append` | [アクセラレイト](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0583_append.c2s&title=%E3%82%A2%E3%82%AF%E3%82%BB%E3%83%A9%E3%83%AC%E3%82%A4%E3%83%88) | 0 | 29、57 小节抖动长条是特效，照原谱留着；去掉 29.375 小节多余引导线；9.125 小节三处描点沿一条滑动，末三颗向右划后上抬；41 小节四次从中间向外跟线，保留起手和后半节的楼梯 |
 | `0583_master` | [アクセラレイト](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0583_master.c2s&title=%E3%82%A2%E3%82%AF%E3%82%BB%E3%83%A9%E3%83%AC%E3%82%A4%E3%83%88) | 0 | 8、10.75、50.5 小节用金头接分叉，26.875 保留两条之间的拇指键，68 小节搓完抬手；42～43 小节全宽按住，瞬移接缝画线，保留尾抬 |
 | `0584_append` | [IMAWANOKIWA](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0584_append.c2s&title=IMAWANOKIWA) | 0 | 7.5、30.5 小节一个 TAP 起头的两条分叉 SLIDE，头分成左右各半；叠在 HOLD 头上的关键 TAP 并成 ExTAP 头；34～36、68～70 小节一手一条、拇指打中间照原样留着，中间键写 6-10 跨缝 ExTAP；56～59.75、71.25 小节闪宽、乱跳的长条是特效，照原谱留着；81.7 小节一次左扫的 FLK 全朝左；94.56 小节右侧关键键恢复四格，与长条相接 |
@@ -900,6 +901,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0582_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0580_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0579_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0578_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
