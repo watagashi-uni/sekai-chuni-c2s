@@ -548,6 +548,7 @@
 | `0533_master` | [転生林檎](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0533_master.c2s&title=%E8%BB%A2%E7%94%9F%E6%9E%97%E6%AA%8E) | 0 | 4 小节两手沿直边移开，17 小节保留原金键，29 小节窄扫加中继，52、56 小节双举接回弯，64 小节补齐右抬 |
 | `0534_master` | [ワールド・ランプシェード [reunion]](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0534_master.c2s&title=%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89%E3%83%BB%E3%83%A9%E3%83%B3%E3%83%97%E3%82%B7%E3%82%A7%E3%83%BC%E3%83%89%20%5Breunion%5D) | 0 | 8、20 小节双手跨空拍，32、40、69 在真打键起条，49～54 原地描点续到外侧条尾，70 两侧短按分开 |
 | `0536_master` | [Fire◎Flower (Rerec)](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0536_master.c2s&title=Fire%E2%97%8EFlower%20%28Rerec%29) | 0 | 1～9 小节减速段依引导接条，34～40 小节分开起手。43 小节定点，44、54、70 小节烟花画线。53 小节去掉叠在条头的划键，64、66 小节分开滑入和快扫 |
+| `0537_master` | [花に風](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0537_master.c2s&title=%E8%8A%B1%E3%81%AB%E9%A2%A8) | 0 | 9～15、43 小节双手外划统一为 FLK，21、26、46、72 小节断开的条按手的走向接成 SLIDE，22 小节补画帘子的褶线，39、68 小节三连宽键左右交替抬手，41、42 小节补回金键，59～62 小节双手抬起接下一对键 |
 | `0538_master` | [オールセーブチャレンジ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0538_master.c2s&title=%E3%82%AA%E3%83%BC%E3%83%AB%E3%82%BB%E3%83%BC%E3%83%96%E3%83%81%E3%83%A3%E3%83%AC%E3%83%B3%E3%82%B8) | 0 | 12、16、56、60 小节尾后外划保留，25 贴键处走短条，35、37、39 保留全宽金键，48 连接两手换位，62 从中央分开 |
 | `0540_master` | [虚無さん](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0540_master.c2s&title=%E8%99%9A%E7%84%A1%E3%81%95%E3%82%93) | 0 | 15 小节短扫保留。22～23 小节连续按中间过变速。32～37 小节新头错开抖动条。38 小节 30 次原谱上划接 AIR 线和同拍板，40、42 小节连抬落回原键 |
 | `0541_master` | [メインキャラクター](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0541_master.c2s&title=%E3%83%A1%E3%82%A4%E3%83%B3%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC) | 0 | 10～15 小节换手的三次打键错开长条中央，47 小节举左手配右边抖动条，51 小节留换手空隙，77 小节分头前快扫保留 |
@@ -890,6 +891,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0537_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0530_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0529_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0527_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
