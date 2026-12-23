@@ -577,6 +577,7 @@
 | `0691_expert` | [0.0000034](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0691_expert.c2s&title=0.0000034) | 0 | 17～18、27 小节沿引导保留折返和交叉，95～96、98～99 各四趟横扫保留划键，104～106 接着条尾转向，145 画出两条引导 |
 | `0691_master` | [0.0000034](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0691_master.c2s&title=0.0000034) | 0 | 64 小节补回向左扫，69～74 小节按四个真头接回阶梯；78～119 小节侧划接地面折返，132～135、145 小节用彩带补回闪动和交叉；90.75 小节保留四颗真实左划，98.25 小节保持七格等宽右滑；132.875 小节上划后右手按住全宽闪动；92～101 小节三串虚线各起手一次，31 个 Trace 条头改成中继点 |
 | `0692_master` | [ぼかろころしあむ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0692_master.c2s&title=%E3%81%BC%E3%81%8B%E3%82%8D%E3%81%93%E3%82%8D%E3%81%97%E3%81%82%E3%82%80) | 0 | 2、4 小节折返后按住，9、11 小节合手后保留原路，13～17 小节交替接线，29、45 小节双手交叉横划再抬 |
+| `0693_master` | [erase or zero](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0693_master.c2s&title=erase%20or%20zero) | 0 | 5～6、11～12 小节双手经过 Trace 条头一路按住，18、25 小节打键直接滑进短条，54 小节双手沿引导线来回交叉，63 小节右手扫到左边再滑回右边，抬手处共九条 AIR 线 |
 | `0697_master` | [Internet Junk Junkie](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0697_master.c2s&title=Internet%20Junk%20Junkie) | 0 | 6、62、70、82 小节原地上划用四条 AIR 线和 16 块板，51～59 小节还原慢速段金色轮廓，76.75 小节双手交叉后左手抬；17、92、94 小节短移用带中继点的 SLIDE，另一手的打键和抬手照留 |
 | `0703_master` | [バイオレンストリガー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0703_master.c2s&title=%E3%83%90%E3%82%A4%E3%82%AA%E3%83%AC%E3%83%B3%E3%82%B9%E3%83%88%E3%83%AA%E3%82%AC%E3%83%BC) | 0 | 7、39 小节补外划，14 小节右侧镜像改彩带，102 小节金头分出两条 |
 | `0704_master` | [黒塗り世界宛て書簡](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0704_master.c2s&title=%E9%BB%92%E5%A1%97%E3%82%8A%E4%B8%96%E7%95%8C%E5%AE%9B%E3%81%A6%E6%9B%B8%E7%B0%A1) | 0 | 金键直接起短条，17 小节左条接全宽中继点，25 小节尾抬，28 小节沿台阶抬手，61.625、65.125 小节每步一格左滑，74～76 小节全宽按住，四次变速闪动和 92 小节故障画面只画彩带 |
@@ -767,6 +768,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0693_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0690_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0683_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0682_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
