@@ -579,6 +579,7 @@
 | `0561_master` | [プロトディスコ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0561_master.c2s&title=%E3%83%97%E3%83%AD%E3%83%88%E3%83%87%E3%82%A3%E3%82%B9%E3%82%B3) | 0 | 23、38 小节校正抬手，48～58 小节从 TAP 滑进短条，保留 64 小节减速抖动及 65～70 的金头分支 |
 | `0562_append` | [アンヘル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0562_append.c2s&title=%E3%82%A2%E3%83%B3%E3%83%98%E3%83%AB) | 0 | 43、83 小节 ExTAP 上的十字改画彩带；52～59 小节全宽引导线改成两侧 HOLD；60～68、92 小节原地引导线改成带节点的长条 |
 | `0562_master` | [アンヘル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0562_master.c2s&title=%E3%82%A2%E3%83%B3%E3%83%98%E3%83%AB) | 0 | 32、36、83 小节侧划后接散划，34～36 小节补首次抬手，56～59 小节每步两格折返，保留中途停顿，69.875 金头起条，92 小节按到末点 |
+| `0565_master` | [夏に透明](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0565_master.c2s&title=%E5%A4%8F%E3%81%AB%E9%80%8F%E6%98%8E) | 0 | 4、19、23 小节左右交替的短条各自起手，14 小节原位 Trace 改短按接上抬，25、29 小节中央分手，37 小节慢移改短滑，11、13、15 小节双抬接 AIR 线 |
 | `0566_master` | [パンダヒーロー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0566_master.c2s&title=%E3%83%91%E3%83%B3%E3%83%80%E3%83%92%E3%83%BC%E3%83%AD%E3%83%BC) | 0 | 28、30 小节按到静止描点，49 起手接短条，50 连续上划沿线挂板，67 四次跨条横扫保留 FLK，73 短按换金头 |
 | `0567_master` | [結ンデ開イテ羅刹ト骸](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0567_master.c2s&title=%E7%B5%90%E3%83%B3%E3%83%87%E9%96%8B%E3%82%A4%E3%83%86%E7%BE%85%E5%88%B9%E3%83%88%E9%AA%B8) | 0 | 6、10、12 小节内划留足行程，18～19 小节定点按住配抖动表演线，28～29 小节双弧循原引导折返。63 小节分叉分指，64 小节从两侧交替起弯，69 小节保留收拢图案 |
 | `0569_master` | [シークレット・シーカー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0569_master.c2s&title=%E3%82%B7%E3%83%BC%E3%82%AF%E3%83%AC%E3%83%83%E3%83%88%E3%83%BB%E3%82%B7%E3%83%BC%E3%82%AB%E3%83%BC) | 0 | 17 小节分两侧起条，36 左手连续折返后双抬，54 三连打沿引导起条，70 保留快扫，79 接进末尾交叉 |
@@ -894,6 +895,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0565_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0556_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0550_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0548_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
