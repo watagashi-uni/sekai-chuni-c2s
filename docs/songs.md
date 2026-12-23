@@ -534,6 +534,7 @@
 | `0643_master` | [About me](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0643_master.c2s&title=About%20me) | 0 | 23、39、64、65 小节金键归分出去的那只手；28～33、56～57 小节八条 AIR 线；36～42、60～66 小节 TAP 滑进短按并成一条；46、50 小节右移改滑条；52～55 小节六个收窄图形描边 |
 | `0644_append` | [生きる](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0644_append.c2s&title=%E7%94%9F%E3%81%8D%E3%82%8B) | 0 | 去掉 16、40、83.5 小节无意义的尾随灰线；86 小节结尾长音一手举着 |
 | `0645_master` | [深海シティアンダーグラウンド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0645_master.c2s&title=%E6%B7%B1%E6%B5%B7%E3%82%B7%E3%83%86%E3%82%A3%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%82%B0%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%89) | 0 | 短引导甩出的 FLK 全曲按引导方向划，71～72 小节三条宽滑条各自起手，42 小节左手按过三颗 Trace 再抬，43、47 小节单手连抬，78 小节起左手沿引导按到曲末 |
+| `0646_master` | [透明なパレット](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0646_master.c2s&title=%E9%80%8F%E6%98%8E%E3%81%AA%E3%83%91%E3%83%AC%E3%83%83%E3%83%88) | 0 | 2～32、85～92 小节成对的 Trace 改成顺手向的双划键，29～30、33～35 小节抬手落在重拍，74.5 小节沿鼓起的引导线按住再抬，81 小节双手抬到下一拍，58、82 小节共用头左右分指 |
 | `0647_append` | [SAN値直葬](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0647_append.c2s&title=SAN%E5%80%A4%E7%9B%B4%E8%91%AC) | 0 | 左右交替的引导线改成单手 AIR SLIDE；空小节一手举着；18 小节右扫的两格关键 Trace 并入 SLIDE；64.75、72.75 小节一手接着滑，另一手从 AIR 线落在金键上 |
 | `0647_master` | [SAN値直葬](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0647_master.c2s&title=SAN%E5%80%A4%E7%9B%B4%E8%91%AC) | 0 | 18.5 连续上划用一条 AIR 线挂 32 块板，51.875 空拍只留线，54～90 小节另一侧的长条单独起手，93～117 小节宽键在中继点外侧打，99、115 换手抬，124～129 沿短楼梯换边，130～131 接成一条，外侧三格打金键，另一侧的 FLK 照留；91～92 小节三次右划，107～108、123 小节保留金头后向内扫 |
 | `0648_master` | [Life Will Change](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0648_master.c2s&title=Life%20Will%20Change) | 0 | 2～6、34 小节金键起条，40 小节补回八倍速图案，44 小节四次中央打键左右分手，45～47 小节六次折返接成一条，保留方向划 |
@@ -759,6 +760,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0646_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0645_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0643_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0639_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
