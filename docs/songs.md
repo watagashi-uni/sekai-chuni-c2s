@@ -585,6 +585,7 @@
 | `0569_master` | [シークレット・シーカー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0569_master.c2s&title=%E3%82%B7%E3%83%BC%E3%82%AF%E3%83%AC%E3%83%83%E3%83%88%E3%83%BB%E3%82%B7%E3%83%BC%E3%82%AB%E3%83%BC) | 0 | 17 小节分两侧起条，36 左手连续折返后双抬，54 三连打沿引导起条，70 保留快扫，79 接进末尾交叉 |
 | `0570_master` | [スター](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0570_master.c2s&title=%E3%82%B9%E3%82%BF%E3%83%BC) | 0 | 2、43、51 小节分叉各留半边起手，12 小节连打旁短弧接入长条。31、33 小节四趟直扫带中继，45 小节折回上抬，53～60 小节交叠重拍移到空指侧 |
 | `0571_master` | [偽物人間40号](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0571_master.c2s&title=%E5%81%BD%E7%89%A9%E4%BA%BA%E9%96%9340%E5%8F%B7) | 0 | 1 小节沿引导内收换手，27 小节同位起手去重，28 小节高速五段接回原条留拍。39～45 小节依原方向快划，47～48 小节只随尾抬，保留结尾抖动 |
+| `0573_master` | [はじまりの未来](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0573_master.c2s&title=%E3%81%AF%E3%81%98%E3%81%BE%E3%82%8A%E3%81%AE%E6%9C%AA%E6%9D%A5) | 0 | 24 小节沿引导回扫续在长条里，29、30 小节尾后外划，38 小节四个方块改短按，58～62 小节打键直接滑进长条，51 小节音符重画，9、40、72、80 小节前双抬接 AIR 线 |
 | `0574_master` | [SToRY](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0574_master.c2s&title=SToRY) | 0 | 4 小节沿原引导渐宽折返，28、53、67 小节分叉分指，38 小节宽键改在短条旁落指，40 小节同位起手去重，65 小节按到定点 |
 | `0575_master` | [FUN!!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0575_master.c2s&title=FUN%21%21) | 0 | 4 小节地面折返，10～16、24、46、54 小节无头阶梯从第一段起滑，23 小节前三趟滑入停点、末趟右划。33～37 小节四弧在中央接中继 |
 | `0576_master` | [ファイアダンス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0576_master.c2s&title=%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2%E3%83%80%E3%83%B3%E3%82%B9) | 0 | 16 小节地面直扫，20 小节两侧划出，27 小节左扫折回停住、末趟右划。30～32 小节变速按住配表演线，32 小节中心滑向左侧。24、48 小节补连续上抬 |
@@ -895,6 +896,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0573_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0565_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0556_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0550_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
