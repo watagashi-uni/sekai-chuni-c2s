@@ -435,6 +435,7 @@
 | `0430_master` | [『んっあっあっ。』](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0430_master.c2s&title=%E3%80%8E%E3%82%93%E3%81%A3%E3%81%82%E3%81%A3%E3%81%82%E3%81%A3%E3%80%82%E3%80%8F) | 0 | 10、14 小节的描点长折返照引导线按住走，38～40 小节整排键分成两手各滑到一个描点，55～59 小节密集描点改成两手各按一条随形状变宽窄的长条，10、14、33、53 小节抬手停过空拍 |
 | `0432_master` | [強風オールバック](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0432_master.c2s&title=%E5%BC%B7%E9%A2%A8%E3%82%AA%E3%83%BC%E3%83%AB%E3%83%90%E3%83%83%E3%82%AF) | 0 | 补回相隔一个八分的成对侧划，52、60 小节整排描点改成一条整宽长条按住，49、57 小节左手抬手停过空拍 |
 | `0433_master` | [ヒアソビ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0433_master.c2s&title=%E3%83%92%E3%82%A2%E3%82%BD%E3%83%93) | 0 | 36～38 小节金键沿 Trace 接住条头，47 小节两条各自按原时刻松手，62～64 小节侧划后补齐散搓，70 小节两条尾分别延伸 |
+| `0434_master` | [1000年生きてる](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0434_master.c2s&title=1000%E5%B9%B4%E7%94%9F%E3%81%8D%E3%81%A6%E3%82%8B) | 0 | 5 小节四处短按带描点改成长按，25～26 小节金键后的小横扫补成划键，8、9、13、36 小节双抬停过空拍 |
 | `0435_master` | [リレイアウター](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0435_master.c2s&title=%E3%83%AA%E3%83%AC%E3%82%A4%E3%82%A2%E3%82%A6%E3%82%BF%E3%83%BC) | 0 | 78 小节双 HOLD 上画一次爱心，下一条内补两个小圈，92.75 小节的 16 倍速闪光用黄线画轮廓 |
 | `0437_master` | [え？あぁ、そう。](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0437_master.c2s&title=%E3%81%88%EF%BC%9F%E3%81%82%E3%81%81%E3%80%81%E3%81%9D%E3%81%86%E3%80%82) | 0 | 42～48 小节四组原地 Trace 从打键起按住，39 小节三颗快划直接向右搓，80 小节保留三次尖折和末端右抬 |
 | `0439_append` | [一千光年](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0439_append.c2s&title=%E4%B8%80%E5%8D%83%E5%85%89%E5%B9%B4) | 0 | 贯通全曲的中路长条的闪动和 2.6875 小节的锯齿边是特效，照原谱留着；11 小节引导线上的 Trace 并入右划；14～16 小节贴地侧划去掉 AIR；89.875 小节右侧松手向左扫，在最后一颗左划上抬手 |
@@ -867,6 +868,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0434_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0432_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0430_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0424_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
