@@ -537,6 +537,7 @@
 | `0520_master` | [透明エレジー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0520_master.c2s&title=%E9%80%8F%E6%98%8E%E3%82%A8%E3%83%AC%E3%82%B8%E3%83%BC) | 0 | 17～24 小节外侧按到双抬，48、88 小节条尾快速回扫，72 小节划进金头再向内划，98 小节保留三次独立起手 |
 | `0521_master` | [オーバーライド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0521_master.c2s&title=%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%89) | 0 | 10～15 小节贴地折返，45 小节同头双弧，49 小节中央一次起手，变宽后分成两条，原位不再重按；59、63 连扫回转，65 小节三次独立起手；35、39、43、47 小节从金键向外扫三颗 FLK，保留对侧 TAP |
 | `0522_append` | [WAVE](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0522_append.c2s&title=WAVE) | 0 | 18.75、38.75 小节去掉音符后面的引导线彩带；30.875、53.125、53.375 小节无判定长条尾上的关键 Trace 并入尾、不出 CHR；51.1875、55.1875 小节居中左划是左手的，补回 AUL；27～28、47～49 小节划键沿蜿蜒引导线的 AIR 线照草稿；53 小节抖动长条照原谱留着 |
+| `0522_master` | [WAVE](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0522_master.c2s&title=WAVE) | 0 | 12 小节左手沿引导线划到右侧抬手，23、24、42、43、44、51、56 小节补回连续抬手，30～31 小节停顿处双手抬起落到下一键 |
 | `0524_master` | [それでも僕らは歌うことをやめない](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0524_master.c2s&title=%E3%81%9D%E3%82%8C%E3%81%A7%E3%82%82%E5%83%95%E3%82%89%E3%81%AF%E6%AD%8C%E3%81%86%E3%81%93%E3%81%A8%E3%82%92%E3%82%84%E3%82%81%E3%81%AA%E3%81%84) | 0 | 开头还原两手波浪，14、16、18 小节小锯齿按住，29～31 小节补金弧，35 小节划进收束长条，44 和 71 小节保留横扫 |
 | `0525_master` | [アンテナ39](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0525_master.c2s&title=%E3%82%A2%E3%83%B3%E3%83%86%E3%83%8A39) | 0 | 35 小节十四个 Trace 条头接成两条连续 SLIDE，在变速里写回 HA、TSU、NE、MI、KU，另补音符、OK 和星星 |
 | `0531_master` | [メズマライザー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0531_master.c2s&title=%E3%83%A1%E3%82%BA%E3%83%9E%E3%83%A9%E3%82%A4%E3%82%B6%E3%83%BC) | 0 | 24 小节去同位重判，71 小节全宽交替留住每个地面键，74～86 小节从原键入条并接回 16 处侧划 |
@@ -885,6 +886,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0522_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0519_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0513_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0493_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
