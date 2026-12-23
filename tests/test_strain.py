@@ -294,6 +294,25 @@ class Drawing(unittest.TestCase):
         self.assertTrue(self.chart.seconds(self.hard) < peak < self.chart.seconds(self.hard + 5 * RES), peak)
         self.assertEqual(strain.curve(chart(), perform(chart())), [])
 
+    def test_who_strikes_chords_with_one_hand_up_lifts_both(self):
+        def ending(air, line=0):
+            notes, lines = [], []
+            for k, left in enumerate((True, False, True, True, False, True, False, False) * 2):
+                t = RES + k * RES // 6
+                notes += [Note('CHR', t, c, 4, air=air if (c < 8) == left else '') for c in ((0, 4, 12) if left else (0, 8, 12))]
+                notes += [Note('TAP', t + RES // 12, c, 4) for c in (3, 9)]
+                if line: lines.append(Line('CHR', [(t, 0 if left else 12, 4, 5.0, True), (t + line, 0 if left else 12, 4, 5.0, True)]))
+            return chart(notes, lines=lines)
+        def top(c): return max(x['level'] for _, x in strain.curve(c, perform(c)))
+        def plain(c): return max(strain.level(math.hypot(a, b)) for _, a, b in strain.levels(strain.costs(c, perform(c)), 0.5))
+        for c in (ending(''), chart(taps(S16, *(0, 8, 4, 12) * 16))): self.assertAlmostEqual(top(c), plain(c))
+        once, twice = ending('AIR'), ending('AIR', RES // 6)
+        self.assertGreater(top(once), plain(once) + 0.3)
+        self.assertGreater(top(twice) - plain(twice), top(once) - plain(once) + 0.2)   # the line goes on over the chord: up again after it
+        c = chart(once.notes + taps(S16, *(0, 8, 4, 12) * 16, start=6 * RES))
+        a, b, x = strain.places(c, perform(c))[0]
+        self.assertLess(a, 2 * RES)
+
     def test_the_hardest_place(self):
         a, b, x = strain.places(self.chart, perform(self.chart))[0]
         self.assertLess(a, self.hard + 2 * RES); self.assertGreater(b, self.hard)

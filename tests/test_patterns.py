@@ -59,6 +59,22 @@ class Techniques(unittest.TestCase):
     def test_4k_slower_than_a_stream_is_not_4k(self):
         for step in (30, 2 * S16): self.assertNotIn('4k', kinds(chart(taps(step, *(0, 8, 4, 12) * 6))))
 
+    def test_chords_on_the_lanes_are_4k_at_eight_notes_a_second(self):
+        def stream(step, *rows): return chart([Note('TAP', RES + k * step, 4 * lane, 4) for k, row in enumerate(rows * 6) for lane in row])
+        moving, staying = ((0, 2), (1, 3), (0, 3), (1, 2)), ((0, 2), (0, 2), (0, 3), (0, 3))
+        self.assertGreater(size(stream(30, *moving), '4k'), 5)
+        self.assertLess(size(stream(30, *staying), '4k'), size(stream(30, *moving), '4k') / 2)   # (that is 叠)
+        self.assertNotIn('4k', kinds(stream(2 * BEAT // 3, *moving)))   # 7.5 notes a second
+        off = chart([Note('TAP', n.tick, n.cell and n.cell - 2, 4) for n in stream(30, *moving).notes])
+        self.assertNotIn('4k', kinds(off))
+
+    def test_keys_as_wide_as_a_lane_off_the_lanes_are_4k_only_when_very_quick(self):
+        def weave(step): return chart(taps(step, *(0, 6, 10, 4, 12, 2, 8, 6) * 4))
+        self.assertNotIn('4k', kinds(weave(S16)))   # 0.1 s apart
+        quick, lanes = weave(12), chart(taps(12, *(0, 8, 4, 12, 0, 4, 12, 8) * 4))   # 0.05 s
+        self.assertGreater(size(quick, '4k'), 0)
+        self.assertLess(size(quick, '4k'), 0.6 * size(lanes, '4k'))
+
     def test_the_same_keys_again_are_jacks_of_one_hand(self):
         c = chart(taps(S16 * 3 // 2, *(4,) * 8))
         self.assertGreater(size(c, 'Jacks', played(c, 'L' * 8)), 0)
@@ -163,6 +179,21 @@ class Techniques(unittest.TestCase):
             return chart(notes)
         self.assertGreater(size(seesaw('LRLRLR'), 'Cyaegha'), 3 * size(seesaw('LLLLLL'), 'Cyaegha'))
 
+    def test_a_chord_for_the_hand_that_stays_down_is_cyaegha_too(self):
+        def ending(sides, step=S16 * 3 // 2, below=(3, 9), air='AIR'):   # three keys, the AIR on one side; two keys; three keys ...
+            notes = []
+            for k, side in enumerate(sides):
+                t = RES + 2 * k * step
+                notes += [Note('CHR', t, c, 4, air=air if (c < 8) == (side == 'L') else '') for c in ((0, 4, 12) if side == 'L' else (0, 8, 12))]
+                notes += [Note('TAP', t + step, c, 4) for c in below]
+            return chart(notes + [Note('TAP', RES + 2 * len(sides) * step, 6, 4)])
+        def alone(c): return [[side for _, side in run] for run in patterns.alone(View(c, perform(c)))]
+        self.assertEqual(alone(ending('LRLLRL')), [[0, 1, 0, 0, 1, 0]])
+        for c in (ending('LR'), ending('LRLR', step=BEAT), ending('LRLR', below=(6,)), ending('LRLR', below=(4, 6)), ending('LRLR', air='')): self.assertEqual(alone(c), [])
+        self.assertGreater(size(ending('LRLRLR'), 'Cyaegha'), 1.3 * size(ending('LLLLLL'), 'Cyaegha'))
+        wide = (1, 10)   # (no longer the middle: only the chords count)
+        self.assertGreater(size(ending('LRLLRL', below=wide), 'Cyaegha'), size(ending('LRLRLR', below=wide), 'Cyaegha'))   # which hand goes has to be learnt by heart
+
     def test_small_notes(self):
         def keys(width, kind='TAP'): return chart(taps(BEAT // 2, *(3, 10) * 6, width=width, kind=kind))
         self.assertEqual(only(keys(2), 'Small Notes')[0].count, 12)
@@ -184,10 +215,13 @@ class Techniques(unittest.TestCase):
         def stream(step, seconds):
             c = chart(taps(step, *(0, 8, 4, 12) * int(seconds * 60 / step)))   # (240 ticks a second)
             return c, 'Stamina', played(c, 'LR' * (len(c.notes) // 2))
-        self.assertEqual(size(*stream(BEAT, 20)), 0)
-        quick, longer = size(*stream(S16, 10)), size(*stream(S16, 20))
-        self.assertGreater(quick, 0); self.assertGreater(longer, quick)
-        spans = [(p.end - p.start) / 240 for p in only(*stream(S16, 60))]
+        for step in (BEAT, S16): self.assertEqual(size(*stream(step, 30)), 0)   # five strokes a second of a hand go on for ever
+        short, long, twice = (size(*stream(16, seconds)) for seconds in (10, 60, 120))   # seven and a half do not
+        self.assertGreater(short, 0); self.assertGreater(long, 4 * short)
+        self.assertAlmostEqual(twice / long, 2, delta=0.25)   # every second counts in full, not only the fullest
+        burst = size(*stream(12, 10))   # ten a second
+        self.assertGreater(burst, short); self.assertLess(burst, twice)
+        spans = [(p.end - p.start) / 240 for p in only(*stream(16, 60))]
         self.assertGreater(len(spans), 3); self.assertLessEqual(max(spans), patterns.LONG)   # cut, to say where
 
     def test_a_scroll_that_stands_still_is_a_hint_and_no_dimension(self):
@@ -322,7 +356,7 @@ def ordinary():
         'Tap Slides': (chart(taps(8, *range(0, 14, 2), width=2, kind='CHR')), 'L' * 7, '', 1.04),
         'Train': (chart(taps(S16 * 3 // 4, *(4,) * 12, kind='FLK')), 'L' * 12, '', 0.88),
         'Anchor Hold': (chart(taps(eighth, *(4,) * 8), held), 'L' * 8, 'L', 0.67),
-        'Stamina': (chart(taps(S16, *(4,) * 96)), 'LR' * 48, '', 0.11),
+        'Stamina': (chart(taps(16, *(0, 8, 4, 12) * 36)), 'LR' * 72, '', 0.28),
         'Gimmick': (scrolled(), 'LRLR', '', 0.72),
         'speed': (chart(taps(S16 * 5 // 6, *(0, 8, 4, 12) * 6)), 'LR' * 12, '', 0.61),
         'chords': (chart([n for a in (0, 4, 8, 12) for n in taps(eighth, *(a,) * 8)]), 'LLRR' * 8, '', 1.94),

@@ -21,6 +21,7 @@ import math
 from collections import Counter
 from c2s import RES, load_c2s
 from fingers import perform
+from patterns import View, alone
 
 UP = ('AIR', 'AUL', 'AUR')
 FRAME = 1 / 60
@@ -411,9 +412,29 @@ def features(chart, perf):
     return {k: float(v) for k, v in out.items()}
 
 
+def lifted(chart, perf, seconds):
+    """costs() as curve() and places() take them. Where one hand goes up while the other strikes a chord alone, again and again
+    (patterns.alone()), perf has the way of least work, which has to be learnt by heart; few players do, the others lift both
+    hands and bring them down on each chord (强抬). So the hands land there both, and once more where an AIR line goes on over the
+    chord: they go up to it again. features() counts perf's way: how much of this a chart has says nothing on its constant."""
+    events, view = costs(chart, perf, seconds), View(chart, perf)
+    lands = {}   # tick: seconds since the hands went up
+    for i, _ in (x for run in alone(view) for x in run):
+        r, below, on = view.rows[i:i + 3]
+        lands[below[0].t] = below[0].s - r[0].s
+        if any(l.points[0][0] == r[0].t and l.points[-1][0] > below[0].t for l in chart.lines): lands.setdefault(on[0].t, on[0].s - below[0].s)
+    if not lands: return events
+    out, struck = [], set()
+    for s, side, c, z in events:
+        if z and z.tick in lands: c = {**c, 'land': max(c['land'], 1 - lands[z.tick] / 0.3)}; struck.add((z.tick, side))
+        out.append((s, side, c, z))
+    out += [(seconds(t), side, {**dict.fromkeys(CURVES, 0.0), 'land': 1 - g / 0.3}, None) for t, g in lands.items() for side in (0, 1) if (t, side) not in struck]
+    return sorted(out, key=lambda x: (x[0], x[1], x[3] is None))
+
+
 def curve(chart, perf, step=0.5):
     """[(seconds, {'level': of both hands together, 'left', 'right'})] in constants, to draw."""
-    return [(s, {'level': level(math.hypot(a, b)), 'left': level(a), 'right': level(b)}) for s, a, b in levels(costs(chart, perf), step)]
+    return [(s, {'level': level(math.hypot(a, b)), 'left': level(a), 'right': level(b)}) for s, a, b in levels(lifted(chart, perf, clock(chart)), step)]
 
 
 def places(chart, perf, many=3, width=8, short=3):
@@ -423,7 +444,7 @@ def places(chart, perf, many=3, width=8, short=3):
     In official charts the hardest stretch stands 1.0 above the constant, 0.6 where all is about as hard and 1.5 where little else is."""
     asked, many = many, max(many, 3)
     seconds = clock(chart)
-    events = costs(chart, perf, seconds)
+    events = lifted(chart, perf, seconds)
     load = [(s, math.hypot(a, b)) for s, a, b in levels(events)]
     spans = sorted(((sum(x for _, x in load[i:i + width]) / width, load[i][0]) for i in range(max(1, len(load) - width + 1) if load else 0)), reverse=True)
     ticks = sorted((e[0], e[3].tick) for e in events if e[3])

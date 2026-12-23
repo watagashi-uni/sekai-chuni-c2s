@@ -7,7 +7,7 @@
 A passage is a stretch of one technique: from which measure to which, by which hands, how
 many notes, and its strength, how hard one of its notes is: 1 is what such notes are like
 in most official charts of level 12 and up. dimensions() makes one number a technique of
-them: what each second holds, the fullest seconds counting most (HARDEST), so that it grows
+them: what each second holds, the fullest seconds counting most (HARDEST; not so 体力), so that it grows
 with how much there is and with how hard it is, but not without end in a long chart. The
 points of a passage are its part of that number: why the chart scores as it does.
 
@@ -30,19 +30,22 @@ KINDS = {'4k': '4K', 'Keyboard': '键盘', 'Jacks': '叠', 'Xhanding': '出张',
     'speed': '手速', 'chords': '多押', 'AIR': '抬手', 'rhythm': '变拍', 'move': '大移动', 'holds': '长条'}
 HINTS = ('Gimmick',)   # something to read, not to do: no dimension
 # What one note of each is worth by the rules below, the middle one of official charts >= 12 (weighted by notes): strength 1.
-ORDINARY = {'4k': 0.722, 'Keyboard': 0.248, 'Jacks': 0.408, 'Xhanding': 1.73, 'Trill': 1.27, 'Rolls': 0.32, 'Stamina': 1.82, 'USAO': 0.636, 'Cyaegha': 0.792,
+ORDINARY = {'4k': 0.597, 'Keyboard': 0.248, 'Jacks': 0.408, 'Xhanding': 1.73, 'Trill': 1.27, 'Rolls': 0.32, 'Stamina': 0.239, 'USAO': 0.636, 'Cyaegha': 0.754,
     'Small Notes': 1.93, 'Tap Slides': 1.12, 'Anchor Hold': 0.75, 'Split Trill': 0.691, 'Tateren': 0.82, 'Train': 1.1, 'Gimmick': 1.38, 'speed': 1.84,
     'chords': 2.09, 'AIR': 0.51, 'rhythm': 0.8, 'move': 0.756, 'holds': 1.17}
 # How far each dimension can be trusted: 2A - 1, where A is how often, of two official charts within 0.2 of each other's constant,
 # the one players name the technique for has more of it (0.5 is chance): by their tags, remarks, practice lists and a skill
 # questline, each weighted by the charts it names, on the half of the open charts no rule was tuned on. Under 0.2: no dimension.
-RELIABLE = {'4k': 0.59, 'Keyboard': 0.62, 'Jacks': 0.62, 'Xhanding': 0.49, 'Trill': 0.75, 'Rolls': 0.63, 'Stamina': 0.68, 'USAO': 0.89, 'Cyaegha': 0.85,
+RELIABLE = {'4k': 0.61, 'Keyboard': 0.62, 'Jacks': 0.62, 'Xhanding': 0.49, 'Trill': 0.75, 'Rolls': 0.63, 'Stamina': 0.68, 'USAO': 0.89, 'Cyaegha': 0.85,
     'Small Notes': 0.65, 'Tap Slides': 0.75, 'Anchor Hold': 0.59, 'Split Trill': 0.75, 'Tateren': 0.72, 'Train': 0.76,
     'speed': 0.32, 'chords': 0.54, 'AIR': 0.36, 'rhythm': 0.46, 'move': 0.24, 'holds': 0.47}
 HARDEST = 0.98       # each second counts this much of the next fuller one: about the fullest 50 seconds
+WHOLE = ('Stamina',) # but of these all seconds count in full: what tires is a song that does not let go, not its one burst
+TIRED, RESTED = 5.0, 6.0    # seconds over which an arm tires and rests; efforts a second it can go on with for long
 SHAKE = 0.25         # seconds there and back: a hand rests on a SLIDE that swings by less than six keys in that time
 SWAPPED = 0.2        # a strike with the hands crossed, where each holds what the other could: they may as well hold it the other way round
 COLUMN = 3           # rows a 纵连 takes at least
+ALONE = 0.25         # seconds at most from an AIR on one side to the chord the other hand strikes alone, and from there to the next row
 JOIN, LONG = 0.6, 10.0   # seconds: passages of one kind nearer than this are one, up to so long together: a long one says little about where
 
 
@@ -221,8 +224,17 @@ def dragged(v):
     return out
 
 
+def on_lanes(hits): return sum(h.w >= 2 and h.a // 4 == (h.b - 1) // 4 for h in hits) >= 0.9 * len(hits)
+
+
+def repeats(rows):
+    """The share of these rows that have a key where the row before had one."""
+    return sum(any(over(p, q) >= 0.6 * min(p.w, q.w) for p in a for q in b) for a, b in zip(rows, rows[1:])) / (len(rows) - 1)
+
+
 def streams(v):
-    """4K and 键盘: single keys and pairs in quick rows, six rows at a time: on the four lanes, or off them or narrow."""
+    """4K and 键盘: single keys and pairs in quick rows, six rows at a time: on the four lanes, or off them or narrow. Keys as wide as
+    a lane that lie off the lanes are 4K too, but less so, where they come so quickly that nobody aims at each."""
     runs, run = [], []
     for r in map(v.struck, v.rows):
         if not r or len(r) > 3 or any(h.w > 5 for h in r): continue
@@ -237,15 +249,39 @@ def streams(v):
             places = 1 + sum(q - p > 1.2 for p, q in zip(middles, middles[1:]))
             if places < 3: continue
             dt, w = (rows[-1][0].s - rows[0][0].s) / (len(rows) - 1), wide(hits)
-            same = sum(any(over(p, q) >= 0.6 * min(p.w, q.w) for p in a for q in b) for a, b in zip(rows, rows[1:])) / (len(rows) - 1)
-            lanes = places <= 4 and sum(h.w >= 2 and h.a // 4 == (h.b - 1) // 4 for h in hits) >= 0.9 * len(hits)
-            if lanes and w >= 3.3 and dt <= 0.115 and same <= 0.3: share(lane, hits, len(hits) / 2 * swift(dt, 0.1, 0.5))
+            same, lanes = repeats(rows), places <= 4 and on_lanes(hits)
+            if w >= 3.3 and same <= 0.3 and dt <= (0.115 if lanes else 0.065): share(lane, hits, len(hits) / 2 * swift(dt, 0.1, 0.5) * (1 if lanes else 0.4))
             narrow = float(w <= 3.5) if lanes else 1 if w <= 3.8 else 0.2 if w <= 4.2 else 0.1
             if narrow and same < 1:
                 most = max(len({round(h.m) for h in hits if h.hand == side}) for side in (0, 1))   # places of one hand
                 pairs = sum(len(r) > 1 for r in rows) / len(rows)
                 share(off, hits, len(rows) / 2 * swift(dt, 0.1, 1) * narrow * (1 - same) * (1 - pairs / 2) * (1.3 if most > 2 else 1))
+    chord_streams(v, lane)
     return gather('4k', lane.values()) + gather('Keyboard', off.values())
+
+
+def chord_streams(v, lane):
+    """The rest of 4K, into lane: chords on the four lanes with single keys between them, of eight notes a second and more, slower row by
+    row than a stream. The more of a chord stays where the last one was, the less: that is 叠."""
+    runs, run = [], []
+    for r in map(v.struck, v.rows):
+        if not r: continue
+        fits = len(r) <= 4 and all(2 <= h.w <= 5 for h in r)
+        if run and (not fits or r[0].s - run[-1][0].s > 0.23): runs.append(run); run = []
+        if fits: run.append(r)
+    for run in runs + [run]:
+        for i in range(0, len(run) - 3, 3):
+            rows = run[i:i + 6]
+            hits = [h for r in rows for h in r]
+            middles = sorted({h.m for h in hits})
+            if not on_lanes(hits) or wide(hits) < 3.3 or sum(q - p > 1.2 for p, q in zip(middles, middles[1:])) < 2: continue
+            gaps = [q[0].s - p[0].s for p, q in zip(rows, rows[1:])]
+            density = (len(hits) - len(rows[-1])) / sum(gaps)
+            if density < 8 or sum(len(r) > 1 for r in rows) < 0.3 * len(rows): continue
+            if max(gaps) <= 0.14 and sum(gaps) <= 0.115 * len(gaps) and max(map(len, rows)) <= 3 and repeats(rows) <= 0.3: continue   # (a stream: it has its share)
+            at = [{h.a // 4 for h in r} for r in rows]
+            stays = sum(len(p & q) / len(q) for p, q in zip(at, at[1:])) / len(gaps)
+            share(lane, hits, 0.7 * len(hits) / 2 * swift(1 / density, 0.1, 1) * (1 - stays))
 
 
 def share(marks, hits, load):
@@ -355,8 +391,26 @@ def circles(v):
     return [passage('USAO', [h for h, _ in c], sum(w for _, w in c) * swift(pace([h for h, _ in c]), 0.35, 1, 3)) for c in going if len(c) > 1]
 
 
+def alone(v):
+    """Where one hand goes up and the other has to strike a chord by itself right after, three times or more: [[(row with the AIR, 0: the
+    left side goes up, 1: the right)]]. Who has not learnt which hand goes when lifts both of them at each chord (强抬), which wears out."""
+    out, run = [], []
+    for i, (r, below, on) in enumerate(zip(v.rows, v.rows[1:], v.rows[2:])):
+        up, flat = [h for h in r if h.up], [h for h in r if not h.up]
+        if not up or not flat or all(h.kind == 'FLK' for h in up): continue
+        if not (0.07 <= below[0].s - r[0].s <= ALONE and 0.07 <= on[0].s - below[0].s <= ALONE): continue
+        if len(below) < 2 or max(h.b for h in below) - below[0].a < 8 or any(h.up for h in below) or all(id(h) in v.rubbed for h in below): continue
+        if min(h.a for h in flat) >= max(h.b for h in up) - 0.5: side = 0
+        elif max(h.b for h in flat) <= min(h.a for h in up) + 0.5: side = 1
+        else: continue
+        if run and r[0].s - v.rows[run[-1][0]][0].s > 0.8: out.append(run); run = []
+        run.append((i, side))
+    return [c for c in out + [run] if len(c) >= 3]
+
+
 def seesaws(v):
-    """Cyaegha配置: both sides, one of them with an AIR; the middle; both sides, the AIR on the other one; the middle ..."""
+    """Cyaegha配置: both sides, one of them with an AIR; the middle; both sides, the AIR on the other one; the middle ... And the same with
+    chords for the middle (alone()): harder where the side changes, and where it does not do so as regularly as before."""
     runs, run = [], []
     for r in v.rows:
         up = [h for h in r if h.up]
@@ -371,6 +425,10 @@ def seesaws(v):
         hits, sides = [h for h, _ in run], [w for _, w in run if w != 'C']
         swaps = sum(a != b for a, b in zip(sides, sides[1:]))
         out.append(passage('Cyaegha', hits, (2 * swaps + 0.3 * len(run)) * swift(pace(hits), 0.18, 1)))
+    for run in alone(v):
+        load, swaps = 0.0, [None] + [a != b for (_, a), (_, b) in zip(run, run[1:])]
+        for k, (i, _) in enumerate(run): load += 0.6 * (1 + bool(swaps[k]) + (k > 1 and swaps[k] != swaps[k - 1])) * swift(v.rows[i + 1][0].s - v.rows[i][0].s, 0.18, 1)
+        out.append(passage('Cyaegha', [v.rows[j][0] for i, _ in run for j in (i, i + 1)], load))
     return out
 
 
@@ -410,7 +468,8 @@ def elsewhere(v, i, hit, a, b, held):
 
 
 def stamina(v):
-    """体力: how many strokes a second an arm makes over some five seconds, beyond four: wide ones count more, the same keys again and lifts double."""
+    """体力: what an arm does a second over the last TIRED seconds or so, beyond RESTED, for as long as it does. A stroke is one effort,
+    a wide one up to 1.4, the same keys again and a lift two, what is rubbed a quarter."""
     acts = ([], [])
     for i, r in enumerate(v.rows):
         for side in (0, 1):
@@ -423,9 +482,10 @@ def stamina(v):
     marks = []
     for side in (0, 1):
         level = before = 0.0
-        for s, t, effort in sorted(acts[side]):
-            level, before = level * math.exp((before - s) / 5) + effort / 5, s
-            if level > 4: marks.append((s, t, side, level - 4))
+        mine = sorted(acts[side])
+        for (s, t, effort), after in zip(mine, [s for s, *_ in mine[1:]] + [math.inf]):
+            level, before = level * math.exp((before - s) / TIRED) + effort / TIRED, s
+            if level > RESTED: marks.append((s, t, side, (level - RESTED) * min(1.0, after - s)))
     out, run = [], []
     for m in sorted(marks) + [(math.inf, 0, 0, 0.0)]:
         if run and (m[0] - run[-1][0] > 2 or m[0] - run[0][0] > LONG):
@@ -570,7 +630,7 @@ def find(chart, perf, view=None):
 
 def points(chart, passages):
     """What each passage adds to the dimension of its kind, in the order given: strength times count, spread
-    over its seconds; of one kind the fullest second counts whole and each further one HARDEST of the one before."""
+    over its seconds; of one kind the fullest second counts whole and each further one HARDEST of the one before (of WHOLE all do)."""
     out = [0.0] * len(passages)
     for kind in {p.kind for p in passages}:
         seconds = {}
@@ -580,7 +640,7 @@ def points(chart, passages):
             n = int(b - a) + 1
             for k in range(n): seconds.setdefault(int(a) + k, []).append((i, p.strength * p.count / n))
         for k, second in enumerate(sorted(seconds.values(), key=lambda x: -sum(w for _, w in x))):
-            for i, w in second: out[i] += w * HARDEST ** k
+            for i, w in second: out[i] += w * (1 if kind in WHOLE else HARDEST ** k)
     return out
 
 
