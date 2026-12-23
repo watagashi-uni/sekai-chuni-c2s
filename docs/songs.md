@@ -523,6 +523,7 @@
 | `0627_master` | [テトリス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0627_master.c2s&title=%E3%83%86%E3%83%88%E3%83%AA%E3%82%B9) | 0 | 11 小节防提前误触，12、25 小节保留字形并去重。39、43 小节出尾快划，44～47 小节内划接变宽中继，48 小节交叉汇合后划出。54～55 小节左手定点收窄，58～59 小节补 SOS |
 | `0628_master` | [モニタリング](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0628_master.c2s&title=%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0) | 0 | 43、44 小节实键起头的往返引导改沿地面折返，38 小节共用头左右分指后双抬，64、65 小节条尾快划接进下一条 |
 | `0631_master` | [天才ロック](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0631_master.c2s&title=%E5%A4%A9%E6%89%8D%E3%83%AD%E3%83%83%E3%82%AF) | 0 | 2、6、52～56 小节沿原线交叉，67 小节保留往返和换手，77～80 小节两手轮流停住，97 小节左手按条、右手抬起落到抖动条 |
+| `0632_master` | [Surges](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0632_master.c2s&title=Surges) | 0 | 1～8、33～38 小节停着的引导线改为按住，29～31、43 小节与 67～68 小节的横扫连成滑条，金键后的错位 Trace 改 FLK，26、42、44、45～48 小节加 10 条 AIR 线 |
 | `0633_master` | [庭師のおはなしによると](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0633_master.c2s&title=%E5%BA%AD%E5%B8%AB%E3%81%AE%E3%81%8A%E3%81%AF%E3%81%AA%E3%81%97%E3%81%AB%E3%82%88%E3%82%8B%E3%81%A8) | 0 | 1 小节闪动只画彩带，19 小节等宽慢移，末段沿原节点加快，87～88 小节四处尾抬接新条，92 小节接回横扫 |
 | `0635_append` | [ありのままのストーリーを](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0635_append.c2s&title=%E3%81%82%E3%82%8A%E3%81%AE%E3%81%BE%E3%81%BE%E3%81%AE%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E3%82%92) | 0 | 0.5 小节从 Trace 贴地滑到右边再抬；12.75、55.625 小节上划由长条尾抬手；50 小节闪动笔画补彩带；69、71 小节补黄头；73.75 小节双条外扫后抬；76.9 小节短条后五颗 FLK 直接左划 |
 | `0636_master` | [エクスプロウル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0636_master.c2s&title=%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%97%E3%83%AD%E3%82%A6%E3%83%AB) | 0 | 23、59 小节保留双条交换，47 小节三趟地面左滑，66 小节六次上划用划起和五块板，68 小节条尾只留引导线 |
@@ -754,6 +755,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0632_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0628_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0778_append` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
 | `0778_master` | 2026-12-20 新转，还没试；`hands.py` 没报打不了 |
