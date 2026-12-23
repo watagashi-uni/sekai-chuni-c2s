@@ -467,6 +467,7 @@
 | `0457_append` | [Supernova](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0457_append.c2s&title=Supernova) | 0 | 13～15 小节一手按两条、另一手抬；21、27、43 小节双条合拢后沿 Trace 外扫再侧抬；37 小节扫入黄头；55 小节收尾两条 AIR 线沿引导线展开 |
 | `0457_master` | [Supernova](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0457_master.c2s&title=Supernova) | 0 | 21／27／43 小节两手汇合后沿 Trace 甩向两边，33 小节左右轮流的三条弧各留起头，37 小节从正中滑到两边按住，40.75 与 54 小节停住的引导线按住，32.7083、36.7083、48.7083、52.7083 四处双手抬起落到下一段 |
 | `0458_master` | [抜錨](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0458_master.c2s&title=%E6%8A%9C%E9%8C%A8) | 0 | 8、62 小节双抬和全宽上抬接落点。40～41 小节短扫顺入定点，45、68 小节两臂从中央分开起手，保留回弯和双抬 |
+| `0460_master` | [LEADER](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0460_master.c2s&title=LEADER) | 0 | 7.875／55.875 小节两手接力处各留起头，41 小节两次横扫逐个划，46～47 小节四条引导线与按住的滑条交叉、写成滑条并在末尾抬手，35.375、46.375、47.375、49.375、51.75 小节上划接 AIR 线 |
 | `0461_master` | [おどロボ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0461_master.c2s&title=%E3%81%8A%E3%81%A9%E3%83%AD%E3%83%9C) | 0 | 1、6、17 小节补图案。44、90 小节把无须重按的分支接回原条，62～64 小节小幅划动带中继，69～78 小节外扫保留。补齐 50、93 小节双抬 |
 | `0462_master` | [レッドランドマーカー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0462_master.c2s&title=%E3%83%AC%E3%83%83%E3%83%89%E3%83%A9%E3%83%B3%E3%83%89%E3%83%9E%E3%83%BC%E3%82%AB%E3%83%BC) | 0 | 2～9 小节中间闪点用金键，33、81 小节定点接回原条。51 小节快扫保留，57 小节右手按住看表演线，56、61 小节补齐侧抬 |
 | `0465_append` | [嬢王](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0465_append.c2s&title=%E5%AC%A2%E7%8E%8B) | 0 | 1.875 小节原地连续 Trace 改成短 HOLD；43 小节两侧照原谱的短 HOLD、ExTAP 头；24～26 小节两侧短长条交替时去掉压在按住长条上的划键；27.5 小节分叉抖动的 SLIDE 是特效，照原谱留着；53.75～56.5 小节 HOLD 照原宽；66.8～67.75、77 小节慢慢挪的窄 Trace 改成窄 SLIDE；80 小节 1/32 折返的密集 Trace 改成一条 SLIDE；88 小节刷进长条的头写 ExTAP |
@@ -874,6 +875,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0460_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0457_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0455_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0445_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
