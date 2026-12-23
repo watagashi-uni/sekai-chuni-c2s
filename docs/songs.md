@@ -416,6 +416,7 @@
 | `0412_master` | [デビルじゃないもん](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0412_master.c2s&title=%E3%83%87%E3%83%93%E3%83%AB%E3%81%98%E3%82%83%E3%81%AA%E3%81%84%E3%82%82%E3%82%93) | 0 | 3～6 小节瞬移短条只画闪光，18、26 小节慢滑收在原位，53 小节地面回弯。75 小节沿左条尾向右接入 Trace 条头，中间不重按 |
 | `0413_master` | [さよならプリンセス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0413_master.c2s&title=%E3%81%95%E3%82%88%E3%81%AA%E3%82%89%E3%83%97%E3%83%AA%E3%83%B3%E3%82%BB%E3%82%B9) | 0 | 17.75 小节原地描点按黄头短条，70、90 小节等宽往返在中继点尖折，86.75 小节两个无头短按用金头 |
 | `0414_master` | [HERO](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0414_master.c2s&title=HERO) | 0 | 44.25 小节跳位落在正拍，防止读回时两弧接错尾，45、47、78、80 小节脉冲边缘按时给金键让位 |
+| `0415_master` | [ラッキー☆オーブ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0415_master.c2s&title=%E3%83%A9%E3%83%83%E3%82%AD%E3%83%BC%E2%98%86%E3%82%AA%E3%83%BC%E3%83%96) | 0 | 14、34、56 小节两条滑条收尾双抬停过空拍落在下一对键，26、28、30 小节隔 0.24 秒的侧划补回草稿减掉的抬手 |
 | `0416_master` | [limbo](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0416_master.c2s&title=limbo) | 0 | 开头八小节按住两侧锯齿，在第 4 小节换手，44～45 小节八条短按分开，46～48 小节折返连到右划 |
 | `0417_master` | [くうになる](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0417_master.c2s&title=%E3%81%8F%E3%81%86%E3%81%AB%E3%81%AA%E3%82%8B) | 0 | 31、40、44、53 小节双举按下一拍平移。45～48 小节四次向内直划，57 小节左键按到与右条一起外抬，四组交叉引导画成无判定线 |
 | `0418_master` | [金木犀](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0418_master.c2s&title=%E9%87%91%E6%9C%A8%E7%8A%80) | 0 | 26、48 小节恢复成对抬手，50 小节保留渐宽四连抬。39、40 小节双线移位，45、55 小节双举按摇摆节奏右手先落 |
@@ -861,6 +862,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0415_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0402_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0400_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0398_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
