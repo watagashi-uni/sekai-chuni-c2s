@@ -657,6 +657,7 @@
 | `0788_master` | [アンチサイノウ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0788_master.c2s&title=%E3%82%A2%E3%83%B3%E3%83%81%E3%82%B5%E3%82%A4%E3%83%8E%E3%82%A6) | 0 | 4～7 小节在地面跟线折返，27 小节原地五次上划一线按住，36、38 小节无头折线只画轨迹，51、53、55 小节从外抬接 AIR 线折回 |
 | `0791_master` | [シティライツ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0791_master.c2s&title=%E3%82%B7%E3%83%86%E3%82%A3%E3%83%A9%E3%82%A4%E3%83%84) | 0 | 5～11、31～41、49～59 小节带上划的金键恢复抬手，全宽双划拆给两手，24～28 小节还原 HOLD 并向内划，34 小节重画谱号和音符，47.75 小节四个金头左右轮流，48.25～49 小节三次全宽上划改线上挂板 |
 | `0793_master` | [バカ通信](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0793_master.c2s&title=%E3%83%90%E3%82%AB%E9%80%9A%E4%BF%A1) | 0 | 8、62、106 小节引导走地面，41、79 小节连续上划改 AIR 线挂板，48～58 小节短扫留 FLK，75、76 六次按住收放，103 小节一笔接到底 |
+| `0794_master` | [デロスサントス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0794_master.c2s&title=%E3%83%87%E3%83%AD%E3%82%B9%E3%82%B5%E3%83%B3%E3%83%88%E3%82%B9) | 0 | 2.6 小节 Trace 接成短滑条，18、19、25 小节两条斜线分归两手，37～52 小节条尾的 Trace 并进条尾、带划的改抬手，46～52 小节轮流出 AIR 线，19、50、52、54～55 小节补画脸和字 |
 | `0795_master` | [一億年恋してる](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0795_master.c2s&title=%E4%B8%80%E5%84%84%E5%B9%B4%E6%81%8B%E3%81%97%E3%81%A6%E3%82%8B) | 0 | 10、28～29、37 小节地面引导留转折，35 和 67 同一条斜线收尾上抬，40.5 新头贴着 HOLD 外侧，58、71、87 小节按住过描点；37.5 小节右侧真实打键由空手接；25.75 小节从左边金键按住四颗 Trace，接收窄条直到抬手 |
 | `0796_master` | [ジグソーパズル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0796_master.c2s&title=%E3%82%B8%E3%82%B0%E3%82%BD%E3%83%BC%E3%83%91%E3%82%BA%E3%83%AB) | 0 | 装饰长条：拼图块接回一条 SLIDE，按住的长条上用黑色彩带画 1、2、3；十字和碎掉的爱心手改 |
 | `0797_master` | [ラプラスショコラ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0797_master.c2s&title=%E3%83%A9%E3%83%97%E3%83%A9%E3%82%B9%E3%82%B7%E3%83%A7%E3%82%B3%E3%83%A9) | 0 | 1 小节两手起头，内层只画线。13～14 小节随条尾抬手，29、41、49 小节保留地面折返，46 小节五颗 Trace 原地按住，54～55 小节两手同向顺划 |
@@ -786,6 +787,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0794_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0791_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0769_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0764_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
