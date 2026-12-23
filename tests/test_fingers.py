@@ -101,6 +101,27 @@ class Fingers(unittest.TestCase):
         self.assertTrue(RES + BEAT < moved.held[1][0] <= RES + 3 * BEAT and moved.held[1][2])
         self.assertEqual(self.hands(c), 'R' * 5)
 
+    def test_one_hand_holds_two_that_meet_while_the_other_goes_round(self):
+        # Two wide ones over the whole slider, an AIR now at one side and now at the other, keys in the middle between them:
+        # a hand that holds cannot go up, so one holds both and strikes the middle (TECHNOPOLIS 2085, Gate of Fate).
+        def play(air, step=BEAT // 2, sides=(10, 0), middle=6):
+            beats = range(1, 13)
+            c = chart([Note('CHR' if k % 2 else 'TAP', RES + step * k, sides[k // 2 % 2] if k % 2 else middle, 6 if k % 2 else 4, air if k % 2 else '') for k in beats],
+                      [hold(RES, RES + step * 13, 0, 8), hold(RES, RES + step * 13, 8, 8)])
+            p = perform(c)
+            return fingers.posts(c, c.seconds), [x for x in p.touches if x.held], [x for x in p.touches if not x.held]
+        found, held, struck = play('AIR')
+        self.assertEqual(len(found), 1)
+        at = lambda x: [h for t, h, _ in x.held if t <= RES + BEAT][-1]
+        self.assertEqual(at(held[0]), at(held[1])); keeps = at(held[0])
+        self.assertTrue(all(x.hand == (keeps if x.width == 4 else 1 - keeps) for x in struck), [(x.cell, x.hand) for x in struck])
+        self.assertTrue(any(x.crossed for x in struck))
+        # With no AIR each hand holds its own, and so it does where one hand has no time to go round, or nothing comes in the middle.
+        for kw in (dict(air=''), dict(air='AIR', step=BEAT // 6), dict(air='AIR', middle=2)):
+            with self.subTest(**kw): self.assertEqual(play(**kw)[0], [])
+        _, held, _ = play('')
+        self.assertEqual({at(x) for x in held}, {0, 1})
+
     def test_a_trill_keeps_two_fingers(self):
         # 0.083 s: the finger that struck a key strikes it again, no third one joins in.
         c = chart(taps(BEAT // 6, *(9, 11) * 8, width=2, start=RES + BEAT), [hold(RES, 3 * RES, 0, 3)])

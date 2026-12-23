@@ -51,7 +51,7 @@ AROUND = ('4k', 'Rolls', 'Keyboard', 'speed', 'Trill', 'Split Trill', 'rhythm', 
     'AIR', 'USAO', 'Cyaegha', 'Train', 'Tap Slides', 'Small Notes')
 # A tag is given from this mean of score and relative + 50 on. So as many tagged official charts get it as have it in the sheet;
 # about two of three are the same ones, of Stamina, USAO, Cyaegha and Tateren one of two.
-TAGS = {'4k': 75, 'Keyboard': 71, 'Jacks': 54, 'Xhanding': 56, 'Trill': 44, 'Rolls': 67, 'Stamina': 88, 'USAO': 79, 'Cyaegha': 90, 'Small Notes': 74,
+TAGS = {'4k': 75, 'Keyboard': 71, 'Jacks': 54, 'Xhanding': 56, 'Trill': 44, 'Rolls': 67, 'Stamina': 89, 'USAO': 79, 'Cyaegha': 90, 'Small Notes': 74,
     'Tap Slides': 50, 'Anchor Hold': 63, 'Split Trill': 53, 'Tateren': 83, 'Train': 52}
 
 

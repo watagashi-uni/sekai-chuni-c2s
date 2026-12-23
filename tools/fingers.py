@@ -107,6 +107,14 @@ ALONG = 0.5          # of what it costs a hand to be on the other half or across
 ALSO = 1.0           # another key, or another run in turn with it, by the hand that rubs
 CIRCLE = 2.5         # the up-flick and the key with a down-AIR beside it by a hand each (布)
 SHARED = 0.8         # a key of a trill on one side by the hand that is busy at the other side
+# Two long notes that meet in the middle, held by one hand while the other one strikes both sides (posts()):
+ROUND = 0.2          # seconds from a key at one side to one at the other that one hand has time for
+KEYS = 3             # so many keys between them, for the hand that holds
+SPLIT = 12.0         # a second: each hand holds one of them all the same
+CROSSING = 0.3       # of what it costs the other hand to be on the far side or across
+MIDST = 4.0          # a key in the middle struck by that hand
+ASIDE = 4.0          # one at a side struck by the hand that holds
+RELAY = 10.0         # they go on to the other hand on the way
 
 
 def hurry(dt, limit=AGAIN, most=14.0):
@@ -154,7 +162,7 @@ def motions(chart):
       'trill'  two places in turn at one side, while the other hand is busy further off than it reaches
       'swipe', 'fling'  flicks one way off a key or a long note (swipes())
     circles: {(tick, a, b): (a, b)}: an up-flick and the key with a down-AIR beside it, each the
-    other's: the hand comes down on one and leaves over the other (布). And the flicks swipes() names."""
+    other's: the hand comes down on one and leaves over the other (布). And the flicks swipes() names, and posts()."""
     known = {}
     sec = lambda t: known[t] if t in known else known.setdefault(t, chart.seconds(t))
     rows, circles = {}, {}
@@ -198,7 +206,7 @@ def motions(chart):
     for k, v in more.items():
         if links.get(k, ('roll',))[0] == 'roll': links[k] = v
     for k, v in trills(chart, sec).items(): links.setdefault(k, v)
-    return links, circles, flung
+    return links, circles, flung, posts(chart, sec)
 
 
 def swipes(chart, sec):
@@ -245,6 +253,44 @@ def passing(longs, keys):
                 if abs(d) < 2: continue
                 if last and last * d < 0: out.add(near[1])
                 last, near = d, None
+    return out
+
+
+def posts(chart, sec):
+    """[(from tick, to tick, {long notes})]: two long notes lie over the two halves and meet in the middle, and keys to
+    both sides go up. No hand that holds one can do those, so one holds both, where they meet, and strikes what comes
+    there, while the other one goes from side to side for all the rest (TECHNOPOLIS 2085)."""
+    longs, seen = [(i, l) for i, l in enumerate(chart.longs) if l.kind != 'GUIDE' and l.last - l.tick >= RES // 2], {}
+    for i, l in longs:
+        for j, m in longs:
+            if i == j: continue
+            for t in range(max(l.tick, m.tick), min(l.last, m.last) + 1, 12):
+                (a, w), (b, u) = l.at(t), m.at(t)
+                if a < b and abs(a + w - b) <= 2 and 12 <= a + w + b <= 20 and min(w, u) >= 4: seen.setdefault(t, set()).update((i, j))
+    if not seen: return []
+    spans = []
+    for t in sorted(seen):
+        if spans and t - spans[-1][1] <= BEAT // 2: spans[-1][1] = t; spans[-1][2] |= seen[t]
+        else: spans.append([t, t, set(seen[t])])
+    out = []
+    for start, end, pair in spans:
+        if end - start < RES // 2: continue
+        keys = [(n.tick, n.cell, n.cell + n.width, n.air in UP) for n in chart.notes if n.kind != 'AIR' and start <= n.tick <= end]
+        for i, l in longs + [(i, l) for i, l in enumerate(chart.longs) if l.kind != 'GUIDE' and l.last - l.tick < RES // 2]:
+            if i in pair: continue
+            for t, up in ((l.tick, False), (l.last, True)):
+                a, w = l.at(t)
+                if start <= t <= end and (not up or l.air in UP): keys.append((t, a, a + w, up))
+        middle = [t for t, a, b, up in keys if not up and min(b, 9) - max(a, 7) >= 1]
+        sides = sorted({(t, a + b >= 16, up) for t, a, b, up in keys if up or min(b, 9) - max(a, 7) < 1})
+        runs = [[start, None, []]]   # from, to, which sides go up: as long as one hand gets there in time
+        for k, (t, side, up) in enumerate(sides):
+            if k and side != sides[k - 1][1] and sec(t) - sec(sides[k - 1][0]) < ROUND:
+                runs[-1][1] = sides[k - 1][0]
+                runs.append([t, None, []])
+            if up: runs[-1][2].append(side)
+        runs[-1][1] = end
+        out += [(a, b, pair) for a, b, ups in runs if len(set(ups)) == 2 and sum(a <= t <= b for t in middle) >= KEYS]
     return out
 
 
@@ -298,7 +344,7 @@ class Comfort:
         self.now = self.before = 0.0
         self.asked = None
         self.saved, self.first, self.next = {}, saved or {}, 0
-        self.links, self.circles, self.flung = motion or motions(chart)
+        self.links, self.circles, self.flung, self.posts = motion or motions(chart)
         self.rising = {}   # AIR lines by the tick they start at: a, b, when they end
         for l in chart.lines:
             t, c, w = l.points[0][:3]
@@ -327,6 +373,10 @@ class Comfort:
             self.path[i, t] = (c, c + w)
         return self.path[i, t]
 
+    def post(self, t):
+        """The long notes of posts() that one hand should hold at t, or nothing."""
+        return next((pair for a, b, pair in self.posts if a <= t <= b), ()) if self.posts else ()
+
     def swing(self, i, t):
         """Keys a second that long note i moves at t, there and back counted: a zigzag stands still at no turn."""
         if (i, t) not in self.swings:
@@ -347,6 +397,7 @@ class Comfort:
     def passed(self, i, t, side, mine):
         """What it costs that this hand takes over long note i at t from the other one."""
         a, b = self.keys(i, t)
+        if self.posts and i in self.post(t): return RELAY
         if any(min(st[1], b) - max(st[0], a) >= 2 for st in mine): return LANDED
         cost, d = PASSED + min(3.0, 0.1 * self.swing(i, t)), 1 if side else -1
         return min(cost, CAUGHT) if self.drift(i, t) * d > 4 and (a + b - 16) * d > -6 else cost
@@ -457,6 +508,10 @@ class Comfort:
         if l and r or len(l) > 1 or len(r) > 1:
             if (l, r, t) not in self.grips: self.grips[l, r, t] = self.grip(l, r, t)
             each, alone, across, parting = self.grips[l, r, t]
+            pair = self.post(t)
+            if pair:
+                if any(i in pair for i in l) and any(i in pair for i in r): each += SPLIT
+                elif alone is not None: alone = None   # (that is how it is meant to be)
             if alone is not None:
                 there = out[1 - alone]
                 idle = there[3] <= s and (not there[1] or s - there[1][-1][0] >= PRESENT)
@@ -493,7 +548,12 @@ class Comfort:
             for k in keys:
                 if self.circles.get((t, *k), keys[0]) not in keys: cost += CIRCLE / 2
         # beside the long notes it holds: so much a key, however many it holds
-        if holds:
+        pair = self.post(t)
+        post = sum(i in pair for i in holds) > 1 if pair else False
+        rounds = not post and sum(i in pair for i in other_holds) > 1 if pair else False
+        if rounds: cost += MIDST * sum(st[2] not in UP and min(st[1], 9) - max(st[0], 7) >= 1 for st in mine)
+        if post: cost += 0.2 * alone + ASIDE * sum(min(st[1], 9) - max(st[0], 7) < 1 for st in mine)
+        elif holds:
             far = [max(a - q, p - b) for p, q in [self.keys(i, t) for i in holds] if q - p < WIDE or not all(u < q and p < v for u, v in keys)]   # (struck on a wide one: anywhere over it)
             cost += BUSY * alone + spread(max(far)) + min(2.5, 0.05 * max(self.swing(i, t) for i in holds)) if far else 0.2
             if far:
@@ -519,7 +579,7 @@ class Comfort:
         for u, v in keys:
             mid = min((v - u) / 2, 2.5)   # it strikes a wide one towards its own side
             far = u + mid - 8 if side == 0 else 8 - v + mid
-            if far > 0: cost += 0.25 * far * (ALONG if going else 1.0)
+            if far > 0: cost += 0.25 * far * (CROSSING if rounds else ALONG if going else 1.0)
             elif far == 0 and side == 0: cost += 0.02
         # again so soon
         if going: cost += RUBBED * rough
@@ -551,11 +611,11 @@ class Comfort:
         if s - up < RISE and going not in ('swipe', 'drag'): cost += LIFTED * hurry(s - up, RISE, 7.0)
         if line > s + 0.05 and other_line <= s + 0.05: cost += AWAY   # it keeps an AIR line up
         # and the other hand
-        pair = (lambda k, o: jam(k, o)) if (side == 0) != swapped else (lambda k, o: jam(o, k))
-        if side == 0 and now[1]: cost += 1.5 * max(pair(k, (st[0], st[1])) for k in keys for st in now[1])
+        side_by = (lambda k, o: jam(k, o)) if (side == 0) != swapped else (lambda k, o: jam(o, k))
+        if side == 0 and now[1]: cost += 1.5 * max(side_by(k, (st[0], st[1])) for k in keys for st in now[1]) * (CROSSING if post or rounds else 1.0)
         def over(o):   # across a hand at o: getting there costs, not each key struck there
-            c = max(pair(k, o) for k in keys) * (ALONG if going else 1.0)
-            return STAY * c if c >= 2.75 and not going and hits and s - hits[-1][0] < AGAIN and pair(hits[-1][1], o) >= 2.75 else c
+            c = max(side_by(k, o) for k in keys) * (CROSSING if rounds else ALONG if going else 1.0)
+            return STAY * c if c >= 2.75 and not going and hits and s - hits[-1][0] < AGAIN and side_by(hits[-1][1], o) >= 2.75 else c
         gone = 0.0   # what the place where it let go of a long note counts for: it may be on its way already
         if other_holds:
             for i in other_holds:
@@ -567,7 +627,7 @@ class Comfort:
         if others and s - others[-1][0] < (0.15 if other_holds else PRESENT):
             last = others[-1]
             fade = 0.0 if other_holds else 1 - (s - last[0]) / PRESENT
-            if not other_left or other_left[0] < last[0]: cost += max(0.3 * fade, 1 - (s - last[0]) / 0.15) * max(pair(k, last[1]) for k in keys)
+            if not other_left or other_left[0] < last[0]: cost += max(0.3 * fade, 1 - (s - last[0]) / 0.15) * max(side_by(k, last[1]) for k in keys) * (CROSSING if rounds else 1.0)
             # The keys the other hand struck last, or the run it is in: it goes on with them.
             if min(b, last[1][1]) - max(a, last[1][0]) > 0 and not (hits and hits[-1][0] > last[0] - PRESENT and min(b, hits[-1][1][1]) - max(a, hits[-1][1][0]) > 0): cost += 0.4 * fade
             if len(others) > 1 and cost and s - last[0] < 0.09 and last[0] - others[-2][0] < 0.09:
@@ -581,7 +641,7 @@ class Comfort:
             for u, o, *_ in others:
                 if t0 < u < s:
                     f = (u - t0) / (s - t0)
-                    cost += pair((p + (a - p) * f, q + (b - q) * f), o)
+                    cost += side_by((p + (a - p) * f, q + (b - q) * f), o) * (CROSSING if rounds else 1.0)
         return cost
 
 

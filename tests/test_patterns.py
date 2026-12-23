@@ -154,6 +154,8 @@ class Techniques(unittest.TestCase):
         c = chart(taps(BEAT, 6, 6, 6, 6))
         self.assertEqual(size(c, 'Xhanding', played(c, 'LRLR')), 0)
         self.assertGreater(self.crossed(), 1)
+        pair = [hold(RES, 2 * RES, 0, 8), hold(RES, 2 * RES, 8, 8)]   # a hand that holds two cannot make room
+        self.assertAlmostEqual(self.crossed(pair, 'LL') / self.crossed(pair[:1], 'L'), (1 + patterns.PINNED) / 2, delta=0.1)   # (half of them are the other hand's)
         self.assertGreaterEqual(self.crossed([hold(RES - BEAT, 3 * RES, 13, 3)], 'L'), self.crossed())   # the other one has to go round it
 
     def test_hands_that_need_not_be_crossed_hardly(self):
@@ -193,6 +195,10 @@ class Techniques(unittest.TestCase):
         self.assertGreater(size(ending('LRLRLR'), 'Cyaegha'), 1.3 * size(ending('LLLLLL'), 'Cyaegha'))
         wide = (1, 10)   # (no longer the middle: only the chords count)
         self.assertGreater(size(ending('LRLLRL', below=wide), 'Cyaegha'), size(ending('LRLRLR', below=wide), 'Cyaegha'))   # which hand goes has to be learnt by heart
+        def lifted(sides, **kw): v = View(c := ending(sides, **kw), perform(c)); return patterns.forced(v)   # whose hands do not take turns are both lifted, at every chord
+        for sides in ('LRLRLR', 'LLLLLL'): self.assertEqual(lifted(sides), {})
+        self.assertTrue(lifted('LRLLRL')); self.assertEqual({side for _, side in lifted('LRLLRL')}, {0, 1})
+        self.assertGreater(size(ending('LRLLRL' * 6), 'Stamina'), 1.3 * size(ending('LRLRLR' * 6), 'Stamina'))
 
     def test_small_notes(self):
         def keys(width, kind='TAP'): return chart(taps(BEAT // 2, *(3, 10) * 6, width=width, kind=kind))
@@ -215,10 +221,11 @@ class Techniques(unittest.TestCase):
         def stream(step, seconds):
             c = chart(taps(step, *(0, 8, 4, 12) * int(seconds * 60 / step)))   # (240 ticks a second)
             return c, 'Stamina', played(c, 'LR' * (len(c.notes) // 2))
-        for step in (BEAT, S16): self.assertEqual(size(*stream(step, 30)), 0)   # five strokes a second of a hand go on for ever
+        for step in (BEAT, 32): self.assertEqual(size(*stream(step, 120)), 0)   # four strokes a second of a hand go on for ever
         short, long, twice = (size(*stream(16, seconds)) for seconds in (10, 60, 120))   # seven and a half do not
-        self.assertGreater(short, 0); self.assertGreater(long, 4 * short)
-        self.assertAlmostEqual(twice / long, 2, delta=0.25)   # every second counts in full, not only the fullest
+        self.assertGreater(short, 0); self.assertGreater(long, 20 * short)   # an arm is not tired at once
+        self.assertTrue(1.3 * long < twice < 1.8 * long)   # and what goes on for longer counts, but not in full
+        self.assertGreater(size(*stream(S16 * 2 // 3, 60)), 4 * size(*stream(S16, 60)))   # half as fast again tires far more
         burst = size(*stream(12, 10))   # ten a second
         self.assertGreater(burst, short); self.assertLess(burst, twice)
         spans = [(p.end - p.start) / 240 for p in only(*stream(16, 60))]
@@ -356,7 +363,7 @@ def ordinary():
         'Tap Slides': (chart(taps(8, *range(0, 14, 2), width=2, kind='CHR')), 'L' * 7, '', 1.04),
         'Train': (chart(taps(S16 * 3 // 4, *(4,) * 12, kind='FLK')), 'L' * 12, '', 0.88),
         'Anchor Hold': (chart(taps(eighth, *(4,) * 8), held), 'L' * 8, 'L', 0.67),
-        'Stamina': (chart(taps(16, *(0, 8, 4, 12) * 36)), 'LR' * 72, '', 0.28),
+        'Stamina': (chart(taps(16, *(0, 8, 4, 12) * 36)), 'LR' * 72, '', 0.32),
         'Gimmick': (scrolled(), 'LRLR', '', 0.72),
         'speed': (chart(taps(S16 * 5 // 6, *(0, 8, 4, 12) * 6)), 'LR' * 12, '', 0.61),
         'chords': (chart([n for a in (0, 4, 8, 12) for n in taps(eighth, *(a,) * 8)]), 'LLRR' * 8, '', 1.94),
