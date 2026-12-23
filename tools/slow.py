@@ -12,13 +12,13 @@ do. Two things make it hard, and burden() is their product, added up over the ch
               are for show, or soon known by heart: a part of FEW rows counts half, one of less than FEWEST nothing; and where they
               lie further apart on the screen than CROWDED rows a second do at the usual speed, a stroke costs less. (Striking over a
               long note costs the same at any pace, so without that a tap now and then over one that fills the lane was the hardest of
-              all. It also tells better how differently players do.)
+              all.)
 
 The time is that of the chart: the scroll does not follow the tempo in this game, a file writes a slow part as a multiplier.
 
 The mark (score()) is beside other slow charts, unlike those of scores.py: 50 is harder in its slow parts than half of the official
-charts of 12 and up that have any, for their constant. Only one such chart in 50 has. That players differ in it by more than chance
-was seen only on the few hardest of them.
+charts of 12 and up that have any, for their constant. Only one such chart in 50 has. Players do differ in it, on the hardest of them
+more than in any technique elsewhere: who is good at one is good at others. Below the middle nothing of that is seen.
 """
 import argparse
 import bisect
