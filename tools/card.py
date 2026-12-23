@@ -23,7 +23,7 @@ from rate import rate
 from scores import PLAYER_AXES, shown
 
 # In this order around the stone every two side by side stay apart for colour-blind readers as well (OKLab over 19), any two over 5.
-COLORS = {'手指': (232, 118, 12), '交互': (30, 127, 224), '纵连': (224, 49, 79), '体力': (123, 69, 214), '手型': (224, 176, 0), '米粒': (18, 165, 190)}
+COLORS = {'键盘': (232, 118, 12), '交互': (30, 127, 224), '纵连': (224, 49, 79), '体力': (123, 69, 214), '手型': (224, 176, 0), '米粒': (18, 165, 190)}
 INK, SOFT, LINE, WHITE, QUIET = (35, 31, 58), (104, 98, 128), (217, 213, 230), (255, 255, 255), (201, 197, 214)
 WIDTH, FINE = 1080, 2
 COLUMNS = 72         # of the spectrum
@@ -34,7 +34,7 @@ CORE = 0.2           # how far out a share of 0 is, so that a stone with low cor
 LIGHT = 235          # degrees the light on the stone comes from, clockwise from the right
 # What an axis looks like, in keys: (from the left, width, from below, height) in sevenths of the picture; the last is a long note.
 PICTURES = {
-    '手指': ((0, 1.6, 0, .7), (1.8, 1.6, 1.4, .7), (3.6, 1.6, 2.8, .7), (5.4, 1.6, 4.2, .7), (3.6, 1.6, 5.6, .7)),
+    '键盘': ((0, 1.6, 0, .7), (1.8, 1.6, 1.4, .7), (3.6, 1.6, 2.8, .7), (5.4, 1.6, 4.2, .7), (3.6, 1.6, 5.6, .7)),
     '交互': ((.4, 2.4, 0, .7), (4.2, 2.4, 1.4, .7), (.4, 2.4, 2.8, .7), (4.2, 2.4, 4.2, .7), (.4, 2.4, 5.6, .7)),
     '纵连': ((2, 3, 0, .8), (2, 3, 1.25, .8), (2, 3, 2.5, .8), (2, 3, 3.75, .8), (2, 3, 5, .8), (2, 3, 6.25, .7)),
     '体力': ((0, 3, 0, .8), (4, 3, 0, .8), (1, 2, 1.8, .8), (4.6, 2, 1.8, .8), (0, 3, 3.6, .8), (4, 3, 3.6, .8), (1, 2, 5.4, .8), (4.6, 2, 5.4, .8)),

@@ -39,7 +39,7 @@ GROUPS = {'手指': ('Trill', 'Split Trill', '4k', 'Rolls', 'Keyboard', 'speed')
     '键型': ('Small Notes', 'Tap Slides', 'Train', 'USAO', 'Cyaegha', 'AIR'), '体力': ('Stamina', 'chords', 'Jacks', 'Tateren'), '节奏': ('rhythm',)}
 # For a radar, axes that go together side by side. Not on it: rhythm, which goes with nothing else; speed, which Trill and Rolls tell
 # as well; move, which is told poorly.
-AXES = {'手指': ('4k', 'Rolls', 'Keyboard'), '交互': ('Trill', 'Split Trill'), '纵连': ('Jacks', 'Tateren'), '体力': ('Stamina', 'chords'),
+AXES = {'键盘': ('4k', 'Rolls', 'Keyboard'), '交互': ('Trill', 'Split Trill'), '纵连': ('Jacks', 'Tateren'), '体力': ('Stamina', 'chords'),
     '手型': ('Anchor Hold', 'holds', 'Xhanding'), '米粒': ('Small Notes', 'Tap Slides', 'Train'), '抬手': ('AIR', 'USAO', 'Cyaegha')}
 # What a player can be told to be good or bad at. Not 布 and Cyaegha配置, which say little about how good a player is. 锁手 and 长条 are one: the two
 # marks go together (r .83), so that a player weak in one of them seems weak in both.
