@@ -444,6 +444,7 @@
 | `0440_master` | [ショウタイム×オーディエンス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0440_master.c2s&title=%E3%82%B7%E3%83%A7%E3%82%A6%E3%82%BF%E3%82%A4%E3%83%A0%C3%97%E3%82%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%82%A8%E3%83%B3%E3%82%B9) | 0 | 37 小节 HOLD 上画问号，53、56、57 小节引导贴地，73～75 小节三次金键打在中继点旁，末尾回扫等宽 |
 | `0441_append` | [酔いどれ知らず](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0441_append.c2s&title=%E9%85%94%E3%81%84%E3%81%A9%E3%82%8C%E7%9F%A5%E3%82%89%E3%81%9A) | 0 | 18、47 小节两段全宽条按到底，千倍速中的叠加闪光只画表演线 |
 | `0441_master` | [酔いどれ知らず](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0441_master.c2s&title=%E9%85%94%E3%81%84%E3%81%A9%E3%82%8C%E7%9F%A5%E3%82%89%E3%81%9A) | 0 | 29～30 小节右侧描点改成一条折线滑条，35、39 小节快速换位的短按连成两手各一条，20、24、48、52 小节的连续滑条不再断开，12～25、56、62 小节抬手停过空拍 |
+| `0443_master` | [林檎売りの泡沫少女](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0443_master.c2s&title=%E6%9E%97%E6%AA%8E%E5%A3%B2%E3%82%8A%E3%81%AE%E6%B3%A1%E6%B2%AB%E5%B0%91%E5%A5%B3) | 0 | 30.625 小节两手各走一笔、31 小节右手另起，60.5／90.75／98.75 小节的划键接成滑条，80～83 小节两条细条按住、加速的拍子画成中继点，45／53／91.5／99.5 等 6 处上划接 AIR 线 |
 | `0444_master` | [心泥夢(syndrome)](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0444_master.c2s&title=%E5%BF%83%E6%B3%A5%E5%A4%A2%28syndrome%29) | 0 | 36 组同位 24 分拆成交替，42、71 小节按手抬；42 小节从中央滑出，51 小节四笔右滑各在中继点左侧打一颗金键，75～79 小节还原地面抖动和分岔 |
 | `0446_master` | [オーバーコード](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0446_master.c2s&title=%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89) | 0 | 36、51 小节闪动按住，64.5 小节去重并画穿心箭，67 小节条尾延续，76 小节两次快速横扫各留五颗 FLK |
 | `0447_append` | [folern](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0447_append.c2s&title=folern) | 2 | 照中二 MASTER 的思路把“一边重拍、另一边三连 FLICK”改成 AIR HOLD；单键 Trace 楼梯改成两格 TAP 楼梯；结尾举手；8 小节恢复宽 Trace 两端，48 小节长条间的左右连打都按两格写；67、71 小节三连打上方的 AIR 线改为单次抬手，79、95、104 小节清除六条与楼梯重复的 SLIDE，补回 104.5 左侧 TAP；35～36、43～44 小节四颗 FLK 从短 HOLD 尾旁起划，44.5 小节折返，93、94 小节金头后横扫；17～23、105～106 小节从 HOLD 旁边的空格划出 |
@@ -870,6 +871,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0443_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0441_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0436_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0434_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
