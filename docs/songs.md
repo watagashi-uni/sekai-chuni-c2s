@@ -385,6 +385,7 @@
 | `0379_master` | [ずんだパーリナイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0379_master.c2s&title=%E3%81%9A%E3%82%93%E3%81%A0%E3%83%91%E3%83%BC%E3%83%AA%E3%83%8A%E3%82%A4) | 0 | 42、46、98、102 小节金头让开宽条边缘，半速图案留全，105 小节末四划按右左交替；37、39 小节中间的上划接短 AIR 线，末拍回手 |
 | `0380_master` | [スターダストメドレー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0380_master.c2s&title=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%80%E3%82%B9%E3%83%88%E3%83%A1%E3%83%89%E3%83%AC%E3%83%BC) | 0 | 无手改。48.25、51.25 小节保留原来的斜线起头，29～30 小节右边抖动时左边四条短键仍分开 |
 | `0381_master` | [新人類](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0381_master.c2s&title=%E6%96%B0%E4%BA%BA%E9%A1%9E) | 0 | 73、77 小节开头还原左右同时外划，89 小节字形和向右收窄的抖动长条照留 |
+| `0382_master` | [心拍ペアリング](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0382_master.c2s&title=%E5%BF%83%E6%8B%8D%E3%83%9A%E3%82%A2%E3%83%AA%E3%83%B3%E3%82%B0) | 0 | 15.75、34.875 小节两条滑条同向划尾后双手停过空拍，先左后右落下；41.75 小节宽键抬手停过一小节多的空白，到 43 小节落下 |
 | `0384_append` | [トワイライトライト](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0384_append.c2s&title=%E3%83%88%E3%83%AF%E3%82%A4%E3%83%A9%E3%82%A4%E3%83%88%E3%83%A9%E3%82%A4%E3%83%88) | 0 | 15.635 小节两格 Trace 并入右划；18.875、22.875 同位 Trace 作尾；20 小节两条弧形 AIR 线落点改黄头；35.958 小节两侧关键 TAP 起四条弧线 |
 | `0385_master` | [神っぽいな](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0385_master.c2s&title=%E7%A5%9E%E3%81%A3%E3%81%BD%E3%81%84%E3%81%AA) | 0 | 22～23 小节回弯加中继，27、49 小节能顺势划的保留 FLK。53 小节两手按住穿过闪动，54 小节一起外抬。63、64、67 小节双手随 Trace 同移 |
 | `0387_master` | [Hello Builder](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0387_master.c2s&title=Hello%20Builder) | 0 | 2、4 小节随另一手收窄时留线，19 小节双举接双押。52～55 小节两条交错颤动保持原形，双抬后左手先落，尾奏收束照留 |
@@ -852,6 +853,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0382_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0375_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0362_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0360_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
