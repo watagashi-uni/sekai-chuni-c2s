@@ -108,6 +108,7 @@
 | `0114_master` | [裏表ラバーズ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0114_master.c2s&title=%E8%A3%8F%E8%A1%A8%E3%83%A9%E3%83%90%E3%83%BC%E3%82%BA) | 0 | 30.5 小节按左、右、中间轮流抬手，16、49、58 小节两手交接时各自保留条尾的上划 |
 | `0115_master` | [アンノウン・マザーグース](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0115_master.c2s&title=%E3%82%A2%E3%83%B3%E3%83%8E%E3%82%A6%E3%83%B3%E3%83%BB%E3%83%9E%E3%82%B6%E3%83%BC%E3%82%B0%E3%83%BC%E3%82%B9) | 0 | 8 小节六段短滑分别起手，48 小节右手在第二、四次上划时抬起 |
 | `0116_append` | [アイディスマイル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0116_append.c2s&title=%E3%82%A2%E3%82%A4%E3%83%87%E3%82%A3%E3%82%B9%E3%83%9E%E3%82%A4%E3%83%AB) | 0 | 7.875 小节一对短 HOLD 同时上抬；61.875、63.75 小节窄 Trace 贴地折返，沿引导线走到末颗关键 Trace |
+| `0116_master` | [アイディスマイル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0116_master.c2s&title=%E3%82%A2%E3%82%A4%E3%83%87%E3%82%A3%E3%82%B9%E3%83%9E%E3%82%A4%E3%83%AB) | 0 | 11、12、26、27、61 小节双手抬手后停过空拍，落在下一乐句的第一对键 |
 | `0117_master` | [ODDS＆ENDS](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0117_master.c2s&title=ODDS%EF%BC%86ENDS) | 0 | 13、21 小节中央上划接双押，15 小节双手同起、右手先落，59 小节双手原位回落 |
 | `0118_master` | [＊ハロー、プラネット。](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0118_master.c2s&title=%EF%BC%8A%E3%83%8F%E3%83%AD%E3%83%BC%E3%80%81%E3%83%97%E3%83%A9%E3%83%8D%E3%83%83%E3%83%88%E3%80%82) | 0 | 40～41 小节两手轮流举起 300 毫秒，接回各自下一击，65 小节起的高频抖动与交替短条按原谱保留，53 小节左侧接打用黄键 |
 | `0119_master` | [ワールズエンド・ダンスホール](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0119_master.c2s&title=%E3%83%AF%E3%83%BC%E3%83%AB%E3%82%BA%E3%82%A8%E3%83%B3%E3%83%89%E3%83%BB%E3%83%80%E3%83%B3%E3%82%B9%E3%83%9B%E3%83%BC%E3%83%AB) | 0 | 33、34 小节中间两次上划由两手轮流接，52、60 小节五连划全留，63 小节连续收紧的双环照留 |
@@ -807,6 +808,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0116_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0109_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0105_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0102_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
