@@ -564,6 +564,7 @@
 | `0676_append` | [周年記念高難易度書き下ろし楽曲メドレー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0676_append.c2s&title=%E5%91%A8%E5%B9%B4%E8%A8%98%E5%BF%B5%E9%AB%98%E9%9B%A3%E6%98%93%E5%BA%A6%E6%9B%B8%E3%81%8D%E4%B8%8B%E3%82%8D%E3%81%97%E6%A5%BD%E6%9B%B2%E3%83%A1%E3%83%89%E3%83%AC%E3%83%BC) | 0 | 抖动、闪烁的特效长条照原谱留着；70～73.5 小节两侧交叉 SLIDE 中间的关键 HOLD 改成拇指 ExTAP；92.58～93.5 小节去掉两条重复的自动 SLIDE，保留两路窄条折返和最后双抬；102.75、119.5 小节普通键起的引导线不转 AIR 线；163 小节横扫和停顿连成一条 SLIDE；119.5～124.6 小节分栏引导线改画分隔线；160.625～161.125 小节四次金键后向右横划，清掉重复的 SLIDE 和来回搓，180.25 小节四键起手后 1/16 来回刷，去掉搓键下重复的 SLIDE；165～170、188.75、190.75 小节同位再按的长条拆回两条、ExTAP 起头；186.5、218 小节连续上划改成 AIR 线挂板；14、22 小节每组四次重拍保留最后一次 AIR，给中间的连打腾手 |
 | `0677_master` | [アベリア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0677_master.c2s&title=%E3%82%A2%E3%83%99%E3%83%AA%E3%82%A2) | 0 | 开头按三处起点分组，每步三格，8、12 小节单侧按住，双手外划到底再抬，80～87 小节十四段短滑左右镜像 |
 | `0679_master` | [CRASH THE PARTY](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0679_master.c2s&title=CRASH%20THE%20PARTY) | 0 | 15～16、19～20、53～54、61～66 小节的瞬移与甩手接进后面的长条，43～45 小节一手一直按住中间，另一手两边来回扫，斜划方向逐处改正，15～20、43～45、49 小节共 11 条 AIR 线 |
+| `0682_master` | [あなたしか見えないの](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0682_master.c2s&title=%E3%81%82%E3%81%AA%E3%81%9F%E3%81%97%E3%81%8B%E8%A6%8B%E3%81%88%E3%81%AA%E3%81%84%E3%81%AE) | 0 | 19 小节一手三次横越中间长条并成一条滑条；25.5、46.5 小节金键贴地滑到右侧；36、38 小节脉动引导写成按住的滑条；43.97、44.22 小节的眼睛画成彩带；52 小节补回左划 AIR；56.75、65～66 小节接 AIR 线 |
 | `0685_master` | [電光刹歌](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0685_master.c2s&title=%E9%9B%BB%E5%85%89%E5%88%B9%E6%AD%8C) | 0 | 开头保留 85 个节点的抖动，10.375 小节双手向中间搓再分开，64～65 小节横划过中间长条再举手，70、74 小节四条依次划出，84 小节中间上划转 AIR 线带三板；104～105 小节每个金头带四颗同向 FLK；28～34 小节七次横移沿一条波形走，原划键拍留中继点 |
 | `0686_master` | [トレジャーガーデン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0686_master.c2s&title=%E3%83%88%E3%83%AC%E3%82%B8%E3%83%A3%E3%83%BC%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3) | 0 | 3、47、69、74～75、79、81、84、103 小节手画数字、爱心、音符、START、叉号、问号和准星；97 小节两弧左右镜像，先到边再停，113 小节接回双条，138～140 小节沿引导线收尾；93.75、101.75 小节横划接双黄头，136.75 小节两次内扫各保留三颗 FLK |
 | `0687_master` | [ジェットブラック](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0687_master.c2s&title=%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF) | 0 | 14.75 小节上划交给条尾，19、21、71 小节走地面，74 小节六次接弧，77 小节接住三个停顿，88 小节双曲线共用一个头 |
@@ -764,6 +765,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0682_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0679_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0667_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0660_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
