@@ -591,6 +591,7 @@
 | `0576_master` | [ファイアダンス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0576_master.c2s&title=%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2%E3%83%80%E3%83%B3%E3%82%B9) | 0 | 16 小节地面直扫，20 小节两侧划出，27 小节左扫折回停住、末趟右划。30～32 小节变速按住配表演线，32 小节中心滑向左侧。24、48 小节补连续上抬 |
 | `0577_master` | [スマイル*シンフォニー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0577_master.c2s&title=%E3%82%B9%E3%83%9E%E3%82%A4%E3%83%AB%2A%E3%82%B7%E3%83%B3%E3%83%95%E3%82%A9%E3%83%8B%E3%83%BC) | 0 | 32、33 小节全宽条拆成左右两条各自侧抬，43 小节翅膀中央分手、羽毛用彩带画，25 小节停顿里补画「!?」，18 小节右手起手分开，14、15、38 小节前双手抬落 |
 | `0578_master` | [ハローセカイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0578_master.c2s&title=%E3%83%8F%E3%83%AD%E3%83%BC%E3%82%BB%E3%82%AB%E3%82%A4) | 0 | 开头四小节两边的 Trace 改成双手按住、沿引导分开再合拢的 SLIDE，45 小节中央一键拉开成左右各半，6、23～25、46 小节上抬接 AIR 线 |
+| `0579_master` | [Worlders](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0579_master.c2s&title=Worlders) | 0 | 0、50、58、63 小节一键拉开成左右各半，13 小节三条短条各自起手，38 小节轮流按住后滑到下一处，39 小节右手一条台阶，59～62 小节条尾接到边上，64 小节中央换手，四处双抬接 AIR 线 |
 | `0581_master` | [厨病激発ボーイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0581_master.c2s&title=%E5%8E%A8%E7%97%85%E6%BF%80%E7%99%BA%E3%83%9C%E3%83%BC%E3%82%A4) | 0 | 9 小节全宽来回搓，21.5～22.5 右手重复上划挂 13 块板，金键经短引导直接接抖动条，73～79 交替贴地弧，94.5 双手收放；59 小节保留左右两段抖动，之间改用五颗 FLK 向右划；93～94.25 小节保留抖动条和对侧抬手，空闲手直接横划 |
 | `0583_append` | [アクセラレイト](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0583_append.c2s&title=%E3%82%A2%E3%82%AF%E3%82%BB%E3%83%A9%E3%83%AC%E3%82%A4%E3%83%88) | 0 | 29、57 小节抖动长条是特效，照原谱留着；去掉 29.375 小节多余引导线；9.125 小节三处描点沿一条滑动，末三颗向右划后上抬；41 小节四次从中间向外跟线，保留起手和后半节的楼梯 |
 | `0583_master` | [アクセラレイト](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0583_master.c2s&title=%E3%82%A2%E3%82%AF%E3%82%BB%E3%83%A9%E3%83%AC%E3%82%A4%E3%83%88) | 0 | 8、10.75、50.5 小节用金头接分叉，26.875 保留两条之间的拇指键，68 小节搓完抬手；42～43 小节全宽按住，瞬移接缝画线，保留尾抬 |
@@ -898,6 +899,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0579_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0578_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0577_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0573_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
