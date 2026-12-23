@@ -59,6 +59,7 @@
 | `0070_master` | [メルティランドナイトメア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0070_master.c2s&title=%E3%83%A1%E3%83%AB%E3%83%86%E3%82%A3%E3%83%A9%E3%83%B3%E3%83%89%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A1%E3%82%A2) | 0 | 58.75 小节补回被删的上划 AIR；17.69、35.375 小节双手抬手接 AIR 线，其余照原谱 |
 | `0071_master` | [ツギハギスタッカート](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0071_master.c2s&title=%E3%83%84%E3%82%AE%E3%83%8F%E3%82%AE%E3%82%B9%E3%82%BF%E3%83%83%E3%82%AB%E3%83%BC%E3%83%88) | 0 | 27 小节右手举到左手滑完一起收；31、35、39、43 小节乐句末尾后划的一手留在空中等下一键；54、58 小节波浪上划补回两侧各一下抬手 |
 | `0072_master` | [ブレス・ユア・ブレス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0072_master.c2s&title=%E3%83%96%E3%83%AC%E3%82%B9%E3%83%BB%E3%83%A6%E3%82%A2%E3%83%BB%E3%83%96%E3%83%AC%E3%82%B9) | 0 | 6、10 小节左手连划，46、50 小节右手连划，52 小节三组向外双抬。8 小节条尾接打用黄键 |
+| `0075_master` | [ウミユリ海底譚](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0075_master.c2s&title=%E3%82%A6%E3%83%9F%E3%83%A6%E3%83%AA%E6%B5%B7%E5%BA%95%E8%AD%9A) | 0 | 29、45.75 小节左右半场双手上划后停在空中一拍，29.25、46 小节落地，地面起止照原谱 |
 | `0076_append` | [セカイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0076_append.c2s&title=%E3%82%BB%E3%82%AB%E3%82%A4) | 0 | 30、38 小节分支补黄头；32～35、40～43 小节短引导线补向外 FLK；37.25～38 小节三次右扫改贴地 SLIDE；47～48、53～55 小节同位关键 TAP 作黄头；52 小节无判定笔画改彩带；59 小节三条收在中间，窄 Trace 不再出红键 |
 | `0077_append` | [ワーワーワールド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0077_append.c2s&title=%E3%83%AF%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89) | 0 | 1～9 小节 沿引导线等宽折返，每 1/8 一个可见节点，8、8.5、9 小节尾上侧划 AIR；18.375～18.75、22.375～22.75、47 小节无头长条由关键 TAP 起头（黄头）；28.875、36.875 小节三连 Trace 横扫改 SLIDE；30.75 小节无尾抖动 SLIDE 接上横扫；54.75 小节重叠的无尾 SLIDE 在关键 SLIDE 起头处截止、头写黄头；56 小节被划到的四个头写黄头 |
 | `0077_master` | [ワーワーワールド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0077_master.c2s&title=%E3%83%AF%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89) | 0 | 7 小节左手上划后原位举到下一组双押，8 小节双手交叉照原谱 |
@@ -798,6 +799,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0075_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0071_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0070_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0069_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
