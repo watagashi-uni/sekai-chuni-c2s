@@ -2,8 +2,8 @@
 
 Cells are the slider's 16 keys (float for a PJSK chart: one lane is 4/3 cells);
 ticks are c2s ticks, 384 a 4/4 measure. Only the records the player reads are
-kept (docs/format.md): BPM MET SFL TAP CHR FLK HLD HXD SLD SLC SXD
-SXC AIR AUL AUR ADW ADL ADR AHD AHX ASD ASC ALD.
+kept (docs/format.md): BPM MET SFL SLP SLA TAP CHR FLK HLD HXD SLD SLC
+SXD SXC AIR AUL AUR ADW ADL ADR AHD AHX ASD ASC ALD.
 
 One thing is ours and not the game's: what nobody judges, the control points of
 a SLIDE or an AIR SLIDE (SLC, ASC) and the trails (ALD), may lie between two
@@ -93,6 +93,8 @@ class Chart:
     longs: list = field(default_factory=list)
     lines: list = field(default_factory=list)
     crushes: list = field(default_factory=list)
+    slp: list = field(default_factory=list)                   # tick, duration, speed, timeline: 0 is that of all keys
+    sla: list = field(default_factory=list)                   # tick, cell, width, duration, timeline that the keys there follow
     creator: str = ''
     name: str = field(default='', compare=False, repr=False)  # file stem, not a chart record
 
@@ -138,11 +140,13 @@ def load_c2s(path):
         k = p[0]
         if k == 'CREATOR': chart.creator = p[1] if len(p) > 1 else ''
         if len(p) < 4 or not p[1].lstrip('-').isdigit(): continue
-        if k not in ('BPM', 'MET', 'SFL', 'TAP', 'CHR', 'FLK', 'HLD', 'HXD', 'SLD', 'SLC', 'SXD', 'SXC', 'AHD', 'AHX', 'ASD', 'ASC', 'ALD') + AIRS: continue
+        if k not in ('BPM', 'MET', 'SFL', 'SLP', 'SLA', 'TAP', 'CHR', 'FLK', 'HLD', 'HXD', 'SLD', 'SLC', 'SXD', 'SXC', 'AHD', 'AHX', 'ASD', 'ASC', 'ALD') + AIRS: continue
         t = int(p[1]) * RES + int(p[2])
         if k == 'BPM': chart.bpms.append((t, float(p[3])))
         elif k == 'MET': chart.mets.append((t, int(p[4]), int(p[3])))
         elif k == 'SFL': chart.sfl.append((t, int(p[3]), float(p[4])))
+        elif k == 'SLP': chart.slp.append((t, int(p[3]), float(p[4]), int(p[5])))
+        elif k == 'SLA': chart.sla.append((t, int(p[3]), int(p[4]), int(p[5]), int(p[6])))
         elif k in ('TAP', 'CHR', 'FLK'):
             chart.notes.append(Note(k, t, int(p[3]), int(p[4]), flick=p[5] if k == 'FLK' and len(p) > 5 else ''))
         elif k in ('HLD', 'HXD'):
@@ -195,7 +199,9 @@ def save_c2s(chart, path, music=0, creator='', level=0.0, source=''):
     out += ['BPM_DEF\t' + '\t'.join([f'{base:.3f}'] * 4), f'MET_DEF\t{chart.mets[0][2]}\t{chart.mets[0][1]}', f'RESOLUTION\t{RES}', f'CLK_DEF\t{RES}', 'TUTORIAL\t0', '']
     out += [f'BPM\t{at(t)}\t{b:.3f}' for t, b in chart.bpms]
     out += [f'MET\t{at(t)}\t{u}\t{n}' for t, n, u in chart.mets]
-    out += [f'SFL\t{at(t)}\t{d}\t{v:.6f}' for t, d, v in chart.sfl] + ['']
+    out += [f'SFL\t{at(t)}\t{d}\t{v:.6f}' for t, d, v in chart.sfl]
+    out += [f'SLP\t{at(t)}\t{d}\t{v:.6f}\t{line}' for t, d, v, line in chart.slp]
+    out += [f'SLA\t{at(t)}\t{c}\t{w}\t{d}\t{line}' for t, c, w, d, line in chart.sla] + ['']
     rows = []  # (tick, order, cell, text)
     for n in chart.notes:
         where = f'{at(n.tick)}\t{n.cell}\t{n.width}'

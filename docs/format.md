@@ -7,6 +7,7 @@ c2s 是纯文本，每行一条记录，字段用制表符分开。`RESOLUTION` 
 | 记录 | 内容 |
 | --- | --- |
 | `BPM` `MET` `SFL` | 变速、拍号、流速（起点、长度、倍率；没写的时间是 1 倍） |
+| `SLP` `SLA` | 新版官方谱的流速：`SLP` 比 `SFL` 多一个时间线编号，0 是所有键共用的；`SLA` 指定某一块（起点、位置、宽度、长度）里的键跟哪条时间线走。转谱时不写这两种 |
 | `TAP` `CHR` `FLK` | TAP、ExTAP、FLICK |
 | `HLD` `HXD` | HOLD；`HXD` 的头是 ExTAP |
 | `SLD` `SLC` `SXD` `SXC` | SLIDE 的一段；`C` 结尾的终点是看不见的控制点，`X` 的头是 ExTAP |

@@ -4,7 +4,7 @@
   train_rating.py --compare       beside that the other models that were tried, and what choosing among them flatters; minutes
   train_rating.py --final         once, at the very end: how far off on the songs set aside, then trains on all charts
 
-Again after every change to what strain.py, patterns.py or fingers.py count: tests/test_rate.py says so. It needs numpy, and
+Again after every change to what strain.py, patterns.py, slow.py or fingers.py count: tests/test_rate.py says so. It needs numpy, and
 --compare scikit-learn and lightgbm; and under .cache/ratings: index.json, a list of {id, diff, constant, path}; split.json,
 {locked: the names <id>_<diff> nobody has looked at, group: {name: song}}. The hands it takes from perf/<name>.pkl where those
 are of the present fingers.py, and works them out where not. None of it is part of this repository, and rating.json holds no
@@ -45,6 +45,7 @@ from pathlib import Path
 import numpy as np
 import rate
 import scores
+import slow
 from c2s import load_c2s
 from fingers import perform
 from patterns import RELIABLE, dimensions
@@ -66,7 +67,7 @@ FORK = multiprocessing.get_context('fork')   # (the workers read SHARED)
 def stamp(*modules): return hashlib.sha256(b''.join(Path(sys.modules[m].__file__).read_bytes() for m in modules)).hexdigest()[:12]
 
 
-HANDS, CODE = stamp('fingers', 'hands', 'c2s'), stamp('c2s', 'fingers', 'hands', 'patterns', 'strain')   # now, not when it is asked for: they may be edited meanwhile
+HANDS, CODE = stamp('fingers', 'hands', 'c2s'), stamp('c2s', 'fingers', 'hands', 'patterns', 'strain', 'slow')   # now, not when it is asked for: they may be edited meanwhile
 
 
 def played(name, path):
@@ -82,7 +83,7 @@ def played(name, path):
 def measured(job):
     name, path = job
     chart, perf, kept = played(name, path)
-    return name, (features(chart, perf), dimensions(chart, perf)), kept
+    return name, (features(chart, perf), dimensions(chart, perf), slow.burden(chart, perf)), kept
 
 
 def charts(split, locked=False):
@@ -103,7 +104,7 @@ def charts(split, locked=False):
         cache.write_bytes(pickle.dumps(known))
     x, raw = (np.array([list(known[n][i].values()) for n in names]) for i in (0, 1))
     return Charts(names, np.array([rows[n]['constant'] for n in names]), np.array([split['group'][n] for n in names]), x, raw,
-        {'columns': list(known[names[0]][0]), 'kinds': list(known[names[0]][1]), 'rows': [rows[n] for n in names]})
+        {'columns': list(known[names[0]][0]), 'kinds': list(known[names[0]][1]), 'slow': [known[n][2] for n in names], 'rows': [rows[n] for n in names]})
 
 
 def folds(c, seed):
@@ -277,7 +278,8 @@ def write(c, path):
     fake = np.array([[float(f'{v:.6g}') for v in np.maximum(np.exp(m['mean'] + k * r.randn(len(m['sd'])) * m['sd']) - m['add'], 0)] for k in (0, 1, 1, 3)])
     table = {'constant': m, 'check': {'numbers': fake.tolist(), 'constant': predict(m, fake).tolist()}, 'made up': rate.counted(), 'usual': u,
         'spread': widths(guess.ravel(), far.ravel(), np.tile(c.y, len(guess))),
-        'scores': scores.fit([(float(y), dict(zip(c.info['kinds'], map(float, r)))) for y, r in zip(c.y, c.raw)], RELIABLE)}
+        'scores': scores.fit([(float(y), dict(zip(c.info['kinds'], map(float, r)))) for y, r in zip(c.y, c.raw)], RELIABLE),
+        'slow': slow.fit([(float(y), b) for y, b in zip(c.y, c.info['slow']) if y >= LEAST])}
     new = path.with_name(path.name + '.new')
     new.write_text(json.dumps(table, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     back = json.loads(new.read_text(encoding='utf-8'))['constant']

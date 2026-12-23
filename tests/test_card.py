@@ -59,10 +59,16 @@ class Card(unittest.TestCase):
         chart = trills(); high = card.curve(chart, perform(chart), 24)
         self.assertEqual(len(high), 24); self.assertGreater(min(high[10:15]), max(high[2:7]))
 
+    def test_slow_parts_have_a_corner_and_a_line(self):
+        c = trills(); f = card.facts_of(c, perform(c)); self.assertEqual((f['shares'][-1], f['slow'], f['slowly']), (('慢速', 0), [], ''))
+        c.sfl = [(8 * RES, 6 * RES, 0.5), (14 * RES, 2 * RES, 0.7)]; f = card.facts_of(c, perform(c))
+        self.assertGreater(f['shares'][-1][1], 0.5); self.assertEqual(f['slowly'], '蓝线：慢速 0.5～0.7 倍')
+        self.assertAlmostEqual(f['slow'][0][0], c.seconds(8 * RES), delta=0.2); self.assertEqual(len(f['shares']), len(AROUND) + 1)
+
     def test_card_is_drawn_without_a_model(self):
         facts = {'shares': [(KINDS[k], i / 20) for i, k in enumerate(AROUND)], 'kind': '米粒＋米粒大划型', 'constant': '14.6', 'level': 14.6, 'said': '', 'line': '900 键，2:00',
-                 'curve': [14.0, 0.0] * 36, 'seconds': 120.0, 'hard': [(118.0, 120.0, '很长的一串' * 40)], 'tags': list(KINDS.values())}
-        for change in ({}, {'hard': [], 'tags': [], 'curve': [0.0] * 72}):
+                 'curve': [14.0, 0.0] * 36, 'seconds': 120.0, 'hard': [(118.0, 120.0, '很长的一串' * 40)], 'tags': list(KINDS.values()), 'slow': [(0.0, 9.0), (119.9, 120.0)], 'slowly': '蓝线：慢速 0.5 倍'}
+        for change in ({}, {'hard': [], 'tags': [], 'curve': [0.0] * 72, 'slow': [], 'slowly': ''}):
             img = card.card({**facts, **change}, '很长的曲名' * 30)
             self.assertEqual(img.size, (card.WIDTH, card.HEIGHT))
 

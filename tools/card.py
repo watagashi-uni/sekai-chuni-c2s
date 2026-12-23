@@ -5,8 +5,10 @@
 The polygon has a corner for each technique (scores.AROUND). The number, and how far out the corner is, says how many in a
 hundred official charts of about the same constant have less of it, or easier; the broken line is at 50. (Not the score against
 all charts: from 15 on that is near 100 all around.) 无: there is none in the chart. From HIGH on a number is coloured.
+The last corner is 慢速 (slow.py), which only the official charts that have slow parts are beside.
 
-The curve: time goes to the right, and it is as high as the moment is hard (强度, strain.py); the band is the hardest stretch.
+The curve: time goes to the right, and it is as high as the moment is hard (强度, strain.py); the band is the hardest stretch,
+and the blue line below is where it scrolls slowly.
 """
 import argparse
 import math
@@ -19,9 +21,10 @@ from fingers import perform
 from play import fit, font
 from rate import rate
 from scores import AROUND, shown
+from slow import times
 
 PINK, AMBER, YELLOW = (255, 96, 150), (255, 170, 60), (255, 220, 70)
-INK, SOFT, FAINT, HOT, WHITE = (40, 34, 60), (110, 100, 130), (169, 162, 184), (214, 40, 92), (255, 255, 255)
+INK, SOFT, FAINT, HOT, WHITE, BLUE = (40, 34, 60), (110, 100, 130), (169, 162, 184), (214, 40, 92), (255, 255, 255), (52, 120, 220)
 PAGE = ((255, 243, 196), (255, 214, 222))   # from the upper left to the lower right
 WIDTH, HEIGHT, FINE = 1500, 900, 2
 COLUMNS = 72         # of the curve
@@ -136,6 +139,10 @@ def card(facts, title='', typeface=None):
         ImageDraw.Draw(mask).rounded_rectangle([v * FINE for v in (a, top - 6, max(b, a + 8), low)], 6 * FINE, 255); tinted(img, mask, (PINK, PINK), (a - 2, top - 8, max(b, a + 8) + 2, low + 2), .28)
         text(right, 283, fit(words, small, 440 * FINE), small, SOFT, 'rs')
     g.line(big(line), PINK, 4 * FINE, joint='curve')
+    for a, b in facts['slow']:
+        a, b = (left + (right - left) * min(1, v / facts['seconds']) for v in (a, b))
+        g.rounded_rectangle([v * FINE for v in (a, low + 1, max(b, a + 6), low + 6)], 2 * FINE, BLUE)
+    if facts['slow']: text((left + right) / 2, 541, facts['slowly'], small, BLUE, 'ms')
     text(left, 541, '0:00', small, SOFT); text(right, 541, clock(facts['seconds']), small, SOFT, 'rs')
     # in words
     text(82, 628, '配置', body); tx, ty = 82, 652
@@ -146,12 +153,13 @@ def card(facts, title='', typeface=None):
         g.rounded_rectangle([v * FINE for v in (tx, ty, tx + w, ty + 42)], 21 * FINE, mix(WHITE, PINK, .16)); text(tx + w / 2, ty + 30, words, body, anchor='ms'); tx += w + 10
     # what is hard in it
     text(734, 108, facts['kind'], head)
-    center, r = (1075, 460), 238; shares = facts['shares']
+    center, r = (1075, 452), 236; shares = facts['shares']
     polygon(img, center, r, [v for _, v in shares])
     for k, (words, v) in enumerate(shares):
         px, py = at((0, 0), 1, k, len(shares)); px, py = center[0] + px * (r + 46) * 1.05, center[1] + py * (r + 40)
         text(px, py - 3, words, label, INK if v >= HIGH else SOFT, 'ms'); text(px, py + 23, f'{100 * v:.0f}' if v else '无', number, HOT if v >= HIGH else INK if v else FAINT, 'ms')
-    text(center[0], 822, '比百分之几的同定数官方谱更多、更难，虚线是 50', small, SOFT, 'ms')
+    text(center[0], 806, '比百分之几的同定数官方谱更多、更难，虚线是 50', small, SOFT, 'ms')
+    text(center[0], 833, '慢速只和有慢速段的官方谱比', small, SOFT, 'ms')
     return img.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
 
 
@@ -164,11 +172,13 @@ def facts_of(chart, perf):
     named = lambda kinds, by='、': by.join(patterns.KINDS[k].removesuffix('配置') for k in kinds)
     lo, hi = said['interval']['80']; kinds = kind_of(said['tags'], marks)
     hard = [(chart.seconds(x['from'] * RES), chart.seconds(x['to'] * RES), x['kinds'][:3]) for x in said['hardest']]
+    slow = [p for p in said['slow']['places'] if p['share'] >= 0.02]
     return {'constant': shown(said['constant']), 'level': said['constant'], 'said': f'程序估的定数，多半在 {shown(lo)}～{shown(hi)}',
         'line': f"{len([x for x in perf.touches if x.kind != 'AIR'])} 键，{clock(seconds)}", 'curve': curve(chart, perf), 'seconds': seconds,
         'hard': [(a, b, f'最难在 {clock(a)}' + ('，' + named(k) if k else '')) for a, b, k in hard],
         'tags': [patterns.KINDS[t] for t in said['tags']], 'kind': named(kinds, '＋') + '型' if kinds else '没有明显的类型',
-        'shares': [(patterns.KINDS[k].removesuffix('配置'), part_of(marks[k])) for k in AROUND]}
+        'shares': [(patterns.KINDS[k].removesuffix('配置'), part_of(marks[k])) for k in AROUND] + [('慢速', min(99, said['slow']['score']) / 100)],
+        'slow': [(chart.seconds(p['from'] * RES), chart.seconds(p['to'] * RES)) for p in slow], 'slowly': '蓝线：慢速 ' + times({'slowest': min(p['slowest'] for p in slow), 'fastest': max(p['fastest'] for p in slow)}) if slow else ''}
 
 
 def main():

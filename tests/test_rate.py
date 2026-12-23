@@ -235,6 +235,14 @@ class Words(unittest.TestCase):
         r = rated(c)
         self.assertNotIn('Gimmick', [k for x in r['hardest'] for k in x['kinds']] + [x['kind'] for x in r['passages']])
 
+    def test_slow_parts_are_told(self):
+        c = chart([Note('TAP', RES + k * S16, (2, 10)[k % 2], 3) for k in range(128)])
+        self.assertIn('慢速：没有要打的慢速段', rate.told(rated(c), MODEL))
+        c.sfl = [(RES, 8 * RES, 0.5)]
+        r = rated(c); [i] = [i for i, x in enumerate(rate.told(r, MODEL)) if x.startswith('慢速：')]
+        self.assertRegex(rate.told(r, MODEL)[i], r'慢速：[1-9]\d?（'); self.assertRegex(rate.told(r, MODEL)[i + 1], r'  1.06～8.94 小节，0.5 倍，慢 \d+ 秒，127 键')
+        self.assertEqual(json.loads(json.dumps(r['slow'])), r['slow'])
+
     def test_the_command(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder, 'made_up.c2s')
@@ -267,17 +275,18 @@ class Words(unittest.TestCase):
 
 class NoChartInIt(unittest.TestCase):
     """rating.json: only names of columns and techniques, and lists as long as there are columns, not charts."""
-    ROWS = {'constant', 'check', 'made up', 'usual', 'spread', 'scores'}
+    ROWS = {'constant', 'check', 'made up', 'usual', 'spread', 'scores', 'slow'}
 
     def test_small_and_only_what_is_meant(self):
         self.assertLess(rate.MODEL.stat().st_size, 600 * 1024)
         self.assertEqual(set(MODEL), self.ROWS)
         self.assertEqual(set(MODEL['check']), {'numbers', 'constant'})
         self.assertEqual(set(MODEL['scores']), {'levels', 'kinds', 'axes'})
+        self.assertEqual({k: len(v) for k, v in MODEL['slow'].items()}, {'marks': 21})
 
     def test_no_words_but_the_names(self):
         known = {*MODEL['constant']['columns'], *KINDS, *AXES, *self.ROWS, 'at 0', *('columns add mean sd width base one line square levels numbers constant far error '
-            'most least slope times 80 50 kinds axes reliable whole fall falls score relative features dimensions').split()}
+            'most least slope times 80 50 kinds axes reliable whole fall falls score relative features dimensions burden marks').split()}
         found = set()
 
         def walk(x):
@@ -315,7 +324,7 @@ class Training(unittest.TestCase):
             self.opened.append(locked)
             if locked and self.fails == 'reading': raise OSError('a locked chart')
             at = [k for k in range(240) if (k in self.shut and bool(split['locked'])) == locked]
-            return train_rating.Charts([f'{k}_3' for k in at], y[at], song[at], x[at], raw[at], {'columns': ['level', 'level 50', 'trill'], 'kinds': kinds, 'rows': [{}] * len(at)})
+            return train_rating.Charts([f'{k}_3' for k in at], y[at], song[at], x[at], raw[at], {'columns': ['level', 'level 50', 'trill'], 'kinds': kinds, 'slow': [k % 5 / 4 for k in at], 'rows': [{}] * len(at)})
         folder = tempfile.TemporaryDirectory(); self.addCleanup(folder.cleanup)
         self.folder, self.fails, self.wrote = Path(folder.name), '', 0
         self.split, self.out, self.kept = (Path(folder.name, n) for n in ('split.json', 'rating.json', 'split_final.json'))
