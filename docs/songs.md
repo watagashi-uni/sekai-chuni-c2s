@@ -533,6 +533,7 @@
 | `0516_master` | [あちこちデートさん](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0516_master.c2s&title=%E3%81%82%E3%81%A1%E3%81%93%E3%81%A1%E3%83%87%E3%83%BC%E3%83%88%E3%81%95%E3%82%93) | 0 | 开头左手按住近九秒，19～20 小节划进短 HOLD，减速最后一对接成带中继的 SLIDE，44～45 小节左右交接 |
 | `0517_master` | [メリーゴーラウンド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0517_master.c2s&title=%E3%83%A1%E3%83%AA%E3%83%BC%E3%82%B4%E3%83%BC%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%89) | 0 | 10 小节左侧收放不搓，13～16 小节 14 趟快扫还原方向。21、29、57 小节从旧尾和对侧打键并行滑入，47 小节直边留中继 |
 | `0518_master` | [みかぼし](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0518_master.c2s&title=%E3%81%BF%E3%81%8B%E3%81%BC%E3%81%97) | 0 | 开头和第 3 小节两组定点按住，第 12 小节双环共用起手，34 小节双扇接抬手，67 小节用表演线收窄 |
+| `0519_master` | [夏夜ノ唄](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0519_master.c2s&title=%E5%A4%8F%E5%A4%9C%E3%83%8E%E5%94%84) | 0 | 1.875、11 小节同位 Trace 沿抖动引导线合成一条 SLIDE，15 小节补回三连抬手，28～30 小节划键改为朝内，37.125 小节左划只占条旁，41.5 小节停速里的烟花用彩带画出 |
 | `0520_master` | [透明エレジー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0520_master.c2s&title=%E9%80%8F%E6%98%8E%E3%82%A8%E3%83%AC%E3%82%B8%E3%83%BC) | 0 | 17～24 小节外侧按到双抬，48、88 小节条尾快速回扫，72 小节划进金头再向内划，98 小节保留三次独立起手 |
 | `0521_master` | [オーバーライド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0521_master.c2s&title=%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%89) | 0 | 10～15 小节贴地折返，45 小节同头双弧，49 小节中央一次起手，变宽后分成两条，原位不再重按；59、63 连扫回转，65 小节三次独立起手；35、39、43、47 小节从金键向外扫三颗 FLK，保留对侧 TAP |
 | `0522_append` | [WAVE](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0522_append.c2s&title=WAVE) | 0 | 18.75、38.75 小节去掉音符后面的引导线彩带；30.875、53.125、53.375 小节无判定长条尾上的关键 Trace 并入尾、不出 CHR；51.1875、55.1875 小节居中左划是左手的，补回 AUL；27～28、47～49 小节划键沿蜿蜒引导线的 AIR 线照草稿；53 小节抖动长条照原谱留着 |
@@ -884,6 +885,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0519_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0513_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0493_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0492_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
