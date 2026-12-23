@@ -638,6 +638,7 @@
 | `0757_master` | [ひかりのあつめかた](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0757_master.c2s&title=%E3%81%B2%E3%81%8B%E3%82%8A%E3%81%AE%E3%81%82%E3%81%A4%E3%82%81%E3%81%8B%E3%81%9F) | 0 | 53～56 小节顺引导线合拢再展开，63.5～65.25 七次等宽内移保留出尾外划，75.5 小节右手接三次抬手，81～87 小节小移连到原尾 |
 | `0758_master` | [ラプス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0758_master.c2s&title=%E3%83%A9%E3%83%97%E3%82%B9) | 0 | 4～24 小节条尾后的 Trace 改成朝手走的方向划，44、46 小节一点带两颗 Trace 连成短 SLIDE，47 小节四条折返引导两手轮流滑，51、68 小节两手分头起滑、双抬接 AIR 线，33～35、50、67 小节画引导线的边 |
 | `0760_master` | [オールイン・ワン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0760_master.c2s&title=%E3%82%AA%E3%83%BC%E3%83%AB%E3%82%A4%E3%83%B3%E3%83%BB%E3%83%AF%E3%83%B3) | 0 | 9～16 小节保留左右轮击，29～31 小节横扫连起八段按住的 Trace，48.5 小节双手按住闪动，到 49 小节一起抬手。96 小节向左顺划两键，下一拍用黄键 |
+| `0764_master` | [オツキミリサイタル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0764_master.c2s&title=%E3%82%AA%E3%83%84%E3%82%AD%E3%83%9F%E3%83%AA%E3%82%B5%E3%82%A4%E3%82%BF%E3%83%AB) | 0 | 1～2、5～6 小节长条上的锁链用黑线画，8.75 小节打键沿地面滑进长条，15 小节条尾跟着 Trace 划到右边，34～76 小节金键后的短划朝引导线方向，79.5 小节按住再滑到中间，八条 AIR 线 |
 | `0766_master` | [アブノーマリティ･ダンシンガール](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0766_master.c2s&title=%E3%82%A2%E3%83%96%E3%83%8E%E3%83%BC%E3%83%9E%E3%83%AA%E3%83%86%E3%82%A3%EF%BD%A5%E3%83%80%E3%83%B3%E3%82%B7%E3%83%B3%E3%82%AC%E3%83%BC%E3%83%AB) | 0 | 46、84 小节交叉时分开 S 形和左扫，48、86 小节描回蝶翼，54 小节画 1～3，75～78 小节跟锯齿向外划，97 小节全宽上划接线挂 84 块板 |
 | `0773_master` | [ダーリン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0773_master.c2s&title=%E3%83%80%E3%83%BC%E3%83%AA%E3%83%B3) | 0 | 开头五颗 Trace 原地按住，11、55 小节各留四次抖动短条，13、57 小节扇形条收尾再抬。32～33、53、91 小节快速横扫用 FLK，58～59 小节沿弧线展宽再外抬 |
 | `0774_master` | [ラビットホール](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0774_master.c2s&title=%E3%83%A9%E3%83%93%E3%83%83%E3%83%88%E3%83%9B%E3%83%BC%E3%83%AB) | 0 | 2～9、81～85 小节一笔走完连续弧线，61、69 小节双层键合成单次上划，73、75、77 小节补回另一手 12 次外抬 |
@@ -783,6 +784,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0764_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0758_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0754_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0753_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
