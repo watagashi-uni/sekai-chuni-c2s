@@ -3,22 +3,22 @@
   slow.py chart.c2s ...
 
 Slow notes lie close together and creep, so that when to strike them is hard to see; some players do that easily and others never
-do. Two things make it hard, and burden() is their product, added up over the chart:
+do. Three things make it hard, and burden() is their product, added up over the chart:
 
-  how slow    log2(UNDER / speed), at most MOST: at .475 times it is 1. Within 5% of the usual speed is not slow; what stands (under
-              LEAST) is a stop for show. What was on the screen AHEAD of the stroke counts, not the moment alone.
+  how slow      log2(UNDER / speed), at most MOST: at .475 times it is 1. Within 5% of the usual speed is not slow; what stands (under
+                LEAST) is a stop for show. What was on the screen AHEAD of the stroke counts, not the moment alone.
+  what to read  how many places to strike are on the screen at once that are new: CROWDED of them for each second at the usual speed
+                are the full measure, half as many a quarter of it. What only goes on as it began is not new (unread()), so a trill of
+                one hand or a jack is read once, fast as it may be; neither are long notes that lie there. A wide key is seen easily.
   what to play  what a stroke costs the hand, times the strain it is under by then (as in strain.levels, but only of what is struck in
-              the slow part itself, not of what came before). Over a passage that is its strain squared times its length. And few notes
-              are for show, or soon known by heart: a part of FEW rows counts half, one of less than FEWEST nothing; and where they
-              lie further apart on the screen than CROWDED rows a second do at the usual speed, a stroke costs less. (Striking over a
-              long note costs the same at any pace, so without that a tap now and then over one that fills the lane was the hardest of
-              all.)
+                the slow part itself, not of what came before). Over a passage that is its strain squared times its length. And few
+                notes are for show, or soon known by heart: a part of FEW rows counts half, one of less than FEWEST nothing.
 
 The time is that of the chart: the scroll does not follow the tempo in this game, a file writes a slow part as a multiplier.
 
-The mark (score()) is beside other slow charts, unlike those of scores.py: 50 is harder in its slow parts than half of the official
-charts of 12 and up that have any, for their constant. Only one such chart in 50 has. Players do differ in it, on the hardest of them
-more than in any technique elsewhere: who is good at one is good at others. Below the middle nothing of that is seen.
+The mark (score()) is no share of other charts, unlike those of scores.py: of those of 12 and up only one in 50 has a slow part, and
+most of these are easy. Players do differ in it, on the hardest of them more than in any technique elsewhere: who is good at one is
+good at others. That is seen on those of 70 and more, not below.
 """
 import argparse
 import bisect
@@ -31,9 +31,11 @@ LEAST, UNDER = 0.1, 0.95    # times the usual speed: what is slow
 GAP, SHORTEST = 1.0, 1.0    # seconds: slow parts nearer than this are one; what is slow for less than this in all is a jerk
 AHEAD, MOST = 0.5, 2.0
 FEWEST, FEW = 5, 10         # rows of a part
-CROWDED, BESIDE = 8.0, 1.0  # rows a second, divided by the speed; counted this many seconds to either side
+CROWDED, BESIDE = 12.0, 1.0   # new places a second, divided by the speed; counted this many seconds to either side
+WIDE = 4                    # keys: a place of twice that is half as much to read
+BACK, EVEN = 2, 2           # rows back that a row may be the same as; ticks that are the same beat
 NEAR = 0.02                 # seconds: strokes this close to a row are of it
-SHARES = [k / 20 for k in range(21)]
+HALF = 0.3                  # burden() for its constant that is marked 50
 
 
 def parts(chart):
@@ -62,10 +64,28 @@ def slowness(pieces, s):
     return sum(max(0.0, min(b, s) - max(a, s - AHEAD)) / AHEAD * min(MOST, math.log2(UNDER / v)) for a, b, v in pieces)
 
 
-def crowded(times, s, q):
-    """0 to 1: how close the rows at `times`, all of one slow part, lie on the screen around s, where it was q slow (slowness())."""
-    near = (bisect.bisect_right(times, s + BESIDE) - bisect.bisect_left(times, s - BESIDE)) / (2 * BESIDE)
-    return min(1.0, near * 2 ** q / UNDER / CROWDED) ** 2
+def unread(struck, i):
+    """How many places there are to read in row i of `struck`, [(tick, .., .., slow part, its keys)]: keys that were there one row
+    before, or two, on the same beat, are known. What lies side by side is one place."""
+    tick, _, _, part, keys = struck[i]
+    new = sorted(keys)
+    for back in range(1, min(BACK, i) + 1):
+        t, _, _, same, before = struck[i - back]
+        if same != part: break
+        if i > back and abs(tick - struck[i - 1][0] - (t - struck[i - back - 1][0])) > EVEN: continue
+        new = min(new, sorted(keys - before), key=len)
+    places = []
+    for cell, width in new:
+        if places and cell <= places[-1][1]: places[-1][1] = max(places[-1][1], cell + width)
+        else: places.append([cell, cell + width])
+    return sum(min(1.0, WIDE / (b - a)) for a, b in places)
+
+
+def crowded(there, s, q):
+    """0 to 1: how much there is to read on the screen around s, where it was q slow (slowness()); `there` is [(second, unread())] of
+    the rows of the slow part."""
+    a, b = (cut(there, s + d, key=lambda x: x[0]) for cut, d in ((bisect.bisect_left, -BESIDE), (bisect.bisect_right, BESIDE)))
+    return min(1.0, sum(n for _, n in there[a:b]) / (2 * BESIDE) * 2 ** q / UNDER / CROWDED) ** 2
 
 
 def rows(chart, perf):
@@ -74,7 +94,7 @@ def rows(chart, perf):
     if not slow: return []
     at = {}
     for t, cell, width, _ in chart.heads(): at.setdefault(t, set()).add((cell, width))
-    struck = []   # (tick, second, how slow, part), of all rows
+    struck = []   # (tick, second, how slow, part, keys), of all rows
     for t in sorted(at):
         s, most, total = chart.seconds(t), (0.0, None), 0.0
         for cell, width in at[t]:
@@ -82,17 +102,17 @@ def rows(chart, perf):
             for k, pieces in enumerate(slow.get(line, ())):
                 q = slowness(pieces, s)
                 total += q; most = max(most, (q, (line, k)), key=lambda x: x[0])
-        struck.append((t, s, total / len(at[t]), most[1]))
+        struck.append((t, s, total / len(at[t]), most[1], at[t]))
     when = {}
-    for _, s, _, part in struck: when.setdefault(part, []).append(s)
+    for k, (_, s, _, part, _) in enumerate(struck): when.setdefault(part, []).append((s, unread(struck, k)))
     out, load, before, events, i = [], [0.0, 0.0], [0.0, 0.0], costs(chart, perf), 0
-    for (t, s, q, part), after in zip(struck, [x[1] for x in struck[1:]] + [math.inf]):
+    for (t, s, q, part, _), after in zip(struck, [x[1] for x in struck[1:]] + [math.inf]):
         mine, few = part is not None and len(when[part]) >= FEWEST, len(when[part]) / (len(when[part]) + FEW)
-        done, close = 0.0, crowded(when[part], s, q) if mine else 0.0
+        done, much = 0.0, crowded(when[part], s, q) if mine else 0.0
         while i < len(events) and events[i][0] < after - NEAR:   # the row's strokes, and what the long notes do up to the next
             u, side, c = events[i][:3]; i += 1
             if not mine: continue
-            cost = close * sum(v * c[k] for k, v in WEIGHTS.items())
+            cost = much * sum(v * c[x] for x, v in WEIGHTS.items())
             load[side] = load[side] * math.exp((before[side] - u) / FADE) + cost; before[side] = u
             done += cost * load[side]
         if mine: out.append((t, q * done * few ** 2, part))
@@ -107,24 +127,10 @@ def for_its(constant, raw):
     return raw / math.exp((constant - BASE) / SLOPE)
 
 
-def fit(charts):
-    """The table score() reads, of [(constant, burden())]: quantiles of those that have any."""
-    xs = sorted(for_its(c, raw) for c, raw in charts if raw > 0)
-    def at(share):
-        k = share * (len(xs) - 1)
-        i = min(int(k), len(xs) - 2)
-        return xs[i] + (xs[i + 1] - xs[i]) * (k - i)
-    return {'marks': [float(f'{at(p):.4g}') for p in SHARES] if len(xs) > 1 else [0.0] * len(SHARES)}
-
-
-def score(constant, raw, table):
-    """0: nothing slow to play. Else 1 to 99, how many in a hundred of the slow charts are less hard in it."""
-    if raw <= 0: return 0.0
-    x, marks = for_its(constant, raw), table['marks']
-    i = bisect.bisect_right(marks, x)
-    if i in (0, len(marks)): return 99.0 if i else 1.0
-    share = SHARES[i - 1] + (SHARES[i] - SHARES[i - 1]) * (x - marks[i - 1]) / (marks[i] - marks[i - 1])
-    return round(min(99.0, max(1.0, 100 * share)), 1)
+def score(constant, raw):
+    """0: nothing slow to play. Else 1 to 99: burden() adds up squares, and 50 is HALF of them."""
+    x = for_its(constant, raw) ** 2
+    return round(min(99.0, max(1.0, 100 * x / (x + HALF ** 2))), 1) if raw > 0 else 0.0
 
 
 def places(chart, perf):

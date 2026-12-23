@@ -61,7 +61,9 @@ class Card(unittest.TestCase):
 
     def test_slow_parts_have_a_corner_and_a_line(self):
         c = trills(); f = card.facts_of(c, perform(c)); self.assertEqual((f['shares'][-1], f['slow'], f['slowly']), (('慢速', 0), [], ''))
-        c.sfl = [(8 * RES, 6 * RES, 0.5), (14 * RES, 2 * RES, 0.7)]; f = card.facts_of(c, perform(c))
+        c.sfl = [(8 * RES, 6 * RES, 0.5), (14 * RES, 2 * RES, 0.7)]; self.assertLess(card.facts_of(c, perform(c))['shares'][-1][1], 0.1)   # a trill is read once
+        for k, n in enumerate(c.notes): n.cell = (2, 10, 0, 12, 4, 8)[k % 6]
+        f = card.facts_of(c, perform(c))
         self.assertGreater(f['shares'][-1][1], 0.5); self.assertEqual(f['slowly'], '蓝线：慢速 0.5～0.7 倍')
         self.assertAlmostEqual(f['slow'][0][0], c.seconds(8 * RES), delta=0.2); self.assertEqual(len(f['shares']), len(AROUND) + 1)
 

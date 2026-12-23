@@ -5,7 +5,7 @@
 The polygon has a corner for each technique (scores.AROUND). The number, and how far out the corner is, says how many in a
 hundred official charts of about the same constant have less of it, or easier; the broken line is at 50. (Not the score against
 all charts: from 15 on that is near 100 all around.) 无: there is none in the chart. From HIGH on a number is coloured.
-The last corner is 慢速 (slow.py), which only the official charts that have slow parts are beside.
+The last corner is 慢速 (slow.py), which is how hard its slow parts are, not a share of other charts.
 
 The curve: time goes to the right, and it is as high as the moment is hard (强度, strain.py); the band is the hardest stretch,
 and the blue line below is where it scrolls slowly.
@@ -159,7 +159,7 @@ def card(facts, title='', typeface=None):
         px, py = at((0, 0), 1, k, len(shares)); px, py = center[0] + px * (r + 46) * 1.05, center[1] + py * (r + 40)
         text(px, py - 3, words, label, INK if v >= HIGH else SOFT, 'ms'); text(px, py + 23, f'{100 * v:.0f}' if v else '无', number, HOT if v >= HIGH else INK if v else FAINT, 'ms')
     text(center[0], 806, '比百分之几的同定数官方谱更多、更难，虚线是 50', small, SOFT, 'ms')
-    text(center[0], 833, '慢速只和有慢速段的官方谱比', small, SOFT, 'ms')
+    text(center[0], 833, '慢速例外，是慢速段本身有多难', small, SOFT, 'ms')
     return img.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
 
 
@@ -177,7 +177,7 @@ def facts_of(chart, perf):
         'line': f"{len([x for x in perf.touches if x.kind != 'AIR'])} 键，{clock(seconds)}", 'curve': curve(chart, perf), 'seconds': seconds,
         'hard': [(a, b, f'最难在 {clock(a)}' + ('，' + named(k) if k else '')) for a, b, k in hard],
         'tags': [patterns.KINDS[t] for t in said['tags']], 'kind': named(kinds, '＋') + '型' if kinds else '没有明显的类型',
-        'shares': [(patterns.KINDS[k].removesuffix('配置'), part_of(marks[k])) for k in AROUND] + [('慢速', min(99, said['slow']['score']) / 100)],
+        'shares': [(patterns.KINDS[k].removesuffix('配置'), part_of(marks[k])) for k in AROUND] + [('慢速', said['slow']['score'] / 100)],
         'slow': [(chart.seconds(p['from'] * RES), chart.seconds(p['to'] * RES)) for p in slow], 'slowly': '蓝线：慢速 ' + times({'slowest': min(p['slowest'] for p in slow), 'fastest': max(p['fastest'] for p in slow)}) if slow else ''}
 
 

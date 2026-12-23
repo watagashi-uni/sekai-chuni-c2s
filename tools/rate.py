@@ -54,7 +54,7 @@ COUNT = {'seconds': '长度', 'CHR': '黄头的比例', 'FLK': 'FLK 的比例', 
     'slide travel': 'SLIDE 移动的距离', 'breadth changes': '前后两排宽窄的变化', 'gap 50': '前后两排的间隔', 'gap 75': '前后两排的间隔',
     'rhythm': '节奏的多样', 'off beat': '不在正拍上的键', 'rest': '休息的时间', 'longest run': '最长的连续段', 'in 1 s': '最密 1 秒的键数',
     'in 3 s': '最密 3 秒的键数', 'in 10 s': '最密 10 秒的键数', 'in 30 s': '最密 30 秒的键数', 'ending': '结尾比全曲密多少', 'tempo': 'BPM',
-    'air travel': 'AIR 线移动的距离', 'crush': 'AIR CRUSH 的数量', 'burden': '慢速段'}
+    'air travel': 'AIR 线移动的距离', 'crush': 'AIR CRUSH 的数量'}
 
 
 def named(column):
@@ -189,7 +189,7 @@ def rate(chart, perf, model=None):
             if both >= 0: asks[p.kind] = asks.get(p.kind, 0.0) + p.strength * p.count * (both + 1) / (p.end - p.start + 1)
         hardest.append({'from': measure(a), 'to': measure(b), 'level': round(level, 1), 'kinds': sorted(asks, key=lambda k: -asks[k])[:4]})
     raw = slow.burden(chart, perf)
-    slows = {'score': slow.score(about, raw, model['slow']), 'places': [{**p, 'from': measure(p['from']), 'to': measure(p['to']),
+    slows = {'score': slow.score(about, raw), 'places': [{**p, 'from': measure(p['from']), 'to': measure(p['to']),
         'seconds': round(p['seconds'], 1), 'share': round(p['share'], 3)} for p in slow.places(chart, perf)]}
     return {'constant': about, 'interval': {k: [about - v, about + v] for k, v in half.items()}, 'far': far, 'alone': alone,
         'warnings': warnings(about, far, away, model['usual'], numbers['seconds']),
@@ -234,11 +234,10 @@ def made_up():
 
 
 def counted():
-    """What features() and dimensions() make of made_up(), and slow.burden() when it scrolls slowly."""
+    """What features() and dimensions() make of made_up()."""
     chart = made_up()
     perf = perform(chart)
-    numbers = {'features': features(chart, perf), 'dimensions': dimensions(chart, perf), 'slow': {'burden': slow.burden(replace(chart, slp=[(4 * RES, 16 * RES, 0.5, 0)]), perf)}}
-    return {f: {k: float(f'{v:.6g}') for k, v in xs.items()} for f, xs in numbers.items()}
+    return {f.__name__: {k: float(f'{v:.6g}') for k, v in f(chart, perf).items()} for f in (features, dimensions)}
 
 
 def changed(model):
@@ -278,7 +277,7 @@ def told(r, model):
             out.append(wide(group if i == 0 else '', 5) + wide(KINDS[k] + unsure, 13) + '█' * round(s / 10) + '░' * (10 - round(s / 10)) + f' {s:3.0f}    '
                 + ('█' * n if d < 0 else '').rjust(5) + '│' + ('█' * n if d > 0 else '').ljust(5) + f' {d:+.0f}')
     s = r['slow']
-    out.append(f"慢速：{s['score']:.0f}（和有慢速段的官方谱比，50 是中等）" if s['score'] else '慢速：没有要打的慢速段')
+    out.append(f"慢速：{s['score']:.0f}（慢速段本身有多难，不和别的谱比；70 以上会打和不会打差很多）" if s['score'] else '慢速：没有要打的慢速段')
     out += [f"  {p['from']:g}～{p['to']:g} 小节，{slow.times(p)}，慢 {p['seconds']:.0f} 秒，{p['keys']} 键" for p in s['places'] if p['share'] >= 0.02]
     out.append('最难的几处（从最难的排起，小节从 0 数起）：')
     out += [f"  {x['from']:g}～{x['to']:g} 小节，强度 {scores.shown(x['level'])}：{names(x['kinds']) or '没有特别的配置'}" for x in r['hardest']]
