@@ -608,6 +608,7 @@
 | `0590_master` | [マンハッタン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0590_master.c2s&title=%E3%83%9E%E3%83%B3%E3%83%8F%E3%83%83%E3%82%BF%E3%83%B3) | 0 | 开头保留中央短按和两侧抖动，34～35、74 小节瞬移图形照画，55.75 恢复独立金头，56～59 接回交叉扫，60～63 去掉叠头，68～71 向外滑完再抬；34～36 小节双手覆盖 48 个同位 Trace，瞬移图案用表演线画 |
 | `0591_master` | [吉原ラメント 再来盤](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0591_master.c2s&title=%E5%90%89%E5%8E%9F%E3%83%A9%E3%83%A1%E3%83%B3%E3%83%88%20%E5%86%8D%E6%9D%A5%E7%9B%A4) | 0 | 保留 13～20 小节独立短条，37、74 小节顺原方向划。55 小节分叉左侧起手，65、66 小节外侧原地续按，86～89 小节每组闪光一次按住，104 小节补尾线 |
 | `0592_master` | [クイーンオブハート](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0592_master.c2s&title=%E3%82%AF%E3%82%A4%E3%83%BC%E3%83%B3%E3%82%AA%E3%83%96%E3%83%8F%E3%83%BC%E3%83%88) | 0 | 16、17 小节条尾接出划，23～25、50、95 小节按手修正划向，58 小节接回双弧，111～117 小节还原左手慢移和双手收尾 |
+| `0594_master` | [Call!!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0594_master.c2s&title=Call%21%21) | 0 | 6、16、17 小节换手处各自起手，15 小节快速 Trace 改顺向划，19 小节双手收拢再打开，28～34、42 小节宽金键带斜划，打键直接滑进短按，16、17、36～39 小节单手抬起接 AIR 线 |
 | `0595_master` | [エンヴィキャットウォーク](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0595_master.c2s&title=%E3%82%A8%E3%83%B3%E3%83%B4%E3%82%A3%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF) | 0 | 开头描点保留停顿和折返，60～61 小节短按接出横扫，77 双手接两次收放，83 第一趟快划、第二趟接入抖动条 |
 | `0596_master` | [D/N/A](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0596_master.c2s&title=D%2FN%2FA) | 0 | 8 小节去尾重判，24 小节保留收窄左划，51～53 小节去除盖住金键的重复全宽按，39、57、59、77 小节连续上划挂 10 块板 |
 | `0600_master` | [征け](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0600_master.c2s&title=%E5%BE%81%E3%81%91) | 0 | 1、3 小节双手直接起条，8 小节减速逐拍扩张，19～20 小节外划去重，31～38 小节分手定点和小回摆。41～47 小节滑入侧条，55 小节带宽度折返，59 小节一手持条一手空中换向 |
@@ -901,6 +902,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0594_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0582_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0580_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0579_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
