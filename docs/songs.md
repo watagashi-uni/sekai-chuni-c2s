@@ -528,6 +528,7 @@
 | `0510_master` | [失敗作少女](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0510_master.c2s&title=%E5%A4%B1%E6%95%97%E4%BD%9C%E5%B0%91%E5%A5%B3) | 0 | 12 小节四次起手分明，16 小节闪动接双抬，19 小节清掉条尾重复金键。25、47 小节直入原条，27 小节两臂分头，43～45 小节连续过变速 |
 | `0511_master` | [如月アテンション](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0511_master.c2s&title=%E5%A6%82%E6%9C%88%E3%82%A2%E3%83%86%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%B3) | 0 | 3 小节右折，11 小节从条尾回扫，46 小节左侧可定点。49～50 小节三颗条尾改左抬，56 小节双弧，69 小节原地展开，75 小节连打靠左，77、78 小节补抬 |
 | `0512_master` | [合成するミライ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0512_master.c2s&title=%E5%90%88%E6%88%90%E3%81%99%E3%82%8B%E3%83%9F%E3%83%A9%E3%82%A4) | 0 | 9、13 小节两手轮流折返，49、63、65、66 小节从上划接 AIR 线，67 小节按住穿过变速 |
+| `0513_master` | [CH4NGE](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0513_master.c2s&title=CH4NGE) | 0 | 7、12、14、46、48、51、52 小节由 Trace 连起来的几段短条各合成一条 SLIDE，8 小节改为连续左划，10、22、44 小节扇形按移动方向划，14、48 小节补回抬手，59～62 小节宽金键抬手接下一拍 |
 | `0515_master` | [イガク](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0515_master.c2s&title=%E3%82%A4%E3%82%AC%E3%82%AF) | 0 | 8 处「ユ！」和瞬移扇形用彩带画，39、47、72、80 小节全宽按住，瞬移时用表演线标节拍，82 小节双条接回原路径，73.75 小节沿十级收窄；滑出和末尾上划照原谱走 |
 | `0516_master` | [あちこちデートさん](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0516_master.c2s&title=%E3%81%82%E3%81%A1%E3%81%93%E3%81%A1%E3%83%87%E3%83%BC%E3%83%88%E3%81%95%E3%82%93) | 0 | 开头左手按住近九秒，19～20 小节划进短 HOLD，减速最后一对接成带中继的 SLIDE，44～45 小节左右交接 |
 | `0517_master` | [メリーゴーラウンド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0517_master.c2s&title=%E3%83%A1%E3%83%AA%E3%83%BC%E3%82%B4%E3%83%BC%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%89) | 0 | 10 小节左侧收放不搓，13～16 小节 14 趟快扫还原方向。21、29、57 小节从旧尾和对侧打键并行滑入，47 小节直边留中继 |
@@ -883,6 +884,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0513_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0493_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0492_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0490_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
