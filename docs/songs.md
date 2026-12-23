@@ -223,6 +223,7 @@
 | `0211_append` | [イフ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0211_append.c2s&title=%E3%82%A4%E3%83%95) | 0 | 26、48～49、52、64～70 小节 17 个同位关键 TAP 改作长条黄头；27 小节交叉处补黄头；29 小节中间上划由两侧条尾一起抬手；53.5 小节中间交会处去掉重复金键，保留左右两键 |
 | `0213_append` | [ヴァンパイア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0213_append.c2s&title=%E3%83%B4%E3%82%A1%E3%83%B3%E3%83%91%E3%82%A4%E3%82%A2) | 0 | 78.75～79.75 小节用黄彩带还原八颗星，去掉 16 条多余短 SLIDE，左右双押照留 |
 | `0213_master` | [ヴァンパイア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0213_master.c2s&title=%E3%83%B4%E3%82%A1%E3%83%B3%E3%83%91%E3%82%A4%E3%82%A2) | 0 | 36 小节锯齿伸进右侧 HOLD，53～54 小节沿锯齿交替打金键，87 小节两手从外向内接力；38.5、86.5 小节双手上划各延长一拍 |
+| `0214_master` | [パレットには君がいっぱい](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0214_master.c2s&title=%E3%83%91%E3%83%AC%E3%83%83%E3%83%88%E3%81%AB%E3%81%AF%E5%90%9B%E3%81%8C%E3%81%84%E3%81%A3%E3%81%B1%E3%81%84) | 0 | 31、35、50、53 小节双手上划后一手留在空中，另一手接两颗楼梯，留空的手落在第三颗上，左右两两镜像 |
 | `0216_master` | [ルカルカ★ナイトフィーバー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0216_master.c2s&title=%E3%83%AB%E3%82%AB%E3%83%AB%E3%82%AB%E2%98%85%E3%83%8A%E3%82%A4%E3%83%88%E3%83%95%E3%82%A3%E3%83%BC%E3%83%90%E3%83%BC) | 0 | 1、49、77 小节全宽条尾举一拍，33、53、61 小节双条同抬，85 小节左右手分走空中和地面 |
 | `0220_append` | [ドーナツホール 2024](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0220_append.c2s&title=%E3%83%89%E3%83%BC%E3%83%8A%E3%83%84%E3%83%9B%E3%83%BC%E3%83%AB%202024) | 0 | 无手改；75～77、125～127、133～135 小节中间长条上两侧打键是原谱设计；139～140 小节四次双条收口只打旁边的金键 |
 | `0220_master` | [ドーナツホール 2024](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0220_master.c2s&title=%E3%83%89%E3%83%BC%E3%83%8A%E3%83%84%E3%83%9B%E3%83%BC%E3%83%AB%202024) | 0 | 开头双抬后举到原位，2～8 小节各自从外侧举起接下一拍，91～93 小节全宽上划和末段短按分开保留 |
@@ -825,6 +826,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0214_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0208_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0207_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0204_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
