@@ -355,6 +355,7 @@
 | `0347_master` | [円尾坂の仕立屋](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0347_master.c2s&title=%E5%86%86%E5%B0%BE%E5%9D%82%E3%81%AE%E4%BB%95%E7%AB%8B%E5%B1%8B) | 0 | 41.25、71.5、74.5 小节滑条收尾双抬后双手停在空中，落在下一段连打或下一对起头 |
 | `0348_master` | [悪徳のジャッジメント](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0348_master.c2s&title=%E6%82%AA%E5%BE%B3%E3%81%AE%E3%82%B8%E3%83%A3%E3%83%83%E3%82%B8%E3%83%A1%E3%83%B3%E3%83%88) | 0 | 0～3 小节每小节一颗的宽键抬手后停在空中，落在下一颗；32、45 小节的停顿重拍，划起的一手停过半小节空拍 |
 | `0349_master` | [悪食娘コンチータ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0349_master.c2s&title=%E6%82%AA%E9%A3%9F%E5%A8%98%E3%82%B3%E3%83%B3%E3%83%81%E3%83%BC%E3%82%BF) | 0 | 5～6 小节抬手错开接交替，8、12 小节滑后短音防蹭，43 小节双举向左。62～64 小节长抖动原样保留，结尾三连中间一颗防蹭 |
+| `0352_master` | [命ばっかり](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0352_master.c2s&title=%E5%91%BD%E3%81%B0%E3%81%A3%E3%81%8B%E3%82%8A) | 0 | 63.3～63.6 小节左手四连左划、64.4～64.9 小节右手五连右划隔 0.23 秒，补回草稿减掉的 7 处抬手；24、26、31.25 小节抬手停过空拍再落 |
 | `0353_master` | [キティ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0353_master.c2s&title=%E3%82%AD%E3%83%86%E3%82%A3) | 0 | 9～16、42～52 小节分清轮流上划和同手连抬，36 小节新头让开长斜条，57.875 小节全宽上划接一拍 AIR 线 |
 | `0354_master` | [セツナトリップ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0354_master.c2s&title=%E3%82%BB%E3%83%84%E3%83%8A%E3%83%88%E3%83%AA%E3%83%83%E3%83%97) | 0 | 10、12、42、84 小节连划改首尾抬，49、58 小节按左右手修抬手，60～64 小节宽长按上的键照留 |
 | `0355_master` | [白い雪のプリンセスは](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0355_master.c2s&title=%E7%99%BD%E3%81%84%E9%9B%AA%E3%81%AE%E3%83%97%E3%83%AA%E3%83%B3%E3%82%BB%E3%82%B9%E3%81%AF) | 0 | 44～45 小节完整双条随原谱减速，70 小节滑后短按用金头，77～79 小节单手长抬接力，99～105 小节跨锯齿的滑尾接线 |
@@ -848,6 +849,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0352_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0348_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0347_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0345_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
