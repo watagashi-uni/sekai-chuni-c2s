@@ -421,6 +421,7 @@
 | `0417_master` | [くうになる](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0417_master.c2s&title=%E3%81%8F%E3%81%86%E3%81%AB%E3%81%AA%E3%82%8B) | 0 | 31、40、44、53 小节双举按下一拍平移。45～48 小节四次向内直划，57 小节左键按到与右条一起外抬，四组交叉引导画成无判定线 |
 | `0418_master` | [金木犀](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0418_master.c2s&title=%E9%87%91%E6%9C%A8%E7%8A%80) | 0 | 26、48 小节恢复成对抬手，50 小节保留渐宽四连抬。39、40 小节双线移位，45、55 小节双举按摇摆节奏右手先落 |
 | `0420_master` | [imaginary love story](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0420_master.c2s&title=imaginary%20love%20story) | 0 | 无手改 |
+| `0421_master` | [CR詠ZY](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0421_master.c2s&title=CR%E8%A9%A0ZY) | 0 | 0～3、15、19、48～50 小节正中的节奏描点逐个写成短划、闪动的引导线画出来，24～30 小节重画六处 HEY 和一处 CRAZY，每处 HEY 双手抬起落在下一拍，40、44 小节短按接进宽滑条 |
 | `0423_append` | [レグルス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0423_append.c2s&title=%E3%83%AC%E3%82%B0%E3%83%AB%E3%82%B9) | 0 | 4.8、15.4、17.4 小节划键 FLK 方向照手的走向；划进去的长条头（15.4、17.4、37～38.5、66～67.5 小节）写 ExTAP；24.25、52.25 小节中路 HOLD 尾上的关键 Trace 并入尾、不出 FLK，两侧交叉 SLIDE 头写 ExTAP；10.5、13.5、69.25 小节压在长条上或无头的头写 ExTAP；2、56 小节抖动长条照原谱留着；55.5 小节从金键向左扫四颗 FLK，到边缘抬手 |
 | `0423_master` | [レグルス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0423_master.c2s&title=%E3%83%AC%E3%82%B0%E3%83%AB%E3%82%B9) | 0 | 15～18 小节短移从真打键起滑，31、56、60 小节快扫照留。36 和 65 小节分叉把新臂标在抬手侧，39 小节两手轮流起 |
 | `0424_append` | [インテグラル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0424_append.c2s&title=%E3%82%A4%E3%83%B3%E3%83%86%E3%82%B0%E3%83%A9%E3%83%AB) | 0 | 54.375 小节从长条沿四颗 Trace 向左滑到尾再侧抬；81.48 小节右手贴地外划，两条 HOLD 改黄头 |
@@ -862,6 +863,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0421_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0415_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0402_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0400_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
