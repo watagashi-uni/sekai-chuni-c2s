@@ -8,9 +8,12 @@ python3 tools/rate.py --json charts/*.c2s                        # 每张一行 
 python3 tools/play.py out.png charts/0448_append.c2s --hardest   # 最难一处的手法图；--hardest 3 画三处
 python3 tools/play.py out.png charts/0448_append.c2s --overview  # 整张谱一页：难度曲线，和每种配置在哪几处
 python3 tools/play.py out.png charts/0448_append.c2s --from 26 --to 30
+python3 tools/card.py out.png charts/0448_append.c2s             # 六边形：这张谱难在哪、难在什么时候
 python3 tools/patterns.py charts/0448_append.c2s                 # 每种配置出现在哪
 python3 tools/fingers.py charts/0448_append.c2s --from 26 --to 28    # 文字版手法
 ```
+
+`card.py` 画的六边形，六个角是手指（4K、楼梯、键盘）、交互（交互、单手交互）、纵连（叠、纵连）、体力（体力、多押）、手型（锁手、长条、出张）、米粒（米粒、米粒大划、搓）。数字是比百分之几的同定数官方谱更多、更难，虚线是 50；不是和所有谱比，否则 15 以上六个角都接近 100。下面的柱子从左到右是整首歌，越高越难，颜色是那一刻最突出的一类，灰色是没有特别突出的。
 
 画图需要 Pillow，其他只用 Python 标准库。小节从 0 数起。
 

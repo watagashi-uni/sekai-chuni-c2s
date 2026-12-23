@@ -139,6 +139,7 @@ PY
 ```sh
 python3 tools/rate.py charts/0448_append.c2s
 python3 tools/play.py out.png charts/0448_append.c2s --hardest
+python3 tools/card.py out.png charts/0448_append.c2s        # 六边形：难在哪、难在什么时候
 ```
 
 怎么算的、有多准，见[估定数、看手法](docs/rating.md)。
