@@ -20,6 +20,7 @@
 | `0015_master` | [drop pop candy](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0015_master.c2s&title=drop%20pop%20candy) | 0 | 29、33 小节短 HOLD 左右交替，39 小节补回前半两次上划，44、46 双手交错原样保留 |
 | `0018_master` | [アスノヨゾラ哨戒班](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0018_master.c2s&title=%E3%82%A2%E3%82%B9%E3%83%8E%E3%83%A8%E3%82%BE%E3%83%A9%E5%93%A8%E6%88%92%E7%8F%AD) | 0 | 无手改。69～71 小节全宽起条逐渐收窄，再分成左右两条，按原谱保留交接 |
 | `0019_append` | [シャルル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0019_append.c2s&title=%E3%82%B7%E3%83%A3%E3%83%AB%E3%83%AB) | 0 | 无手改 |
+| `0019_master` | [シャルル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0019_master.c2s&title=%E3%82%B7%E3%83%A3%E3%83%AB%E3%83%AB) | 0 | 8.75、12.75 小节双手外抬后停在空中，9、13 小节第一拍落地，地面起止照原谱 |
 | `0021_master` | [脱法ロック](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0021_master.c2s&title=%E8%84%B1%E6%B3%95%E3%83%AD%E3%83%83%E3%82%AF) | 0 | 52 小节右半场两下上划可以换手，补回第一下 AIR |
 | `0022_append` | [命に嫌われている](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0022_append.c2s&title=%E5%91%BD%E3%81%AB%E5%AB%8C%E3%82%8F%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B) | 0 | 24 小节 TAP 拉出原地引导线带两个 Trace，并成一条从 TAP 起的 HOLD；80.75 小节结尾四条长条之后的引导线彩带去掉（同 0465）；41～47.75 小节两侧叠起的 SLIDE、73、75 小节一手按两条照原样留着；7.90625 小节在中间 HOLD 右侧起划，四颗 FLK 一路向右；18.5～63.75 小节 28 颗关键 Trace 由条尾接住，保留两侧打键 |
 | `0022_master` | [命に嫌われている](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0022_master.c2s&title=%E5%91%BD%E3%81%AB%E5%AB%8C%E3%82%8F%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B) | 0 | 无手改。22.875、30.875、39～40、66、68 小节相邻的斜线分别起手，外侧打键照留 |
@@ -790,6 +791,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0019_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0010_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0826_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0812_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
