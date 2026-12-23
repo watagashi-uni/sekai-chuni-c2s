@@ -116,6 +116,7 @@
 | `0120_master` | [いかないで](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0120_master.c2s&title=%E3%81%84%E3%81%8B%E3%81%AA%E3%81%84%E3%81%A7) | 0 | 20、24、68 小节举起的手等一拍，另一手接反拍；48～50 小节在弧线旁举到落键。地面不改 |
 | `0121_master` | [ロミオとシンデレラ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0121_master.c2s&title=%E3%83%AD%E3%83%9F%E3%82%AA%E3%81%A8%E3%82%B7%E3%83%B3%E3%83%87%E3%83%AC%E3%83%A9) | 0 | 8 小节全宽收尾后双手停过空拍落在 9 小节的一对金键，抬手和落键其余照原谱 |
 | `0122_master` | [ポジティブ☆ダンスタイム](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0122_master.c2s&title=%E3%83%9D%E3%82%B8%E3%83%86%E3%82%A3%E3%83%96%E2%98%86%E3%83%80%E3%83%B3%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%A0) | 0 | 无手改 |
+| `0123_master` | [どりーみんチュチュ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0123_master.c2s&title=%E3%81%A9%E3%82%8A%E3%83%BC%E3%81%BF%E3%82%93%E3%83%81%E3%83%A5%E3%83%81%E3%83%A5) | 0 | 27、31、35、39、40、60 小节一手原地或边走边连抬四次、另一手点短按，补回全部抬手，16、50 小节双手抬起落到下一对键 |
 | `0124_append` | [みくみくにしてあげる♪【してやんよ】](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0124_append.c2s&title=%E3%81%BF%E3%81%8F%E3%81%BF%E3%81%8F%E3%81%AB%E3%81%97%E3%81%A6%E3%81%82%E3%81%92%E3%82%8B%E2%99%AA%E3%80%90%E3%81%97%E3%81%A6%E3%82%84%E3%82%93%E3%82%88%E3%80%91) | 0 | 13.125 小节 TAP 下无头 V 形 SLIDE：TAP 即起头，另一支在按住的键上起头写黄头；14.92、15.42、43～44.4、51、52 小节划进长条的头写黄头；22.7、25.25～29.66、41～46.15、51～52.14 小节划键 FLK 改朝手移动的方向；41～42.25、45～46.25 小节零长 HOLD 上的上划 Trace 改成 TAP＋AIR |
 | `0125_master` | [ボッカデラベリタ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0125_master.c2s&title=%E3%83%9C%E3%83%83%E3%82%AB%E3%83%87%E3%83%A9%E3%83%99%E3%83%AA%E3%82%BF) | 0 | 18 小节右手举到落键，22 和 30 小节双弧线同抬，右手落向中间，52 小节恢复左右轮划 |
 | `0126_append` | [シネマ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0126_append.c2s&title=%E3%82%B7%E3%83%8D%E3%83%9E) | 0 | 12.25、34、36 小节贴地沿线走，等距排每个 1/16 节点，34、36 小节左右镜像折返，34.375、36.375 尾上侧划 AIR；12.45 小节左扫 FLK 改朝左；39.31 小节补回左手侧划 AIR；42～42.4 小节右甩的 FLK 改朝右、落到的短 HOLD 头写黄头；42.6～44.2 小节两侧胶片引导线各画一次灰色彩带 |
@@ -809,6 +810,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0123_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0121_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0116_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0109_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
