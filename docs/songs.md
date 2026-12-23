@@ -405,6 +405,7 @@
 | `0399_master` | [Disco No.39](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0399_master.c2s&title=Disco%20No.39) | 0 | 地面直转。2、6 小节金键上划接两拍 AIR 线，5、9 小节扇形条尾后轮流抬，25 小节中间划键按右左右左 |
 | `0400_master` | [我らステインバスターズ！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0400_master.c2s&title=%E6%88%91%E3%82%89%E3%82%B9%E3%83%86%E3%82%A4%E3%83%B3%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BA%EF%BC%81) | 0 | 15、36、39 小节一手跟滑条时，另一手划起后停过半小节、落在自己的长条头，0、41、45 小节两条滑条收尾双抬停过空拍，落在下一对键 |
 | `0401_master` | [まにまに](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0401_master.c2s&title=%E3%81%BE%E3%81%AB%E3%81%BE%E3%81%AB) | 0 | 9～10 小节左手沿八颗 Trace 来回滑，右手跟渐窄长条。12、20 小节闪电画成无判定线，50、66 小节滑后短音防蹭 |
+| `0402_master` | [エンヴィーベイビー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0402_master.c2s&title=%E3%82%A8%E3%83%B3%E3%83%B4%E3%82%A3%E3%83%BC%E3%83%99%E3%82%A4%E3%83%93%E3%83%BC) | 0 | 26、53、57、66 小节左右手接力的滑条分开起头，29、33、69、73 小节两手从短按经描点滑进长条，5、9、45、49、59 小节外侧手抬起停过空拍 |
 | `0405_append` | [MOTTO!!!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0405_append.c2s&title=MOTTO%21%21%21) | 0 | 2～5、39～42、72～73 小节共 21 个关键 TAP 作无头长条的黄头；62 小节三条鼓起后分开的 SLIDE 照留 |
 | `0406_master` | [ARQETYPE](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0406_master.c2s&title=ARQETYPE) | 0 | 6～10、87～95 小节短划沿引导向内，44 小节折返外划，56 小节三个右侧起手各接三颗左划，78～81 小节四次折返贴地 |
 | `0407_master` | [初めての恋が終わる時](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0407_master.c2s&title=%E5%88%9D%E3%82%81%E3%81%A6%E3%81%AE%E6%81%8B%E3%81%8C%E7%B5%82%E3%82%8F%E3%82%8B%E6%99%82) | 0 | 开场两组三颗顺势右划，4 小节最后一颗 Trace 接进左条。47、72 小节双举，56～57 小节交替回外侧，70 小节全宽抬手留两秒 |
@@ -860,6 +861,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0402_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0400_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0398_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0395_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
