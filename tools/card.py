@@ -29,6 +29,8 @@ HIGH = 0.8           # a share from which on a corner is marked
 TYPE = 0.7           # a chart is of the type of what it has more of than this share of the charts of its constant,
 SECOND = 0.7         # and of a second one that stands out at least this much as the first
 POORLY = ('speed', 'move', 'AIR')   # read from the notes less surely than the others: no chart is of their type
+# More than one official chart in three has none of these, so that a trace is more than others have: a chart is of their type only with their tag.
+SELDOM = ('Split Trill', 'Tateren', 'USAO', 'Cyaegha', 'Train', 'Tap Slides')
 CORE = 0.12          # how far out a share of 0 is, of the whole way: so that a polygon with low corners keeps a body
 
 
@@ -54,7 +56,7 @@ def part_of(mark):
 
 def kind_of(tags, marks):
     """The one or two techniques a chart has the most of beside others of its constant, if that is clearly more; of equal ones, the clearer tag."""
-    share = {k: part_of(marks[k]) for k in AROUND if k in marks and k not in POORLY}
+    share = {k: part_of(marks[k]) for k in AROUND if k in marks and k not in POORLY and (k in tags or k not in SELDOM)}
     best = sorted((k for k in share if share[k] >= TYPE), key=lambda k: (-share[k], tags.index(k) if k in tags else len(tags)))[:2]
     return best if len(best) < 2 or share[best[1]] - 0.5 >= SECOND * (share[best[0]] - 0.5) - 1e-9 else best[:1]
 
@@ -165,7 +167,7 @@ def facts_of(chart, perf):
     return {'constant': shown(said['constant']), 'level': said['constant'], 'said': f'程序估的定数，多半在 {shown(lo)}～{shown(hi)}',
         'line': f"{len([x for x in perf.touches if x.kind != 'AIR'])} 键，{clock(seconds)}", 'curve': curve(chart, perf), 'seconds': seconds,
         'hard': [(a, b, f'最难在 {clock(a)}' + ('，' + named(k) if k else '')) for a, b, k in hard],
-        'tags': [patterns.KINDS[t] for t in said['tags']], 'kind': named(kinds, '＋') + '型' if kinds else '没有特别突出的配置',
+        'tags': [patterns.KINDS[t] for t in said['tags']], 'kind': named(kinds, '＋') + '型' if kinds else '没有明显的类型',
         'shares': [(patterns.KINDS[k].removesuffix('配置'), part_of(marks[k])) for k in AROUND]}
 
 

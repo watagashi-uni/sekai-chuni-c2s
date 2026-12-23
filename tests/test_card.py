@@ -35,6 +35,8 @@ class Card(unittest.TestCase):
         self.assertEqual(kinds(Trill=28, Jacks=5, Rolls=40, speed=50), ['Rolls', 'Trill'])   # speed is told poorly
         self.assertEqual(kinds(Trill=27, Rolls=40), ['Rolls'])
         self.assertEqual(kinds(['Jacks', 'Trill'], Trill=49, Rolls=50, Jacks=49), ['Jacks', 'Trill'])   # all at .99: the clearer tags
+        self.assertEqual(kinds(Rolls=25, Cyaegha=40), ['Rolls'])   # a trace of what most charts have none of
+        self.assertEqual(kinds(['Cyaegha'], Rolls=25, Cyaegha=40), ['Cyaegha'])
         self.assertEqual(kinds(['Trill'], Trill=19, move=50), []); self.assertEqual(kinds(), [])
 
     def test_shares(self):
