@@ -3,6 +3,7 @@
 *.sus
 *.json
 !/local.example.json
+!/tools/rating.json
 *.c2s
 /charts/*
 !/charts/[0-9][0-9][0-9][0-9]*_*.c2s

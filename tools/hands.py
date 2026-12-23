@@ -31,7 +31,7 @@ official MASTER/ULTIMA should report (nearly) nothing.
 import argparse
 import itertools
 import sys
-from c2s import RES, Note, load_c2s
+from c2s import RES, Long, Note, load_c2s
 
 HAND = 9           # keys a hand covers at once: the gap between the nearest edges of what it touches is under this
 HOLD_REACH = HAND  # keys a hand covers while it holds long notes: a little finger on one, the thumb on another
@@ -55,11 +55,6 @@ def allowed(dt):
     for seconds, keys in LEAP:
         if dt < seconds: return keys
     return 99
-
-
-def apart(spans, a, b):
-    """How far the keys [a, b] lie from the nearest of the spans (0 inside)."""
-    return min(max(0.0, a - y, x - b) for x, y in spans)
 
 
 class Hand:
@@ -115,35 +110,61 @@ def requirements(chart):
     return ev
 
 
-def play(chart, beam=BEAM, trace=None):
-    """The best way found, and what it could not do: [(tick, what)], [(tick, what)] tight."""
+def along(l, ticks):
+    """[l.at(t) for t in ticks], which go up: a piece at a time, as at() looks for the piece from the start."""
+    out, k, piece = [], 0, None
+    for t in ticks:
+        while t > l.points[k + 1][0] and k + 2 < len(l.points): k, piece = k + 1, None
+        piece = piece or Long(l.kind, l.points[k:k + 2], ease=l.ease[k:k + 1])
+        out.append(piece.at(t))
+    return out
+
+
+def play(chart, beam=BEAM, trace=None, comfort=None, path=None):
+    """The best way found, and what it could not do: [(tick, what)], [(tick, what)] tight.
+
+    comfort: what a way costs a player beside the limits (fingers.Comfort); without it
+    only what the hands travel and whether they cross count. path: a list, which gets
+    the best way: (tick, hand of each of requirements()'s strikes, (left, right) after it, its cost so far)."""
     S = {}
     sec = lambda t: S.setdefault(t, chart.seconds(t))
     longs = chart.longs
     ev = requirements(chart)
+    if comfort: comfort.prepare(ev)
     import bisect
-    sampled = {}
+    sampled, areas = {}, {}
     def area(i, t):
+        if (i, t) not in areas: areas[i, t] = spans_at(i, t)
+        return areas[i, t]
+    def spans_at(i, t):
         """(a, b): the keys that hold long note i at t."""
         l = longs[i]
         if l.kind != 'SLD':
             c, w = l.at(t); return c, c + w
         if i not in sampled:
-            ticks = list(range(l.tick, l.last + 1, 2))
-            sampled[i] = ([sec(u) for u in ticks], [l.at(u) for u in ticks])
+            ticks = range(l.tick, l.last + 1, 2)
+            sampled[i] = ([sec(u) for u in ticks], along(l, ticks))
         xs, ps = sampled[i]
         now = sec(t)
         lo, hi = bisect.bisect_left(xs, now - SLIDE_AREA), bisect.bisect_right(xs, now + SLIDE_AREA)
         near = ps[lo:hi] or [l.at(t)]
         return min(c for c, w in near), max(c + w for c, w in near)
     rising = {l.points[0][0] for l in chart.lines}   # ticks AIR lines go up from: a long note ending there is let go of upwards
-    states = [(0.0, (Hand(), Hand()), (), (), None)]   # cost, (left, right), broken, tight, (previous state, tick, way, up)
+    states = [(0.0, (Hand(), Hand()), (), (), None, comfort and comfort.start())]   # cost, (left, right), broken, tight, (previous state, tick, way, up), what comfort remembers
+    since = comfort and comfort.resume()   # (a second search goes on from where it differs from the first)
+    if since: states = since[1]
+    look = lambda st: (st[1][0].key(), st[1][1].key(), comfort and comfort.key(st[5]))   # ways that look the same go on the same
     for t in sorted(ev):
+        if since and t < since[0]: continue
+        if comfort: comfort.save(t, states)
         e, s = ev[t], sec(t)
         strikes = e['strike']
-        nxt = []
+        nxt, clean = [], False
         for state in states:
-            cost, (L, R), broken, tight, _ = state
+            cost, (L, R), broken, tight, _, memory = state
+            if comfort:   # nothing it leads to costs less than itself: are there enough ways already?
+                ahead = [x for x in nxt if x[0] <= cost]
+                if len(ahead) >= beam and len({look(x) for x in ahead}) >= beam: break
             base = [L.copy(), R.copy()]
             touched = [[], []]   # (a, b) each hand let go of or struck now: what an AIR line can rise from
             lifting = []         # hands that lift off the end of a long note now (after what they strike now)
@@ -183,19 +204,34 @@ def play(chart, beam=BEAM, trace=None):
             for side in (0, 1):
                 h, o = base[side], base[1 - side]
                 if len(h.holds) < 2 or o.air > s: continue
-                for i in h.holds:
+                # (With comfort only an outer one of them goes over, and a stack in one place is one.)
+                place = lambda i: area(i, t)
+                for i in dict.fromkeys((min(h.holds, key=place), max(h.holds, key=place))) if comfort else h.holds:
+                    lot = tuple(k for k in h.holds if place(k) == place(i)) if comfort else (i,)
                     spans = [area(k, t) for k in o.holds + (i,)]
                     narrow = [x for x in spans if x[1] - x[0] < WIDE] or spans[:1]
                     if max(a for a, b in narrow) - min(b for a, b in narrow) > HAND - 1: continue
                     hh, oo = h.copy(), o.copy()
-                    hh.holds, oo.holds = tuple(k for k in h.holds if k != i), o.holds + (i,)
+                    hh.holds, oo.holds = tuple(k for k in h.holds if k not in lot), o.holds + lot
                     c, w = longs[i].at(t)
                     if h.span: hh.span = (min(h.span[0], c), max(h.span[1], c + w))
                     if not o.holds: c, w = longs[i].at(t); oo.span, oo.last = (c, c + w), s
                     bases.append(([hh, oo] if side == 0 else [oo, hh], 2))
+            # And two that lie over each other may change hands (Slide换手).
+            if comfort and base[0].holds and base[1].holds:
+                l, r = ({area(i, t): i for i in h.holds} for h in base)
+                for p, q in itertools.product(l, r) if len(l) < 3 > len(r) else ():
+                    if min(p[1], q[1]) - max(p[0], q[0]) < 1: continue
+                    both = [h.copy() for h in base]
+                    lot = [tuple(i for i in h.holds if area(i, t) == k) for h, k in zip(base, (p, q))]
+                    for h, mine, new in zip(both, lot, lot[::-1]): h.holds = tuple(i for i in h.holds if i not in mine) + new
+                    bases.append((both, 1))
             ways = list(itertools.product((0, 1), repeat=len(strikes))) if len(strikes) <= 8 else [tuple(int(st[0] + st[1] > 16) for st in strikes)]
+            if comfort: ways = comfort.ways(t, strikes, ways)
+            if comfort:   # (whatever way they came to it)
+                for h in itertools.chain(*(b for b, _ in bases)): h.holds = tuple(sorted(h.holds))
             for (start, extra), way in itertools.product(bases, ways):
-                hs = [h.copy() for h in start]
+                hs = list(start)   # (copied when something changes)
                 hit = [list(touched[0]), list(touched[1])]
                 bad, tt, add = [], [], float(extra)
                 up_now = []
@@ -203,6 +239,7 @@ def play(chart, beam=BEAM, trace=None):
                     h = hs[side]
                     mine = [st for st, w in zip(strikes, way) if w == side]
                     if not mine: continue
+                    h = hs[side] = h.copy()
                     if h.air > s + 1e-6:
                         # Up in the air, a hand still does what an AIR asks: more up-flicks on its way
                         # up (AIR stairs), and the notes AIR lines go up from; a down-flick brings it
@@ -217,16 +254,17 @@ def play(chart, beam=BEAM, trace=None):
                     need = [(a, b) for a, b, *_ in mine] + held
                     reach = HOLD_REACH if held or (any(st[3] is not None for st in mine) and len(need) > 1) else HAND
                     narrow = [x for x in need if x[1] - x[0] < WIDE] or need[:1]
-                    if max(a for a, b in narrow) - min(b for a, b in narrow) > reach - 1:
+                    if len(narrow) > 1 and max(a for a, b in narrow) - min(b for a, b in narrow) > reach - 1:
                         bad.append(f'one hand to {sorted((round(a), round(b)) for a, b in need)}')
                     if h.span is not None and not held:
-                        gap = max(apart([h.span], a, b) for a, b in need)
+                        x, y = h.span
+                        gap = max([max(0.0, a - y, x - b) for a, b in need])
                         dt = s - h.last   # it moves while it is in the air as well
                         lim = allowed(dt)
                         if gap > lim: bad.append(f'leaps {gap:.0f} keys in {dt:.3f}s')
                         elif lim < 99 and gap > TIGHT * lim: tt.append(f'leaps {gap:.0f} keys in {dt:.3f}s')
                         add += gap
-                    lo, hi = min(a for a, b in need), max(b for a, b in need)
+                    lo, hi = need[0] if len(need) == 1 else (min(a for a, b in need), max(b for a, b in need))
                     h.span, h.last = ((lo, hi) if hi - lo <= HAND else ((lo + hi) / 2 - 2, (lo + hi) / 2 + 2)), s
                     h.holds = h.holds + tuple(st[3] for st in mine if st[3] is not None)
                     hit[side] += [(a, b) for a, b, *_ in mine]
@@ -237,6 +275,7 @@ def play(chart, beam=BEAM, trace=None):
                 # Who goes up for an AIR: any hand will do, the sensors do not know which. One
                 # already up flicks again; else the hand of the note, if it holds nothing on (or
                 # all it holds ends in one roll, each end flicked); else the other, if it is free.
+                if up_now or lifting: hs = [h.copy() for h in hs]
                 for sd in sorted(set(up_now + lifting)):
                     o = hs[1 - sd]
                     if o.air > s: o.air = max(o.air, s + AIR_DOWN); continue
@@ -245,6 +284,8 @@ def play(chart, beam=BEAM, trace=None):
                     if not keeps(hs[sd]): hs[sd].air = max(hs[sd].air, s + AIR_DOWN)
                     elif not keeps(o): o.air = max(o.air, s + AIR_DOWN)
                     else: bad.append('lifts while it holds a long note')
+                if not bad: clean = True
+                elif comfort and clean: continue   # (some way does it)
                 # crossed hands cost a little
                 if hs[0].span and hs[1].span and (hs[0].span[0] + hs[0].span[1]) > (hs[1].span[0] + hs[1].span[1]) + 4: add += 3
                 if e['up'] and not any(h.air > s for h in hs):
@@ -253,22 +294,29 @@ def play(chart, beam=BEAM, trace=None):
                     if not free: bad.append('nothing free to go up')
                     else:
                         k = min(free, key=lambda k: any(w == k for w in way))
+                        hs[k] = hs[k].copy()
                         hs[k].air = max(hs[k].air, s + AIR_DOWN)
                 # (AIR lines ask for nothing more: their hold is not judged strictly, a hand may leave
                 # them a while and both may play the floor below, taking turns to go up.)
-                nxt.append((cost + add + 1000 * len(bad), tuple(hs), broken + tuple((t, x) for x in bad), tight + tuple((t, x) for x in tt), (state, t, way, None)))
+                kept = None
+                if comfort: add, kept = comfort.step(memory, t, s, strikes, way, start, hs, len(tt), add)
+                nxt.append((cost + add + 1000 * len(bad), tuple(hs), broken + tuple((t, x) for x in bad) if bad else broken, tight + tuple((t, x) for x in tt) if tt else tight, (state, t, way, None), kept))
         nxt.sort(key=lambda x: x[0])
         seen, states = set(), []
         for st in nxt:
-            k = (st[1][0].key(), st[1][1].key())
+            k = look(st)
             if k in seen: continue
             seen.add(k); states.append(st)
             if len(states) >= beam: break
     best = states[0]
+    if path is not None:
+        st = best
+        while st[4]: path.append((st[4][1], st[4][2], st[1], st[0])); st = st[4][0]
+        path.reverse()
     if trace:
-        path, st = [], best
-        while st[4]: path.append(st); st = st[4][0]
-        for st in reversed(path):
+        steps, st = [], best
+        while st[4]: steps.append(st); st = st[4][0]
+        for st in reversed(steps):
             prev, t, way, sd = st[4]
             if not trace[0] <= t / RES <= trace[1]: continue
             hand = lambda h: f"{'up ' if h.air > sec(t) else ''}{'holds ' + str([round(x) for i in h.holds for x in longs[i].at(t)]) if h.holds else ''} at {None if h.span is None else tuple(round(x) for x in h.span)}"

@@ -37,6 +37,7 @@ tests/      单元测试，只用自制谱面
 
 - [转谱规矩](docs/charting.md)：什么时候写 AIR 线、AIR CRUSH 为什么默认不加、哪些配置要改。想写中二谱的人可以只看这一篇。
 - [c2s 写法](docs/format.md)：用到的记录，和这里的小数格扩展。
+- [估定数、看手法](docs/rating.md)：估中二定数、给配置打分、画手法图，怎么算的、有多准。
 - [谱面列表](docs/songs.md)：按歌曲 ID 查谱、点歌名在线预览、查看手改和试打记录。
 
 [在线预览器](https://chuni-chart-rs.pages.dev/)可以直接打开 GitHub 上的 C2S 或本地文件。仓库只收录与修改脚本对应的转换成品。PJSK 原谱和官方中二谱不提交，重新生成时需要自己准备 PJSK 的 `.sus`。
@@ -130,6 +131,17 @@ PY
 ```
 
 手法分析不判断变速时能否看清下一键，也不会发现所有多余的重按。还要对照原谱和[整谱预览](docs/songs.md)，按[检查步骤](docs/charting.md#9-检查)回放、试打。
+
+### 估定数和手法图
+
+输入一张 c2s，估它在中二里大概多少定数、有哪些配置、难在哪几段，并画出哪只手、哪根手指按哪个键：
+
+```sh
+python3 tools/rate.py charts/0448_append.c2s
+python3 tools/play.py out.png charts/0448_append.c2s --hardest
+```
+
+怎么算的、有多准，见[估定数、看手法](docs/rating.md)。
 
 ### 其他工具
 

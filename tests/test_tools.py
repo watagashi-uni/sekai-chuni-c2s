@@ -1119,7 +1119,7 @@ class Repository(unittest.TestCase):
         actual = {f for f in files if f.lower().endswith('.c2s') or f.startswith('charts/')}
         self.assertEqual(expected, actual)
         private = [f for f in files if f.startswith(('.cache/', 'docs/charts/')) or
-                   (f.lower().endswith(('.sus', '.json')) and f != 'local.example.json')]
+                   (f.lower().endswith(('.sus', '.json')) and f not in ('local.example.json', 'tools/rating.json'))]
         self.assertEqual(private, [])
 
     def test_every_script_has_a_generated_chart_and_one_preview(self):
