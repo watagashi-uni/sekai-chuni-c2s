@@ -181,6 +181,7 @@
 | `0172_master` | [Happy Halloween](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0172_master.c2s&title=Happy%20Halloween) | 0 | 8、10 小节等处 24 分连打分给两指，57～58 小节镜像楼梯每级保留两下，59 小节红金交替向两边展开 |
 | `0173_master` | [流星のパルス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0173_master.c2s&title=%E6%B5%81%E6%98%9F%E3%81%AE%E3%83%91%E3%83%AB%E3%82%B9) | 0 | 无手改 |
 | `0174_append` | [いーあるふぁんくらぶ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0174_append.c2s&title=%E3%81%84%E3%83%BC%E3%81%82%E3%82%8B%E3%81%B5%E3%81%81%E3%82%93%E3%81%8F%E3%82%89%E3%81%B6) | 0 | 16、24 小节 FLK 朝中间；43.5、61.5 分支补黄头；47.5、49 小节贴地滑；72.125 从弧线沿 Trace 接右抬 |
+| `0174_master` | [いーあるふぁんくらぶ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0174_master.c2s&title=%E3%81%84%E3%83%BC%E3%81%82%E3%82%8B%E3%81%B5%E3%81%81%E3%82%93%E3%81%8F%E3%82%89%E3%81%B6) | 0 | 68、70 小节结尾双手抬起，停过空拍接下一组重音，右手从 70 小节一直停到宽滑条收完；64、65 小节一手连续两次侧划补齐 |
 | `0175_master` | [拝啓ドッペルゲンガー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0175_master.c2s&title=%E6%8B%9D%E5%95%93%E3%83%89%E3%83%83%E3%83%9A%E3%83%AB%E3%82%B2%E3%83%B3%E3%82%AC%E3%83%BC) | 0 | 20 小节按外侧点键换手，补回中央左、右两次抬手；105～107 小节两条互换的波纹和折线照留 |
 | `0176_expert` | [マシンガンポエムドール](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0176_expert.c2s&title=%E3%83%9E%E3%82%B7%E3%83%B3%E3%82%AC%E3%83%B3%E3%83%9D%E3%82%A8%E3%83%A0%E3%83%89%E3%83%BC%E3%83%AB) | 0 | 4、62、93、101、114、118 小节相邻弧线和斜线按原谱分开起手，保留全部 103 条的起止拍与双条抖动，31、52、87、92、94、99 小节六处滑条后落点用黄键防擦 |
 | `0176_master` | [マシンガンポエムドール](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0176_master.c2s&title=%E3%83%9E%E3%82%B7%E3%83%B3%E3%82%AC%E3%83%B3%E3%83%9D%E3%82%A8%E3%83%A0%E3%83%89%E3%83%BC%E3%83%AB) | 0 | 14.625～15、106.5、112～112.5 小节抖动、宽度闪动的 SLIDE 是特效，照原谱留着；76.5 小节全宽上划按左右两只手补回 AIR；锯齿 SLIDE 和 S 形 SLIDE 照原样；92、100 小节每组只在最后一次重拍抬手，保留全部交替连打 |
@@ -813,6 +814,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0174_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0143_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0130_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0124_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
