@@ -333,6 +333,7 @@
 | `0323_master` | [快晴](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0323_master.c2s&title=%E5%BF%AB%E6%99%B4) | 0 | 37、46、59、71 小节双举随下一组键展开，64～67 小节短按旁空手抬落，72～75 小节锯齿全留，尾段三处回中 |
 | `0324_append` | [箱庭のコラル](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0324_append.c2s&title=%E7%AE%B1%E5%BA%AD%E3%81%AE%E3%82%B3%E3%83%A9%E3%83%AB) | 0 | 33.875 小节无头 SLIDE 由同位关键 TAP 起黄头；69.25 小节被前一条弧线扫到的第三条改黄头 |
 | `0325_master` | [豚になってyeah yeah](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0325_master.c2s&title=%E8%B1%9A%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6yeah%20yeah) | 0 | 18、27、46、50 小节四次双手抬起，接到下一对键，56 小节收尾的三颗划键统一朝左 |
+| `0326_master` | [天使の翼。](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0326_master.c2s&title=%E5%A4%A9%E4%BD%BF%E3%81%AE%E7%BF%BC%E3%80%82) | 0 | 68、72、82 小节隔 0.24 秒轮流或连续的上划和 7 小节双条收尾的双抬补回草稿减掉的 9 处，59 小节双抬停过一小节半空白，落在 60.5 的一对 |
 | `0327_master` | [SnowMix♪](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0327_master.c2s&title=SnowMix%E2%99%AA) | 0 | 51、59 小节全宽两次上划按双手轮换，83、91 小节照原方向左右交替，81.5 双押只在第二拍抬手 |
 | `0328_master` | [星界ちゃんと可不ちゃんのおつかい合騒曲](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0328_master.c2s&title=%E6%98%9F%E7%95%8C%E3%81%A1%E3%82%83%E3%82%93%E3%81%A8%E5%8F%AF%E4%B8%8D%E3%81%A1%E3%82%83%E3%82%93%E3%81%AE%E3%81%8A%E3%81%A4%E3%81%8B%E3%81%84%E5%90%88%E9%A8%92%E6%9B%B2) | 0 | 112 小节补回双押最后一次右抬，113 小节八格宽的左划由双手交替抬；93 小节双条图案和 97、105 小节阶梯照留 |
 | `0329_expert` | [ヤミナベ!!!!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0329_expert.c2s&title=%E3%83%A4%E3%83%9F%E3%83%8A%E3%83%99%21%21%21%21) | 0 | 16～17 小节全宽键交替抬，49 和 62 小节从上划接三条 AIR 线，103～105 小节左右换手，35.625 小节保留变速中的空拍，28 和 122 小节内滑后的两次重按用黄键防擦 |
@@ -844,6 +845,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0326_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0325_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0322_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0316_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
