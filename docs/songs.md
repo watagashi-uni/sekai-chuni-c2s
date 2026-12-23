@@ -90,6 +90,7 @@
 | `0100_append` | [ECHO](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0100_append.c2s&title=ECHO) | 0 | 36、37、38、38.5、40 小节无头长条由关键 TAP 起头，41、42、42.5 小节两侧的金键留在中继点旁；19 小节沙漏颈部两条关键 SLIDE 头写黄头；7 小节 IDK 字样、32 小节 10000 倍速抖动、39.5 小节透镜照草稿 |
 | `0101_append` | [RAD DOGS](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0101_append.c2s&title=RAD%20DOGS) | 0 | 57～59 小节抖动长条是特效，照原谱留着，上面的关键 Trace 楼梯是它的节点；74～77 小节结尾先停住再沿引导线滑出，按原拍逐步减速；54.5、55.5 小节弧线交接处提前收尾，保留下一条 SLIDE 的头 |
 | `0101_master` | [RAD DOGS](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0101_master.c2s&title=RAD%20DOGS) | 0 | 无手改，57.875～59.5 小节宽条闪动，扫到的右侧打键用金键，77.14 小节右侧长条两次变宽照留 |
+| `0102_master` | [幽霊東京](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0102_master.c2s&title=%E5%B9%BD%E9%9C%8A%E6%9D%B1%E4%BA%AC) | 0 | 16 小节两条尾双抬后一起落在全宽滑条头，29、30 小节三连双划的最后一下抬起，停过空拍接下一对键 |
 | `0103_master` | [ニジイロストーリーズ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0103_master.c2s&title=%E3%83%8B%E3%82%B8%E3%82%A4%E3%83%AD%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E3%82%BA) | 0 | 40 小节两条错开进、同时抬，原位接回两侧双押，92～95 小节保留双条抖动 |
 | `0104_master` | [サンドリヨン 10th Anniversary](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0104_master.c2s&title=%E3%82%B5%E3%83%B3%E3%83%89%E3%83%AA%E3%83%A8%E3%83%B3%2010th%20Anniversary) | 0 | 无手改。保留开头的三颗独立金键、成对弧线和尾段的抖动、折返 |
 | `0105_append` | [ワンスアポンアドリーム](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0105_append.c2s&title=%E3%83%AF%E3%83%B3%E3%82%B9%E3%82%A2%E3%83%9D%E3%83%B3%E3%82%A2%E3%83%89%E3%83%AA%E3%83%BC%E3%83%A0) | 0 | 16.75、17.125 小节无判定图形改彩带，短条尾一起抬；共用起点的弧线补黄头；42.625 小节中间按住；55～57 小节一手按叠条，另一手按原谱四次上抬；21、23 小节左手按住五颗 Trace，跟着同一条向外走 |
@@ -804,6 +805,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0102_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0095_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0094_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0092_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
