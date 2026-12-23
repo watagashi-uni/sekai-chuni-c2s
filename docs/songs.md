@@ -319,6 +319,7 @@
 | `0310_append` | [Flyway](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0310_append.c2s&title=Flyway) | 0 | 35.5 小节补全左侧对称宽 SLIDE 并与终点一起抬手；49～50、59 小节抖动长条是特效，照原谱留着；去掉无意义的引导线；24.698 小节从右侧短 HOLD 滑出后连续向左划九颗 |
 | `0310_master` | [Flyway](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0310_master.c2s&title=Flyway) | 0 | 17、19、21 小节双举按长短休止回落，33、41 和 79、87 小节换手接弧，55 小节三次中间上划只延长最后一次 |
 | `0311_append` | [夜明けと蛍](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0311_append.c2s&title=%E5%A4%9C%E6%98%8E%E3%81%91%E3%81%A8%E8%9B%8D) | 0 | 开场与 12.75 小节划向左，13、37 小节分支用金头，26 小节按着左滑，每步一格，33 小节双弧展开接一次尾抬；12.25 小节右侧沿四 tick 引导滑进停留段 |
+| `0312_master` | [ココロ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0312_master.c2s&title=%E3%82%B3%E3%82%B3%E3%83%AD) | 0 | 66.75 小节补回第一对双上划，34～46 小节每句末边上的金键举起、落在下一小节的中间键，75.5 小节双手举起到尾奏 |
 | `0313_master` | [FREELY TOMORROW](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0313_master.c2s&title=FREELY%20TOMORROW) | 0 | 3～8 和 43～48 小节滑尾让空手循下一击回位，47、48 小节按切分提前落。58、70 小节第二次双举才留线 |
 | `0315_expert` | [What's up? Pop!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0315_expert.c2s&title=What%27s%20up%3F%20Pop%21) | 0 | 13、29 和 72 小节从原有上划接四条 AIR 线，保留五处相邻曲线的独立起手，127 小节第一个折返后的条头和下一颗打键用金键，20、36、48、94、113～124 小节另有十四次收条后重按用黄键防擦 |
 | `0315_master` | [What's up? Pop!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0315_master.c2s&title=What%27s%20up%3F%20Pop%21) | 0 | 草稿照用：原谱没有 Trace、引导线和装饰；20、28 小节宽 SLIDE 横扫时两手换边打键，128 小节四条长条汇到中间再分开、四个 AIR 一起抬手，都照原样留着 |
@@ -839,6 +840,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0312_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0306_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0305_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0293_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
