@@ -969,6 +969,70 @@ class Edits(Charts):
             c = self.chart(); (c.notes if isinstance(wrong, Note) else c.longs).append(wrong)
             with self.assertRaises(ValueError): self.again(c)
 
+    def test_ground_lays_a_line_no_flick_started_back_on_the_floor(self):
+        def edited(start):
+            s = Score(bpm=120)
+            getattr(s, start)(1, 1, 3)
+            s.chain((1, 1, 3), (1.25, 4, 3), (1.5, 1, 3), guide=True)
+            for m, lane in ((1.125, 2.5), (1.25, 4), (1.375, 2.5), (1.5, 1)): s.trace(m, round(lane), 3)
+            s.tap(3, 8)
+            p = self.pjsk(s)
+            c = draft(p)[0]
+            return Edit(c, 0, p), len(c.lines)
+        e, lines = edited('tap')
+        self.assertEqual(lines, 1)
+        self.assertEqual(e.ground(), [1])
+        self.assertFalse(e.c.lines)
+        l, = self.again(e.c).longs
+        self.assertEqual([t for t, _, _, shown in l.points if shown], [384, 432, 480, 528, 576])
+        self.assertFalse(l.ex)                      # the tap it starts from was red
+        self.assertEqual(l.at(480), (5, 4))
+        self.assertFalse(missing(e.source, e.c))
+        self.assertEqual([n.tick for n in e.c.notes], [3 * RES])
+        self.assertEqual(e.ground(), [])            # nothing left to do
+        e, lines = edited('flick')                  # a flick does lift the hand
+        self.assertEqual((e.ground(), len(e.c.lines)), ([], lines))
+
+    def test_ground_keeps_a_key_of_its_own_at_the_far_end(self):
+        s = Score(bpm=120)
+        s.trace(1, 1, 3)
+        s.chain((1, 1, 3), (1.5, 1, 3), guide=True)
+        s.trace(1.25, 1, 3); s.tap(1.5, 1, 3); s.tap(3, 8)
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0], 0, p)
+        e.c.lines, e.c.longs = [], []
+        e.c.notes = [Note('CHR', 384, 1, 4), Note('CHR', 480, 1, 4), Note('CHR', 576, 1, 4), Note('TAP', 3 * RES, 11, 2)]
+        e.line(1, 2, 1.5, 2)
+        self.assertEqual(e.ground(), [1])
+        l, = e.c.longs
+        self.assertEqual((l.kind, l.tick, l.last, l.ex), ('HLD', 384, 480, True))
+        self.assertEqual([n.tick for n in e.c.notes], [576, 3 * RES])
+
+    def test_flow_turns_flicks_the_way_their_guide_moves(self):
+        s = Score(bpm=120)
+        s.tap(1, 0, 2); s.chain((1, 0, 2), (1.5, 4, 2), guide=True)
+        for i in range(1, 5): s.trace(1 + i / 8, i, 2)
+        s.trace(2, 0, 2); s.tap(3, 8)
+        p = self.pjsk(s)
+        e = Edit(Chart(bpms=p.bpms), 0, p)
+        for i in range(1, 5): e.add('FLK', 1 + i / 8, i + 1, 2, flick='L')
+        e.add('FLK', 2, 0, 3, flick='L')            # on no guide: left alone
+        self.assertEqual(e.flow(), 4)
+        self.assertEqual([n.flick for n in e.c.notes], ['R'] * 4 + ['L'])
+        self.assertEqual(e.flow(), 0)
+
+    def test_flow_makes_a_gold_trace_off_a_key_a_swipe(self):
+        for lane, way in ((5, 'R'), (1, 'L')):
+            s = Score(bpm=120)
+            s.tap(1, 3, 2); s.chain((1, 3, 2), (1 + 1/48, lane, 2), guide=True)
+            s.trace(1 + 1/48, lane, 2, crit=True); s.trace(2, 3, 2, crit=True); s.tap(3, 8)
+            p = self.pjsk(s)
+            e = Edit(Chart(bpms=p.bpms), 0, p)
+            x = 7 if lane == 5 else 1
+            e.add('CHR', 1 + 1/48, x, 3); e.add('CHR', 2, 4, 3)
+            self.assertEqual(e.flow(), 1)
+            self.assertEqual([(n.kind, n.flick) for n in e.c.notes], [('FLK', way), ('CHR', '')])
+
 
 class Check(Charts):
     def test_air_line_needs_the_actual_ground_key_or_release(self):

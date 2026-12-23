@@ -5,7 +5,7 @@ note it names is not there, so a script cannot silently miss.
   e.line(67, 13, 67.375, 13)     an AIR HOLD / SLIDE from one note to the next
 """
 from c2s import RES, Crush, Line, Long, Note
-from draft import APART, STEP, glide_points, stroke
+from draft import APART, SLACK, STEP, glide_points, over, path, span, stroke
 
 
 class Edit:
@@ -108,6 +108,99 @@ class Edit:
         taken = {(t, round(x, 3), round(w, 3)) for l in self.c.longs if l.kind == 'SLD' for t, x, w, _ in l.points}
         points = glide_points(knots, width, taken)
         self.c.longs.append(Long('SLD', points, ex=ex, air=air))
+
+    def _guide(self, tick, last, cell, w, but=()):
+        """The source guide from (tick, cell, w) that ends at last, none of `but`."""
+        found = [g for g in self.source.longs if g.kind == 'GUIDE' and abs(g.tick - tick) <= SLACK and abs(g.last - last) <= SLACK
+                 and over(*g.points[0][1:3], cell, w) and not any(g is x for x in but)]
+        return min(found, key=lambda g: abs(g.points[0][1] + g.points[0][2] / 2 - cell - w / 2), default=None)
+
+    def _played(self, tick, cell, w):
+        """Whether the source has a key, or a long note's head or tail, there."""
+        spots = [(n.tick, n.cell, n.width) for n in self.source.notes if not n.trace]
+        spots += [p[:3] for l in self.source.longs if l.kind != 'GUIDE' for p in (l.points[0], l.points[-1])]
+        return any(abs(k - tick) <= SLACK and over(x, v, cell, w) for k, x, v in spots)
+
+    def ground(self, m=0, m2=9999):
+        """AIR lines the draft makes of a guide that starts on an ordinary
+        key or a trace: only a flick lifts the hand (charting.md 3). The hand
+        goes along on the floor, one SLIDE with a visible step on each trace.
+        A key of its own at the far end is struck again: the SLIDE ends on the
+        trace before it. Returns the measures of what it changed."""
+        done, taken = [], []
+        for line in [l for l in self.c.lines if self.t(m) <= l.points[0][0] <= self.t(m2)]:
+            t, cell, w = line.points[0][:3]
+            g = self._guide(t, line.points[-1][0], cell, w, taken)
+            if not g: continue
+            taken.append(g)
+            at = lambda k: g.at(min(max(k, g.tick), g.last))
+            lifts = [n for n in self.source.notes if n.flick and abs(n.tick - g.tick) <= SLACK and over(n.cell, n.width, *at(n.tick))]
+            lifts += [l for l in self.source.longs if l.flick and abs(l.last - g.tick) <= SLACK and over(*l.points[-1][1:3], *at(g.tick))]
+            if lifts: continue
+            on = [n for n in self.source.notes if g.tick - SLACK <= n.tick <= g.last + SLACK and over(n.cell, n.width, *at(n.tick))]
+            struck = [n for n in on if not n.trace and n.tick > g.tick + SLACK]
+            struck += [l for l in self.source.longs if l.kind != 'GUIDE' and l.head and not l.trace_head and g.tick + SLACK < l.tick <= g.last + SLACK
+                       and over(*l.points[0][1:3], *at(l.tick))]
+            marks = {}
+            for n in on:    # the one nearest to the middle of the guide, of traces at the same time
+                off = abs(n.cell + n.width / 2 - at(n.tick)[0] - at(n.tick)[1] / 2)
+                if n.trace and n.tick > g.tick + SLACK and not any(abs(n.tick - q.tick) <= SLACK for q in struck) and off < marks.get(n.tick, (3,))[0]: marks[n.tick] = off, n
+            if not marks: continue
+            before = next((l for l in self.c.longs if l.last == t and l.points[-1][1:3] == (cell, w)), None)
+            # Two guides may leave one wide key, or the draft took the key beside it.
+            first = min((n for n in on if abs(n.tick - g.tick) <= SLACK), key=lambda n: abs(n.cell + n.width / 2 - at(g.tick)[0] - at(g.tick)[1] / 2), default=None)
+            if first and not before: cell, w = span(first.cell, first.width)
+            head = max((n for n in self.c.notes if abs(n.tick - t) <= SLACK and over(n.cell, n.width, cell, w)),
+                       key=lambda n: min(n.cell + n.width, cell + w) - max(n.cell, cell), default=None)
+            if head: t, cell, w = head.tick, head.cell, head.width
+            if not head and not before: continue
+            nodes = [(t, cell, w)] + [(k, *span(n.cell, n.width)) for k, (_, n) in sorted(marks.items())]
+            # Between two steps it goes as the guide does, moved onto their keys.
+            bends = sorted({q[0] for q in path(Long('GUIDE', g.points, ease=g.ease))})
+            points = [(*nodes[0], True)]
+            for a, b in zip(nodes, nodes[1:]):
+                for k in (k for k in bends if a[0] + STEP < k < b[0] - STEP):
+                    f, sides = (k - a[0]) / (b[0] - a[0]), []
+                    for side in (lambda x, v: x, lambda x, v: x + v):
+                        moved = [side(*q[1:]) - side(*at(q[0])) for q in (a, b)]
+                        sides.append(min(16, max(0, side(*at(k)) + moved[0] * (1 - f) + moved[1] * f)))
+                    if sides[1] - sides[0] >= 1: points.append((k, round(sides[0], 2), round(sides[1] - sides[0], 2), False))
+                points.append((*b, True))
+            self.c.lines.remove(line)
+            keys = {k: q for k, *q in nodes[1:]}
+            self.c.notes = [n for n in self.c.notes if n is not head and not (n.tick in keys and over(n.cell, n.width, *keys[n.tick]) and not any(
+                q.tick == n.tick and not q.trace and over(q.cell, q.width, n.cell, n.width) for q in self.source.notes))]
+            if before: before.points += points[1:]
+            else:
+                still = len({q[1:3] for q in points}) == 1
+                self.c.longs.append(Long('HLD' if still else 'SLD', [points[0], points[-1]] if still else points, ex=not first or first.trace or first.crit))
+            done.append(t / RES + self.off)
+        return done
+
+    def flow(self, m=0, m2=9999):
+        """FLKs from traces on a moving guide go the way it moves there. The
+        draft turns every one outwards. A gold trace at the end of a short
+        guide off a key is a swipe as well, not a second hit. Returns how
+        many it changed."""
+        guides, count = [g for g in self.source.longs if g.kind == 'GUIDE'], 0
+        for n in self.c.notes:
+            if not self.t(m) <= n.tick <= self.t(m2) or n.kind not in ('FLK', 'CHR', 'TAP') or n.air: continue
+            own = [q for q in self.source.notes if abs(q.tick - n.tick) <= 1 and over(q.cell, q.width, n.cell, n.width)]
+            if not own or any(not q.trace or q.flick in ('L', 'R') for q in own): continue
+            for g in guides:
+                if not g.tick < n.tick <= g.last + 1: continue
+                x, w = g.at(min(n.tick, g.last))
+                if abs(x + w / 2 - n.cell - n.width / 2) > 1.5: continue
+                y, v = g.at(max(g.tick, n.tick - 24))
+                way = x + w / 2 - y - v / 2
+                if abs(way) < .5: continue
+                short = g.last - g.tick <= 12 and self._played(g.tick, *g.points[0][1:3])
+                if n.kind != 'FLK' and not short: continue
+                new = 'FLK', 'R' if way > 0 else 'L'
+                count += (n.kind, n.flick) != new
+                n.kind, n.flick = new
+                break
+        return count
 
     def swipe(self, m, key, way, head='FLK'):
         """Undo one draft sweep chosen by hand. Keep the original TAP/CHR
