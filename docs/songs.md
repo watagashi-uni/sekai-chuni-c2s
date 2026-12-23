@@ -143,6 +143,7 @@
 | `0138_master` | [KING](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0138_master.c2s&title=KING) | 0 | 无手改，39.25 小节扫过的中间键用金键，43、45 小节全宽闪动和 88～91 小节四组阶梯照留 |
 | `0139_master` | [夜に駆ける](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0139_master.c2s&title=%E5%A4%9C%E3%81%AB%E9%A7%86%E3%81%91%E3%82%8B) | 0 | 3、4 小节窄斜线分开，50.375、64 小节补回上划，全宽重拍交给另一手 |
 | `0141_append` | [群青讃歌](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0141_append.c2s&title=%E7%BE%A4%E9%9D%92%E8%AE%83%E6%AD%8C) | 0 | 42 小节右手 SLIDE 尾带两个 FLK 右划，0.045 秒后左手落下的两个 SLIDE 头（0-4、4-8）写黄头；0、64 小节无头长条从 TAP 起头、22.875 抖动引导线画一次彩带、31.375～39.75 四条全宽 SLIDE 照原谱 |
+| `0143_master` | [トラフィック・ジャム](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0143_master.c2s&title=%E3%83%88%E3%83%A9%E3%83%95%E3%82%A3%E3%83%83%E3%82%AF%E3%83%BB%E3%82%B8%E3%83%A3%E3%83%A0) | 0 | 12、28 小节双手抬手后停过空拍落在下一对键，23 小节两手轮流抬手、66 小节连续两次外划补齐 |
 | `0145_master` | [ベノム](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0145_master.c2s&title=%E3%83%99%E3%83%8E%E3%83%A0) | 0 | 38、66 小节双押交替抬手，外侧最后一次上划接回双抬 |
 | `0146_master` | [リモコン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0146_master.c2s&title=%E3%83%AA%E3%83%A2%E3%82%B3%E3%83%B3) | 0 | 39、43 小节右抬后换左手，69 小节宽键三次交替外划，保留结尾双条编织 |
 | `0149_append` | [カナデトモスソラ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0149_append.c2s&title=%E3%82%AB%E3%83%8A%E3%83%87%E3%83%88%E3%83%A2%E3%82%B9%E3%82%BD%E3%83%A9) | 0 | 71 小节两侧阶梯由原键起头，71.63～72.38 小节补四对变速金色闪光 |
@@ -812,6 +813,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0143_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0130_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0124_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0123_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
