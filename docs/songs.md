@@ -287,6 +287,7 @@
 | `0276_master` | [シャンティ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0276_master.c2s&title=%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%86%E3%82%A3) | 0 | 无手改。64.25 小节全宽上划保留停顿，72～74 小节右侧波浪不断，75.625 小节两段斜线分开 |
 | `0277_master` | [フォニイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0277_master.c2s&title=%E3%83%95%E3%82%A9%E3%83%8B%E3%82%A4) | 0 | 三次副歌保留单手轮流抬再双举的手序，56、80、94 小节锯齿滑尾接双线。61、65 小节滑后 59 毫秒的打键防蹭，98 小节中间窄键旁也做保护 |
 | `0278_master` | [Bad ∞ End ∞ Night](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0278_master.c2s&title=Bad%20%E2%88%9E%20End%20%E2%88%9E%20Night) | 0 | 51～52 小节双滑外侧抬手，69～71 小节单手来回接线，76 小节四连抬。滑尾后隔 98 毫秒的重按留金头 |
+| `0279_master` | [こちら、幸福安心委員会です。](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0279_master.c2s&title=%E3%81%93%E3%81%A1%E3%82%89%E3%80%81%E5%B9%B8%E7%A6%8F%E5%AE%89%E5%BF%83%E5%A7%94%E5%93%A1%E4%BC%9A%E3%81%A7%E3%81%99%E3%80%82) | 0 | 32、33、58、66、67 小节补回两手轮流上划里减掉的一下，18～19、28、52 小节双手抬起落到下一对键 |
 | `0280_append` | [虚ろを扇ぐ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0280_append.c2s&title=%E8%99%9A%E3%82%8D%E3%82%92%E6%89%87%E3%81%90) | 0 | 28.97～29.09 小节关键 Trace 划键 FLK 改成手走的方向、接着的关键 SLIDE 黄头；29.25、64.375、74.625 小节按换手补回 AIR；67.5 小节瞬移后全宽 HOLD 上的四根扇骨用黑彩带画出 |
 | `0281_master` | [気まぐれメルシィ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0281_master.c2s&title=%E6%B0%97%E3%81%BE%E3%81%90%E3%82%8C%E3%83%A1%E3%83%AB%E3%82%B7%E3%82%A3) | 0 | 10、92～94 小节补回外侧划，34 小节双押第二下双抬，50 小节按外侧右左右和末尾正中分手；51 小节两侧双抬、85 小节中央单抬各接两拍 AIR 线 |
 | `0282_master` | [星空オーケストラ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0282_master.c2s&title=%E6%98%9F%E7%A9%BA%E3%82%AA%E3%83%BC%E3%82%B1%E3%82%B9%E3%83%88%E3%83%A9) | 0 | 25 小节沙漏滑尾接左侧双押，42～46 小节交替向外抬，61～64 小节右手整段锯齿照留，77～78 小节滑后回边 |
@@ -834,6 +835,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0279_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0275_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0267_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0265_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
