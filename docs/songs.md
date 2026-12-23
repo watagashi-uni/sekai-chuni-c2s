@@ -542,6 +542,7 @@
 | `0524_master` | [それでも僕らは歌うことをやめない](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0524_master.c2s&title=%E3%81%9D%E3%82%8C%E3%81%A7%E3%82%82%E5%83%95%E3%82%89%E3%81%AF%E6%AD%8C%E3%81%86%E3%81%93%E3%81%A8%E3%82%92%E3%82%84%E3%82%81%E3%81%AA%E3%81%84) | 0 | 开头还原两手波浪，14、16、18 小节小锯齿按住，29～31 小节补金弧，35 小节划进收束长条，44 和 71 小节保留横扫 |
 | `0525_master` | [アンテナ39](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0525_master.c2s&title=%E3%82%A2%E3%83%B3%E3%83%86%E3%83%8A39) | 0 | 35 小节十四个 Trace 条头接成两条连续 SLIDE，在变速里写回 HA、TSU、NE、MI、KU，另补音符、OK 和星星 |
 | `0527_master` | [Unpoison](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0527_master.c2s&title=Unpoison) | 0 | 16、24、29、32、50、58 小节条尾后沿引导线的 Trace 接成同一条 SLIDE，24、50 小节在末端双手抬起，36.75 小节按住到最后一颗，39～41 小节横划改为顺手的方向，42 和结尾的装饰用彩带画，17、18、22、31、43、44、48、56 小节抬手接下一拍 |
+| `0529_master` | [カルチャ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0529_master.c2s&title=%E3%82%AB%E3%83%AB%E3%83%81%E3%83%A3) | 0 | 16.625 小节右手的新条头与左手条尾分开，29、37、61 小节双手抬起落到下一对金键 |
 | `0531_master` | [メズマライザー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0531_master.c2s&title=%E3%83%A1%E3%82%BA%E3%83%9E%E3%83%A9%E3%82%A4%E3%82%B6%E3%83%BC) | 0 | 24 小节去同位重判，71 小节全宽交替留住每个地面键，74～86 小节从原键入条并接回 16 处侧划 |
 | `0533_master` | [転生林檎](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0533_master.c2s&title=%E8%BB%A2%E7%94%9F%E6%9E%97%E6%AA%8E) | 0 | 4 小节两手沿直边移开，17 小节保留原金键，29 小节窄扫加中继，52、56 小节双举接回弯，64 小节补齐右抬 |
 | `0534_master` | [ワールド・ランプシェード [reunion]](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0534_master.c2s&title=%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89%E3%83%BB%E3%83%A9%E3%83%B3%E3%83%97%E3%82%B7%E3%82%A7%E3%83%BC%E3%83%89%20%5Breunion%5D) | 0 | 8、20 小节双手跨空拍，32、40、69 在真打键起条，49～54 原地描点续到外侧条尾，70 两侧短按分开 |
@@ -888,6 +889,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0529_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0527_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0523_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0522_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
