@@ -599,6 +599,7 @@
 | `0713_master` | [Nyanyanyanyanyanyanya!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0713_master.c2s&title=Nyanyanyanyanyanyanya%21) | 0 | 2.5、2.75 小节同位描点改短黄头，28.75 重叠分支保护起手，37.75 中间换手抬，66.5 小节交叉折返后用彩带收尾 |
 | `0714_master` | [フロイライン＝オジョウサマ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0714_master.c2s&title=%E3%83%95%E3%83%AD%E3%82%A4%E3%83%A9%E3%82%A4%E3%83%B3%EF%BC%9D%E3%82%AA%E3%82%B8%E3%83%A7%E3%82%A6%E3%82%B5%E3%83%9E) | 0 | 35、49 小节双手贴地交叉，50.75 四连上划用一条 AIR 线和两块板，63、67 小节右手沿描点往返，91～92 小节三次横扫接黄头短按 |
 | `0715_master` | [魔法少女幸福論](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0715_master.c2s&title=%E9%AD%94%E6%B3%95%E5%B0%91%E5%A5%B3%E5%B9%B8%E7%A6%8F%E8%AB%96) | 0 | 18～26、42、46、68 小节极短引导接回长条，51 小节减速收窄按住到尾抬，73 小节双支共用黄头，85～93 小节短横划贴地走 |
+| `0716_master` | [透過する温度](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0716_master.c2s&title=%E9%80%8F%E9%81%8E%E3%81%99%E3%82%8B%E6%B8%A9%E5%BA%A6) | 0 | 1.75、3.75 小节两段弧线保留换手起头；9～13 小节弧尾多走一格，四处向外划；17～20 小节金色小键对改横划；31.75 小节沿引导贴地；39.5～41 小节四段长条连成一条；17、19、21、29 小节前双手抬到落键 |
 | `0718_master` | [幕を下ろそう、パレードへ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0718_master.c2s&title=%E5%B9%95%E3%82%92%E4%B8%8B%E3%82%8D%E3%81%9D%E3%81%86%E3%80%81%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89%E3%81%B8) | 0 | 开头三段阶梯接回短按，6 小节另一只手加入分叉，19 小节共尾只抬一次，27、30 小节图案不另判，54 小节双臂收中 |
 | `0719_master` | [SHIAWASE FOR YOU!](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0719_master.c2s&title=SHIAWASE%20FOR%20YOU%21) | 0 | 16、24 小节中继点旁留给另一手，28～34 小节删去 15 处条尾叠划并补 10 条 AIR 线，61、66 小节还原快速横划 |
 | `0722_master` | [ダイダイダイダイダイキライ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0722_master.c2s&title=%E3%83%80%E3%82%A4%E3%83%80%E3%82%A4%E3%83%80%E3%82%A4%E3%83%80%E3%82%A4%E3%83%80%E3%82%A4%E3%82%AD%E3%83%A9%E3%82%A4) | 0 | 8 小节左右收中，17～20 小节长串 Trace 接成带折返的交叉条，26、28 小节中间按住、两边横划，46 小节补图案，57 小节双手按过瞬移 |
@@ -772,6 +773,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0716_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0700_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0698_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0696_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
