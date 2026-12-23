@@ -929,7 +929,7 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
         seen.add(key)
         # From a plain TAP, with a plain trace at its end and none on the way: the hand slides along it.
         inside = lambda n: over(n.cell, n.width, *g.at(min(max(n.tick, g.tick), g.last)))
-        tail = next((n for n in p.notes if n.trace and not n.flick and abs(n.tick - g.last) <= SLACK and inside(n)), None)
+        tail = min((n for n in p.notes if n.trace and not n.flick and abs(n.tick - g.last) <= SLACK and inside(n)), key=lambda n: abs(n.tick - g.last), default=None)
         if tail and any(not n.trace and abs(n.tick - tail.tick) <= SLACK and over(n.cell, n.width, tail.cell, tail.width) for n in p.notes): tail = None   # a TAP's own
         if tail and not any(not n.trace and abs(n.tick - g.tick) <= SLACK and over(n.cell, n.width, *g.points[0][1:3]) for n in p.notes): tail = None   # from a TAP only
         # (Quicker than a sweep step it is a swipe: the TAP and a FLK.)
@@ -938,7 +938,7 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
             s0 = next((n for n in c.notes if n.kind in ('TAP', 'CHR') and not n.air and abs(n.tick - g.tick) <= SLACK and over(n.cell, n.width, *keys(g.points[0]))), None)
             e0 = next((n for n in c.notes if not n.air and n.tick == tail.tick and over(n.cell, n.width, *span(tail.cell, tail.width))), None)
             if s0 and e0 and s0 is not e0:
-                pts = path(g); pts[0] = (s0.tick, s0.cell, s0.width, True); pts[-1] = (e0.tick, e0.cell, e0.width, True)
+                pts = [(s0.tick, s0.cell, s0.width, True), *(q for q in path(g)[1:-1] if s0.tick < q[0] < e0.tick), (e0.tick, e0.cell, e0.width, True)]
                 c.notes = [n for n in c.notes if n is not s0 and n is not e0]
                 still = all(q[1:3] == pts[0][1:3] for q in pts)
                 c.longs.append(Long('HLD' if still else 'SLD', [pts[0], pts[-1]] if still else pts))

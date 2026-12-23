@@ -706,6 +706,30 @@ class Draft(Charts):
         self.assertEqual((slide.kind, slide.tick, slide.last, slide.points[-1][1:3]), ('SLD', RES, RES + RES // 8, (11, 5)))
         self.assertEqual([n.tick for n in c.notes], [2 * RES])
 
+    def test_a_guide_ends_on_the_nearer_of_two_traces(self):
+        # 0638 3.25: a trace where the guide stops, and the one at its end 4 ticks
+        # later. The slide goes to its end, and no point comes after its last.
+        s = Score(108); s.tap(1, 9, 3)
+        s.chain((1, 9, 3), (1 + 1/48, 6, 3), (1.125, 6, 3), (1.125 + 1/96, 8, 3), guide=True)
+        s.trace(1.125, 6, 3); s.trace(1.125 + 1/96, 8, 3)
+        c, _ = draft(self.pjsk(s))
+        slides = [l for l in c.longs if l.kind == 'SLD']
+        self.assertEqual(len(slides), 1)
+        ticks = [p[0] for p in slides[0].points]
+        self.assertEqual(ticks, sorted(set(ticks)))
+        self.assertEqual(ticks[-1], 384 + 52)
+
+    def test_a_curved_guide_stops_at_a_trace_just_before_its_end(self):
+        # 0765 23.94: the trace is 4 ticks before the end of a curved guide.
+        # None of the points of the curve may come after it.
+        s = Score(130); s.tap(1, 6, 4)
+        s.chain((1, 6, 4, 1), (1 + 1/32, 3, 5, 2), (1.0625, 7, 5), guide=True); s.trace(1.0625 - 1/96, 5, 5)
+        c, _ = draft(self.pjsk(s))
+        slide, = c.longs
+        ticks = [p[0] for p in slide.points]
+        self.assertEqual(ticks, sorted(set(ticks)))
+        self.assertEqual(ticks[-1], 384 + 20)
+
     def test_flicks_that_jitter_on_their_way_are_a_slide(self):
         # CHAOS 54.5: traces 1/64 apart that jump to and fro but go right to left on the whole
         s = Score(bpm=150)
