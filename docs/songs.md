@@ -473,6 +473,7 @@
 | `0465_append` | [嬢王](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0465_append.c2s&title=%E5%AC%A2%E7%8E%8B) | 0 | 1.875 小节原地连续 Trace 改成短 HOLD；43 小节两侧照原谱的短 HOLD、ExTAP 头；24～26 小节两侧短长条交替时去掉压在按住长条上的划键；27.5 小节分叉抖动的 SLIDE 是特效，照原谱留着；53.75～56.5 小节 HOLD 照原宽；66.8～67.75、77 小节慢慢挪的窄 Trace 改成窄 SLIDE；80 小节 1/32 折返的密集 Trace 改成一条 SLIDE；88 小节刷进长条的头写 ExTAP |
 | `0465_expert` | [嬢王](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0465_expert.c2s&title=%E5%AC%A2%E7%8E%8B) | 0 | 4～7 小节左手沿地面折返，右手按拍抬，66.75 小节四个金头各走一趟，87 小节补两次抬手，结尾全宽描点按住到最后上抬 |
 | `0465_master` | [嬢王](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0465_master.c2s&title=%E5%AC%A2%E7%8E%8B) | 0 | 36～44 小节在键间补回两组交叉金线，77 小节沿地面扫到尾抬，85、107 小节补回抬手 |
+| `0466_master` | [ガーネットの涙](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0466_master.c2s&title=%E3%82%AC%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88%E3%81%AE%E6%B6%99) | 0 | 17、17.375 小节与 19 小节整段滑出、按住、滑回接成一条，22 小节左手沿引导线滑到右边，36.5～36.875 小节补回四次上划，54～59 小节六条短引导线改成滑条，11、32.25、33.125、34、35.375 小节抬手接 AIR 线 |
 | `0467_master` | [あいのうた](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0467_master.c2s&title=%E3%81%82%E3%81%84%E3%81%AE%E3%81%86%E3%81%9F) | 0 | 2～4、37 小节双抬补全。5、41、45 小节地面折返和交叉带中继，9、42～43 小节接入原位停顿。44 小节两手分开向内滑 |
 | `0468_master` | [十六歳の心臓](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0468_master.c2s&title=%E5%8D%81%E5%85%AD%E6%AD%B3%E3%81%AE%E5%BF%83%E8%87%93) | 0 | 14、45、47 小节左右镜像等距贴地滑，短划按引导方向接金头，85 小节同拍分叉，87 小节三组 FLK 向右、向左、再向右扫过收窄的长条 |
 | `0469_append` | [ラグトレイン](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0469_append.c2s&title=%E3%83%A9%E3%82%B0%E3%83%88%E3%83%AC%E3%82%A4%E3%83%B3) | 0 | 25.75 小节全宽上划给右条尾，52、60 小节闪变续段接回四列，57.625 小节补尾抬，64～65 小节划向中央 |
@@ -875,6 +876,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0466_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0460_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0457_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0455_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
