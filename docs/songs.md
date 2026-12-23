@@ -605,6 +605,7 @@
 | `0720_master` | [アリア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0720_master.c2s&title=%E3%82%A2%E3%83%AA%E3%82%A2) | 0 | 49～56 小节连成一条的鼓起长条补回每半小节的全宽金键，32、38、40 小节同样补回；41～43 小节抬手后沿波浪引导按住；29.75 小节左挪改滑条；9、11、15、27～31、43～44 小节十条 AIR 线 |
 | `0722_master` | [ダイダイダイダイダイキライ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0722_master.c2s&title=%E3%83%80%E3%82%A4%E3%83%80%E3%82%A4%E3%83%80%E3%82%A4%E3%83%80%E3%82%A4%E3%83%80%E3%82%A4%E3%82%AD%E3%83%A9%E3%82%A4) | 0 | 8 小节左右收中，17～20 小节长串 Trace 接成带折返的交叉条，26、28 小节中间按住、两边横划，46 小节补图案，57 小节双手按过瞬移 |
 | `0723_master` | [ラヴィ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0723_master.c2s&title=%E3%83%A9%E3%83%B4%E3%82%A3) | 0 | 16、38、64、81 小节字形移到条内做装饰，24～28 小节双手同向扫，56、60 小节金键直接带入瞬移抖动条，78 小节按住不重敲 |
+| `0724_master` | [ハオ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0724_master.c2s&title=%E3%83%8F%E3%82%AA) | 0 | 35、37、39、61～65、69、77、85 小节 Trace 起头的短 HOLD 连成滑条，手从中间推到两侧再收回，61、85 小节末拍双抬接 AIR 线，13.75、17.75 小节两段弧线各自起手，87 小节停住的长条上写三个「好」 |
 | `0726_master` | [アルカリレットウセイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0726_master.c2s&title=%E3%82%A2%E3%83%AB%E3%82%AB%E3%83%AA%E3%83%AC%E3%83%83%E3%83%88%E3%82%A6%E3%82%BB%E3%82%A4) | 0 | 1、3、49 小节沿慢速折返滑，24～27 小节按真实换手接条，43～45 小节保留移动和停顿，56～58 小节四笔斜划分开起手 |
 | `0727_master` | [T氏の話を信じるな](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0727_master.c2s&title=T%E6%B0%8F%E3%81%AE%E8%A9%B1%E3%82%92%E4%BF%A1%E3%81%98%E3%82%8B%E3%81%AA) | 0 | 5.5 小节错开独立大键，28～30 小节两手贯穿全幅闪动，35～37 小节原地展宽，39、41 小节按住原地 Trace |
 | `0730_append` | [エメラルド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0730_append.c2s&title=%E3%82%A8%E3%83%A1%E3%83%A9%E3%83%AB%E3%83%89) | 0 | 31.86 小节三连右划从条尾起，后两颗写 FLK，扇形引导线画成黄色彩带；38.375 小节保留另一手 HOLD 并用四颗 FLK 向左扫过，54.5、55.5 小节横划越过条尾；39.25 小节 HOLD 接进右扫 SLIDE；59 小节无判定的爆开长条去掉头、画成彩带；28～29 小节双手按着互换长条时 HOLD 尾的上划去掉 FLK、不加 AIR；无判定尾上的关键 Trace 并入尾；46.4、47.4 小节 FLK 方向照手的走向；24.875、36、52 小节无头长条头写 ExTAP；64 小节左侧宽条接住关键 Trace，保留右侧两键 |
@@ -774,6 +775,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0724_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0720_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0716_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0700_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
