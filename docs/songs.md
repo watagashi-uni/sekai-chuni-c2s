@@ -619,6 +619,7 @@
 | `0737_master` | [導火愛](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0737_master.c2s&title=%E5%B0%8E%E7%81%AB%E6%84%9B) | 0 | 4 小节左划留一颗，13～16 小节恢复外扫，16.75 小节双手交叉合拢，18、46、51 小节分开共头，31 小节接回小幅抖动 |
 | `0740_append` | [羽歌](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0740_append.c2s&title=%E7%BE%BD%E6%AD%8C) | 0 | 33.5 小节普通 TAP 拉出的折返引导线（沿线 6 个 Trace）由 AIR 线改成沿线 SLIDE；37.9 小节依次松手时压在长条上的 Trace 不出 FLK；45.4、46.4 小节 FLK 方向照手的走向；55 小节关键 TAP、Trace 后 1/96 的 SLIDE 头写 ExTAP；60 小节无头的扇形 SLIDE 头写 ExTAP |
 | `0741_master` | [アイ・メイカー！](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0741_master.c2s&title=%E3%82%A2%E3%82%A4%E3%83%BB%E3%83%A1%E3%82%A4%E3%82%AB%E3%83%BC%EF%BC%81) | 0 | 11、44 小节连续上划沿 AIR 线挂板，43.75 右扫接黄头，48、90 还原快速往返，84.75 由两侧接进交叉，88 全幅变速共头，97 双押恢复原宽 |
+| `0743_master` | [ドリーマーズビート](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0743_master.c2s&title=%E3%83%89%E3%83%AA%E3%83%BC%E3%83%9E%E3%83%BC%E3%82%BA%E3%83%93%E3%83%BC%E3%83%88) | 0 | 8 小节抖动短条左右手各自起条，20～28、50、52 小节引导线接进滑条，14、16 小节尾旁补划，34、36 小节金键沿引导线滑，41、42 小节全宽金头由另一手按，28、36、44～48 小节加 9 条 AIR 线 |
 | `0744_append` | [CHAOS](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0744_append.c2s&title=CHAOS) | 0 | 逐 tick 抖动、互换、闪动照留；29.8125 小节双条向外走，金键放在外侧三格；53.25 小节右侧接伸缩段、左手打金键；长条尾上的关键 Trace 去掉；40.5 小节长条上的烟花改画黑色彩带；41～43 小节两条全宽乱闪长条右手 41.5 抬手、42.625 再按下；33～35 小节普通键拉出引导线、线尾 Trace 的改成 SLIDE；54.5～54.9 小节抖着横移的密集上划改成 SLIDE；49.5～50 小节全宽关键 Trace 连刷改 1/16 左右来回 FLK，50.5～50.75 小节三次全宽上划拆成左右交替 AIR；53.25 小节收拢再张开的 Trace 改成一条菱形 SLIDE；26、28～29.4、32.4 小节两手按两边、拇指打中间照原样留着；10 小节恢复重拍原宽，27 小节保留两侧起头抖动，49.53 小节去掉连刷下重复的 HOLD，50.125 小节短 HOLD 用黄头；40 小节从中间两格直接展开到烟花下方，按到尾部再抬 |
 | `0744_master` | [CHAOS](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0744_master.c2s&title=CHAOS) | 0 | 17、20、49、76 小节补齐折返横扫，44～45 小节双手交叉走 AIR 线，10 块板对齐重复上划，54 小节短按交替，60 小节图形用黑线画；17、21 小节在宽条上横划，20 小节三次折返，24.75 小节两次右划接抬手 |
 | `0745_append` | [ANiMA](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0745_append.c2s&title=ANiMA) | 0 | 10 小节三头错开不重叠；17 小节无头长条由关键 TAP 起头；35～44 小节交叉引导线改 SLIDE；74.95 小节鼓起互换的长条是特效，照原谱留着；49.75、75.5 小节波浪横扫的密集 Trace 改成随宽度变化的 SLIDE |
@@ -779,6 +780,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0743_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0735_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0734_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0731_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
