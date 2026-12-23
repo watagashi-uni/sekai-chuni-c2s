@@ -45,6 +45,17 @@ class Burden(unittest.TestCase):
         self.assertEqual(burden(chart(notes(4 * RES, RES, 4), sfl=whole)), 0)
         self.assertLess(burden(chart(notes(4 * RES, RES // 2, 8), sfl=whole)), burden(chart(self.TRILL, sfl=whole)) / 20)
 
+    def test_now_and_then_a_note_over_a_long_one_is_for_show(self):
+        def over(step, n): return chart([Note('HOLD', 4 * RES, 0, 16, 4 * RES)], notes(4 * RES + step, step, n), sfl=[(4 * RES, 4 * RES, 0.6)])
+        thin, dense = burden(over(RES // 4, 15)), burden(over(S16, 63))   # 2 and 8 rows a second
+        self.assertGreater(thin, 0); self.assertLess(thin, dense / 20)
+        self.assertLess(thin, burden(chart(self.TRILL, sfl=[(4 * RES, 4 * RES, 0.6)])) / 5)
+
+    def test_close_on_the_screen(self):
+        self.assertEqual([slow.crowded([k / 4 for k in range(40)], 5, q) for q in (1, 2)], [1, 1])   # 4 a second, at half the speed and at a quarter
+        at = [slow.crowded([k / n for k in range(10 * n)], 5, 0.5) for n in (1, 2, 4)]
+        self.assertEqual(at, sorted(at)); self.assertLess(at[0], 0.1); self.assertGreater(at[2], 0.6)
+
     def test_what_was_hard_before_does_not_count(self):
         after, sfl = notes(4 * RES, RES // 2, 8), [(4 * RES, 4 * RES, 0.5)]
         self.assertAlmostEqual(burden(chart(notes(2 * RES, S16, 32), after, sfl=sfl)), burden(chart(notes(2 * RES, RES // 2, 4), after, sfl=sfl)), delta=0.05)

@@ -9,7 +9,10 @@ do. Two things make it hard, and burden() is their product, added up over the ch
               LEAST) is a stop for show. What was on the screen AHEAD of the stroke counts, not the moment alone.
   what to play  what a stroke costs the hand, times the strain it is under by then (as in strain.levels, but only of what is struck in
               the slow part itself, not of what came before). Over a passage that is its strain squared times its length. And few notes
-              are for show, or soon known by heart: a part of FEW rows counts half, one of less than FEWEST nothing.
+              are for show, or soon known by heart: a part of FEW rows counts half, one of less than FEWEST nothing; and where they
+              lie further apart on the screen than CROWDED rows a second do at the usual speed, a stroke costs less. (Striking over a
+              long note costs the same at any pace, so without that a tap now and then over one that fills the lane was the hardest of
+              all. It also tells better how differently players do.)
 
 The time is that of the chart: the scroll does not follow the tempo in this game, a file writes a slow part as a multiplier.
 
@@ -28,6 +31,7 @@ LEAST, UNDER = 0.1, 0.95    # times the usual speed: what is slow
 GAP, SHORTEST = 1.0, 1.0    # seconds: slow parts nearer than this are one; what is slow for less than this in all is a jerk
 AHEAD, MOST = 0.5, 2.0
 FEWEST, FEW = 5, 10         # rows of a part
+CROWDED, BESIDE = 8.0, 1.0  # rows a second, divided by the speed; counted this many seconds to either side
 NEAR = 0.02                 # seconds: strokes this close to a row are of it
 SHARES = [k / 20 for k in range(21)]
 
@@ -58,6 +62,12 @@ def slowness(pieces, s):
     return sum(max(0.0, min(b, s) - max(a, s - AHEAD)) / AHEAD * min(MOST, math.log2(UNDER / v)) for a, b, v in pieces)
 
 
+def crowded(times, s, q):
+    """0 to 1: how close the rows at `times`, all of one slow part, lie on the screen around s, where it was q slow (slowness())."""
+    near = (bisect.bisect_right(times, s + BESIDE) - bisect.bisect_left(times, s - BESIDE)) / (2 * BESIDE)
+    return min(1.0, near * 2 ** q / UNDER / CROWDED) ** 2
+
+
 def rows(chart, perf):
     """[(tick, what the row adds to burden() squared, (timeline, number) of the slow part it is in)] of all rows struck in slow parts."""
     slow = parts(chart)
@@ -73,19 +83,19 @@ def rows(chart, perf):
                 q = slowness(pieces, s)
                 total += q; most = max(most, (q, (line, k)), key=lambda x: x[0])
         struck.append((t, s, total / len(at[t]), most[1]))
-    size = {}
-    for *_, part in struck: size[part] = size.get(part, 0) + 1
+    when = {}
+    for _, s, _, part in struck: when.setdefault(part, []).append(s)
     out, load, before, events, i = [], [0.0, 0.0], [0.0, 0.0], costs(chart, perf), 0
     for (t, s, q, part), after in zip(struck, [x[1] for x in struck[1:]] + [math.inf]):
-        mine = part is not None and size[part] >= FEWEST
-        done = 0.0
+        mine, few = part is not None and len(when[part]) >= FEWEST, len(when[part]) / (len(when[part]) + FEW)
+        done, close = 0.0, crowded(when[part], s, q) if mine else 0.0
         while i < len(events) and events[i][0] < after - NEAR:   # the row's strokes, and what the long notes do up to the next
             u, side, c = events[i][:3]; i += 1
             if not mine: continue
-            cost = sum(v * c[k] for k, v in WEIGHTS.items())
+            cost = close * sum(v * c[k] for k, v in WEIGHTS.items())
             load[side] = load[side] * math.exp((before[side] - u) / FADE) + cost; before[side] = u
             done += cost * load[side]
-        if mine: out.append((t, q * done * (size[part] / (size[part] + FEW)) ** 2, part))
+        if mine: out.append((t, q * done * few ** 2, part))
     return out
 
 
