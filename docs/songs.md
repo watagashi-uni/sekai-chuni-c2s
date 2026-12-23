@@ -56,6 +56,7 @@
 | `0068_master` | [ダンスロボットダンス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0068_master.c2s&title=%E3%83%80%E3%83%B3%E3%82%B9%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E3%83%80%E3%83%B3%E3%82%B9) | 0 | 无手改。46 小节四段锯齿分别起手，50 小节左右换手，60～66 小节方块变宽后轮流抬手 |
 | `0069_append` | [フラジール](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0069_append.c2s&title=%E3%83%95%E3%83%A9%E3%82%B8%E3%83%BC%E3%83%AB) | 0 | 39 小节中间无头 SLIDE 由同处关键 TAP 起黄头；63.625 小节两条抖动 SLIDE 照留 |
 | `0069_master` | [フラジール](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0069_master.c2s&title=%E3%83%95%E3%83%A9%E3%82%B8%E3%83%BC%E3%83%AB) | 0 | 23、39、43、47、49、51、53、54 小节恢复被草稿删掉的 11 个抬手，31 小节两次双手同时上划各接 AIR 线到下一对键 |
+| `0070_master` | [メルティランドナイトメア](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0070_master.c2s&title=%E3%83%A1%E3%83%AB%E3%83%86%E3%82%A3%E3%83%A9%E3%83%B3%E3%83%89%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A1%E3%82%A2) | 0 | 58.75 小节补回被删的上划 AIR；17.69、35.375 小节双手抬手接 AIR 线，其余照原谱 |
 | `0072_master` | [ブレス・ユア・ブレス](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0072_master.c2s&title=%E3%83%96%E3%83%AC%E3%82%B9%E3%83%BB%E3%83%A6%E3%82%A2%E3%83%BB%E3%83%96%E3%83%AC%E3%82%B9) | 0 | 6、10 小节左手连划，46、50 小节右手连划，52 小节三组向外双抬。8 小节条尾接打用黄键 |
 | `0076_append` | [セカイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0076_append.c2s&title=%E3%82%BB%E3%82%AB%E3%82%A4) | 0 | 30、38 小节分支补黄头；32～35、40～43 小节短引导线补向外 FLK；37.25～38 小节三次右扫改贴地 SLIDE；47～48、53～55 小节同位关键 TAP 作黄头；52 小节无判定笔画改彩带；59 小节三条收在中间，窄 Trace 不再出红键 |
 | `0077_append` | [ワーワーワールド](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0077_append.c2s&title=%E3%83%AF%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89) | 0 | 1～9 小节 沿引导线等宽折返，每 1/8 一个可见节点，8、8.5、9 小节尾上侧划 AIR；18.375～18.75、22.375～22.75、47 小节无头长条由关键 TAP 起头（黄头）；28.875、36.875 小节三连 Trace 横扫改 SLIDE；30.75 小节无尾抖动 SLIDE 接上横扫；54.75 小节重叠的无尾 SLIDE 在关键 SLIDE 起头处截止、头写黄头；56 小节被划到的四个头写黄头 |
@@ -796,6 +797,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0070_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0069_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0055_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0045_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
