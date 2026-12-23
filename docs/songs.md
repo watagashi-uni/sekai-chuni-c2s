@@ -461,6 +461,7 @@
 | `0451_master` | [熱異常](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0451_master.c2s&title=%E7%86%B1%E7%95%B0%E5%B8%B8) | 0 | 开头两段引导贴地走，59～64 小节一手抬另一手向内搓，71～74 小节双手从短按和金键平行左扫，末组双抬 |
 | `0452_master` | [サイバーパンクデッドボーイ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0452_master.c2s&title=%E3%82%B5%E3%82%A4%E3%83%90%E3%83%BC%E3%83%91%E3%83%B3%E3%82%AF%E3%83%87%E3%83%83%E3%83%89%E3%83%9C%E3%83%BC%E3%82%A4) | 0 | 35 小节左手按住 23 颗 Trace，58～66 小节外侧按住，66～72 小节锯齿逐拍保留折返 |
 | `0454_master` | [えれくとりっく・えんじぇぅ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0454_master.c2s&title=%E3%81%88%E3%82%8C%E3%81%8F%E3%81%A8%E3%82%8A%E3%81%A3%E3%81%8F%E3%83%BB%E3%81%88%E3%82%93%E3%81%98%E3%81%87%E3%81%85) | 0 | 3、34、68 小节独立起手留出一格。33～36 小节短扫和慢移分开，40、44 小节原滑尾沿 Trace 接下条，尾奏两手各走一条留折点 |
+| `0455_master` | [ド屑](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0455_master.c2s&title=%E3%83%89%E5%B1%91) | 0 | 20.6875 小节双手从打键起一路按到汇合，49～50 小节四个宽头左右两手各分一半、另一臂沿引导线走成滑条，28～30、39～41 小节的侧划和 49.375／50.3125 的上划接 AIR 线 |
 | `0456_append` | [幾望の月](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0456_append.c2s&title=%E5%B9%BE%E6%9C%9B%E3%81%AE%E6%9C%88) | 0 | 11.5、41.75 小节原地连续上划改成 AIR 线挂板；43、45 小节缓移窄 Trace 改成 SLIDE；41.75 小节左条尾接 AIR 线，去掉同一串描点重复生成的地面条，右条独立按到 42.25 |
 | `0456_master` | [幾望の月](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0456_master.c2s&title=%E5%B9%BE%E6%9C%9B%E3%81%AE%E6%9C%88) | 0 | 11、42 小节按直边保留折角，41 小节四颗左扫保留。46～47 小节三折接入原条，49、53 小节双举落到回弯，67～68 小节三趟四连抬补齐 |
 | `0457_append` | [Supernova](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0457_append.c2s&title=Supernova) | 0 | 13～15 小节一手按两条、另一手抬；21、27、43 小节双条合拢后沿 Trace 外扫再侧抬；37 小节扫入黄头；55 小节收尾两条 AIR 线沿引导线展开 |
@@ -872,6 +873,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0455_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0445_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0443_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0441_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
