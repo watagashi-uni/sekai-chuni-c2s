@@ -13,6 +13,7 @@
 | `0006_append` | [ヒバナ -Reloaded-](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0006_append.c2s&title=%E3%83%92%E3%83%90%E3%83%8A%20-Reloaded-) | 0 | 无手改 |
 | `0006_master` | [ヒバナ -Reloaded-](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0006_master.c2s&title=%E3%83%92%E3%83%90%E3%83%8A%20-Reloaded-) | 0 | 36.75 小节全宽上划接两拍 AIR 线，留一拍落手 |
 | `0010_append` | [ハッピーシンセサイザ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0010_append.c2s&title=%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%B7%E3%83%B3%E3%82%BB%E3%82%B5%E3%82%A4%E3%82%B6) | 0 | 0～0.5 小节开头 10000 倍速：头写 TAP、四条引导线画成彩带、0.5 的 Trace 写 FLK；17～20、65 小节无头分段长条接成逐拍错位的 SLIDE；37、38、41、42、58、59、62、63 小节切成两段的摆动 SLIDE 接回一条；48.58 小节折线引导线由 AIR SLIDE 改成贴地 SLIDE；50、54 小节左右交替的侧划对补回 AIR |
+| `0010_master` | [ハッピーシンセサイザ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0010_master.c2s&title=%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%B7%E3%83%B3%E3%82%BB%E3%82%B5%E3%82%A4%E3%82%B6) | 0 | 16、20、24、28 小节一手连续四下侧划全部补回抬手；37、38、41、42、62、63 小节末先划的一手留在空中，落到下一小节的金键 |
 | `0011_append` | [ビバハピ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0011_append.c2s&title=%E3%83%93%E3%83%90%E3%83%8F%E3%83%94) | 0 | 3.75 小节无头锯齿 SLIDE 由首个上划 Trace 黄头起头、去掉同处 FLK，其余 FLK 朝滑动方向；8.875 小节长条尾上的关键 Trace 并作尾；39.125、41.125 小节划进 SLIDE 头的写黄头；37.25 小节重复的抖动彩带只画一次；53.125～53.5 小节中间逐渐变宽的上划补回 AIR（两手轮流） |
 | `0011_master` | [ビバハピ](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0011_master.c2s&title=%E3%83%93%E3%83%90%E3%83%8F%E3%83%94) | 0 | 27.375 小节右手外抬，左手收短条再接全宽上划，地面照原谱 |
 | `0013_master` | [Nostalogic](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0013_master.c2s&title=Nostalogic) | 0 | 23 小节双押连续四次，左手先外抬两次，再换右手两次。地面照原谱 |
@@ -789,6 +790,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0010_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0826_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0812_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0794_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
