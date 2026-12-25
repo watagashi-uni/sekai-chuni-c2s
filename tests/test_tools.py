@@ -13,7 +13,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
-import build, marks, preview, publish, settings   # noqa: E401,E402
+import build, constants, marks, preview, publish, settings   # noqa: E401,E402
 from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
 from check import check, overlapping_tips, slide_links   # noqa: E402
 from compare import (missing_lifts, flick_taps, forgiven, long_trace_rubs, lost_attacks, made_up, missing, relay_taps, repeated_sweeps,
@@ -1228,6 +1228,23 @@ class Build(Charts):
             self.assertIn(remark, said.getvalue())
 
 
+class Constants(Charts):
+    def test_kept_by_version_and_made_anew_with_the_code(self):
+        (self.dir / '9999_append.c2s').write_text((ROOT / 'charts/0447_append.c2s').read_text())
+        (self.dir / '9998_append.c2s').write_text('nothing')
+        cache = self.dir / 'cache/constants.json'
+        found = constants.constants(self.dir, cache)
+        self.assertEqual(list(found), ['9999_append']); self.assertTrue(10 < found['9999_append'] < 16)
+        with mock.patch.object(constants, 'ProcessPoolExecutor', side_effect=AssertionError('rated again')):
+            self.assertEqual(constants.constants(self.dir, cache), found)
+            with mock.patch.object(constants, 'code', lambda: 'other'), self.assertRaisesRegex(AssertionError, 'rated again'): constants.constants(self.dir, cache)
+
+    def test_a_long_chart_counts_as_its_hardest_stretch(self):
+        self.assertEqual(constants.pick({'constant': 14.66, 'alone': None}), 14.7)
+        self.assertEqual(constants.pick({'constant': 14.66, 'alone': {'constant': 15.01}}), 15.0)
+        self.assertEqual(constants.pick({'constant': 15.55, 'alone': {'constant': 15.44}}), round(15.55, 1))
+
+
 class Bucket:
     """As much of an S3 client as publish.py asks for."""
     class exceptions:
@@ -1249,13 +1266,14 @@ class Publish(Charts):
         said = io.StringIO()
         args = types.SimpleNamespace(**{'release': False, 'only': None, 'allow_remove': False, 'dry_run': False, **options})
         with mock.patch.object(publish, 'connect', lambda conf: (self.bucket, 'bucket')), contextlib.redirect_stdout(said):
-            publish.publish({'test': 'try/', 'production': 'live/'}, args, self.dir)
+            publish.publish({'test': 'try/', 'production': 'live/'}, args, self.dir, self.rated)
         return json.loads(said.getvalue())
 
     def test_to_the_test_folder_and_then_to_production(self):
         try: import brotli   # noqa: F401
         except ImportError: self.skipTest('needs brotli')
-        self.bucket = Bucket()
+        self.bucket, self.rated = Bucket(), {'0001_append': 14.1, '0002_master': 13.2}
+        index = lambda folder: json.loads(brotli.decompress(self.bucket.files[folder + 'version.json']))
         (self.dir / '0001_append.c2s').write_text('one'); (self.dir / '0002_master.c2s').write_text('two')
         self.assertEqual(self.run_it(dry_run=True)['changed'], ['0001_append', '0002_master']); self.assertEqual(self.bucket.files, {})
         with self.assertRaisesRegex(SystemExit, 'not on the test site'): self.run_it(release=True)
@@ -1263,6 +1281,14 @@ class Publish(Charts):
         self.assertEqual(self.bucket.order[-1], 'try/version.json')
         self.assertEqual(self.run_it()['changed'], [])
         self.assertEqual(self.run_it(release=True, only='0001_append')['target'], 1)
+        self.assertEqual((index('try/')['constants'], index('live/')['constants']), (self.rated, {'0001_append': 14.1}))
+        # Rated anew: the index is written again though no chart changed.
+        self.rated = {**self.rated, '0001_append': 14.3}
+        self.assertEqual(self.run_it(dry_run=True)['constantsChanged'], 1)
+        self.assertEqual((self.run_it()['uploaded'], index('try/')['constants']['0001_append']), (0, 14.3))
+        # A live chart in a version that is not here keeps its constant.
+        (self.dir / '0002_master.c2s').write_text('three'); self.rated['0002_master'] = 9.9
+        self.run_it(only='0001_append'); self.assertEqual(index('try/')['constants'], {'0001_append': 14.3, '0002_master': 13.2})
         (self.dir / '0002_master.c2s').unlink()
         with self.assertRaisesRegex(SystemExit, 'live but not here: 0002_master'): self.run_it()
         self.assertEqual(self.run_it(allow_remove=True)['dropped'], ['0002_master'])

@@ -148,7 +148,8 @@ python3 tools/card.py out.png charts/0448_append.c2s        # 一张图：难在
 
 - `stats.py`：统计一批 c2s 的写法，也可以看某张谱处在什么位置。
 - `marks.py`：读取网页播放器「标记」按钮复制出来的清单，列出每个位置附近的键。
-- `publish.py`：把 `charts/` 发布到 S3 兼容的桶，先测试文件夹、再正式文件夹。地址写在 `local.json`（照 `local.example.json` 填，不提交）。
+- `constants.py`：算出全部谱面的定数，发布时一起带上。
+- `publish.py`：把 `charts/` 和定数发布到 S3 兼容的桶，先测试文件夹、再正式文件夹。地址写在 `local.json`（照 `local.example.json` 填，不提交）。
 
 ### 在线预览
 

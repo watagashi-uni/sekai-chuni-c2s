@@ -102,6 +102,16 @@ Cyaegha配置 下面是双押时有两种打法：背下哪只手什么时候抬
 
 **手法图是“一个熟练玩家可能的打法”，不是唯一打法。** 左右手和标注一致的约占 95%，但标注是 AI 读谱标的，不是真人打法；手指没有对照过。试打的人说法不同时，以试打的人为准。
 
+## 网页上用的定数
+
+`publish.py` 把每张谱的定数和谱面一起发布，写在 `version.json` 的 `constants` 里，保留一位小数。[WebSekai](https://chartview.unipjsk.com) 的中二模式用它显示等级、给歌曲排序和算 Rating；没有收录的谱才按 PJSK 等级换算。超过 175 秒的谱，最难 140 秒单独算更高时用后者。
+
+```sh
+python3 tools/constants.py --list     # 全部定数，从高到低
+```
+
+第一次要算一两分钟，结果按谱面版本存在 `.cache/constants.json`，之后只算改过的谱。改了算法或 `rating.json` 会全部重算；谱面没变、只有定数变了，也要再发布一次。
+
 ## 改了规则以后
 
 `fingers.py`、`hands.py`、`strain.py`、`patterns.py`、`slow.py`、`scores.py` 里改了会影响数字的东西，就要重新训练，否则 `tests/test_rate.py` 会报：
