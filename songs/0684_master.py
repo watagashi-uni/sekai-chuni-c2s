@@ -17,4 +17,14 @@ for x in (0, 8):
     arm.points.insert(1, (e.t(55.875)+4, x, 8, False))
     arm.points[0] = (e.t(55.875), max(1, x), 7, True)
     arm.ex = True
+
+# m5.75: carry the lifts across the gap to the next keys.
+e.line(5.75, 0, 6, 0)
+e.line(5.75, 8, 6, 12)
+e.line(9.75, 0, 10, 0)
+e.line(9.75, 8, 10, 12)
+e.line(21.75, 0, 22, 5)
+e.line(21.75, 8, 22, 12)
+e.line(32.75, 0, 33, 0)
+e.line(32.75, 9, 33, 13)
 save(e, 684, 28)

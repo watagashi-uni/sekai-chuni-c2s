@@ -16,7 +16,7 @@ sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
 import build, marks, preview, publish, settings   # noqa: E401,E402
 from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
 from check import check, overlapping_tips, slide_links   # noqa: E402
-from compare import (flick_taps, forgiven, long_trace_rubs, lost_attacks, made_up, missing, relay_taps, repeated_sweeps,
+from compare import (missing_lifts, flick_taps, forgiven, long_trace_rubs, lost_attacks, made_up, missing, relay_taps, repeated_sweeps,
                      scrub_slides, sweep_landings, sweep_restarts, trace_restarts)   # noqa: E402
 from demo import Score, demo   # noqa: E402
 from draft import approach, draft, finish, guard, sweep_paths, sweep_relays, tail_traces   # noqa: E402
@@ -38,6 +38,31 @@ class Charts(unittest.TestCase):
         """The chart as it is after a file."""
         save_c2s(chart, self.dir / 'chart.c2s')
         return load_c2s(self.dir / 'chart.c2s')
+
+
+class Lifts(Charts):
+    def test_opposite_hand_and_line_start(self):
+        s = Score()
+        s.flick(1, 0, 3)
+        s.flick(1, 9, 3)
+        p = self.pjsk(s)
+        e = Edit(Chart())
+        e.add('CHR', 1, 0, 4, air='AIR')
+        e.add('CHR', 1, 12, 4)
+        e.line(1, 0, 1.25)
+        self.assertEqual(list(missing_lifts(p, self.again(e.c))), [(RES, 12, 4, 'U')])
+
+    def test_release_and_trace_on_tail(self):
+        s = Score()
+        s.chain((1, 0, 3), (2, 0, 3), flick=True)
+        for x in (0, 9): s.add(3, x, 3, base=11, category=8)
+        p = self.pjsk(s)
+        e = Edit(Chart())
+        e.hold(1, 2 - 3/RES, 0, 4)
+        e.hold(2.5, 3, 12, 4)
+        self.assertEqual(list(missing_lifts(p, e.c)), [(2*RES, 0, 4, 'U'), (3*RES, 12, 4, 'U')])
+        for l in e.c.longs: l.air = 'AIR'
+        self.assertFalse(list(missing_lifts(p, self.again(e.c))))
 
 
 class Draft(Charts):

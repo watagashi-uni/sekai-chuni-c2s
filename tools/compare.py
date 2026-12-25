@@ -1,7 +1,7 @@
 """A c2s chart beside the PJSK chart it is made from, and beside the game's own
 chart of the song.
 
-  compare.py append.json ours.c2s [official.c2s --offset 2] [--from 85 --to 110] [--flick-taps]
+  compare.py append.json ours.c2s [official.c2s --offset 2] [--from 85 --to 110] [--flick-taps] [--lifts]
 
 First every PJSK note nothing in ours is hit for: a key that went missing, or
 one changed on purpose (say so in songs/<name>.py). Every long note that ours
@@ -17,7 +17,7 @@ import argparse
 from bisect import bisect_left, bisect_right
 from collections import Counter
 from c2s import RES, Long, load_c2s, load_pjsk
-from draft import FLK_SECONDS, SWEEP_SECONDS, SWEPT_SECONDS, over, span, sweep_paths, sweep_relays, tail_traces
+from draft import SLACK, FLK_SECONDS, SWEEP_SECONDS, SWEPT_SECONDS, over, span, sweep_paths, sweep_relays, tail_traces
 from settings import early_master
 
 
@@ -157,6 +157,31 @@ def sweep_landings(p, c):
                and over(x, w, *h.points[0][1:3]) for h in c.longs):
             out.append((t, x, w))
     return out
+
+
+def missing_lifts(p, c):
+    """Ordinary flicks, flicked releases and trace flicks on converted
+    tails without a corresponding lift. Review the hand, never auto-add."""
+    lifts = [(n.tick, n.cell, n.width) for n in c.notes if n.air or n.kind == 'AIR']
+    tips = [l.points[-1][:3] for l in c.longs]
+    lifts.extend(l.points[-1][:3] for l in c.longs if l.air)
+    lifts.extend(l.points[0][:3] for l in c.lines)
+    lifts.sort()
+    tips.sort()
+
+    def touches(rows, t, x, w):
+        i = bisect_left(rows, (t - SLACK,))
+        while i < len(rows) and rows[i][0] <= t + SLACK:
+            if over(x, w, *rows[i][1:]): return True
+            i += 1
+        return False
+
+    events = [(n.tick, *span(n.cell, n.width), n.flick, n.trace) for n in p.notes if n.flick]
+    events.extend((l.last, *span(*l.points[-1][1:3]), l.flick, False)
+                  for l in p.longs if l.kind != 'GUIDE' and l.flick)
+    for t, x, w, direction, trace in sorted(events):
+        if trace and not touches(tips, t, x, w): continue
+        if not touches(lifts, t, x, w): yield t, x, w, direction
 
 
 def flick_taps(p, c):
@@ -333,6 +358,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('source'); ap.add_argument('ours'); ap.add_argument('official', nargs='?')
     ap.add_argument('--offset', type=int, default=0)
+    ap.add_argument('--lifts', action='store_true', help='review source flicks without a lift')
     ap.add_argument('--flick-taps', action='store_true', help='also list FLKs near ordinary TAPs for manual review')
     ap.add_argument('--from', dest='first', type=int, default=0); ap.add_argument('--to', type=int, default=9999)
     a = ap.parse_args()
@@ -345,6 +371,9 @@ if __name__ == '__main__':
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  original MASTER long note lost its head')
     for t, x, w in relay_taps(source, ours):
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  original tap has only a SLIDE step')
+    if a.lifts:
+        for t, x, w, direction in missing_lifts(source, ours):
+            if inside(t / RES): print(f'  {t / RES:8.4f}  keys {x}-{x+w-1}  flick {direction} without lift')
     if a.flick_taps:
         for f, tap in flick_taps(source, ours):
             if not inside(tap.tick / RES): continue
