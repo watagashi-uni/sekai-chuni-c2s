@@ -789,6 +789,7 @@
 | `0826_master` | [スロウライト](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0826_master.c2s&title=%E3%82%B9%E3%83%AD%E3%82%A6%E3%83%A9%E3%82%A4%E3%83%88) | 0 | 49.5～50.375、59.5～60.5 小节左右摆动的长条在全宽键和正中换手接；28.5 小节长条续到边上再右划；25～27 小节补回六次上划 AIR；31.9 小节两条重叠长条左手后接；35.9、49、60.75 小节接 AIR 线 |
 | `0828_master` | [プレデター](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0828_master.c2s&title=%E3%83%97%E3%83%AC%E3%83%87%E3%82%BF%E3%83%BC) | 0 | 14、16 小节按到外侧再抬，17～18 小节交替接条，40 小节三组双押原拍外抬。短按和移动条从真打键起，保留能顺划的快速 FLK |
 | `0841_master` | [ダンサーインザバニー](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0841_master.c2s&title=%E3%83%80%E3%83%B3%E3%82%B5%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B6%E3%83%90%E3%83%8B%E3%83%BC) | 0 | 3 小节两手按住向内换位，9、11 小节条尾不叠划键，13、15、26 小节把方向留在条尾。34 小节双手绕圈，40 小节保留变速闪纹，43、47 小节补回整组抬手 |
+| `0856_master` | [BOSS](https://chuni-chart-rs.pages.dev/?url=https://raw.githubusercontent.com/watagashi-uni/sekai-chuni-c2s/main/charts/0856_master.c2s&title=BOSS) | 0 | 11 小节收窄的 Trace 接成 SLIDE，18、20、22 小节空手抬到同侧金键，33～63 小节重拍恢复左右换手，39 小节来回扫接成一条，63.875 小节双手同起同抬 |
 
 ## Trace 合并后的边线
 
@@ -903,6 +904,7 @@
 | `0448_append` | 50、54、58、62 小节的长条已照意见恢复，等复试 |
 | `0488_append` `0503_append` `0647_append` | 还没有专门的意见，按其他几张的反馈同步改过。0503 重点看 32～38 小节刚恢复的长条 |
 | 其余 61 首新增谱面 | 还没试 |
+| `0856_master` | 2026-12-25 新转，还没试；`hands.py` 没报打不了 |
 | `0605_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0594_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
 | `0582_master` | 2026-12-23 新转，还没试；`hands.py` 没报打不了 |
