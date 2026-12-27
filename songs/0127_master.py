@@ -25,4 +25,24 @@ e.air(66.625, 6)
 
 # m83-85. Keep the rapid alternating slides into the centre
 # separate. Their heads are still at opposite edges.
+
+# 0 and 80: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x, y in ((0.875, 0, 5), (80.875, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 9: carry the right slide release straight up to the next tap.
+e.line(9.75, 12, 10, 11)
+# 10 and 11: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((10.625, 0, 4), (11, 12, 12), (11.25, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 17: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(17.25, 5, 17.5, 0)
+# 37: hold both slide releases up to the next chord.
+e.line(37.75, 0, 38, 0)
+e.line(37.75, 12, 38, 12)
+# 75 and 77: hold both lifts up to the next chord.
+for m, x, y in ((75.75, 0, 0), (75.75, 12, 11), (77.75, 0, 0), (77.75, 11, 8)):
+    e.line(m, x, m+0.25, y)
 save(e, 127, 32)

@@ -27,4 +27,26 @@ e.cut(29, 8)
 # its own side and takes whichever is there, as PJSK.
 # 54-61.75: a critical tap, then 2 ticks later a critical trace flicked outwards next to it: the
 # hand strikes and swipes out, CHR and FLK (draft).
+
+# 29: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(29, 0, 29.625, 0)
+e.line(29, 12, 29.625)
+# 37: hold both flicks up to the next chord.
+e.line(37.375, 0, 37.625, 0)
+e.line(37.375, 12, 37.625, 11)
+# 40: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(40.5, 0, 40.6875, 0)
+# 41: the paired flicks lead to a single wide hit. Keep both hands up
+# to that beat.
+e.land_pair(41, 0, 9, 41.1875, 4)
+# 64-70: alternate the slide releases, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((64, 11, 11), (66, 0, 0), (68, 11, 9), (70, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 65 and 69: carry the left-hand flicks to the next slides while the
+# right hand takes the offbeats.
+for m in (65, 69):
+    e.line(m, 0, m+0.25, 0)
 save(e, 211, 29)

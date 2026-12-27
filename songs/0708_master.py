@@ -71,4 +71,17 @@ pulses = [n for n in source.notes if e.t(121) < n.tick < e.t(121.5)]
 assert len(pulses) == 7 and all(n.trace and n.flick == 'U' for n in pulses)
 for n in pulses:
     e.plates((n.tick/384, *span(n.cell, n.width), 5))
+
+# 31 and 135-139: hold both flicks up to the next chord.
+for m, x, y in ((31.25, 0, 0), (31.25, 9, 8), (135.75, 0, 1), (135.75, 9, 9), (137.75, 0, 0),
+                (137.75, 9, 9), (139.75, 0, 1), (139.75, 9, 9)):
+    e.line(m, x, m+0.375, y)
+# 96: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(96, 8, 96.5, 8)
+# 106, 108 and 133: the paired flicks lead to a single wide hit. Keep
+# both hands up to that beat.
+e.land_pair(106.125, 1, 9, 106.5, 4)
+e.land_pair(108.125, 0, 9, 108.5, 3)
+e.land_pair(133.75, 1, 9, 134.125, 4)
 save(e, 708, 35)

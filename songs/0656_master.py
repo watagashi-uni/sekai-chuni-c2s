@@ -88,4 +88,20 @@ e.c.crushes.extend(trail(next(g for g in e.source.longs if g.kind == 'GUIDE' and
 e.note(70.4375, 11).flick = 'L'
 # 72.5: the final tap leaves a silent curve towards the centre hold.
 e.c.crushes.extend(trail(next(g for g in e.source.longs if g.tick == e.t(72.5))))
+
+# 21-26: sustain the flicks over the long notes on the other side. Land
+# on the next slide for that hand.
+for m, x, y in ((21.25, 4, 0), (22.25, 0, 4), (25.25, 4, 0), (26.25, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 22 and 25: carry the left-hand slide releases to the next slides
+# while the right hand takes the long notes.
+for m, x in ((22.75, 0), (25.75, 4)):
+    e.line(m, x, m+0.25, x)
+# 24: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(24.5, 8, 25, 9)
+# 34 and 43: carry the right-hand flicks to the next taps while the
+# left hand takes the offbeats.
+for m in (34.375, 43.6875):
+    e.line(m, 8, m+0.1875, 8)
 save(e, 656, 30)

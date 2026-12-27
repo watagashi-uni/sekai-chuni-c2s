@@ -86,4 +86,28 @@ for i in range(4):
     e.drop(m + 1/8, 6)
     e.glide(5, (m, 0), (m + 1/8, 7), (m + 5/24, 11))
     e.add('CHR', m + 1/8, 5, 2)
+
+# 4: carry the left flick straight up to the next tap.
+e.line(4.5, 4, 4.75, 5)
+# 23: hold both lifts up to the next chord.
+e.line(23.5, 4, 23.625, 5)
+e.line(23.5, 8, 23.625, 12)
+# 26: carry the paired lifts over the gap to the two new heads.
+e.line(26+1/12, 0, 26.25, 4)
+e.line(26+1/12, 12, 26.25, 12)
+# 29 and 33: alternate the flicks over the rests, starting on the left.
+for m, x in ((29.625, 0), (33.625, 12)):
+    e.line(m, x, m+0.125, x)
+# 36: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((36.375, 4, 5), (36.625, 8, 7), (36.875, 4, 0)):
+    e.line(m, x, m+0.125, y)
+# 41 and 44: bring each raised hand back on its next tap after the gap.
+for m, x in ((41+1/3, 8), (41+7/12, 4), (44.875, 0)):
+    e.line(m, x, m+0.125, x)
+# 45 and 47: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x in ((45, 8), (47, 0)):
+    e.line(m, x, m+0.25, x)
+# 52: carry the right slide release straight up to the next slide.
+e.line(52.5, 12, 52.75, 12)
 save(e, 444, 31)

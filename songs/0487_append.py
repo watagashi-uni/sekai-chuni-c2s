@@ -12,6 +12,10 @@ e.air(13, 12, ''); e.kind(13, 12, 'CHR')
 e.long(29, 1, end=True).air = ''; e.long(29, 14, end=True).air = ''
 # 29.25-30: the two broad slides grow over the whole field and glitch, a new width every 4 ticks: an
 # effect, kept as PJSK draws it.
+# 43.375: all four holds have real attacks. The last one
+# starts on the old strip's unjudged four-key tip. Leave
+# a clear frame to restrike it and keep the four releases together.
+e.restrike(43.375, 0, hold=True)
 # 50-52.75: the four lanes glitch around GAME OVER. Join matching lanes
 # across the lettering to keep both bursts without adding heads at 51.
 # Only the unjudged letters become black ribbons.
@@ -54,4 +58,28 @@ e.plates((125.125, 8, 8, 5.0), (125.25, 8, 8, 5.0))
 # Rub across each, keeping the next slide head clear of an invented tail.
 for m in (80.53125, 80.78125): e.swipe(m, 10, 'L')
 e.long(80.75, 2).ex = True
+
+# 60, 78 and 79: sustain the flicks over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x in ((60, 8), (78, 11), (78.5, 0), (79, 8), (79.5, 0)):
+    e.line(m, x, m+0.25, x)
+# 60: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(60.25, 4, 60.5, 4)
+# 73: carry the paired slide releases over the gap to the two new
+# heads.
+e.line(73.75, 0, 74, 0)
+e.line(73.75, 13, 74, 12)
+
+# 105.4375: lift once as the pulse narrows, with the other hand taking
+# the centre hit. At 122 lift the last right trace with the left
+# release.
+e.air(105.4375, 0)
+e.air(122, 13, 'AUR')
+
+# 17.25: the lone up trace falls in the middle of a broad
+# strip. Hold its side, lift from the centre pair with the
+# other hand, then lift off the taper at 17.6875.
+e.kind(17.25, 7, 'CHR')
+e.air(17.25, 7)
 save(e, 487, 37)

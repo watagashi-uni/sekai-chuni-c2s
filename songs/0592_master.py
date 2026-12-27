@@ -81,4 +81,32 @@ guide, = [g for g in source.longs if g.kind == 'GUIDE' and g.tick == e.t(111 + 1
 steps = {t: span(x, w) for t, x, w, _ in guide.points}
 e.slide(*[(t/384, x, w, t <= e.t(117) or t == guide.last)
           for t, (x, w) in sorted(steps.items())])
+
+# 26, 32, 36, 38 and 83: bring each raised hand back on its next hit
+# after the gap.
+for m, x, y in ((26.75, 11, 11), (32.25, 11, 8), (36.75, 0, 4), (38.75, 11, 12), (83.75, 7, 5)):
+    e.line(m, x, m+0.25, y)
+# 39: hold both slide releases up to the next chord.
+e.line(39+5/12, 4, 39.75, 0)
+e.line(39+5/12, 8, 39.75, 8)
+# 52, 54 and 62: hold both lifts up to the next chord.
+for m in (52, 54, 62):
+    e.line(m, 0, m+0.25, 0)
+    e.line(m, 8, m+0.25, 11)
+# 58: hold both lifts up to the next chord.
+e.line(58+11/12, 0, 59.25, 0)
+e.line(58+11/12, 9, 59.25, 11)
+# 70: carry the right hold release straight up to the next tap.
+e.line(70+1/6, 8, 70.5, 8)
+# 76: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(76.25, 11, 76.5, 11)
+# 87: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(87, 0, 87.5, 0)
+
+# 14.5 and 31: on both changes the right quarter finishes as
+# the left sweep starts. Keep the second attack inside its half.
+e.handoff(14.5, 4, 8)
+e.handoff(31 + 5/12, 8, 4)
 save(e, 592, 31)

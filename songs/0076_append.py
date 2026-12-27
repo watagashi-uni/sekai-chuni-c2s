@@ -37,4 +37,23 @@ e.drop(52.375, 12)
 ink = [l for l in pjsk.longs if e.t(52) <= l.tick < e.t(52.5) and not l.head and not l.end
        and (l.kind != 'GUIDE' or l.last - l.tick < 16)]
 e.c.crushes.extend(drawing(ink))
+
+# 10: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(10.5, 1, 10.75, 0)
+# 12: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(12.5, 9, 12.75, 11)
+# 16, 18 and 19: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((16, 0, 1), (18, 11, 8), (18.5, 0, 4), (19, 11, 8)):
+    e.line(m, x, m+0.1875, y)
+# 50: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(50, 0, 50.25)
+e.line(50, 8, 50.25, 8)
+
+# 36.75: take the shared gold pair with opposite hands. The right can
+# lift first and still start the short holds at 37.
+e.air(36.75, 4, 'AUR')
 save(e, 76, 28)

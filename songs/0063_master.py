@@ -20,4 +20,10 @@ for x, target in ((1, 5), (14, 8)):
     e.line(62, x, 62.375)
     e.c.lines[-1].points[-1] = (e.t(62.375), target, 3, 5, True)
 e.long(62.375, 7).ex = True
+
+# 46 and 47: alternate the flicks over the rests, starting on the left.
+for m, x in ((46, 0), (47, 12)):
+    e.line(m, x, m+0.375, x)
+# 48: sustain the central flick over the rest and land on the slide.
+e.line(48, 4, 48.25, 5)
 save(e, 63, 29)

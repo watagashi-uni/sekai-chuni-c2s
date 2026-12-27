@@ -27,4 +27,20 @@ e.line(41, 12, 41.25, 13)
 # 44: the middle of the 61 ms trill touches the right edge
 # of the two-panel left tap under a three-panel finger.
 e.kind(44 + 23/32, 9, 'CHR')
+
+# 6: keep the right hand up from the flick to the next tap while the
+# left takes the two taps.
+e.line(6, 12, 6.25, 9)
+# 37: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(37.25, 0, 37.4375, 0)
+# 47 and 48: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((47, 8, 8), (47.25, 0, 4), (47.5, 8, 8), (47.75, 0, 4), (48.25, 0, 4)):
+    e.line(m, x, m+0.125, y)
+# 65 and 69: bring both hands in from the outer lifts to the narrower
+# chord.
+for m in (65, 69):
+    e.line(m, 0, m+0.125, 4)
+    e.line(m, 12, m+0.125, 9)
 save(e, 266, 29)

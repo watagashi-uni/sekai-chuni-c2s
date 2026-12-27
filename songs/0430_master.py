@@ -41,5 +41,20 @@ e.slide(*((m, 16 - x - w, w) for m, w, x in shape), ex=True, air='AIR')
 e.line(10, 14, 11.25, 8)
 e.line(14, 1, 15, 8)
 e.line(33.75, 3, 34.75, 5); e.line(33.75, 13, 34, 8)
-e.line(53.75, 2, 54.75); e.line(53.75, 10, 54.75)
+# 53.75: carry the two different widths through the full bar. Land
+# together on the single wide hit before the speed jump.
+e.land_pair(53.75, 2, 10, 54.75, 8)
+
+# 20 and 24: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((20, 12, 9), (24, 0, 3)):
+    e.line(m, x, m+0.125, y)
+# 23 and 27: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x in ((23, 4), (23.25, 8), (27, 8), (27.25, 4)):
+    e.line(m, x, m+0.1875, x)
+# 59: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(59, 4, 59.1875, 0)
+e.line(59, 8, 59.1875)
 save(e, 430, 28)

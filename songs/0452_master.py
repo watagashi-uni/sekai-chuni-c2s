@@ -40,11 +40,33 @@ for g in e.source.longs:
         e.cut(g.last/384, round(g.points[-1][1]))
         e.glide(4, *((t/384, round(x)) for t, x, _, _ in g.points), ex=True)
 
-# m30, 38, 40: sustain the up flicks into the long rests.
-# m74: the right hand stays up until the left slide turns back.
-for m, x, end in ((30.5, 0, 31), (30.5, 13, 31), (38.375, 12, 39),
-                  (40.375, 5, 41), (40.375, 12, 41), (74.9375, 11, 75.5)):
+# 30.5: sustain both narrow ups. Each comes down on its
+# own half of the chord as the next phrase starts.
+for x in (0, 13): e.line(30.5, x, 31, x)
+# 38 and 40: sustain the up flicks into the long rests.
+# 74: the right hand stays up until the left slide turns back.
+for m, x, end in ((38.375, 12, 39), (40.375, 5, 41), (40.375, 12, 41),
+                  (74.9375, 11, 75.5)):
     e.kind(m, x, 'CHR')
     e.line(m, x, end)
 
+# 5-11: hold both flicks up to the next chord.
+for m in (5, 7, 9, 11):
+    e.line(m, 0, m+0.25, 0)
+    e.line(m, 12, m+0.25, 12)
+# 8 and 48: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x in ((8.625, 8), (48.5, 4)):
+    e.line(m, x, m+0.1875, x)
+# 41 and 64: carry the left-hand flicks to the next taps while the
+# right hand takes the long notes.
+for m in (41.25, 64.875):
+    e.line(m, 0, m+0.25, 0)
+# 58: open out from the paired flicks to the next chord.
+e.line(58, 0, 58.25, 0)
+e.line(58, 8, 58.25, 12)
+# 68, 70 and 72: keep both hands up from the flicks to the next pair of
+# hits.
+for m, x, y in ((68, 0, 0), (68, 11, 11), (70, 0, 0), (70, 11, 12), (72, 0, 0), (72, 11, 12)):
+    e.line(m, x, m+0.25, y)
 save(e, 452, 30)

@@ -37,4 +37,14 @@ for i in range(6):
 # stays on the left of the pair for four beats, then on the right.
 for i, key in enumerate((1, 6, 6, 1, 14, 9, 9, 14)):
     e.air(120 + i / 4, key)
+
+# 23: open out from the paired slide releases to the next chord.
+e.line(23.5, 5, 24, 0)
+e.line(23.5, 8, 24, 12)
+
+# 30.75 and 46.75: mirror the outer up at the second short hold. Its
+# hand has a full beat before the moving doubles. Keep the close hold
+# tips down.
+e.air(30.75, 0)
+e.air(46.75, 12)
 save(e, 250, 36)

@@ -31,4 +31,17 @@ for line in ([(13.3, .237), (2.7, .211)], [(4, .211), (5.3, .193)], [(8, .211), 
 for m in (34.625, 36.625): e.swipe(m, 1, 'R', head='TAP')
 for m in (35.625, 38.625): e.swipe(m, 13, 'L', head='TAP')
 e.swipe(73, 12, 'L')
+
+# 19: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(19.625, 4, 20)
+e.line(19.625, 8, 20, 12)
+# 23: both hands rise on the chord. Land the left on the hold and let
+# the right finish in the air.
+e.line(23.625, 4, 23.875, 0)
+e.line(23.625, 8, 23.875)
+
+# 69.875: one hand leaves the left gold hit through all three traces.
+# The right hit stays separate.
+e.flicks(69 + 29/32, 1/32, 'RRR')
 save(e, 304, 34)

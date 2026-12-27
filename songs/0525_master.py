@@ -69,4 +69,32 @@ e.line(38.875, 0, 39.375)
 # star. Keep that point as well as the long horizontal beam.
 write(e, 47, 1/384, [[(14.35, 51), (4, 12), (8, 72), (12, 12), (1.65, 51)]])
 bar(47, 50, 1.65, 14.35, 3)
+
+# 2, 4 and 6: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((2.25, 0, 4), (4.25, 11, 8), (6.25, 0, 4)):
+    e.line(m, x, m+0.1875, y)
+# 2: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(2.75, 0, 3, 0)
+# 10 and 12: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((10.8125, 12, 9), (12.8125, 0, 0)):
+    e.line(m, x, m+0.1875, y)
+# 26: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x, y in ((26, 0, 0), (26.5, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 53-57 and 62-66: sustain the flicks over the offbeats on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((53.5, 0, 0), (57.5, 12, 11), (62, 0, 0), (62.75, 11, 9), (66, 12, 12), (66.75, 1, 3)):
+    e.line(m, x, m+0.25, y)
+# 61 and 65: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x in ((61.5, 0), (65.5, 8)):
+    e.line(m, x, m+0.25, x)
+# 61-66: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((61.75, 12, 8), (62.5, 1, 5), (65.75, 0, 4), (66.5, 11, 8)):
+    e.line(m, x, m+0.1875, y)
 save(e, 525, 30)

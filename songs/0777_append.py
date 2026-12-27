@@ -76,4 +76,28 @@ e.drop(60.140625, 8)
 e.clear(60.13, 60.26, ('FLK',))
 # The guides on the field after 60.125 and 92 are the long notes going on past their ends: not drawn.
 e.c.crushes = [z for z in e.c.crushes if z.tick not in (e.t(60.125), e.t(92))]
+
+# 37 and 38: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((37.25, 8, 11), (37.5, 4, 0), (38, 0, 1)):
+    e.line(m, x, m+0.1875, y)
+# 39 and 77: hold both slide releases through the rest. Only the side
+# with a new hit needs to land.
+for m in (39.5, 77.5):
+    e.line(m, 0, m+0.25)
+    e.line(m, 8, m+0.25, 9)
+# 41: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(41.5, 0, 41.6875)
+e.line(41.5, 13, 41.6875, 8)
+# 59: the paired flicks lead to a single wide hit. Keep both hands up
+# to that beat.
+e.line(59.8125, 0, 60)
+e.line(59.8125, 11, 60, 11)
+# 68: keep the left hand up from the slide release to the next slide
+# while the right follows the long note.
+e.line(68, 0, 68.1875, 4)
+# 76: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(76, 0, 76.25, 1)
 save(e, 777, 35)

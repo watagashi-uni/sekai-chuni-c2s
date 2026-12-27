@@ -74,4 +74,23 @@ for m, x, y, u, v in ((58.75, 13, 8, 5, 0), (59.75, 5, 0, 13, 8),
     e.cut(m, u)
     arm = e.long(m+.125, v)
     arm.points[:0] = [(e.t(m), u, 3, True), (e.t(m+.05), u-2, 3, True)]
+
+# 9 and 12: carry the right-hand flicks to the next slides while the
+# left hand takes the ground notes.
+for m, x, y in ((9.75, 12, 9), (12.75, 12, 11)):
+    e.line(m, x, m+0.25, y)
+# 11, 54 and 55: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((11.75, 0, 4), (54.5, 9, 8), (54.75, 1, 1), (55, 9, 8), (55.25, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 13: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(13.75, 0, 13.9375, 4)
+# 14: keep the right hand up from the flick to the next tap while the
+# left takes the two taps.
+e.line(14.75, 12, 15.0625, 11)
+# 47: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(47.375, 0, 47.75, 0)
+e.line(47.375, 8, 47.75)
 save(e, 495, 29)

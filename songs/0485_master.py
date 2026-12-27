@@ -45,4 +45,20 @@ for m, x, m2, y in ((20.75, 0, 21, 0), (20.75, 12, 21, 12), (40.75, 4, 41, 4), (
     t, a, w, h, action = e.c.lines[-1].points[-1]
     if m2 != 41: a, w = e.any(m2, y)[1:3]
     e.c.lines[-1].points[-1] = (t, a, w, h, action)
+
+# 9, 11 and 32: sustain the flicks over the ground notes on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((9.25, 0, 4), (9.75, 12, 8), (11.25, 12, 8), (11.75, 0, 4), (32.25, 3, 4)):
+    e.line(m, x, m+0.25, y)
+# 10 and 30: alternate the hold releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((10.75, 0, 0), (30.75, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 29, 30 and 31: sustain the hold releases over the ground notes on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((29.25, 12, 11), (29.75, 11, 9), (30.25, 9, 8), (31.25, 0, 1), (31.75, 1, 3)):
+    e.line(m, x, m+0.25, y)
+# 32: keep the left hand up from the hold release to the next tap while
+# the right takes the intervening tap.
+e.line(32.75, 4, 32.9375, 4)
 save(e, 485, 28)

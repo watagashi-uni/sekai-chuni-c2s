@@ -43,4 +43,25 @@ for key, a, b, c in ((0, 3, 1, 0), (12, 8, 9, 12)):
 # 76.9: the five adjacent traces carry the hand left across the
 # field after the narrow strip. Keep the swipe free of a new head.
 e.swipe(76 + 346/384, 12, 'L')
+
+# 32: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(32, 11, 32.375, 7)
+# 38 and 39: hold both flicks through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((38, 0, 0), (38, 12, None), (39, 0, None), (39, 12, 12)):
+    e.line(m, x, m+0.25, y)
+# 46: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(46.75, 0, 47, 0)
+# 47: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(47.25, 11, 47.625, 8)
+# 48: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(48.25, 11, 48.5, 8)
+# 51, 53 and 61: alternate the slide releases, starting on the right.
+# Leave the long notes to the opposite hand.
+for m, x, y in ((51, 12, 11), (53, 0, 0), (61, 8, 8)):
+    e.line(m, x, m+0.375, y)
 save(e, 635, 28)

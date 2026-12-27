@@ -3,14 +3,14 @@
   draft.py in.json out.c2s [--music ID] [--creator NAME] [--level L] [--hxd]
 
 in.json is what sus_to_json makes of the .sus. It applies the note-for-note
-rules of docs/charting.md and nothing that takes a judgement: read it
-next to the original (render.py), edit it (edit.py, or the c2s itself), run
-check.py.
+rules of docs/charting.md. Read it next to the original (render.py),
+edit the song script (edit.py), rebuild it and run check.py.
 """
 import argparse
 from bisect import bisect_left, bisect_right
 from copy import deepcopy
-from math import ceil
+from itertools import groupby
+from math import ceil, floor
 from c2s import RES, Chart, Crush, Line, Long, Note, load_pjsk, save_c2s
 from check import diagonal_links, pinned, slide_links
 
@@ -264,7 +264,7 @@ def joined(longs):
             pts = list(l.points[:notch - 1] if notch else l.points[:-1])
             ease = (list(l.ease) + [0] * len(l.points))[:len(pts)]
             l = Long('SLD', pts + [(m.tick, *m.points[0][1:3], True)] + list(m.points[1:]), ex=l.ex, head=l.head, end=m.end, flick=m.flick,
-                     ease=ease + (list(m.ease) + [0] * len(m.points))[:len(m.points)])
+                     trace_head=l.trace_head, ease=ease + (list(m.ease) + [0] * len(m.points))[:len(m.points)])
         out.append(l)
     return out
 
@@ -287,11 +287,239 @@ def marks(longs):
     return [l for l in longs if not any(l is d for d in drawn)], drawn
 
 
+def late_branches(p, c):
+    """A headless arm of a fan can start one tick after its
+    siblings. Share their attack without moving the bends or ends.
+    Keep actual strikes and hand-edited key ranges separate."""
+    silent, played = set(), set()
+    for l in p.longs:
+        if l.kind == 'GUIDE': continue
+        key = (l.tick, *span(*l.points[0][1:3]))
+        (played if l.head else silent).add(key)
+    if not silent: return
+    played.update((n.tick, *span(n.cell, n.width)) for n in p.notes if not n.trace)
+    starts = {l.points[0][:3] for l in c.longs}
+    ends = {l.points[-1][:3] for l in c.longs if l.kind == 'SLD'}
+    for l in c.longs:
+        t, x, w, _ = l.points[0]
+        if (t, x, w) not in silent or (t, x, w) in played: continue
+        head = t-1, x, w
+        # A preceding tip there would splice one branch on readback.
+        if head in starts and head in played and head not in ends: yield l
+
+
+def shared_heads(p, c):
+    """One tap supplies the attack for one or more headless arms.
+    Require an exact strike and both edges in both charts. Only
+    the unjudged arm may have been pulled back by a tick. A genuine
+    long head, side hit or separate lift needs its own support."""
+    silent, taps, real = {}, set(), set()
+    for l in p.longs:
+        if l.kind == 'GUIDE': continue
+        key = l.tick, *span(*l.points[0][1:3])
+        if not l.head:
+            if l.last-l.tick >= STEP: silent[key] = silent.get(key, 0) + 1
+        elif not l.trace_head and l.last-l.tick < STEP:
+            if not l.flick: taps.add(key)
+        else:
+            real.add(key)
+    if not silent: return
+    taps.update((n.tick, *span(n.cell, n.width)) for n in p.notes if not n.trace)
+    # Never borrow an arm from another attack a tick later.
+    played = real | taps
+    taps.difference_update(real)
+    taps.difference_update(l.points[0][:3] for l in c.lines)
+    arms = {}
+    for l in c.longs:
+        key = l.points[0][:3]
+        if key in taps: arms.setdefault(key, []).append(l)
+    for n in c.notes:
+        if n.kind not in ('TAP', 'CHR') or n.air: continue
+        key = n.tick, n.cell, n.width
+        if key not in arms: continue
+        # A headless arm may already be aligned by draft() or late_branches().
+        late = n.tick+1, n.cell, n.width
+        count = silent.get(key, 0)
+        if late not in played: count += silent.get(late, 0)
+        if len(arms[key]) <= count: yield n, arms[key]
+
+
+def guided_swipes(p, c):
+    """A critical trace at the far end of a very short guide is
+    the swipe off the key or tip. Require both edges to move and
+    both ends to match. Check missing endpoints by hand."""
+    guides = [g for g in p.longs if g.kind == 'GUIDE' and len(g.points) == 2 and
+              g.tick < g.last and c.seconds(g.last) - c.seconds(g.tick) <= SWEEP_SECONDS + 1e-9]
+    if not guides: return
+    dots = {(n.tick, *span(n.cell, n.width)) for n in p.notes if n.trace and n.crit and not n.flick}
+    taps, source = {}, set()
+    for n in p.notes:
+        if n.trace: continue
+        keys = span(n.cell, n.width)
+        taps.setdefault(n.tick, []).append(keys)
+        if not n.flick: source.add((n.tick, *keys))
+    source.update((l.last, *span(*l.points[-1][1:3])) for l in p.longs if l.kind != 'GUIDE' and not l.flick)
+    ground = {(n.tick, n.cell, n.width): n for n in c.notes if n.kind in ('TAP', 'CHR') and not n.air}
+    starts = ground.keys() | {l.points[-1][:3] for l in c.longs if not l.air}
+    anchors = {q[:3] for l in c.lines for q in (l.points[0], l.points[-1])}
+    rows = {}
+    for n in c.notes: rows.setdefault(n.tick, []).append((n.cell, n.width))
+    ways = {}
+    for g in guides:
+        key = g.tick, *span(*g.points[0][1:3])
+        tip = g.last, *span(*g.points[-1][1:3])
+        if key not in source or key not in starts or tip not in dots or key in anchors or tip in anchors: continue
+        _, x, w = key
+        t, y, v = tip
+        if (y-x)*(y+v-x-w) <= 0 or abs(y+v/2 - x-w/2) < 1.5: continue
+        if any(over(y, v, *q) for q in taps.get(t, ())): continue
+        if any(l.tick <= t <= l.last and over(y, v, *l.at(t)) for l in c.longs): continue
+        # A hand-edited flick may occupy just the exposed part.
+        if tip not in ground and any(over(y, v, *q) for q in rows.get(t, ())): continue
+        ways.setdefault(tip, set()).add('R' if y > x else 'L')
+    for tip, directions in ways.items():
+        if len(directions) == 1: yield tip, ground.get(tip), directions.pop()
+
+
+def trace_pickups(p, c):
+    """A long note made from a trace still starts by contact after
+    fitting or rebuilding the path. Match both edges: a full-width
+    trace on the beat can also cover an unrelated short hold. Leave
+    a shared head or a separate strike to the song script."""
+    traces, strikes, contacts = set(), {}, set()
+    for n in p.notes:
+        keys = span(n.cell, n.width)
+        if n.trace: traces.add((n.tick, *keys))
+        else: strikes.setdefault(n.tick, []).append(keys)
+    for l in p.longs:
+        if l.kind == 'GUIDE' or not l.head: continue
+        keys = span(*l.points[0][1:3])
+        if l.trace_head:
+            traces.add((l.tick, *keys))
+            contacts.add((l.tick, *keys))
+        else: strikes.setdefault(l.tick, []).append(keys)
+    if not traces: return
+
+    starts = {}
+    for t, x, w, kind in c.heads():
+        if kind != 'AIR': starts.setdefault(t, []).append((x, w))
+    for l in c.longs:
+        if l.ex or not l.head or l.kind == 'GUIDE': continue
+        t, x, w, _ = l.points[0]
+        if (t, x, w) not in traces: continue
+        # One trace-headed strip plus an unjudged branch at the
+        # same point (透過する温度 MASTER m24). Both start by contact.
+        if (t, x, w) in contacts and (x, w) not in strikes.get(t, ()):
+            yield l
+            continue
+        if any(over(x, w, *k) for u in range(t-SLACK, t+SLACK+1) for k in strikes.get(u, ())): continue
+        if sum(over(x, w, *k) for k in starts[t]) == 1: yield l
+
+
+def flick_heads(chart):
+    """Plain long heads within a swipe of an overlapping FLK. Check
+    the last stroke even if the head and stroke are on opposite sides
+    of the middle (東京テディベア APPEND 16.9)."""
+    strokes = sorted((n for n in chart.notes if n.kind == 'FLK'), key=lambda n: n.tick)
+    if not strokes: return
+    times = [chart.seconds(n.tick) for n in strokes]
+    for l in chart.longs:
+        if l.ex or l.kind == 'GUIDE': continue
+        t, x, w, _ = l.points[0]
+        s = chart.seconds(t)
+        for i in range(bisect_left(times, s) - 1, -1, -1):
+            if s - times[i] > SWEEP_SECONDS + 1e-9: break
+            f = strokes[i]
+            if over(x, w, f.cell, f.width):
+                yield l, f
+                break
+
+
+def slide_pickups(chart):
+    """A finger following the centre crosses a sensor boundary a
+    few frames before a strike. This also catches a slow crossing
+    and a slide that has already ended when the next key arrives."""
+    entries = []
+    for l in chart.longs:
+        if l.kind != 'SLD': continue
+        release = chart.seconds(l.last)
+        for a, b in zip(l.points, l.points[1:]):
+            start, stop = a[1] + a[2]/2, b[1] + b[2]/2
+            if abs(stop - start) <= .001: continue  # rounding of fractional edges
+            left = stop < start
+            if left: start, stop = 16-start, 16-stop
+            for key in range(floor(start)+1, floor(stop)+1):
+                t = a[0] + (b[0] - a[0]) * (key - start) / (stop - start)
+                entries.append((chart.seconds(t), 15-key if left else key, release))
+    if not entries: return
+    entries.sort()
+    times = [s for s, _, _ in entries]
+    plain = [(n, n.cell, n.width) for n in chart.notes if n.kind == 'TAP']
+    plain.extend((l, *l.points[0][1:3]) for l in chart.longs if not l.ex and l.kind != 'GUIDE')
+    for n, x, w in plain:
+        # The early window is five frames at 60 Hz. A crossing
+        # just after a sample is read on the next frame (e.g.
+        # a 94 ms lead can register as 78 ms). The release itself
+        # rounds to the nearest frame, so it can only be half a
+        # frame late. Within two frames the strike is already JC.
+        s = chart.seconds(n.tick)
+        i = bisect_right(times, s - 6/60 + 1e-9)
+        j = bisect_left(times, s - 2/60 - 1e-9)
+        for at, cell, release in entries[i:j]:
+            if x <= cell < x+w and s - release <= 5.5/60 + 1e-9:
+                yield n, cell, s-at
+                break
+
+
+def centred_pulses(chart):
+    """A stationary centre on a sensor boundary can wobble by half
+    a thousandth after rounding the left edge and width separately.
+    Keep both sides symmetric where a plain strike can catch it."""
+    plain = [(n.tick, n.cell, n.width) for n in chart.notes if n.kind == 'TAP']
+    plain.extend(l.points[0][:3] for l in chart.longs if l.kind != 'GUIDE' and not l.ex)
+    strikes = {}
+    for t, x, w in sorted(plain):
+        for key in range(int(x), int(x+w)+1): strikes.setdefault(key, []).append(t)
+
+    def twice(q):
+        # Integer thousandths of a key, using the file's rounding.
+        return 2*round(1000*round(q[1], 3)) + round(1000*round(q[2], 3))
+
+    def centre(q):
+        mid = twice(q[1])
+        key = round(mid / 2000)
+        if abs(mid - 2000*key) <= 1: return key
+
+    for l in chart.longs:
+        if l.kind != 'SLD': continue
+        for mid, points in groupby(enumerate(l.points), centre):
+            if mid not in strikes: continue
+            part = list(points)
+            # A constant offset on its own never crosses a boundary.
+            if len(part) < 2 or len({twice(q) for _, q in part}) == 1: continue
+            a, b = part[0][1][0], part[-1][1][0]
+            ticks = strikes[mid]
+            j = bisect_right(ticks, a)
+            if j == len(ticks) or chart.seconds(ticks[j]) - chart.seconds(b) > 6/60: continue
+            for j, (u, x, w, show) in part:
+                if show or j in (0, len(l.points)-1): continue
+                width = round(2*(mid - round(x, 3)), 3)
+                if 0 < width != round(w, 3) and x+width <= 16+1e-9:
+                    yield l, j, width
+
+
 def guard(chart):
     """ExTAPs for the notes a SLIDE is swept into just before they are struck:
     the hand on it presses their keys early, which CHUNITHM takes for the note
     (a FAST ATTACK; PJSK waits for a better one). An ExTAP has no early."""
     swept = 0
+    for l, _ in flick_heads(chart):
+        l.ex = True
+        swept += 1
+    for n, _, _ in slide_pickups(chart):
+        if isinstance(n, Long): n.ex = True
+        else: n.kind = 'CHR'
+        swept += 1
     slides = [l for l in chart.longs if l.kind == 'SLD']
     for n in chart.notes + [l for l in chart.longs if not l.ex]:
         long = isinstance(n, Long)
@@ -307,6 +535,13 @@ def guard(chart):
             else: n.kind = 'CHR'
             swept += 1
             break
+    if swept:
+        gold = {(n.tick, n.cell, n.width) for n in chart.notes if n.kind == 'CHR'}
+        for l in chart.lines:
+            if l.target == 'TAP' and l.points[0][:3] in gold: l.target = 'CHR'
+    for l, i, width in centred_pulses(chart):
+        t, x, _, _ = l.points[i]
+        l.points[i] = (t, x, width, False)
     unrushed(chart)
     return swept
 
@@ -665,6 +900,12 @@ def join_diagonals(p, c):
     for a, b, start, end, x, w in sorted(diagonal_links(c), key=lambda link: link[0].last, reverse=True):
         t = a.last
         if p is not None:
+            # 0731 MASTER m34: one hand finishes a judged slide
+            # as the other strikes a marked critical head beside it.
+            if b.ex and any(l.kind != 'GUIDE' and l.head and not l.trace_head and l.ex and
+                            l.tick == t and span(*l.points[0][1:3]) == b.points[0][1:3] for l in p.longs) and any(
+                    l.kind != 'GUIDE' and l.end and l.last == t and
+                    span(*l.points[-1][1:3]) == a.points[-1][1:3] for l in p.longs): continue
             # A TAP may have provided an otherwise unjudged head.
             # Keep it until the song script places the strike.
             if any(n.tick == t and not n.trace and over(n.cell, n.width, *b.points[0][1:3])
@@ -689,7 +930,112 @@ def join_diagonals(p, c):
         c.longs.remove(b)
 
 
-def continue_slides(c):
+def hold_restrikes(p, c):
+    """A stationary SLIDE tip on the centre of a genuine HOLD head.
+    An unjudged tip can leave a little room for the strike. Exclude
+    consecutive short holds and any release carrying a lift."""
+    if p is None: return
+    tips = {(l.last, *span(*l.points[-1][1:3])) for l in p.longs if l.kind != 'GUIDE' and not l.end}
+    heads = {(l.tick, *span(*l.points[0][1:3])) for l in p.longs
+             if l.kind == 'HLD' and l.head and not l.trace_head and l.last-l.tick >= STEP}
+    lifts = {l.points[0][:3] for l in c.lines}
+    ends = {}
+    for l in c.longs:
+        if l.kind != 'SLD' or l.air: continue
+        t, x, w = tail = l.points[-1][:3]
+        if tail not in tips or tail in lifts or l.points[-2][1:3] != (x, w): continue
+        # One sample for the release, one clear, then the new
+        # press. Six ticks alone can be a single frame at 224 BPM.
+        off = t-APART
+        while off >= l.points[-2][0]+STEP and c.seconds(t)-c.seconds(off) < 2/60-1e-9:
+            off -= 1
+        if off >= l.points[-2][0]+STEP: ends.setdefault(t, []).append((l, off))
+    for h in c.longs:
+        if h.kind != 'HLD' or h.points[0][:3] not in heads: continue
+        t, x, w, _ = h.points[0]
+        for l, off in ends.get(t, ()):
+            y, v = l.points[-1][1:3]
+            if v <= w and 2*y+v == 2*x+w: yield l, h, off
+
+
+def separate_starts(p, links):
+    """Leave a rest before a real chord, or between real attacks
+    when another strike marks the release. A trace on its own
+    can be picked up by the finger that is already there."""
+    if p is None or not links: return
+    heads, taps, attacks, ends = {}, {}, {}, {}
+    tips, dots, presses, pauses = set(), set(), set(), set()
+    for l in p.longs:
+        if l.kind == 'GUIDE': continue
+        tip = span(*l.points[-1][1:3])
+        if l.kind == 'HLD' and l.trace_head: pauses.add((l.last, *tip))
+        if l.end: tips.add((l.last, *tip))
+        else: ends.setdefault(l.last, []).append(tip)
+        if not l.head or l.trace_head: continue
+        keys = span(*l.points[0][1:3])
+        presses.add((l.tick, *keys))
+        if l.last - l.tick < 2: continue
+        heads.setdefault(l.tick, []).append(keys)
+        attacks.setdefault(l.tick, []).append(keys)
+    for n in p.notes:
+        keys = span(n.cell, n.width)
+        if n.trace:
+            dots.add((n.tick, *keys))
+            continue
+        presses.add((n.tick, *keys))
+        taps.setdefault(n.tick, set()).add(keys)
+        attacks.setdefault(n.tick, []).append(keys)
+    ticks = sorted(attacks)
+    for a, b in links:
+        t, x, w, _ = b.points[0]
+        u, side, width, _ = a.points[-1]
+        # 0765 MASTER m14 and 16: sliding into a stationary hold
+        # leaves the opposite hand's adjacent attack independent.
+        if (t == u and (u, side, width) in pauses and (x, w) in heads.get(t, ())
+                and (x, w) != (side, width) and a.points[-2][1:3] == (side, width)):
+            yield id(a), id(b)
+            continue
+        if t <= u: continue
+        gap = p.seconds(t) - p.seconds(u)
+        # A narrow trace run finishes at the edge. The new wide
+        # attack can be taken anywhere on the field (CHAOS m13).
+        if (gap >= SWEEP_SECONDS - 1e-9 and w >= max(8, 2*width)
+                and (u, side, width) in dots and (t, x, w) in presses):
+            yield id(a), id(b)
+            continue
+        # A slowdown can make a long rest look short. A real
+        # release, a separate strike beside it, then a new trace.
+        if (gap >= NEXT_SECONDS and (u, side, width) in tips and (t, x, w) in dots
+                and any(not over(side, width, *k) for k in attacks.get(u, ()))):
+            yield id(a), id(b)
+            continue
+        original = [(y, v) for y, v in heads.get(t, ()) if y <= x and x+w <= y+v]
+        if not original: continue
+        # An attack placed beside the other tip must not join back
+        # to the previous turn of the same hand (イガク m52.5).
+        if any(y <= k and k+r <= y+v and not over(x, w, k, r)
+               for y, v in original for k, r in ends.get(t, ())):
+            yield id(a), id(b)
+            continue
+        # Both sides of a simultaneous long chord have to start
+        # together, even after a hand-edited early release.
+        if any(not over(x, w, *k) for k in heads[t]):
+            yield id(a), id(b)
+            continue
+        if gap < SWEEP_SECONDS - 1e-9: continue
+        # The same tap beside both tips is a repeat on the other
+        # hand. Keep the step through it (酔いどれ知らず m4).
+        if taps.get(u, set()).intersection(taps.get(t, ())): continue
+        # A tap beside the release can overlap the *next* attack
+        # when a staircase steps across the field (ダーリン m11).
+        for s in ticks[bisect_left(ticks, u):bisect_right(ticks, t)]:
+            key = a.points[-1][1:3] if s == u else (x, w)
+            if any(not over(*key, *k) for k in attacks[s]):
+                yield id(a), id(b)
+                break
+
+
+def continue_slides(c, p=None):
     """Join one incoming path to one outgoing path. Match the closest
     tips first at a fan or crossing. A lift or an AIR line needs a
     decision in the song script before its support can go away."""
@@ -699,8 +1045,11 @@ def continue_slides(c):
         t, x, w, _ = a.points[-1]
         u, y, v, _ = b.points[0]
         return u - t, abs(x - y) + abs(x + w - y - v)
+    pairs = sorted(slide_links(c), key=order)
+    separate = set(separate_starts(p, pairs))
     used, starts, links = set(), set(), []
-    for a, b in sorted(slide_links(c), key=order):
+    for a, b in pairs:
+        if (id(a), id(b)) in separate: continue
         if a.air or a.points[-1][:3] in anchors or id(a) in used or id(b) in starts: continue
         used.add(id(a))
         starts.add(id(b))
@@ -737,14 +1086,26 @@ def finish(p, c):
     """Fit merged traces and check releases after hand edits, then protect
     the keys the finished SLIDEs sweep into."""
     if p is not None:
+        for l in late_branches(p, c):
+            l.points[0] = (l.tick-1, *l.points[0][1:])
         for l, points in sweep_paths(p, c): l.points = points
         for l, ticks in sweep_relays(p, c): l.points = show_steps(l, ticks)
         # 0135 APPEND m22-25: even a critical trace at an unjudged end
         # passes under the held hand. An ExTAP would need a fresh press.
         for n, covered in list(tail_traces(p, c)):
             if covered: c.notes.remove(n)
-    continue_slides(c)
+    continue_slides(c, p)
     join_diagonals(p, c)
+    if p is not None:
+        for _, n, direction in guided_swipes(p, c):
+            if n is not None: n.kind, n.flick = 'FLK', direction
+        for l in trace_pickups(p, c): l.ex = True
+        # Only after all joins: a tap beside a relay is still
+        # a separate strike even if the draft head matched it.
+        for n, arms in list(shared_heads(p, c)):
+            gold = n.kind == 'CHR' or any(l.ex for l in arms)
+            for l in arms: l.ex = gold
+            c.notes.remove(n)
     guard(c)
     return c.sort()
 
@@ -886,7 +1247,9 @@ def draft(p, hxd=False, trace='FLK', crit_trace='CHR', trails=True):
         pts = path(l)
         if id(l) in placed and all(q[1:3] == pts[0][1:3] for q in pts): pts = [(q[0], *placed[id(l)], q[3]) for q in pts]
         kind = 'HLD' if all(q[1:3] == pts[0][1:3] for q in pts) and len(pts) == 2 else 'SLD'
-        ex = (hxd and l.ex) or l.points[0][:3] in trace_heads
+        # The first contact of a trace-headed strip is judged just
+        # like the first dot of a stationary trace run (Who? m4).
+        ex = (hxd and l.ex) or l.trace_head or l.points[0][:3] in trace_heads
         c.longs.append(Long(kind, pts, ex=ex, air=AIRS.get(l.flick, '')))
         if l.flick: flicked.append(c.longs[-1])
     narrow = set()

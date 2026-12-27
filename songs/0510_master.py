@@ -89,4 +89,28 @@ for g in e.source.longs:
             e.long(43, 0).points.extend(points[1:])
         else:
             e.c.longs.append(Long('SLD', points, ex=True))
+
+# 1, 3 and 24: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((1, 11, 9), (3, 0, 3), (24.5, 11, 11)):
+    e.line(m, x, m+0.125, y)
+# 6 and 8: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((6, 11), (8, 0)):
+    e.line(m, x, m+0.125, x)
+# 21 and 24: carry the left-hand slide releases to the next slides
+# while the right hand takes the long notes.
+for m in (21.125, 24):
+    e.line(m, 0, m+0.125, 0)
+# 32: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(32.125, 0, 32.3125, 4)
+# 48 and 53-59: sustain the slide releases over the long notes on the
+# other side. Land on the next tap for that hand.
+for m, x, y in ((48, 0, 0), (53.5, 0, 0), (54, 12, 11), (55.5, 12, 11), (56, 0, 0), (57.5, 0, 0),
+                (58, 12, 11), (59.5, 12, 11)):
+    e.line(m, x, m+0.125, y)
+# 60: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(60, 0, 60.125, 0)
 save(e, 510, 29)

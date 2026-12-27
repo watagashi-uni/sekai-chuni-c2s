@@ -81,4 +81,29 @@ e.cut(72.375, 5)
 pts = [p for p in path(g) if p[0] < e.t(72.375)]
 e.c.longs.append(Long('SLD', pts + [(e.t(72.375), 5, 4, True)]))
 
+# 21 and 82-86: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((21.25, 0, 1), (21.5, 9, 9), (21.75, 0, 1), (82.75, 12, 9), (85.75, 0, 0),
+                (86.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 32: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(32.375, 0, 32.625, 4)
+# 47, 59 and 67: alternate the slide releases, starting on the left.
+# Leave the long notes to the opposite hand.
+for m, x, y in ((47, 0, 4), (59.25, 8, 11), (67.25, 4, 0)):
+    e.line(m, x, m+0.25, y)
+# 47 and 59: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((47.375, 12, 9), (59, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 49 and 50: alternate the slide releases, starting on the left. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((49.5, 1, 4), (50.5, 9, 8)):
+    e.line(m, x, m+0.25, y)
+# 60 and 68: bring both hands in from the outer slide releases to the
+# narrower chord.
+for m in (60.25, 68.25):
+    e.line(m, 0, m+0.25, 3)
+    e.line(m, 13, m+0.25, 9)
 save(e, 751, 31)

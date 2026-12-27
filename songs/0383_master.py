@@ -42,4 +42,24 @@ e.line(20.875, 1, 21.125, 1); e.line(20.875, 14, 21.125, 14)
 g = next(g for g in e.source.longs if g.kind == 'GUIDE' and e.t(46.8) < g.tick < e.t(47))
 at = [e.t(46.89)+round(i*(g.last-e.t(46.89))/8) for i in range(9)]
 for side in (0, 1): e.draw(*((t/384, g.at(t)[0]+side*g.at(t)[1]) for t in at), color='YEL')
+
+# 10 and 11: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x in ((10.75, 0), (11.75, 12)):
+    e.line(m, x, m+0.25, x)
+# 12 and 54: keep both hands up from the slide releases to the next
+# pair of hits.
+for m, x, y in ((12.875, 0, 0), (12.875, 9, 7), (54, 4, 5), (54, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 21 and 34: hold both releases through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((21.5, 5, None), (21.5, 8, 12), (34, 0, None), (34, 12, 12)):
+    e.line(m, x, m+0.25, y)
+# 40 and 42: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((40.875, 12), (42.875, 0)):
+    e.line(m, x, m+0.25, x)
+# 48: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(48, 0, 48.1875, 0)
 save(e, 383, 28)

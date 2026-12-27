@@ -39,4 +39,8 @@ for m, a, b, c in ((48, 0, 3, 3), (50, 11, 8, 8), (52, 0, 3, 4)):
     l.points.insert(0, (e.t(m + .5), a, 5, True))
     l.ex = True
     e.long(m + .765625, c).ex = True
+
+# 17: hold both flicks up to the next chord.
+e.line(17, 0, 17.25, 4)
+e.line(17, 12, 17.25, 12)
 save(e, 156, 28)

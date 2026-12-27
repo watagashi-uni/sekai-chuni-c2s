@@ -37,6 +37,17 @@ e.slide((43, 0, 4), (43 + 1/384, 0, 16, False), *((m, 0, 16) for m in links), (4
 # charts stack a tap and a slide head.
 # 83.25, 83.75: a full-width flick up, then three keys 1/16 apart across the field: check.py lists
 # them; either hand takes the AIR and the other starts the run (PJSK has it so).
+# 74: both hands move in over the gold pair, meet, then separate
+# into the short holds. Let the left hand take five keys of the
+# central trace at the turn so the two swipes do not cancel.
+e.note(74 + 6/384, 3).flick = 'R'
+e.note(74 + 6/384, 8).flick = 'L'
+e.cut(74 + 9/384, 4)
+e.add('FLK', 74 + 12/384, 5, 5, flick='R')
+# 74.25: the central trace flicks up with the two outside tips.
+# Brush it with a thumb on the way up, without a horizontal rub.
+e.cut(74.25, 5)
+e.add('CHR', 74.25, 5, 6, air='AIR')
 # 84-85.75: a slide opening to the full width with keys and full-width flicks up on it: the hand that
 # holds it plays the keys beside it, the free one the rest and the AIRs.
 
@@ -72,4 +83,13 @@ for m, x, other in ((68, 1, 14), (69, 14, 1), (72, 14, 1), (73, 1, 14)):
         for i in (1, 2, 3):
             n = e.note(t + i/64, key, ('FLK',), slack=0)
             n.kind, n.flick = 'CHR', ''
+
+# 14.25: open the paired slide releases back out to the gold
+# edges of the four-key hit. Keep the red inner taps in both rows.
+e.line(14.25, 3, 14.5, 0)
+e.line(14.25, 8, 14.5, 12)
+
+# 51.75: the fast zigzag ends on a right-half up trace. Lift there and
+# return for the next chord 316 ms later.
+e.air(51.75, 8)
 save(e, 499, 33)

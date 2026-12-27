@@ -26,5 +26,26 @@ for m, k in ((20.6875, 4), (36.6875, 0), (48.3125, 5), (94.1875, 11),
              (123.6875, 12), (123.9375, 0), (124.6875, 12)):
     e.kind(m, k, 'CHR')
 
+# 13 and 15: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((13, 11), (15, 0)):
+    e.line(m, x, m+0.25, x)
+# 31: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(31, 11, 31.25, 11)
+# 31, 61, 62, 93 and 95: sustain the slide releases over the long notes
+# on the other side. Land on the next tap for that hand.
+for m, x in ((31.375, 0), (61.5, 12), (62, 0), (62.5, 11), (93.375, 11), (95.375, 0)):
+    e.line(m, x, m+0.25, x)
+# 61: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(61, 0, 61.25, 0)
+# 93 and 95: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((93, 0), (95, 11)):
+    e.line(m, x, m+0.25, x)
+# 109: keep the left hand up from the flick to the next slide while the
+# right takes the intervening tap.
+e.line(109.75, 0, 110, 0)
 guard(e.c)
 save_c2s(e.c.sort(), sys.argv[2], 315, level=31)

@@ -282,4 +282,11 @@ def flashes():
 
 
 flashes()
+
+# 27: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(27, 0, 27.375, 3)
+# 61: keep the left hand up from the flick to the next slide while the
+# right takes the intervening tap.
+e.line(61.5, 0, 62, 3)
 save(e, 778, 33)

@@ -21,4 +21,18 @@ e.clear(65.75, 67 + 1/384, ('FLK',))
 e.slide(*((65.75 + i/16, 4 - i, 4) for i in range(5)), air='AIR')
 e.slide(*((66 + i/16, 13 - 2*abs(4 - i), 3) for i in range(9)), ex=True)
 e.slide(*((66.75 + i/16, 8 + i, 4) for i in range(5)))
+
+# 0.5: the gold hit at the right edge starts a single leftward
+# brush. Keep that direction past the centre to the next pair.
+e.flow(.5, .59375)
+
+# 32: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(32.375, 4, 32.625, 4)
+
+# 32.625: as the left hand lands, flick the right out. The left takes
+# the wide return. At 76 the left is free after the right slide, so
+# alternate the two central ups.
+e.air(32.625, 8, 'AUR')
+e.air(76, 5)
 save(e, 128, 35)

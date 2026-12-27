@@ -56,4 +56,22 @@ for arm in e.c.longs:
 e.cut(54, 8)
 e.clear(54, 54.3, ('FLK',))
 e.slide((54, 8, 8), (54+1/32, 9, 5), (54+5/32, 4, 5), (54.25, 0, 5), ex=True)
+
+# 9 and 17: alternate the slide releases over the rests, starting on
+# the centre.
+for m, x, y in ((9.875, 5, 8), (17.125, 3, 0), (17.375, 7, 9)):
+    e.line(m, x, m+0.125, y)
+# 32 and 50: the paired flicks lead to a single wide hit. Keep both
+# hands up to that beat.
+for m in (32.5, 50):
+    e.line(m, 0, m+0.125)
+    e.line(m, 8, m+0.125, 8)
+# 33 and 35: bring both hands in from the outer flicks to the narrower
+# chord.
+for m, x, y in ((33.125, 0, 5), (33.125, 12, 9), (33.625, 0, 3), (33.625, 12, 7), (35.25, 0, 0),
+                (35.25, 11, 8)):
+    e.line(m, x, m+0.125, y)
+# 36: carry the paired flicks over the gap to the two new heads.
+e.line(36.5, 0, 36.75, 0)
+e.line(36.5, 11, 36.75, 11)
 save(e, 505, 29)

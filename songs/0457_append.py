@@ -34,4 +34,14 @@ e.kind(55, 9, 'CHR')
 for key, edge in ((6, 0), (9, 14)):
     e.line(55, key, 55.75)
     e.c.lines[-1].points[-1] = (e.t(55.75), edge, 2, 5., True)
+
+# 23 and 45: open out from the paired flicks to the next chord.
+for m, x, y in ((23.75, 5, 0), (23.75, 9, 12), (45.75, 4, 0), (45.75, 8, 12)):
+    e.line(m, x, m+0.125, y)
+# 29: carry the right slide release straight up to the next tap.
+e.line(29.25, 12, 29.5, 12)
+# 41: alternate the slide releases, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((41.5, 0, 5), (41.75, 8, 8)):
+    e.line(m, x, m+0.125, y)
 save(e, 457, 27)

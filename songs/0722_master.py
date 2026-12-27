@@ -92,4 +92,27 @@ e.clear(57, 58.25)
 for l in e.c.longs:
     if l.tick >= e.t(57):
         l.kind = 'SLD'
+
+# 9, 10 and 13: alternate the flicks over the rests, starting on the
+# right.
+for m, x, y in ((9.5, 8, 13), (10, 5, 5), (13.875, 8, 11)):
+    e.line(m, x, m+0.1875, y)
+# 12 and 16: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((12.25, 11, 8), (16.25, 3, 5)):
+    e.line(m, x, m+0.1875, y)
+# 17: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(17, 0, 17.375, 0)
+# 21: hold both slide releases up to the next chord.
+e.line(21, 0, 21.25, 0)
+e.line(21, 8, 21.25, 12)
+# 25-33: hold both lifts through the rest. Only the side with a new hit
+# needs to land.
+for m, x, y in ((25, 0, 0), (25, 8, None), (27, 0, None), (27, 8, 11), (29, 0, 0), (29, 8, None),
+                (31, 0, None), (31, 8, 11), (33.25, 0, 0), (33.25, 8, None)):
+    e.line(m, x, m+0.1875, y)
+# 42: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(42.125, 0, 42.375, 4)
 save(e, 722, 30)

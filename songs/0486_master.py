@@ -84,4 +84,32 @@ e.air(129.75, 8, 'AUR')
 # Keep the other hand on its stepped slide all the way through.
 e.swipe(107.5, 1, 'R')
 e.long(107.75, 6).ex = True
+
+# 11 and 114: open out from the paired lifts to the next chord.
+for m, x, y in ((11, 0, 0), (11, 8, 12), (114.75, 4, 0), (114.75, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 17, 19 and 20: sustain the flicks over the ground notes on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((17.75, 0, 0), (19.75, 12, 8), (20.25, 12, 12)):
+    e.line(m, x, m+0.375, y)
+# 19-20 and 76-84: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((19.25, 12, 8), (20.75, 12, 12), (76.75, 11, 11), (79.75, 0, 0), (80.75, 11, 12),
+                (84.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 76-81 and 86: bring each raised hand back on its next hit after the
+# gap.
+for m, x, y in ((76.25, 11, 8), (78.25, 0, 0), (81.75, 0, 0), (86.25, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 78 and 86: alternate the flicks, starting on the left. Leave the
+# ground notes to the opposite hand.
+for m, x, y in ((78.75, 0, 0), (86.75, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 82: keep the right hand up from the slide release to the next slide
+# while the left follows the long note.
+e.line(82.25, 11, 82.5, 11)
+
+# 59.875-61: each pair of inward strokes ends under the next hit. Let
+# the four gold attacks grow from eight keys to the full-width up.
+for m, x in ((59.875, 4), (60.25, 3), (60.625, 1), (61, 0)): e.kind(m, x, 'CHR')
 save(e, 486, 34)

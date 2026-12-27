@@ -62,4 +62,28 @@ e.slide((57.3125, 5, 3), (57.3625, 3, 3), (57.4375, 0, 3))
 for i in range(4):
     e.drop(57.5+i/8, 7)
 e.slide(*((57.5+i/8, 7, 2) for i in range(5)))
+
+# 6, 16, 18 and 42: sustain the flicks over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x in ((6, 11), (16, 11), (18, 0), (42.5, 0)):
+    e.line(m, x, m+0.25, x)
+# 7 and 19: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x in ((7, 11), (19, 0)):
+    e.line(m, x, m+0.1875, x)
+# 14 and 26: hold both lifts up to the next chord.
+for m, x, y in ((14.5, 0, 0), (14.5, 11, 11), (26.5, 0, 0), (26.5, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 37: keep the right hand up from the flick to the next slide while the
+# left takes the intervening tap.
+e.line(37.75, 12, 38, 8)
+# 42: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(42, 11, 42.1875, 11)
+# 50: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(50, 0, 50.25, 0)
+# 52: keep the left hand up from the flick to the next slide while the
+# right takes the intervening tap.
+e.line(52.25, 0, 52.5, 0)
 save(e, 547, 29)

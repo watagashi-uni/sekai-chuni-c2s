@@ -66,4 +66,28 @@ for n in e.source.notes:
     if n.trace and n.tick//384 == 67:
         way = 'R' if n.tick % 192 < 96 else 'L'
         e.add('FLK', n.tick/384, *span(n.cell, n.width), flick=way)
+
+# 17, 39 and 47: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((17.75, 9, 12), (39.75, 3, 0), (47.75, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 18: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(18, 0, 18.25, 0)
+# 26: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(26, 0, 26.25, 0)
+# 27: keep the left hand up from the flick to the next slide while the
+# right takes the intervening tap.
+e.line(27.75, 0, 28, 3)
+# 48: keep the left hand up from the slide release to the next slide
+# while the right follows the long note.
+e.line(48, 0, 48.25, 0)
+# 48 and 49: sustain the slide releases over the long notes on the
+# other side. Land on the next slide for that hand.
+for m, x, y in ((48.25, 12, 8), (48.5, 4, 0), (48.75, 12, 12), (49, 4, 4), (49.5, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 54: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(54.875, 11, 55.125, 12)
 save(e, 566, 30)

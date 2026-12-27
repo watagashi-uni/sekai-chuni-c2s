@@ -39,4 +39,9 @@ lift(39.9987, (7, 16), 3)
 # 44.25, 44.5: a critical tap swept right over three traces 1/64 apart: TAP and three FLKs, kept (one swipe).
 # 54.25-54.75: both hands hold a slide at the edge while PJSK flicks up on it every 1/32 (a wiggle of the
 # holding finger): FLKs rubbed on the held slides, lifted at their ends (draft); the slides stay held.
+
+# 30 and 32: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((30, 11), (32, 0)):
+    e.line(m, x, m+0.25, x)
 save(e, 2, 29)

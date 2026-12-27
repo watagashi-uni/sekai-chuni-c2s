@@ -28,4 +28,31 @@ for side in (-1, 1):
 for piece in e.c.crushes:
     if piece.tick >= e.t(92.75):
         piece.shape = 'DEF'
+
+# 15 and 29: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((15, 12), (29, 0)):
+    e.line(m, x, m+0.25, x)
+# 29: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(29.25, 12, 29.5, 12)
+# 30 and 34: alternate the slide releases, starting on the left. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((30.75, 0, 3), (34.75, 12, 12)):
+    e.line(m, x, m+0.25, y)
+# 38: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x, y in ((38.5, 11, 8), (38.75, 0, 3)):
+    e.line(m, x, m+0.25, y)
+# 55 and 85: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((55, 0, 3), (55.25, 11, 11), (55.5, 0, 3), (85, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 85-91: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((85.75, 12, 8), (86.75, 12, 12), (89.75, 0, 4), (90.75, 0, 0), (91.25, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 88: keep the right hand up from the flick to the next tap while the
+# left takes the two taps.
+e.line(88.25, 12, 88.5, 9)
 save(e, 435, 30)

@@ -55,4 +55,34 @@ for m, key, x, w in ((41.5, 4, 3, 4), (63.625, 5, 4, 3), (65.125, 9, 9, 3)):
 e.long(54.25, 10).ex = True
 n = e.note(62.75, 13)
 n.cell, n.width = 11, 5
+
+# 12 and 14: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((12.5, 0, 0), (14, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 20-27 and 50: sustain the releases over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((20, 11, 8), (22.5, 0, 4), (25, 3, 5), (27.5, 13, 9), (50.875, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 28 and 66: carry the right-hand flicks to the next hits while the
+# left hand takes the long notes.
+for m, x, y in ((28, 9, 11), (66, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 40: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(40.75, 0, 41.125, 0)
+# 42: carry both flicks to the left in parallel across the rest.
+e.line(42.5, 0, 42.75, 0)
+e.line(42.5, 8, 42.75, 7)
+# 53 and 54: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((53.25, 12), (54.5, 3)):
+    e.line(m, x, m+0.25, x)
+# 63: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(63.25, 0, 63.625, 4)
+# 64 and 66: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((64.75, 11, 9), (66.25, 0, 0)):
+    e.line(m, x, m+0.375, y)
 save(e, 824, 30)

@@ -27,9 +27,11 @@ for x in (0, 11):
 
 # 10 and 42: the left hand glides in from the edge while the
 # right one keeps its taps in the middle. Before it the same
-# hand has lifted off the long curve: up until this head.
+# hand has lifted off the long curve. Land directly on the
+# gold slide head, which takes the original edge strike.
 for m in (10, 42):
     e.cut(m+1, 7)
+    e.cut(m+11/16, 0)
     e.slide((m+11/16, 0, 3), (m+.875, 4, 3), (m+1, 7, 2), ex=True)
     e.line(m+.5, 1, m+11/16, 1)
 
@@ -101,4 +103,33 @@ for arm in e.c.longs:
         x = 0 if arm.points[1][1] < 5 else 8
         arm.points[0] = (arm.tick, x, 8, True)
         arm.ex = True
+
+# 12: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(12.5, 1, 12.6875, 5)
+# 13 and 45: alternate the slide releases, starting on the right. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((13, 12, 11), (45, 1, 0)):
+    e.line(m, x, m+0.25, y)
+# 13 and 14: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((13.5, 12, 11), (14, 1, 0), (14.5, 1, 0)):
+    e.line(m, x, m+0.25, y)
+# 43: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(43.875, 12, 44.125, 12)
+# 44: keep the left hand up from the flick to the next slide while the
+# right takes the two taps.
+e.line(44.5, 1, 44.75, 0)
+# 45 and 46: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((45.5, 1, 0), (46, 12, 9), (46.5, 12, 9)):
+    e.line(m, x, m+0.25, y)
+# 50: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(50, 11, 50.25, 11)
+# 61 and 62: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((61.25, 11, 8), (61.75, 0, 0), (62.25, 11, 8), (62.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
 save(e, 655, 29)

@@ -148,9 +148,15 @@ e.place(59.125, 8, 7, 2)
 # takes the slide (the critical TAP is its head), the left half flicks.
 n = e.note(67, 2); n.width = 8
 at(67, 8, 8).ex = True
-# 70, 70.5: holds that pulse: HOLDs.
-for m, k in ((70, 10), (70.5, 3)): straight(e.long(m, k))
-# 70.25, 70.75: a TAP with a guide across and four traces on it: draft.py's AIR SLIDE, the traces go.
+# 70.25 and 70.75: a tap followed by four same-way traces
+# crosses the entire field in 273 ms. Sweep into the free edge.
+# The other hand still has the two pulsing strips.
+for m, xs, way in ((70.25, (0, 3, 5, 8, 11), 'R'), (70.75, (11, 8, 5, 3, 0), 'L')):
+    e.c.lines = [a for a in e.c.lines if a.points[0][0] != e.t(m)]
+    e.kind(m, xs[0], 'TAP')
+    e.cut(m+.25, xs[-1])
+    for i, x in enumerate(xs[1:], 1):
+        e.add('FLK', m+i/16, x, 6 if x == 5 else 5, flick=way)
 # 73.92: critical traces on the ends of two holds, struck again at 74 as flicks: plain ends.
 end(73.9167, 10); end(73.9167, 14)
 # 76.5, 77.5, 79.5: one critical TAP and two slides that part from it to both sides and flick up: the
@@ -214,4 +220,22 @@ for l in flash:   # a narrow one by its middle, the one that sweeps the field by
     if max(q[2] for q in l.points) <= 2: e.draw(*((q[0] / RES, q[1] + q[2] / 2) for q in l.points))
     else:
         for side in (0, 1): e.draw(*((q[0] / RES, q[1] + side * q[2]) for q in l.points))
+
+# 62: brush left on all three steps. At 74 the left hand
+# moves right off its gold key while the right one lifts.
+e.flow(62.375, 62.5)
+e.flow(74, 74.03125)
+
+# 85.375: three guides rise in order from the gold pickup
+# to the right. Brush through the last narrow trace.
+e.flick(85+26/64, 11, 'R')
+
+# 8 and 70: carry the left-hand flicks to the next hits while the right
+# hand takes the long notes.
+for m, x, y in ((8.5, 0, 3), (70, 3, 0)):
+    e.line(m, x, m+0.25, y)
+
+# 121.5625: the right hand swipes through the next four-key tap while
+# the left lifts. Keep that returning hit separate.
+e.kind(121.562, 8, 'CHR')
 save(e, 755, 37)

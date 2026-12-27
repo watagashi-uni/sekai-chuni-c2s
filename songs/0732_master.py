@@ -57,4 +57,32 @@ e.long(97, 8).ex = True
 # 67.75: the right gold tap opens a single left swipe. Its last two
 # traces narrow at the edge, leading to the protected slide at 68.
 e.swipe(67.75, 12, 'L', head='CHR')
+
+# 1, 81 and 82: alternate the flicks, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((1, 0, 0), (81.5, 12, 11), (82.5, 0, 1)):
+    e.line(m, x, m+0.25, y)
+# 3 and 5: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((3, 8, 9), (5, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 20: hold both lifts up to the next chord.
+e.line(20.5, 1, 21, 0)
+e.line(20.5, 12, 21, 11)
+# 28 and 30: hold both lifts through the rest. Only the side with a new
+# hit needs to land.
+for m, x, y in ((28, 0, None), (28, 11, 8), (30, 0, 4), (30, 11, None)):
+    e.line(m, x, m+0.25, y)
+# 39 and 40: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x, y in ((39.25, 0, 0), (39.75, 11, 8), (40.25, 0, 0), (40.75, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 43, 44 and 45: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((43.5, 11, 11), (44.5, 11, 9), (45.5, 0, 1)):
+    e.line(m, x, m+0.25, y)
+# 77 and 78: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((77, 0, 1), (77.5, 9, 11), (78, 0, 1), (78.5, 9, 11)):
+    e.line(m, x, m+0.25, y)
 save(e, 732, 33)

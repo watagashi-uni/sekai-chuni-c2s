@@ -80,4 +80,28 @@ for g in e.source.longs:
         e.draw((t/384, x+.3), ((t+1)/384, x+w-.3), color='BLK')
         continue
     e.draw(*((t/384, x+w/2) for t, x, w, _ in g.points), color='BLK')
+
+# 2: keep the left hand up from the flick to the next slide while the
+# right takes the two taps.
+e.line(2, 0, 2.375, 0)
+# 28, 32, 54, 58 and 66: sustain the flicks over the long notes on the
+# other side. Land on the next slide for that hand.
+for m, x in ((28, 0), (32, 11), (54, 11), (58, 0), (66, 0)):
+    e.line(m, x, m+0.25, x)
+# 28 and 32: sustain the slide releases over the long notes on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((28.25, 11, 11), (28.5, 0, 0), (32.25, 0, 0), (32.5, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 35: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(35.75, 0, 36, 0)
+# 54-59: alternate the slide releases, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((54.25, 0, 0), (54.5, 11, 12), (55.125, 0, 0), (58.25, 11, 11), (58.5, 0, 0),
+                (59.125, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 66 and 67: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((66.25, 11), (66.5, 0), (67.125, 11)):
+    e.line(m, x, m+0.25, x)
 save(e, 724, 29)

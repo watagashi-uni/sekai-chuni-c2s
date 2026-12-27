@@ -80,6 +80,12 @@ e.line(44, 1, 45, 1)
 e.line(45, 8, 45.25, 13)
 e.line(49, 1, 49.25, 1)
 
+# 56.25: both silent branches leave the first gold hit. The
+# spirals open on opposite sides between steps. Give both a
+# shared gold pickup, retaining their different paths.
+for arm in e.c.longs:
+    if arm.tick == e.t(56.25):
+        arm.ex = True
 # 57: the trace at the end of the spiral lies on both its tails.
 e.cut(57, 9)
 
@@ -87,4 +93,20 @@ e.cut(57, 9)
 # it and is up from each flick to its next strike on that edge.
 for m, x in ((15.75, 1), (16.75, 13), (19.25, 13), (19.75, 13), (20.25, 1), (20.75, 1)):
     e.line(m, x, m+.25, x)
+
+# 4: keep the left hand up from the slide release to the next tap while
+# the right follows the long note.
+e.line(4.5, 0, 4.75, 4)
+# 55 and 61: carry the right-hand slide releases to the next slides
+# while the left hand takes the long notes.
+for m, x, y in ((55.75, 12, 8), (61, 9, 12)):
+    e.line(m, x, m+0.25, y)
+# 65 and 66: alternate the slide releases, starting on the left. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((65.25, 0, 3), (66.25, 11, 8)):
+    e.line(m, x, m+0.25, y)
+
+# 28.5: the gold hit cuts into two jagged arms. Keep both
+# sets of teeth after that shared wide attack.
+e.taper(28.5, 7)
 save(e, 679, 29)

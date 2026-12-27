@@ -46,4 +46,25 @@ e.place(72, 8, 10, 2)
 # m89.875: the four traces after the release sweep right
 # in 78 ms. Keep the flicks separate as in the APPEND answer.
 e.swipe(89 + 57/64, 4, 'R')
+
+# 10, 52, 54, 70 and 71: sustain the flicks over the long notes on the
+# other side. Land on the next tap for that hand.
+for m, x, y in ((10.875, 0, 0), (52.375, 12, 12), (54.375, 0, 0), (70.75, 0, 4), (71.75, 12, 10)):
+    e.line(m, x, m+0.25, y)
+# 34, 44 and 46: hold both lifts up to the next chord.
+for m, x, y in ((34.875, 0, 0), (34.875, 11, 7), (44.25, 0, 0), (44.25, 12, 12), (46.25, 0, 0),
+                (46.25, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 52 and 54: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((52, 9, 8), (54, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 74 and 76: alternate the releases, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((74.25, 0, 0), (76.25, 8, 9)):
+    e.line(m, x, m+0.25, y)
+
+# 45.875: the second left brush ends on all six keys of the new tap.
+# Mark that repeat in gold.
+e.kind(45.875, 5, 'CHR')
 save(e, 439, 30)

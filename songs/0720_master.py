@@ -13,10 +13,10 @@ for n in e.source.notes:
 # 9.6667 and 13.6667: these arcs start on a trace.
 for m in (9+2/3, 13+2/3):
     e.long(m, 11).ex = True
-# 13.1667: the run goes right through two close traces. 13.9583: the
-# last arc is flicked out left, on the keys past its tip.
-for m, x in ((13+5/24, 4), (13.25, 5)):
-    e.note(m, x).flick = 'R'
+# 13.1667: the run travels just three keys in 148 ms.
+# Hold the initial gold trace through the two steps right.
+e.carry(13+1/6, 3, (13+5/24, 4, 3), (13.25, 5, 3))
+# 13.9583: the last arc flicks out left beyond the tip.
 e.place(13+31/32, 1, 1, 2)
 # 17.6458: the four soft traces walk right, like the gold ones at 21.
 for m, x in ((17+31/48, 4), (17+19/24, 6)):
@@ -67,4 +67,16 @@ for m, x, end, y in ((9, 1, 9.25, 3), (11, 11, 11.25, 11), (15, 7, 15.5, 7),
     if m not in (11, 15):
         e.kind(m, x, 'CHR')
     e.line(m, x, end, y)
+
+# 21: carry the left slide release inwards to the next tap.
+e.line(21.5, 1, 21+31/48, 4)
+# 33 and 35: carry the right flicks across the gaps to the next taps.
+for m, x, y in ((33, 11, 8), (35, 8, 8)):
+    e.line(m, x, m+1/6, y)
+# 37: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(37, 0, 37+1/6, 4)
+# 51: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(51+2/3, 0, 51+11/12, 0)
 save(e, 720, 29)

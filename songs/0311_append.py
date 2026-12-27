@@ -44,4 +44,28 @@ arc = e.long(12.125, 10)
 rest = e.long(12.25 + 4/384, 13)
 arc.points.extend(rest.points)
 e.c.longs.remove(rest)
+
+# 4 and 32: carry the right-hand releases to the next hits while the
+# left hand takes the long notes.
+for m, x, y in ((4, 8, 12), (32, 12, 8)):
+    e.line(m, x, m+0.125, y)
+# 13: bring both hands in from the outer slide releases to the narrower
+# chord.
+e.line(13.75, 0, 13.875, 3)
+e.line(13.75, 12, 13.875, 9)
+# 21 and 37: alternate the flicks over the rests, starting on the
+# centre.
+for m, x, y in ((21.875, 7, 7), (37.875, 4, 7)):
+    e.line(m, x, m+0.25, y)
+# 40: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(40, 9, 40.125, 8)
+# 40: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(40.25, 1, 40.5, 5)
+# 44: carry the left flick straight up to the next slide.
+e.line(44.25, 0, 44.375, 0)
+# 44: keep the right hand up from the flick to the next slide while the
+# left takes the intervening tap.
+e.line(44.75, 12, 45, 7)
 save(e, 311, 24)

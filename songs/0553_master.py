@@ -82,4 +82,21 @@ for m, way in ((66, 'L'), (67, 'R')):
         l = e.long(end, 9 if m == 66 else 5, end=True)
         e.cut(end, 7)
         l.air = 'AU' + way
+
+# 9: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(9, 12, 9.25, 11)
+# 17: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(17.75, 8, 18, 8)
+# 31: the paired flicks lead to a single wide hit. Keep both hands up
+# to that beat.
+e.line(31+11/24, 3, 31.625)
+e.line(31+11/24, 9, 31.625)
+# 36: keep the left hand up from the slide release to the next slide
+# while the right follows the long note.
+e.line(36.25, 0, 36.5, 0)
+# 47: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(47.875, 9, 48+1/12, 8)
 save(e, 553, 31)

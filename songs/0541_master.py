@@ -46,4 +46,24 @@ for turn in turns:
         arm.points.extend(turn.points[1:])
         arm.air = turn.air
         e.c.longs.remove(turn)
+
+# 7, 22 and 23: sustain the slide releases over the long notes on the
+# other side. Land on the next hit for that hand.
+for m, x in ((7, 0), (22.875, 0), (23.625, 0), (23.875, 12)):
+    e.line(m, x, m+0.25, x)
+# 41, 42 and 43: alternate the flicks, starting on the left. Leave the
+# ground notes to the opposite hand.
+for m, x, y in ((41.75, 0, 0), (42.25, 13, 11), (43.75, 0, 0)):
+    e.line(m, x, m+0.375, y)
+# 43 and 44: carry the right-hand flicks to the next taps while the
+# left hand takes the offbeats.
+for m in (43.25, 44.25):
+    e.line(m, 13, m+0.5, 8)
+# 45, 46, 75, 83 and 85: sustain the flicks over the offbeats on the
+# other side. Land on the next tap for that hand.
+for m, x, y in ((45.25, 13, 9), (46.25, 13, 9), (75.25, 12, 11), (83.25, 0, 0), (85.25, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 65: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(65, 0, 65.375, 4)
 save(e, 541, 29)

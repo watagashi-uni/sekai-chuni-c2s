@@ -144,4 +144,27 @@ for g in e.source.longs:
 for m, k in ((22.3125, 0), (25.3125, 8), (31.6875, 7), (41.6875, 7)):
     e.kind(m, k, 'CHR')
 
+# 5 and 7: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((5.25, 12, 8), (7, 12, 8), (7.25, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 5, 7, 26, 62 and 99: alternate the flicks over the rests, starting on
+# the left.
+for m, x, y in ((5.5, 0, 0), (7.5, 12, 12), (26.625, 0, 0), (62, 9, 7), (62.25, 0, 3), (99.25, 8, 9)):
+    e.line(m, x, m+0.25, y)
+# 28: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(28.375, 9, 28.625, 8)
+# 43 and 63: hold both lifts through the rest. Only the side with a new
+# hit needs to land.
+for m, x, y in ((43, 0, 0), (43, 11, None), (63.875, 0, None), (63.875, 9, 13)):
+    e.line(m, x, m+0.25, y)
+# 64: carry the left slide release inwards to the next tap.
+e.line(64.75, 0, 65, 0)
+
+# 69.75: start on the zigzag release, then alternate the widening ups.
+# Each hand has 400 ms between lifts and the next chord is on the
+# downbeat.
+e.air(69.75, 5)
+e.air(69+5/6, 4)
 save(e, 783, 32)

@@ -18,10 +18,10 @@ l = e.long(13.125, 9)
 l.points[:1] = [(l.tick, 9, 3, True), (l.tick + 2, 8, 4, False)]
 e.kind(13.4375, 12, 'CHR')
 
-# 27: five ups on the same two keys. Keep the hand aloft with
-# three actions in between. The next taps rule out plates here.
+# 27: five ups on the same two keys are just 72 ms apart.
+# Sustain once for 287 ms, landing with the opposite tap at 28.
 e.cut(28, 11)
-e.line(27.75, 11, 28, via=[(27.75 + i/16, 11, 2, 5, True) for i in (1, 2, 3)])
+e.line(27.75, 11, 28)
 
 # 31: a full-panel tap leads through the strobing guide to one up.
 e.cut(31.5, 8)
@@ -53,4 +53,27 @@ for m in (51, 53, 55):
     e.c.longs.remove(l)
     e.line(m, 7, m+.5, via=[(t/384, x, w, 5) for t, x, w, v in l.points[1:-1]])
     e.c.lines[-1].points[-1] = (e.t(m+.5), 5, 6, 5, True)
+
+# 9 and 56: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((9.125, 8, 12), (56, 11, 11), (56.25, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 33: keep the left hand up from the flick to the next slide while the
+# right takes the two taps.
+e.line(33.5, 0, 33.875, 4)
+# 40 and 42: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((40, 8, 8), (40.5, 0, 4), (42, 0, 4), (42.5, 8, 8)):
+    e.line(m, x, m+0.375, y)
+# 41 and 43: alternate the flicks over the rests, starting on the
+# right.
+for m, x, y in ((41.5, 8, 12), (43.5, 0, 0)):
+    e.line(m, x, m+0.5, y)
+# 50, 52 and 54: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((50, 11, 9), (52, 0, 0), (54, 11, 9)):
+    e.line(m, x, m+0.25, y)
+# 70 and 71: hold both lifts up to the next chord.
+for m, x, y in ((70, 0, 0), (70, 11, 11), (71.75, 0, 1), (71.75, 8, 12)):
+    e.line(m, x, m+0.25, y)
 save(e, 788, 30)

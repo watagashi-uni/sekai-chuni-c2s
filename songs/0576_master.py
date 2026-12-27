@@ -86,4 +86,21 @@ for m, x, way in ((34.875, 11, 'AUR'), (38.875, 0, 'AUL'), (46.875, 0, 'AUL')):
 
 # 49: the first pair moves to the left just like the third.
 e.note(49, 5).flick = 'L'
+
+# 16: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(16.6875, 12, 17.0625, 8)
+# 33-38: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((33.25, 0, 3), (33.75, 0, 3), (34, 11, 8), (34.25, 0, 3), (37.25, 11, 8),
+                (37.75, 11, 8), (38, 0, 3), (38.25, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 33-38 and 45-46: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((33.5, 11, 8), (34.5, 11, 8), (37.5, 0, 3), (38.5, 0, 3), (45.5, 0, 4), (46.5, 0, 4)):
+    e.line(m, x, m+0.1875, y)
+
+# 28: finish the rightward stroke on the side up.
+# The other hand can take the centre lift that follows.
+e.air(28, 11)
 save(e, 576, 29)

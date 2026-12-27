@@ -82,4 +82,23 @@ for m, air in ((31.625, 'AUR'), (61.125, 'AUL')):
     e.clear(m, m+.13)
     e.slide(*[(n.tick/384, *span(n.cell, n.width)) for n in e.source.notes
               if e.t(m) <= n.tick <= e.t(m+.125)], ex=True, air=air)
+
+# 11: bring both hands in from the outer slide releases to the narrower
+# chord.
+e.line(11.25, 0, 11.375, 1)
+e.line(11.25, 13, 11.375, 9)
+# 31: carry the right slide release straight up to the next hold.
+e.line(31.75, 9, 32, 8)
+# 32 and 33: bring each raised hand back on its next hit after the gap.
+for m, x, y in ((32.125, 8, 8), (32.625, 11, 8), (32.875, 12, 11), (33.125, 0, 0)):
+    e.line(m, x, m+0.125, y)
+# 40: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(40.375, 8, 40.5, 11)
+# 40: keep the left hand up from the slide release to the next slide
+# while the right follows the long note.
+e.line(40.5, 0, 40+17/24, 4)
+# 43 and 44: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((43.5, 0, 3), (44.5, 8, 8)):
+    e.line(m, x, m+5/24, y)
 save(e, 776, 30)

@@ -29,4 +29,20 @@ e.long(57.5, 9).air = 'AIR'
 for m, direction in ((64, 'R'), (64.5, 'L'), (65, 'R'), (65.5, 'L')):
     for step in (1, 2):
         e.note(m + step/64, 7 if direction == 'R' else 8, ('FLK',)).flick = direction
+
+# 16, 17, 54, 55, 62 and 63: alternate the releases over the rests,
+# starting on the left.
+for m, x, y in ((16.25, 0, 4), (17.25, 8, 12), (54.25, 0, 4), (55.25, 8, 12), (62.25, 0, 4),
+                (63.25, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 27 and 31: hold both slide releases through the rest. Only the side
+# with a new hit needs to land.
+for m, x, y in ((27.125, 0, 1), (27.125, 12, None), (31.125, 0, None), (31.125, 12, 12)):
+    e.line(m, x, m+0.25, y)
+# 70: keep the right hand up from the flick to the next hold while the
+# left follows the long note.
+e.line(70.875, 11, 71.125, 8)
+# 71: keep the left hand up from the hold release to the next tap while
+# the right follows the long note.
+e.line(71.125, 4, 71.375, 4)
 save(e, 469, 25)

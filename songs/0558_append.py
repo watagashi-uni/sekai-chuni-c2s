@@ -73,4 +73,25 @@ e.swipe(19 + 21/32, 10, 'L')
 e.swipe(19 + 29/32, 4, 'R')
 # The first swipe still passes through the next head's keys.
 e.long(19.75, 12).ex = True
+
+# 29 and 33: sweep from one hold to the other and back, with
+# all three arrows in each group pointing at the arrival.
+for m in (29, 33):
+    e.flow(m+.625, m+1)
+
+# 25: sustain the central flick over the rest and land on the tap.
+e.line(25.5, 5, 25.6875, 7)
+
+# 64: each side flick spans two fingers. Lift the full left pair, then
+# the right pair. The last centre flick is on the left beside its plain
+# attack.
+e.air(64, 5, 'AUL')
+e.air(64.125, 12, 'AUR')
+e.air(64.25, 5, 'AUL')
+
+# 30.25-30.75: the two zero-length holds lead to expanding
+# half-width guides. Alternate right and left, lifting from
+# each tip. Leave both taps at 30.375 on the floor.
+e.guide_up(30.25, 11, 30.5)
+e.guide_up(30.5, 0, 30.75)
 save(e, 558, 33)

@@ -42,4 +42,24 @@ tip, *steps = last.points[-5:]
 assert tip[0] == e.t(108.6875)
 knots = [(tip[0], tip[1])] + [(q[0], x) for q, x in zip(steps, (8, 6, 3, 0))]
 last.points[-4:] = glide_points(knots, 5, set())[1:]
+
+# 3: carry the right slide release outwards to the next tap.
+e.line(3, 8, 3.25, 11)
+# 3 and 78: bring each raised hand back on its next tap after the gap.
+for m, x, y in ((3.25, 3, 0), (3.5, 8, 8), (78, 8, 8), (78.25, 4, 3), (78.5, 8, 8), (78.75, 1, 0)):
+    e.line(m, x, m+0.25, y)
+# 18: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(18+1/6, 11, 18.5, 11)
+# 60-63: sustain the slide releases over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((60+5/12, 11, 11), (61+1/6, 11, 12), (62+5/12, 0, 0), (63+1/6, 0, 0)):
+    e.line(m, x, m+1/3, y)
+# 82 and 83: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((82, 8), (82.5, 1), (83, 8), (83.5, 4)):
+    e.line(m, x, m+0.25, x)
+# 104: the paired slide releases lead to a single wide hit. Keep both
+# hands up to that beat.
+e.land_pair(104, 0, 8, 104.25, 4)
 save(e, 440, 30)

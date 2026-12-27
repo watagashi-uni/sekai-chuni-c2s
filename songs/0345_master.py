@@ -13,4 +13,16 @@ e.line(36.5, 3, 37, 4)
 e.line(36.5, 10, 37.25, 9)
 e.line(38.5, 5, 39, 5)
 e.line(38.5, 12, 38.875, 9)
+
+# 48-53 and 73: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((48.875, 13, 11), (51.5, 9, 11), (52, 11, 11), (52.5, 9, 8), (53.5, 1, 0),
+                (73.75, 13, 11)):
+    e.line(m, x, m+0.25, y)
+# 54: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(54, 0, 54.25, 0)
+# 54 and 55: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((54.5, 1, 3), (55.5, 11, 11)):
+    e.line(m, x, m+0.25, y)
 save(e, 345, 28)

@@ -9,4 +9,16 @@ e = start()
 # 57-58: four slides closing into the middle, ends 1/384 apart: as PJSK draws them.
 # 62-62.875: a critical tap with three traces 1/128 apart away from the hold beside it: a quick swipe,
 # CHR and FLKs pointing the way it goes (draft).
+
+# 43: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(43.5, 0, 43.75, 4)
+# 51 and 67: hold both slide releases up to the next chord.
+for m, x, y in ((51.125, 3, 0), (51.125, 11, 8), (67.125, 3, 4), (67.125, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 71: carry the left flick inwards to the next tap.
+e.line(71.75, 0, 72, 4)
+# 72: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(72, 11, 72.375, 9)
 save(e, 182, 29)

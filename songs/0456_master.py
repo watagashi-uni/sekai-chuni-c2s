@@ -54,4 +54,11 @@ for m, way, xs in ((67.0625, 'AUR', (12, 9, 7)), (67.6875, 'AUL', (0, 0, 0)),
                    (68.3125, 'AUR', (12, 9, 7))):
     for i, x in enumerate(xs):
         e.air(m+i/8, x, way)
+
+# 34 and 51: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((34.75, 12, 11), (51.75, 0, 3)):
+    e.line(m, x, m+0.25, y)
+# 55: carry the right flick straight up to the next tap.
+e.line(55, 8, 55.25, 11)
 save(e, 456, 29)

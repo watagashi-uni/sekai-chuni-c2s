@@ -15,5 +15,26 @@ for m, k in ((31.0625, 5), (52.0625, 5), (87.0625, 8),
              (92.0625, 4), (94.0625, 12), (99.1875, 4)):
     e.kind(m, k, 'CHR')
 
+# 18 and 88: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((18.75, 0, 0), (18.75, 12, 8), (88.125, 0, 0), (88.125, 12, 12), (88.75, 0, 4),
+                (88.75, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 34: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(34.75, 0, 35)
+e.line(34.75, 12, 35, 8)
+# 38: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(38.375, 0, 38.625, 4)
+# 60: keep the right hand up from the flick to the next tap while the
+# left takes the two taps.
+e.line(60.875, 12, 61.25, 8)
+# 76: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(76.625, 0, 77, 4)
+# 77: keep the right hand up from the flick to the next tap while the
+# left takes the two taps.
+e.line(77.375, 12, 77.875, 8)
 guard(e.c)
 save_c2s(e.c.sort(), sys.argv[2], 176, level=32)

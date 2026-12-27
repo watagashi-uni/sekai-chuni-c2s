@@ -86,4 +86,22 @@ for m, m2, x, y, u, v in ((8.75, 9, 0, 0, 12, 12), (39.375, 39.625, 0, 0, 14, 14
     if m > 71: e.kind(m, x, 'CHR')
     e.line(m, x, m2, y)
     e.line(m, u, m2 if m < 79 else 80.125, v)
+
+# 9, 11 and 13: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((9, 9, 9), (11, 0, 3), (13, 9, 9)):
+    e.line(m, x, m+0.1875, y)
+# 9-12 and 62-63: sustain the flicks over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x in ((9.875, 4), (10.375, 8), (11.875, 8), (12.375, 4), (62.875, 11), (63.875, 0)):
+    e.line(m, x, m+0.25, x)
+# 41, 42 and 43: carry the paired slide releases over the gap to the
+# two new heads.
+for m, x, y in ((41.625, 1, 0), (41.625, 8, 5), (42.625, 1, 0), (42.625, 8, 11), (43.625, 1, 0),
+                (43.625, 8, 5)):
+    e.line(m, x, m+0.375, y)
+# 67-70: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((67.25, 9, 8), (68.25, 9, 8), (69.25, 0, 4), (70.25, 0, 4)):
+    e.line(m, x, m+0.1875, y)
 save(e, 573, 28)

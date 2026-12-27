@@ -57,4 +57,26 @@ for m, x in ((100.5, 13), (101.25, 2), (102, 13), (102.375, 2)):
     l.points[:0] = [(tap.tick, tap.cell, tap.width, True)] + [
         (n.tick, *span(n.cell, n.width), False) for n in source.notes
         if n.trace and tap.tick < n.tick < tap.tick+12]
+
+# 4: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(4, 8, 4.25, 8)
+# 40 and 41: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((40.25, 0, 4), (40.75, 11, 11), (41.25, 0, 4), (41.75, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 48 and 49: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((48.25, 11, 8), (48.75, 0, 0), (49.25, 11, 8), (49.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 64-68 and 100-101: alternate the slide releases, starting on the
+# left. Leave the long notes to the opposite hand.
+for m, x in ((64, 0), (68, 11), (100.5, 0), (101.25, 11)):
+    e.line(m, x, m+0.25, x)
+# 80: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(80.25, 0, 80.5, 3)
+# 88: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(88.25, 8, 88.5, 9)
 save(e, 665, 31)

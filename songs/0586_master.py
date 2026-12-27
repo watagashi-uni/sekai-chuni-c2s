@@ -75,4 +75,23 @@ e.long(58.375, 5).ex = True
 # 0-3: one short trace run between the two sides' taps. Sweep
 # to the right twice, then use the mirrored gesture twice.
 for bar in range(4): e.swipe(bar + .375, 7, 'R' if bar < 2 else 'L')
+
+# 8: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(8.5, 9, 8.625, 13)
+# 21: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(21, 8, 21.125, 12)
+# 28, 32 and 44: hold both lifts up to the next chord.
+for m, x, y in ((28.375, 0, 0), (28.375, 12, 11), (32.375, 0, 0), (32.375, 12, 11), (44.125, 0, 0),
+                (44.125, 8, 11)):
+    e.line(m, x, m+0.125, y)
+# 29: keep the right hand up from the flick to the next slide while the
+# left takes the intervening tap.
+e.line(29.125, 11, 29.25, 11)
+# 29: carry the right flick outwards to the next tap.
+e.line(29.625, 8, 29.75, 11)
+# 39: hold both flicks up to the next chord.
+e.line(39, 0, 39.25, 0)
+e.line(39, 9, 39.25, 11)
 save(e, 586, 31)

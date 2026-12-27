@@ -55,4 +55,26 @@ for m, way in ((87.375, 'R'), (87.625, 'L'), (87.875, 'R')):
     for n in source.notes:
         if e.t(m) <= n.tick <= e.t(m) + 16:
             e.add('FLK' if n.trace else 'CHR', n.tick/384, *span(n.cell, n.width), flick=way if n.trace else '')
+
+# 20: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(20.75, 0, 21, 0)
+# 29 and 30: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((29.25, 11, 9), (29.75, 8, 11), (30.25, 0, 4), (30.75, 3, 0)):
+    e.line(m, x, m+0.25, y)
+# 41-44: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((41.75, 12, 8), (42.75, 0, 4), (43.75, 12, 8), (44.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 77: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(77, 0, 77.25, 3)
+# 101: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(101, 0, 101.25, 3)
+
+# 50.5: the rightward stroke passes through all four keys of the tap
+# beside the hold. Keep both the press and the release.
+e.kind(50.5, 8, 'CHR')
 save(e, 468, 31)

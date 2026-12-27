@@ -31,4 +31,13 @@ for m, key, way in ((66, 6, 'R'), (68, 10, 'L'), (74, 10, 'L'), (76, 6, 'R')):
 # 89.5: one uninterrupted left swipe off the right edge. The hand
 # already reaches it on the preceding curve. Do not start a second SLIDE.
 e.swipe(89.5 + 8/384, 13, 'L')
+
+# 35.875-36.4: all three brushes start on the right. The last
+# one runs straight into the gold middle pickup.
+for m in (35.875, 36.125, 36.375):
+    e.flow(m, m+1/32)
+
+# 62: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(62, 1, 62.25, 4)
 save(e, 160, 31)

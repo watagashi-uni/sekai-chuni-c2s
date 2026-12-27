@@ -72,4 +72,14 @@ last = sorted((n for n in e.c.notes if n.kind == 'FLK' and n.tick > e.t(69)), ke
 for i, n in enumerate(last):
     to = next((k.cell - n.cell for k in last[i+1:] if k.cell != n.cell), 0) or n.cell - last[-3].cell
     n.flick = 'R' if to > 0 else 'L'
+
+# 1: sustain the central slide release over the rest and land on the
+# tap.
+e.line(1.75, 4, 2, 8)
+# 3: carry the left flick outwards to the next tap.
+e.line(3.75, 1, 4, 0)
+# 31 and 52: the paired flicks lead to a single wide hit. Keep both
+# hands up to that beat.
+for m, x, y in ((31.6875, 4, None), (31.6875, 8, 8), (52.6875, 0, None), (52.6875, 8, 8)):
+    e.line(m, x, m+0.1875, y)
 save(e, 682, 29)

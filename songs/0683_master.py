@@ -103,4 +103,23 @@ for m, x, end, y in ((1, 0, 1.5, 0), (3, 0, 3.5, 0), (4.875, 0, 5.125, 0),
     e.kind(m, x, 'CHR')
     e.line(m, x, end, y)
 e.long(56.75, 12).ex = True
+
+# 6 and 31: keep both hands up from the lifts to the next pair of hits.
+for m, x, y in ((6.625, 0, 0), (6.625, 11, 12), (31.875, 0, 0), (31.875, 9, 11)):
+    e.line(m, x, m+0.25, y)
+# 7: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(7.875, 0, 8.125, 0)
+# 14, 20, 27, 48 and 69: sustain the flicks over the long notes on the
+# other side. Land on the next tap for that hand.
+for m, x, y in ((14.875, 11, 11), (20.875, 11, 12), (27.875, 12, 9), (48.375, 0, 0), (69.375, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 22, 28, 58 and 68: carry the left-hand releases to the next hits
+# while the right hand takes the long notes.
+for m, x, y in ((22.875, 1, 4), (28.375, 0, 3), (58.375, 0, 0), (68.375, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 32 and 67: hold both lifts through the rest. Only the side with a new
+# hit needs to land.
+for m, x, y in ((32.875, 3, None), (32.875, 11, 8), (67.75, 0, None), (67.75, 11, 7)):
+    e.line(m, x, m+0.25, y)
 save(e, 683, 29)

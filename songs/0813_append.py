@@ -1,6 +1,16 @@
 """at APPEND"""
 from song import *
 e = start()
+# 4.90625-5: the four critical hits roll into four unheaded strips.
+# Keep each finger down from its own hit, showing the three traces
+# as steps at the speed jump. The outer strips already start on time.
+for i in range(4):
+    m, x = 5 - (3-i)/32, 4*i
+    e.cut(m, x)
+    arm = e.long(m if i == 0 else 5, x)
+    if i in (1, 2): arm.points.insert(0, (e.t(m), x, 4, True))
+    arm.ex = True
+
 # 5-9: a glitch out of 58 guides and slides of one lane that jump about, none of them judged, over the
 # four slides that are played; 52: pieces of a frame that opens at the edges. Kept as drawn; the
 # judged-nowhere slides that would have heads to strike are drawn too.
@@ -38,4 +48,18 @@ for x in (0, 12):
 e.long(44.6875, 2, end=True).air = ''
 # 85, 86: a key across the two slides that one hand holds, for the other hand: two keys of it clear of them
 e.place(85, 11, 5, 10); e.place(86, 5, 1, 11)
+
+# 21: the taps at the ends of the wide grips lead inwards.
+# Mirror the second stroke, retaining the independent releases.
+e.flow(21.125, 21.6875)
+
+# 33-34: the two fingers on one side lift together over the
+# other slide. Only the inner finger lands on the returning hit.
+e.line(33.375, 8, 33.6875, 8)
+e.line(33.375, 12, 33.6875)
+e.line(34.125, 0, 34.5)
+e.line(34.125, 4, 34.5, 7)
+# 40: hold the right up over the left hand's full sweep.
+# Return on the gold hit as the left releases outwards.
+e.line(40.125, 8, 40.5, 9)
 save(e, 813, 36)

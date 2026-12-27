@@ -28,4 +28,21 @@ for m in (53, 57):
     e.air(m + 5/8, 8, 'AIR')
 for m, way in ((69, 'AUR'), (73, 'AUL'), (81, 'AUR')):
     e.air(m + 5/8, 8, way)
+
+# 5 and 6: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x, y in ((5.5, 0, 0), (6.5, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 7, 62 and 63: sustain the flicks over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x in ((7.875, 0), (62, 0), (63, 11)):
+    e.line(m, x, m+0.25, x)
+# 19, 47, 78 and 82: hold both flicks up to the next chord.
+for m, x, y in ((19, 0, 0), (19, 8, 11), (47, 0, 0), (47, 8, 11), (78, 0, 5), (78, 8, 11), (82, 0, 0),
+                (82, 8, 7)):
+    e.line(m, x, m+0.25, y)
+# 50 and 54: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x in ((50.75, 12), (54.75, 0)):
+    e.line(m, x, m+0.25, x)
 save(e, 391, 30)

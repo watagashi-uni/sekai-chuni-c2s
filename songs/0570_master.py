@@ -71,4 +71,18 @@ for m, x, y, w in ((53.5, 4, 3, 2), (56.6875, 5, 9, 2),
 # 55: overlap the fast left pair by one extra panel to
 # keep the first hit under a narrow, early sweep.
 e.place(55.25+1/96, 3, 2, 5)
+
+# 8-10 and 20-24: sustain the flicks over the offbeats on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((8, 8, 8), (10, 0, 4), (20, 12, 8), (24, 12, 8)):
+    e.line(m, x, m+0.1875, y)
+# 16 and 17: alternate the slide releases, starting on the right. Leave
+# the offbeats to the opposite hand.
+for m, x in ((16.5, 12), (17.5, 0)):
+    e.line(m, x, m+0.25, x)
+
+# 8-10: four left strokes, then two on the right. Each finishes
+# three keys beyond the tap. Keep the opposite taps quite separate.
+for m in (8.25, 8.75, 9.25, 9.75, 10.25, 10.75):
+    e.add('FLK', m + 1/96, 0 if m < 10 else 12, 4, flick='L' if m < 10 else 'R')
 save(e, 570, 29)

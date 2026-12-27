@@ -66,4 +66,16 @@ for m, x in ((21, 4), (23, 0)):
     stem.points[-1:] = arm.points
     stem.air = arm.air
     e.c.longs.remove(arm)
+
+# 38: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(38.75, 3, 39, 0)
+# 39: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(39.5, 0, 39.75)
+e.line(39.5, 8, 39.75, 7)
+# 41: bring both hands in from the outer slide releases to the narrower
+# chord.
+e.line(41.5, 0, 41.875, 3)
+e.line(41.5, 11, 41.875, 9)
 save(e, 105, 27)

@@ -21,19 +21,21 @@ g, = [l for l in source.longs if l.kind == 'GUIDE' and l.tick//384 == 19]
 e.glide(3, *((p[0]/384, x) for p, x in zip(g.points, (7, 8, 9, 11, 12), strict=True)))
 e.note(21 + 53/64, 7).flick = 'L'
 
-# m25 and 55: protect the gold swipes. m33, 78 and 94:
-# the rapid traces oscillate in place, with a real side flick
-# opening out at the end. Alternate directions until the lift.
+# m25 and 55: protect the gold swipes.
 for m, x in ((25.5, 1), (54.875, 1), (55.75, 14)):
     e.long(m, x).ex = True
 e.long(54.875, 1).air = 'AUL'
-for m, key, way in ((33.75, 12, 'R'), (78.75, 4, 'L'), (94.75, 12, 'R')):
-    for n in e.c.notes:
-        if n.kind == 'FLK' and e.t(m) < n.tick < e.t(m+.25):
-            odd = (n.tick - e.t(m)) // 12 % 2
-            n.flick = 'L' if odd == (way == 'R') else 'R'
-    e.kind(m+.25, key, 'CHR')
-    e.air(m+.25, key, 'AU'+way)
+# 33, 78 and 94: the traces share a strip one or two cells
+# wide. One press can hold all seven 35 ms wiggles. Preserve
+# the alternating outline and lift out on the final expansion.
+for m, x, y, w, edge, width, way in ((33.75, 9, 8, 3, 8, 8, 'AUR'),
+                                    (78.75, 7, 5, 4, 0, 11, 'AUL'),
+                                    (94.75, 5, 7, 4, 5, 11, 'AUR')):
+    e.cut(m, x)
+    e.clear(m+1/32, m+.25, ('FLK',))
+    e.cut(m+.25, edge)
+    e.slide(*((m+i/32, y if i%2 else x, w, i in (0, 4)) for i in range(8)),
+            (m+.25, edge, width), air=way)
 
 # m41: three ups in 139 ms before the stop, too short for a
 # line. Rub the first two and lift on the last. m48: start the
@@ -80,4 +82,29 @@ e.slide(*run, ex=True)
 # The last three flicks move to the left hand, first and last up.
 e.long(100, 13).air = 'AUR'
 e.air(101 + 2/3, 1, 'AUR')
+
+# 1: open out from the paired flicks to the next chord.
+e.line(1, 4, 1.375, 0)
+e.line(1, 8, 1.375, 9)
+# 4 and 32: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((4.75, 0, 0), (32, 7, 9)):
+    e.line(m, x, m+0.25, y)
+# 8: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(8.25, 0, 8.625, 1)
+# 8: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(8.75, 0, 9, 0)
+# 75 and 76: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((75, 9, 11), (76, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 89: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(89, 0, 89.25, 3)
+
+# 98: the two mirrored swipes cross the full-width hits only 69 ms
+# before they arrive. Keep both broad strikes on their beats.
+for m in (98.25, 98.75): e.kind(m, 0, 'CHR')
 save(e, 633, 31)

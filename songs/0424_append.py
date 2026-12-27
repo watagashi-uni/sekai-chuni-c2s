@@ -25,4 +25,19 @@ e.cut(54.5, 1)
 e.long(81.484375, 10, end=True).air = ''
 for key in (1, 13):
     e.long(81.515625, key).ex = True
+
+# 33.75: keep the real gold centre hit opposite the short
+# right swipe. All three steps at the edge are traces.
+e.flick(33.75, 11, 'R')
+
+# 11: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(11, 0, 11.375)
+e.line(11, 8, 11.375, 8)
+# 35: sustain the central flick over the rest and land on the slide.
+e.line(35, 0, 35.375, 4)
+# 36, 37 and 67: bring each raised hand back on its next hit after the
+# gap.
+for m, x, y in ((36.125, 5, 4), (37.125, 5, 8), (67, 0, 5)):
+    e.line(m, x, m+0.25, y)
 save(e, 424, 29)

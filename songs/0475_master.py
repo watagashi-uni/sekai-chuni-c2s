@@ -38,4 +38,26 @@ for m in (81.375, 82.375):
 # m83: the leftward swipe reaches the final shaking head in
 # 21 ms from the last trace. Protect the head and keep the shakes.
 e.long(83.625, 1).ex = True
+
+# 5: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(5.5, 9, 6, 12)
+# 11 and 79: alternate the flicks, starting on the left. Leave the
+# ground notes to the opposite hand.
+for m, x in ((11.75, 0), (79.75, 8)):
+    e.line(m, x, m+0.25, x)
+# 20-32: hold both flicks up to the next chord.
+for m, x, y in ((20, 0, 5), (20, 11, 12), (24, 0, 5), (24, 11, 12), (28, 0, 0), (28, 11, 7),
+                (32, 0, 5), (32, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 22: carry the right flick straight up to the next tap.
+e.line(22, 11, 22.25, 11)
+# 30: carry the left flick straight up to the next tap.
+e.line(30, 0, 30.25, 0)
+# 32: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(32.875, 0, 33.125, 4)
+# 47: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((47, 0, 0), (47.25, 11, 8), (47.5, 0, 0)):
+    e.line(m, x, m+0.25, y)
 save(e, 475, 31)

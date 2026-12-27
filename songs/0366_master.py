@@ -101,4 +101,24 @@ for m, x, y in ((77.25, 12, 9), (77.5, 0, 3), (77.75, 12, 9),
     arm.kind = 'SLD'
     arm.ex = True
     arm.points.insert(0, (a.tick, a.cell, a.width, True))
+
+# 13, 17 and 31: alternate the slide releases, starting on the right.
+# Leave the offbeats to the opposite hand.
+for m, x, y in ((13.75, 12, 8), (17.75, 0, 4), (31, 12, 12)):
+    e.line(m, x, m+0.25, y)
+# 31 and 35: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x in ((31.25, 0), (31.5, 12), (31.75, 0), (35, 11)):
+    e.line(m, x, m+0.25, x)
+# 35, 39 and 43: alternate the slide releases, starting on the left.
+# Leave the offbeats to the opposite hand.
+for m, x in ((35.75, 0), (39.75, 11), (43.75, 0)):
+    e.line(m, x, m+0.25, x)
+# 52: open out from the paired releases to the next chord.
+e.line(52.75, 5, 53, 0)
+e.line(52.75, 8, 53, 11)
+# 54, 56 and 94: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((54.5, 0, 5), (56.5, 11, 8), (94.5, 0, 5)):
+    e.line(m, x, m+0.375, y)
 save(e, 366, 29)

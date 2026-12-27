@@ -15,4 +15,8 @@ for start, end, key, count in ((59, 61, 0, 12), (61, 62.9375, 13, 11)):
     for t in ticks:
         e.cut(t/384, key)
     e.slide((start, key, 3), *((t/384, key, 3) for t in ticks))
+
+# 11: open out from the paired flicks to the next chord.
+e.line(11.25, 4, 11.375, 0)
+e.line(11.25, 8, 11.375, 12)
 save(e, 194, 26)

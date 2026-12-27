@@ -89,9 +89,9 @@ for m, key, air in ((28, 2, 'AUR'), (29, 14, 'AUL'), (31, 14, 'AUL'), (32, 2, 'A
                     (70, 13, 'AUL')):
     follow(m+.625, key, air)
 
-# 34: the left hand takes the second half of the run with a
-# strike of its own.
-e.add('CHR', 34.625, 4, 4)
+# 34: the right finishes beside the left. Keep the second
+# slide's own critical attack so the hands change at the corner.
+e.long(34.625, 4).ex = True
 
 # 37, 38 and 46-47: a flick on the tail is the lift of that
 # tail, to the side it points to.
@@ -159,4 +159,21 @@ for line in (((10, 0), (12, 5.6), (9, 4.5)), ((13, 1.5), (8, 1.5), (7, 2.6), (7,
              ((0, .5), (4, 1.5)), ((0, 4.5), (5, 3.5)), ((4, 5.5), (5, 4.2), (6, 5.5), (5, 6.8), (4, 5.5)),  # PA
              ((2, 7.5), (6, 11.5)), ((0, 9.5), (3, 9.5))):                                   # I
     e.draw(*(((first+y)/384, x*4/3) for y, x in line), color='YEL')
+
+# 7: sustain the central slide release over the rest and land on the
+# tap.
+e.line(7.75, 4, 8, 8)
+# 17: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(17.75, 11, 18, 11)
+# 25: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(25.6875, 11, 26, 12)
+# 30: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(30.75, 0, 31, 0)
+# 48 and 49: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((48.5, 13, 11), (49.5, 3, 3)):
+    e.line(m, x, m+0.5, y)
 save(e, 731, 29)

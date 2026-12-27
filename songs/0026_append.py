@@ -46,4 +46,20 @@ for l in e.c.longs:
 for m, k, way in ((8, 12, 'L'), (8.125, 1, 'R'), (8.25, 9, 'L'),
                   (8.375, 1, 'R'), (51.25, 14, 'L'), (51.375, 1, 'R')):
     e.swipe(m, k, way, head='CHR')
+
+# 1 and 3: hold both lifts through the rest. Only the side with a new
+# hit needs to land.
+for m, x, y in ((1, 0, None), (1, 8, 8), (3, 0, 0), (3, 8, None)):
+    e.line(m, x, m+0.25, y)
+
+# 8.5: the second sweep crosses the critical head all the way
+# to the right wall. Mark the broad pickup in gold.
+e.long(8.5, 5).ex = True
+
+# 40.5-41: while the middle is held, the right hit runs left over a
+# trace. Keep all four alternating returns as one stroke and lift
+# only on the last outward flick.
+e.lead_in(40.5, 12, 8, 1)
+for m, x, y in ((40.625, 0, 5), (40.75, 11, 0), (40.875, 0, 5)):
+    e.lead_in(m, x, 8, y, tail=True)
 save(e, 26, 30)

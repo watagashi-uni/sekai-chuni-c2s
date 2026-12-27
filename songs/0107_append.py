@@ -13,4 +13,21 @@ e = start()
 # strikes and flicks on the side they left: PJSK's own play, kept (hands.py finds it through).
 # 57.375-57.6: a critical tap flung left by critical traces every 1/48, twice: one SLIDE along them
 # (draft sweeps()).
+
+# 7 and 21: hold both lifts through the rest. Only the side with a new
+# hit needs to land.
+for m, x, y in ((7.75, 0, None), (7.75, 12, 8), (21.625, 5, 0), (21.625, 8, None)):
+    e.line(m, x, m+0.125, y)
+# 23: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(23, 11, 23.1875, 8)
+# 23: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(23.25, 0, 23.375, 4)
+# 23: bring both hands in from the outer flicks to the narrower chord.
+e.line(23.4375, 0, 23.5625, 4)
+e.line(23.4375, 12, 23.5625, 8)
+# 35: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(35.5, 3, 35.625, 0)
 save(e, 107, 31)

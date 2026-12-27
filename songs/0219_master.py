@@ -35,4 +35,23 @@ e.kind(15.3125, 8, 'CHR')
 e.line(15.3125, 8, 15.4375, 8)
 e.line(20, 0, 20.125, 5)
 e.line(20, 8, 20.125)
+
+# 16: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(16.1875, 11, 16.375, 8)
+# 16 and 37: bring each raised hand back on its next tap after the gap.
+for m, x, y in ((16.6875, 0, 0), (37, 4, 4), (37.125, 8, 7), (37.25, 3, 3)):
+    e.line(m, x, m+0.125, y)
+# 21 and 25: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((21.1875, 12), (25.1875, 0)):
+    e.line(m, x, m+0.125, x)
+# 21 and 25: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((21.6875, 0), (25.6875, 11)):
+    e.line(m, x, m+0.1875, x)
+# 27 and 45: the paired slide releases lead to a single wide hit. Keep
+# both hands up to that beat.
+e.land_pair(27.4375, 4, 8, 27.5625, 4)
+e.land_pair(45.4375, 4, 8, 45.5625, 4)
 save(e, 219, 27)

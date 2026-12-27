@@ -70,4 +70,32 @@ e.air(82.375, 7, '')
 # m85: the wide right flick leaves the other hand on the
 # headless curve. Share the gold attack between them.
 e.long(85, 7).ex = True
+
+# 22 and 23: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((22.75, 1, 0), (23.75, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 38-43: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((38.75, 12, 7), (39.375, 11, 12), (40.75, 0, 4), (41.375, 0, 0), (42.75, 12, 11),
+                (43.375, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 50, 56 and 58: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x in ((50.625, 0), (56, 11), (56.375, 0), (56.75, 11), (58.625, 0)):
+    e.line(m, x, m+0.25, x)
+# 62 and 65: carry the right-hand flicks to the next hits while the
+# left hand takes the long notes.
+for m, x, y in ((62.875, 8, 11), (65, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 64: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x in ((64, 11), (64.25, 0), (64.5, 11), (64.75, 0)):
+    e.line(m, x, m+0.25, x)
+
+# 30 and 32: the outward strokes reach the edge of the
+# next short hold. Keep all six critical attacks in each
+# group gold, including the first one, and the final left arc.
+for m in (30, 32):
+    for i in range(6): e.long(m + i/4, 11 if i % 2 else 0).ex = True
+e.long(33.5, 0).ex = True
 save(e, 623, 31)

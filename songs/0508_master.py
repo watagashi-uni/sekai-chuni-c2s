@@ -85,4 +85,24 @@ e.place(59 + 146/384, 14, 11, 5)
 for x in (0, 13):
     e.long(59 + 148/384, x).ex = True
 
+# 1: alternate the flicks, starting on the right. Leave the long notes
+# to the opposite hand.
+for m, x in ((1.375, 8), (1.875, 5)):
+    e.line(m, x, m+0.25, x)
+# 9, 23 and 32: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((9, 0, 4), (9.25, 11, 8), (23, 0, 4), (32, 11, 8)):
+    e.line(m, x, m+0.1875, y)
+# 12, 29 and 30: carry the right-hand flicks to the next taps while the
+# left hand takes the offbeats.
+for m, x, y in ((12, 11, 8), (29.875, 8, 12), (30.375, 9, 8)):
+    e.line(m, x, m+0.25, y)
+# 29, 40 and 58: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((29, 0, 0), (29, 11, 11), (40, 3, 0), (40, 8, 11), (58.25, 3, 0), (58.25, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 40 and 58: hold both slide releases through the rest. Only the side
+# with a new hit needs to land.
+for m, x, y in ((40.375, 0, None), (40.375, 8, 11), (58.625, 0, None), (58.625, 8, 8)):
+    e.line(m, x, m+0.25, y)
 save(e, 508, 30)

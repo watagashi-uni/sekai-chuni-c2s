@@ -29,4 +29,27 @@ assert len(l.points) == len(cells)
 l.points = [(p[0], x, 5, i in (0, 4, 8))
             for i, (p, x) in enumerate(zip(l.points, cells))]
 l.air = 'AUR'
+
+# 27 and 30: hold both lifts up to the next chord.
+for m, x, y in ((27.875, 4, 0), (27.875, 8, 11), (30, 4, 0), (30, 8, 7)):
+    e.line(m, x, m+0.25, y)
+# 41-53: sustain the flicks over the long notes on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((41, 11, 11), (45, 0, 0), (49, 0, 0), (53, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 42 and 50: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((42.125, 12), (50.125, 0)):
+    e.line(m, x, m+0.25, x)
+# 44 and 52: sustain the flicks over the offbeats on the other side.
+# Land on the next hit for that hand.
+for m, x, y in ((44.25, 0, 0), (44.75, 11, 11), (52, 11, 12), (52.25, 0, 0), (52.5, 11, 12),
+                (52.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 46: keep the left hand up from the flick to the next slide while the
+# right takes the intervening tap.
+e.line(46.625, 0, 46.875, 0)
+# 74: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(74.75, 11, 75, 12)
 save(e, 413, 30)

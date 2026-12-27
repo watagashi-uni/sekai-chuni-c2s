@@ -63,4 +63,21 @@ for m, x, y, d in ((63.875, 5, 12, -1), (64.875, 5, 12, -1),
 # other hand's short hold and guard it against a broad touch.
 e.kind(72.75, 0, 'CHR')
 e.kind(76.75, 12, 'CHR')
+
+# 21: keep the right hand up from the flick to the next slide while the
+# left takes the intervening tap.
+e.line(21.75, 8, 22, 12)
+# 22: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(22, 0, 22.25, 0)
+# 22: keep the right hand up from the slide release to the next slide
+# while the left follows the long note.
+e.line(22.25, 12, 22.5, 11)
+# 39, 63 and 66: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x in ((39, 0), (63, 8), (66, 0)):
+    e.line(m, x, m+0.25, x)
+# 42: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(42, 8, 42.1875, 8)
 save(e, 385, 29)

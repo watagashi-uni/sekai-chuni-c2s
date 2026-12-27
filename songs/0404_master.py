@@ -17,6 +17,7 @@ e.kind(30.25, 8, 'CHR')
 e.line(30.25, 8, 30.375, 8)
 e.line(30 + 7/12, 0, 30 + 17/24, 5)
 e.line(30 + 7/12, 8, 30 + 17/24)
+e.line(30 + 23/24, 11, 31.125, 11)
 e.kind(31 + 5/24, 0, 'CHR')
 e.line(31 + 5/24, 0, 31 + 1/3, 0)
 e.kind(31 + 5/24, 8, 'CHR')
@@ -46,4 +47,8 @@ for m, x, points in (
 # Keep their positions and protect each attack with a gold head.
 e.kind(36 + 272/384, 5, 'CHR')
 e.kind(36 + 320/384, 4, 'CHR')
+
+# 30 and 34: bridge the right release and the later left up
+# over the partner's arc. The second landing moves inwards.
+e.line(34 + 23/24, 0, 35.125, 5)
 save(e, 404, 27)

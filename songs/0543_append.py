@@ -47,4 +47,8 @@ e.swipe(28.75, 7, 'L', head='CHR')
 # 101.75-102.25: each of the four new gold taps sends eight
 # traces to the right. Do not hold through the next pickup.
 for i in range(4): e.swipe(101.75 + i/8, 3, 'R', head='CHR')
+
+# 22: hold both lifts up to the next chord.
+for m, x, y in ((22, 0, 4), (22, 11, 8), (22.625, 0, 1), (22.625, 11, 12)):
+    e.line(m, x, m+0.25, y)
 save(e, 543, 37)

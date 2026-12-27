@@ -97,8 +97,41 @@ for m, high, x, r, digit in ((56, .25, 6, 5.25, 1), (56.5, .25, 10, 5.25, 2),
     write(e, m + .22*high, .56*high, shape, x=x, wide=r*.4)
 
 # m61: the last trace lifts at centre after the wide sweep.
-# m73: the real gold accent and the slowing full hold coincide.
+# m73: the real gold accent starts the slowing full hold.
+# Strike its gold head once, keeping the trace under the hand.
 e.long(61, 10).ex = True
 e.long(61, 10).air = 'AIR'
+e.cut(73, 8)
 e.long(73, 8).ex = True
+
+# 26 and 28: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((26.375, 0), (28.375, 12)):
+    e.line(m, x, m+0.25, x)
+# 33 and 55: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((33.75, 0, 0), (33.75, 13, 12), (55.75, 0, 0), (55.75, 8, 5)):
+    e.line(m, x, m+0.25, y)
+# 43: carry the right-hand slide releases to the next slides while the
+# left hand takes the long notes.
+for m in (43, 43.5):
+    e.line(m, 9, m+0.25, 9)
+# 48: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x in ((48, 12), (48.5, 0)):
+    e.line(m, x, m+0.25, x)
+# 50: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(50, 0, 50.25, 0)
+# 54: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(54, 0, 54.25, 4)
+# 70: keep the right hand up from the flick to the next tap while the
+# left takes the two taps.
+e.line(70.25, 11, 70.625, 8)
+
+# 83.25 and 85.25: two separate strokes in each mirrored
+# turn. Strike between the outer tips on the way back, leaving
+# the first hand over its tap.
+for m in (83.25, 85.25): e.handoff(m, 5, 6)
 save(e, 624, 31)

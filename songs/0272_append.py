@@ -27,10 +27,10 @@ for m, key in ((4.875, 13), (4.8958, 10), (4.9167, 8)): e.note(m, key).flick = '
 # 33, 34, 55, 56: a key, then two traces 1/64 apart swiping on to a short hold (the other hand's hold
 # kept on the far side): FLKs, as above.
 assert swiped(33, 35) + swiped(55, 57) == 16
-# 45.875-45.9583: three two-lane critical traces 1/24 apart stepping left: FLK, TAP (two keys), FLK
-# (draft). The swipe goes left, and the TAP in the middle is swept onto early: an ExTAP.
-for m, key in ((45.875, 14), (45.9583, 9)): e.note(m, key).flick = 'L'
-e.kind(45.9167, 11, 'CHR')
+# 45.875: three two-lane traces go left at 78 ms a step
+# while the opposite hand holds. Swipe through all three.
+for m, key in ((45.875, 14), (45+11/12, 11), (45+23/24, 9)):
+    e.flick(m, key, 'L')
 # 72-79: the same swipes on to short holds every 1/4, while the other hand holds or strikes its side.
 assert swiped(72, 80) == 16
 # 16.5: the two hold ends flicked up 0.23 s before the taps flicked up on the same hands: the draft
@@ -38,4 +38,21 @@ assert swiped(72, 80) == 16
 # 29, 29.5, 31, 31.5, 51, 53, 59.75: two curved slides started together in one half and flicked up at
 # their ends: one hand spreads over both, the other strikes its own side (PJSK's own).
 # 37.75: four short holds over the field, two in each half: each hand spreads over two.
+
+# 13, 15 and 16: hold both lifts up to the next chord.
+for m, x, y in ((13.25, 0, 4), (13.25, 12, 12), (13.75, 4, 0), (13.75, 8, 8), (15.25, 4, 0),
+                (15.25, 8, 8), (15.75, 0, 4), (15.75, 12, 12), (16.625, 0, 0), (16.625, 8, 12)):
+    e.line(m, x, m+0.125, y)
+# 14: both hands rise on the chord. Land the left on the hold and let
+# the right finish in the air.
+e.line(14.5, 0, 14.625, 4)
+e.line(14.5, 8, 14.625)
+# 39: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(39+5/24, 5, 39.625, 0)
+e.line(39+5/24, 13, 39.625)
+# 72, 74 and 76: alternate the hold releases over the rests, starting
+# on the left.
+for m, x, y in ((72.875, 0, 0), (74.875, 12, 11), (76.875, 0, 0)):
+    e.line(m, x, m+0.125, y)
 save(e, 272, 31)

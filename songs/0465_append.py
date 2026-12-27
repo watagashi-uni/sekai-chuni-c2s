@@ -44,4 +44,8 @@ e.slide((80, 12, 4), *((n.tick / 384, *span(n.cell, n.width), n.tick == run[-1].
 for m, key in ((88.0625, 1), (88.3125, 13), (88.5625, 1), (88.8125, 13)): e.long(m, key).ex = True
 # 104.75-105.5: guides that carry the last holds on after their ends: a line behind a note.
 e.c.crushes = [z for z in e.c.crushes if not e.t(104.7) <= z.tick < e.t(105.6)]
+
+# 61: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(61.75, 0, 61+11/12, 4)
 save(e, 465, 36)

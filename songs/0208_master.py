@@ -15,4 +15,12 @@ e.line(15.625, 11, 16.125, 12)
 # 39.75: both strips close in the middle and lift before an empty beat.
 e.line(39.75, 4, 40, 0)
 e.line(39.75, 8, 40, 7)
+
+# 20: carry the right flick straight up to the next tap.
+e.line(20.875, 12, 21.125, 12)
+# 28: keep the left hand up from the flick to the next tap while the
+# right plays the run.
+e.line(28.875, 0, 29.3125, 4)
+# 29: carry the left flick straight up to the next tap.
+e.line(29.875, 0, 30.125, 0)
 save(e, 208, 28)

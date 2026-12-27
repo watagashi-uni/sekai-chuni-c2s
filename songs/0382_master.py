@@ -13,4 +13,8 @@ e.line(34.875, 13, 35.1875, 9)
 # keys of the pair are gold, so the hands can come down from anywhere.
 e.line(41.75, 8, 43)
 e.kind(43, 1, 'CHR')
+
+# 3.5: lift on the right while the left traces the loop.
+# Come down on the broad head and follow it to the left.
+e.line(3.5, 12, 3.75, 8)
 save(e, 382, 28)

@@ -18,9 +18,11 @@ for start_m in (26, 30):
         # 26-29, 30-33: each wide plain trace includes the two or three
         # keys already held, right through the handoff to the next strip.
         if i < 5: e.clear(m + .5, m + .51, ('FLK',))
-# 17: the shrinking left traces and expanding right traces are the free
-# hand's rub, opposite the steps of the slide. Restore its narrowest step.
+# 17: the shrinking left traces are a rub. Restore the narrowest one.
+# As the slide steps left, lift on the four right ups and widen to the
+# full field. The right hand lands on the gold head at 18.
 e.add('FLK', 17.375, 0, 4)
+e.up_run(17.5, 17.875, 4)
 
 # 3-13, 47-65, 91-113 and 115-124: follow each short swipe, including
 # both halves of a paired inward stroke, instead of pointing out by default.
@@ -52,7 +54,7 @@ for m in (21.75, 25.75, 29.75, 55.75, 103.75):
 # widening strip at full size so the next finger can join on the outside.
 # 37, 41 and 88: the pickup is a tap on the floor. Mirror the two inward
 # sweeps and keep the long diagonal beside the moving strip at 88 and 89.
-e.c.lines.clear()
+e.c.lines = [l for l in e.c.lines if l.points[0][0] not in {e.t(m) for m in (37.25, 41.25, 88.25)}]
 for m, a, b in ((37.25, 0, 5), (41.25, 11, 5), (88.25, 0, 13), (89.25, 0, 13)):
     end = m + (.25 if m < 42 else .625)
     n, tail = e.note(m, a), e.note(end, b)
@@ -153,4 +155,39 @@ e.long(28.5, 14).air = 'AIR'
 # other hand taps the eighths. At 81 the right starts the three taps.
 for m in (96, 96.5): e.air(m, 13, 'AUR')
 for m in (100, 100.5): e.air(m, 1, 'AUL')
+
+# 21 and 25: alternate the slide releases over the rests, starting on
+# the right.
+for m, x in ((21, 8), (25, 0)):
+    e.line(m, x, m+0.25, x)
+# 27 and 31: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((27.25, 9, 13), (31.25, 3, 0)):
+    e.line(m, x, m+0.25, y)
+# 74-76 and 116-120: keep both hands up from the lifts to the next pair
+# of hits.
+for m, x, y in ((74.75, 3, 0), (74.75, 11, 11), (76, 0, 0), (76, 11, 9), (116.875, 0, 0),
+                (116.875, 11, 11), (120.875, 0, 0), (120.875, 9, 11)):
+    e.line(m, x, m+0.25, y)
+# 88: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(88, 0, 88.25, 0)
+# 90: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x, y in ((90, 0, 3), (90.375, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 114, 116 and 118: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((114.5, 3, 3), (114.75, 8, 11), (116.5, 8, 8), (118.5, 8, 8), (118.75, 3, 0)):
+    e.line(m, x, m+0.25, y)
+
+# 103.125: start on the right tip and alternate across the four flicks.
+# The left takes the wide final up before both hands return to centre.
+for m in (103.125, 103.375):
+    e.air(m, 7, 'AUR')
+
+# 56 and 60: two pairs of outward strokes, each followed by a hit on
+# the same four keys 89 ms later. Mirror the protection with the
+# phrase.
+for m, x in ((56.375, 0), (56.75, 12), (60.375, 12), (60.75, 0)): e.kind(m, x, 'CHR')
 save(e, 668, 34)

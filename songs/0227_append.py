@@ -27,4 +27,20 @@ for m, key, cell in ((54.125, 4, 3), (54.25, 9, 8), (54.375, 1, 0), (54.5, 13, 1
 e.drop(11, 7)
 e.drop(11.25, 7)
 e.slide((11, 5, 6), (11.25, 5, 6), (11.5, 5, 6))
+
+# 83: the left tap and the right release both send the hands
+# rightwards at slightly different times.
+e.flow(83, 83.125)
+
+# 14.5: both hands sweep in off the tips. The two middle
+# traces lead the motion by 12 ms. At 34.45 a separate
+# three-trace brush runs the other way to the right wall.
+for m, x, y in ((14.5+1/128, 3, 11), (14.5+1/64, 4, 9)):
+    e.flick(m, x, 'R')
+    e.flick(m, y, 'L')
+e.flick(34+29/64, 11, 'R')
+
+# 54: sustain the central slide release over the rest and land on the
+# slide.
+e.line(54.75, 0, 55, 7)
 save(e, 227, 33)

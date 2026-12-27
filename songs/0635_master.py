@@ -25,4 +25,21 @@ e.line(33.75, 5, 34, 5)
 # m67.6875: a preceding touch can trigger these heads early.
 # Keep their positions and protect each attack with a gold head.
 e.kind(67.6875, 12, 'CHR')
+
+# 40-43: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((40.75, 12, 12), (41.25, 12, 8), (42.75, 0, 0), (43.25, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 41 and 43: alternate the flicks over the rests, starting on the
+# right.
+for m, x, y in ((41.75, 12, 11), (43.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 50 and 52: sustain the slide releases over the long notes on the
+# other side. Land on the next slide for that hand.
+for m, x in ((50.25, 12), (50.5, 0), (52.25, 0), (52.5, 12)):
+    e.line(m, x, m+0.25, x)
+# 68, 70 and 72: sustain the slide releases over the long notes on the
+# other side. Land on the next hit for that hand.
+for m, x in ((68.375, 12), (68.875, 0), (70.375, 0), (70.875, 12), (72.375, 12), (72.875, 0)):
+    e.line(m, x, m+0.25, x)
 save(e, 635, 28)

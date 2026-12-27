@@ -13,4 +13,21 @@ e.long(39, 7).ex = True
 # (AUR / AUL), the keys struck around it are ExTAPs (guard()): PJSK's design.
 # 55: three slide heads over the whole width close into one point: both palms, kept.
 # 63.625: two slides shaking at one side are an effect, kept as PJSK draws them.
+
+# 8-10 and 56-58: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((8, 0, 4), (8.6875, 12, 8), (10, 11, 8), (10.6875, 0, 4), (56, 0, 4), (58, 11, 8)):
+    e.line(m, x, m+0.1875, y)
+# 41 and 45: hold both slide releases through the rest. Only the side
+# with a new hit needs to land.
+for m, x, y in ((41.4375, 0, 4), (41.4375, 12, None), (45.4375, 4, None), (45.4375, 8, 8)):
+    e.line(m, x, m+0.1875, y)
+# 42, 46 and 50: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((42.4375, 12, 8), (46.4375, 0, 4), (50.4375, 12, 8)):
+    e.line(m, x, m+0.1875, y)
+# 56-59: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((56.75, 0, 3), (57.75, 0, 3), (58.75, 12, 9), (59.75, 12, 9)):
+    e.line(m, x, m+0.1875, y)
 save(e, 69, 28)

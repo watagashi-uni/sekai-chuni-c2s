@@ -40,4 +40,17 @@ e.long(52.625, 7, end=True).air = 'AIR'
 # Both tips already reach the trace. Only the opposite tap is struck.
 for m, key in ((33.375, 3), (33.875, 11), (34.375, 5), (34.875, 8)):
     e.cut(m, key)
+
+# 9: keep the right hand up from the slide release to the next tap
+# while the left takes the two taps.
+e.line(9, 8, 9.25, 8)
+# 11: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(11, 0, 11.25, 3)
+# 25: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(25, 8, 25.1875, 8)
+# 42: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(42.6875, 0, 42.875, 3)
 save(e, 91, 30)

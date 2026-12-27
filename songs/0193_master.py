@@ -22,4 +22,19 @@ e.line(53, 8, 53.25, 8)
 # middle, which is flicked up as the end.
 e.line(53.875, 0, 54.5, 4)
 e.line(53.875, 8, 54.5, 9)
+
+# 28 and 36: alternate the slide releases, starting on the left. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((28.5, 0, 4), (36.5, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 34: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(34, 12, 34.25, 12)
+# 42: keep the left hand up from the slide release to the next tap
+# while the right takes the two taps.
+e.line(42, 0, 42.375, 0)
+# 53: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(53.375, 0, 53.625, 4)
+e.line(53.375, 12, 53.625)
 save(e, 193, 28)

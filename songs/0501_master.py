@@ -53,4 +53,20 @@ e.hold(76, 79, 0, 3)
 for m, x in ((79.5, 7), (79.75, 9)):
     e.clear(m, m+.11, keys=(6, 16))
     e.slide((m, x, 3), (m+3/64, x+2, 3), (m+3/32, x+4, 3))
+
+# 4 and 6: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((4, 12, 8), (6, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 32 and 34: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((32.5, 0, 5), (34.5, 11, 8)):
+    e.line(m, x, m+0.1875, y)
+# 36, 37 and 38: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((36.5, 11, 8), (37.5, 0, 3), (38.5, 0, 3)):
+    e.line(m, x, m+0.25, y)
+# 46: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(46.5, 0, 46.75, 3)
 save(e, 501, 29)

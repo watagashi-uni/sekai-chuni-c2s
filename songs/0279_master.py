@@ -15,4 +15,28 @@ for m, x, end, y in ((18.375, 0, 18.75, 8), (18.375, 5, 18.75, 13),
                      (28, 0, 28.375, 0), (28, 12, 28.375, 12),
                      (52, 0, 52.375, 0), (52, 12, 52.375, 12)):
     e.line(m, x, end, y)
+
+# 32 and 56: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((32, 0, 1), (56, 11, 11)):
+    e.line(m, x, m+0.1875, y)
+# 33 and 57: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((33, 11, 8), (57, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 36, 37, 43 and 74: keep both hands up from the lifts to the next pair
+# of hits.
+for m, x, y in ((36, 0, 0), (36, 11, 7), (37.75, 0, 0), (37.75, 12, 12), (43.75, 0, 0), (43.75, 8, 11),
+                (74.75, 0, 4), (74.75, 11, 9)):
+    e.line(m, x, m+0.25, y)
+# 46 and 50: alternate the flicks, starting on the right. Leave the
+# ground notes to the opposite hand.
+for m, x, y in ((46.75, 8, 8), (50.75, 0, 3)):
+    e.line(m, x, m+0.3125, y)
+# 64: keep the left hand up from the flick to the next hold while the
+# right follows the long note.
+e.line(64.6875, 0, 64.8125, 0)
+# 66: keep the right hand up from the flick to the next hold while the
+# left follows the long note.
+e.line(66.4375, 11, 66.625, 8)
 save(e, 279, 28)

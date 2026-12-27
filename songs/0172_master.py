@@ -37,4 +37,18 @@ for step, key, x in ((2, 6, 6), (5, 9, 9), (8, 11, 12)):
 # and the gold answer to the right, retaining the final up.
 for i, w in enumerate((2, 3, 5, 8)):
     pair(59, 2+3*i, 7, 8-w, 8, w)
+
+# 7 and 11: hold both flicks up to the next chord.
+for m, x, y in ((7.75, 0, 0), (7.75, 11, 7), (11.75, 0, 5), (11.75, 12, 12)):
+    e.line(m, x, m+0.25, y)
+# 8 and 10: alternate the flicks over the rests, starting on the right.
+for m, x, y in ((8.625, 12, 8), (10.625, 0, 4)):
+    e.line(m, x, m+0.125, y)
+# 34 and 38: bring both hands in from the outer releases to the
+# narrower chord.
+for m in (34+17/24, 38+17/24):
+    e.line(m, 0, m+1/6, 0)
+    e.line(m, 12, m+1/6, 8)
+# 55: sustain the central flick over the rest and land on the tap.
+e.line(55.75, 0, 56, 0)
 save(e, 172, 31)

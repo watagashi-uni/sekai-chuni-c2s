@@ -145,4 +145,21 @@ for m, x, y, z, w, way in ((64.5, 11, 9, 8, 5, 'R'), (66.5, 0, 3, 5, 8, 'L')):
     arm.points.insert(0, (e.t(m), x, 5, True))
     e.note(m+1/64, 12-y).flick = way
     e.add('FLK', m+1/32, w, 3, flick=way)
+
+# 12: hold both slide releases up to the next chord.
+e.line(12, 0, 12.25, 0)
+e.line(12, 12, 12.25, 7)
+# 34 and 54: hold both slide releases through the rest. Only the side
+# with a new hit needs to land.
+for m, x, y in ((34.875, 0, 0), (34.875, 9, None), (54.75, 0, 0), (54.75, 8, None)):
+    e.line(m, x, m+0.25, y)
+# 40, 41 and 45: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((40, 0, 5), (40, 9, 8), (41, 0, 0), (41, 8, 11), (45.875, 0, 5), (45.875, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 47: hold both slide releases up to the next chord.
+e.line(47.875, 0, 48.125, 0)
+e.line(47.875, 8, 48.125, 7)
+# 54: carry the left slide release straight up to the next slide.
+e.line(54.25, 0, 54.5, 0)
 save(e, 536, 29)

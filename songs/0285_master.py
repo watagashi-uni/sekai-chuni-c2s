@@ -14,4 +14,18 @@ for m, right in ((10.5, True), (11.5, False), (27.25, False), (28.25, True)):
 # 42.75-48.75: keep the rapid exchanges throughout the BPM ramp.
 # 70-75: the wide taps over the zigzags support the held hand.
 # The two paths at 75.6875 keep the full final shake and taper.
+
+# 58-61: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((58.25, 0, 5), (59.25, 0, 3), (60.25, 11, 8), (61.25, 11, 8)):
+    e.line(m, x, m+0.125, y)
+# 69-73: alternate the flicks, starting on the left. Leave the offbeats
+# to the opposite hand.
+for m, x, y in ((69.9375, 0, 0), (70.3125, 8, 11), (71.25, 0, 5), (71.4375, 8, 11), (71.8125, 0, 0),
+                (72.75, 11, 8), (72.9375, 0, 0), (73.3125, 8, 11)):
+    e.line(m, x, m+0.1875, y)
+# 74: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x, y in ((74.25, 0, 5), (74.4375, 8, 11), (74.8125, 0, 0)):
+    e.line(m, x, m+0.1875, y)
 save(e, 285, 34)

@@ -113,4 +113,24 @@ e.long(101.15625, 8).ex = True
 e.kind(97.375, 3, 'CHR')
 e.line(97.375, 3, 98, 1)
 e.line(97.375, 12, 98)
+
+# 18.75 and 63.375: follow the short guide off each tap into
+# the middle, keeping the other hand's chord or slide.
+e.flow(18.75, 18.78125)
+e.flow(63.375, 63.40625)
+
+# 7: carry the right flick inwards to the next slide.
+e.line(7.25, 11, 7.5, 8)
+# 8-16: open out from the paired lifts to the next chord.
+for m in (8.5, 10, 14.5, 16):
+    e.line(m, 3, m+0.25, 0)
+    e.line(m, 9, m+0.25, 12)
+# 13, 88 and 89: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((13.25, 1, 3), (88.875, 12, 9), (89.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 27: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(27, 1, 27.25, 4)
+e.line(27, 8, 27.25)
 save(e, 663, 30)

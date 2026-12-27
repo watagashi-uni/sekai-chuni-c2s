@@ -143,4 +143,38 @@ for l in e.c.longs:
     if l.last == e.t(94.75): l.air = ''
 e.air(94.78125, 1, 'AUL')
 e.air(94.78125, 13, 'AUR')
+
+# 2 and 73: hold both lifts up to the next chord.
+for m, x, y in ((2.75, 4, 0), (2.75, 8, 8), (73, 0, 0), (73, 12, 7)):
+    e.line(m, x, m+0.25, y)
+# 7 and 17: carry the left flicks across the gaps to the next taps.
+for m, x, y in ((7, 0, 3), (17, 3, 0)):
+    e.line(m, x, m+0.25, y)
+# 11: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(11, 0, 11.25, 0)
+# 31 and 33: carry the right-hand flicks to the next taps while the
+# left hand takes the offbeats.
+for m, x, y in ((31, 11, 12), (33.5, 11, 9)):
+    e.line(m, x, m+0.25, y)
+# 49: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(49.75, 0, 50, 0)
+e.line(49.75, 11, 50)
+# 89, 91 and 92: sustain the flicks over the long notes on the other
+# side. Land on the next slide for that hand.
+for m, x in ((89.1875, 11), (91.1875, 11), (92.5625, 0)):
+    e.line(m, x, m+0.1875, x)
+# 89 and 91: carry the left-hand slide releases to the next taps while
+# the right hand takes the long notes.
+for m in (89.375, 91.375):
+    e.line(m, 0, m+0.1875, 0)
+# 93: both hands rise on the chord. Land the right on the slide and let
+# the left finish in the air.
+e.line(93.5625, 0, 93.75)
+e.line(93.5625, 9, 93.75, 11)
+
+# 54 and 62: the returning brush passes over two keys of
+# the other hand's new arc. Protect both mirrored attacks.
+for m, x in ((54, 3), (62, 9)): e.long(m, x).ex = True
 save(e, 749, 31)

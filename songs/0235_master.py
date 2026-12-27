@@ -35,6 +35,27 @@ for m, x, y in ((39.875, 1, 6), (40.875, 7, 7), (43.875, 8, 12), (44.875, 1, 5))
         e.long(b, y).ex = True
     e.kind(m, x, 'CHR')
     e.line(m, x, b, y)
-for m in (50.75, 57.5):
-    e.line(m, 8, m+.25)
+e.line(50.75, 8, 51)
+# 57.5: take the centre of the next chord. The right hand
+# stays free for the outer hit beside it.
+e.line(57.5, 8, 57.75, 5)
+
+# 7 and 46: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((7.875, 0, 4), (46.5, 11, 8)):
+    e.line(m, x, m+0.1875, y)
+# 55 and 56: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((55.5, 0, 5), (56.5, 8, 8)):
+    e.line(m, x, m+0.1875, y)
+# 67 and 68: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((67, 0, 4), (67.25, 8, 8), (68, 8, 8), (68.25, 0, 4)):
+    e.line(m, x, m+0.1875, y)
+# 78: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(78.1875, 11, 78.375, 8)
+# 78: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(78.6875, 0, 78.9375, 4)
 save(e, 235, 29)

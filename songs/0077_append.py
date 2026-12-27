@@ -84,4 +84,8 @@ for m, key in ((56.0625, 5), (56.3125, 12), (56.5625, 4), (56.8125, 12)): e.long
 # check.py's notes on long notes: PJSK's own. 25-28: wide keys over a short hold; 33-36: a key over a
 # slide's end; 40, 55-56, 65-68: keys on full-width slides (the shaking one at 40, the widening one at
 # 55, the two closing in at 65), struck by the hand not holding them.
+
+# 8: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(8, 12, 8.25, 12)
 save(e, 77, 29)

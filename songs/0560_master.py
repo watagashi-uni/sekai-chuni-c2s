@@ -101,4 +101,47 @@ e.cut(55.75, 12)
 e.cut(56, 0)
 e.slide((55.75, 12, 4), (55+5/6, 8, 4), (55+11/12, 4, 4),
         (56, 0, 4), ex=True, air='AUL')
+
+# 48.375: the guide splits the lifting gesture outwards
+# over two traces a side. Sweep off the tip without a new
+# gold chord only 20 ms after the release.
+for x, way in ((3, 'L'), (11, 'R')):
+    e.flick(48.375+1/96, x, way)
+
+# 25: alternate the slide releases, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((25.375, 12), (25.875, 0)):
+    e.line(m, x, m+0.25, x)
+# 31, 33 and 35: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((31.75, 11, 12), (33.75, 0, 0), (35.75, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 32: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(32.75, 11, 32.875, 12)
+# 34: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(34.25, 11, 34.625, 7)
+# 50: the paired flicks lead to a single wide hit. Keep both hands up
+# to that beat.
+e.line(50.375, 0, 50.625)
+e.line(50.375, 11, 50.625, 11)
+# 57 and 59: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((57.25, 0, 4), (57.75, 0, 4), (59.25, 9, 8), (59.75, 9, 8)):
+    e.line(m, x, m+5/24, y)
+
+# 5 and 6: each of the three gold hits beside the curve runs four
+# ticks further out on its own guide. Mirror the whole phrase.
+for i, x in enumerate((0, 1, 3)):
+    e.add('FLK', 5.625 + i/8 + 1/96, x, 4, flick='L')
+    e.add('FLK', 6.625 + i/8 + 1/96, 12-x, 4, flick='R')
+# 9.625: two halves of the same release split outwards. The next
+# two hits send both hands a little further out on each stroke.
+for x, way in ((3, 'L'), (9, 'R')): e.flick(9.625 + 1/96, x, way)
+for m, x in ((9.75, 1), (9.875, 0)):
+    e.add('FLK', m + 1/96, x, 4, flick='L')
+    e.add('FLK', m + 1/96, 12-x, 4, flick='R')
+# 29.5 and 55.625: the right guide leads past the gold hit to the wall.
+for m in (29.5, 29.625, 55.625): e.add('FLK', m + 1/96, 12, 4, flick='R')
 save(e, 560, 29)

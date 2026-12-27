@@ -101,4 +101,27 @@ for g in e.source.longs:
         t, x, w, _ = g.points[0]
         t = round((t+g.last)/2)
         e.c.crushes.append(stroke(t, x+.33, t, x+w-.33, 'BLK'))
+
+# 7, 9 and 10: hold both lifts through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((7.875, 0, None), (7.875, 11, 12), (9.375, 4, 4), (9.375, 8, None), (10.875, 0, 0),
+                (10.875, 11, None)):
+    e.line(m, x, m+0.125, y)
+# 8, 11, 14, 31 and 39: sustain the flicks over the long notes on the
+# other side. Land on the next tap for that hand.
+for m, x, y in ((8.625, 0, 0), (11.625, 12, 11), (14.25, 11, 12), (14.625, 0, 0), (31.5, 0, 0),
+                (39.75, 0, 0)):
+    e.line(m, x, m+0.125, y)
+# 40: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(40.125, 11, 40.25, 12)
+# 62 and 63: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((62.625, 8, 7), (63, 12, 9), (63.75, 0, 1)):
+    e.line(m, x, m+0.125, y)
+
+# 42.375: the two vibrating arms exactly divide the gold
+# key. Play the accent once across both heads and lift together.
+e.cut(42.375, 5)
+for x in (5, 8): e.long(42.375, x).ex = True
 save(e, 734, 29)

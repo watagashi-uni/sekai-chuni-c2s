@@ -18,4 +18,16 @@ e.line(49, 12, 49.375, 12)
 for m, x, n, y in ((50.75, 0, 51, 5), (50.75, 8, 51, 12),
                    (57, 0, 57+3/16, 0), (57, 12, 57+3/16, 12)):
     e.line(m, x, n, y)
+
+# 13 and 15: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((13, 0, 0), (15, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 49: carry the right-hand flicks to the next taps while the left hand
+# takes the long notes.
+for m in (49.375, 49.625, 49.875):
+    e.line(m, 12, m+0.125, 12)
+# 55 and 57: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((55.375, 0, 0), (57.375, 8, 12)):
+    e.line(m, x, m+0.1875, y)
 save(e, 82, 28)

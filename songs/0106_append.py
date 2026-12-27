@@ -30,4 +30,26 @@ e.cut(47, 5)
 e.c.lines = [x for x in e.c.lines if x.points[0][0] != e.t(64)]
 e.cut(64, 7); e.cut(64.25, 7)
 e.hold(64, 64.25, 7, 2, ex=True, air='AIR')
+
+# 10 and 22: carry the left-hand flicks to the next hits while the
+# right hand takes the offbeats.
+for m, x, y in ((10.25, 0, 4), (22, 3, 4)):
+    e.line(m, x, m+0.1875, y)
+# 14-19: sustain the flicks over the long notes on the other side. Land
+# on the next tap for that hand.
+for m, x in ((14.875, 0), (15.375, 11), (18.375, 11), (18.875, 0), (19.375, 11)):
+    e.line(m, x, m+0.25, x)
+# 29 and 30: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((29, 3), (30, 8)):
+    e.line(m, x, m+0.25, x)
+# 39 and 47: hold both slide releases through the rest. Only the side
+# with a new hit needs to land.
+for m in (39.375, 47.375):
+    e.line(m, 0, m+0.25)
+    e.line(m, 9, m+0.25, 11)
+# 41 and 49: carry the left-hand flicks to the next slides while the
+# right hand takes the long notes.
+for m in (41, 49):
+    e.line(m, 0, m+0.1875, 0)
 save(e, 106, 30)

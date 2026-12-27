@@ -166,4 +166,24 @@ for t in range(e.t(94.5), e.t(94.75) + 1, 6):
         run.append((t/384, x, w, t in (e.t(94.5), e.t(94.75))))
 for run in runs:
     e.slide(*run, ex=True, air='AIR')
+
+# 30: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(30.75, 0, 31, 0)
+# 33: keep both hands up from the slide releases to the next pair of
+# hits.
+e.line(33.5, 0, 33.75, 0)
+e.line(33.5, 8, 33.75, 8)
+# 38, 45, 84 and 85: keep both hands up from the lifts to the next pair
+# of hits.
+for m, x, y in ((38.25, 0, 0), (38.25, 11, 7), (45.25, 0, 0), (45.25, 11, 12), (84.75, 0, 5),
+                (84.75, 8, 8), (85.25, 0, 5), (85.25, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 50: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(50.5, 11, 50+5/6, 12)
+# 92: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(92.25, 0, 92.5, 0)
+e.line(92.25, 11, 92.5)
 save(e, 581, 32)

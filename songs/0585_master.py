@@ -117,4 +117,30 @@ e.cut(59.5, 8)
 for k, way in ((1, 'L'), (11, 'R')):
     n = e.note(59.625 + 1/64, k)
     n.kind, n.flick = 'FLK', way
+
+# 12: hold both slide releases up to the next chord.
+e.line(12.75, 0, 13, 0)
+e.line(12.75, 8, 13, 9)
+# 13 and 51: carry the right-hand flicks to the next taps while the
+# left hand takes the long notes.
+for m, x in ((13.375, 11), (51.5, 9)):
+    e.line(m, x, m+0.25, x)
+# 35: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x in ((35, 0), (35.25, 11)):
+    e.line(m, x, m+0.25, x)
+# 40: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(40, 0, 40.1875, 3)
+# 40: keep the left hand up from the slide release to the next slide
+# while the right follows the long note.
+e.line(40.5, 0, 40.6875, 3)
+# 45: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(45, 0, 45.1875)
+e.line(45, 9, 45.1875, 9)
+# 47: both hands rise on the chord. Land the right on the hold and let
+# the left finish in the air.
+e.line(47.75, 0, 48)
+e.line(47.75, 9, 48, 9)
 save(e, 585, 30)

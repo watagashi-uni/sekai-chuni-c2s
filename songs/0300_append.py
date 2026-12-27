@@ -52,4 +52,15 @@ for m, key in ((29.2031, 1), (29.2031, 13), (29.3281, 7)): e.long(m, key).ex = T
 # 55.9375: a key over 0-13 with a critical trace flicked left over its left third. The draft parts them,
 # but leaves the key one key wide (0-1): the key is what the FLK does not cover.
 n = e.note(55.9375, 0, ('TAP',)); n.cell, n.width = 5, 8
+
+# 33: carry the paired flicks over the gap to the two new heads.
+e.line(33.4375, 0, 33.625, 1)
+e.line(33.4375, 9, 33.625, 11)
+# 43: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(43.5, 9, 43.8125, 8)
+# 48 and 52: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((48, 0, 4), (52, 11, 12)):
+    e.line(m, x, m+0.125, y)
 save(e, 300, 30)

@@ -26,4 +26,23 @@ for i in range(4):
 # before the outside pair. No repeated ups in the break.
 e.long(69, 7).ex = True
 e.line(69+5/24, 7, 70)
+
+# 6, 14 and 18: bring each raised hand back on its next tap after the
+# gap.
+for m, x, y in ((6.5, 0, 3), (14.5, 12, 9), (18, 12, 9), (18.5, 0, 3)):
+    e.line(m, x, m+0.125, y)
+# 7 and 15: alternate the flicks, starting on the right. Leave the long
+# notes to the opposite hand.
+for m, x in ((7, 12), (15, 0)):
+    e.line(m, x, m+0.25, x)
+# 19: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(19, 0, 19.125, 5)
+# 24 and 26: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((24, 12), (26, 0)):
+    e.line(m, x, m+5/24, x)
+# 29: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(29+5/24, 0, 29.375, 0)
 save(e, 272, 31)

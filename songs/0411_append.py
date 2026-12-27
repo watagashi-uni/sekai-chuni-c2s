@@ -85,4 +85,13 @@ for l in e.c.longs:
 # have real taps, each followed by its own three flicks.
 e.swipe(72, 7, 'L')
 e.place(72, 7, 4, 4)
+
+# 5.5: three traces start just outside the middle release.
+# Brush out to the right edge in a single movement.
+e.flick(5.5, 11, 'R')
+
+# 1 and 3: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((1.5, 0, 4), (3.5, 11, 8)):
+    e.line(m, x, m+0.1875, y)
 save(e, 411, 30)

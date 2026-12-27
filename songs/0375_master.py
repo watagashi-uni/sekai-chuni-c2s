@@ -18,4 +18,20 @@ e.line(60.875, 2, 61.375, 5)
 e.line(60.875, 12, 61.4375, 7)
 l = next(l for l in e.c.lines if l.points[-1][0] == e.t(61.375))
 l.points[-1] = (e.t(61.375), 4, 3, *l.points[-1][3:])
+
+# 19, 41 and 42: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((19.875, 4, 0), (19.875, 8, 12), (41.875, 0, 0), (41.875, 13, 13), (42.875, 0, 0),
+                (42.875, 13, 13)):
+    e.line(m, x, m+0.25, y)
+# 22 and 24: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x in ((22, 0), (24, 13)):
+    e.line(m, x, m+0.375, x)
+# 22, 24 and 63: alternate the flicks over the rests, starting on the
+# left.
+for m, x, y in ((22.5, 0, 0), (24.5, 13, 13), (63.125, 0, 5), (63.375, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 34: carry the right slide release straight up to the next slide.
+e.line(34.875, 13, 35.25, 12)
 save(e, 375, 28)

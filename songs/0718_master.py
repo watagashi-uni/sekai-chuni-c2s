@@ -58,4 +58,23 @@ e.cut(54, 12)
 e.long(54, 0).ex = True
 g = next(l for l in e.source.longs if l.tick == e.t(54) and l.points[0][1] > 8)
 e.c.longs.append(Long('SLD', path(g), ex=True))
+
+# 10 and 47: carry the right-hand flicks to the next taps while the
+# left hand takes the offbeats.
+for m, x, y in ((10.875, 8, 12), (47.375, 8, 8)):
+    e.line(m, x, m+0.375, y)
+# 14, 30 and 46: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((14.625, 8, 8), (30.75, 0, 4), (46.75, 8, 8)):
+    e.line(m, x, m+0.1875, y)
+# 22: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(22.75, 8, 22.9375, 8)
+# 23, 31 and 35: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((23, 0, 4), (31, 12, 8), (35.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 69: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(69.5, 0, 69.75, 3)
 save(e, 718, 30)

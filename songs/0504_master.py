@@ -49,4 +49,32 @@ left.air = 'AIR'
 for l in e.c.longs:
     if l.tick == e.t(42.5) and l.points[-1][1] == 11:
         l.ex = True
+
+# 36.75: the centre dots fan out first left, then right.
+# Each one starts a swipe beside a real tap on the far side.
+e.flick(36.75, 7, 'L')
+e.flick(36.875, 7, 'R')
+
+# 0: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(0, 0, 0.25, 0)
+# 16, 18 and 22: sustain the slide releases over the offbeats on the
+# other side. Land on the next tap for that hand.
+for m, x, y in ((16.6875, 8, 8), (18.6875, 5, 5), (22.6875, 0, 5)):
+    e.line(m, x, m+0.1875, y)
+# 17 and 20: carry the right-hand slide releases to the next taps while
+# the left hand takes the offbeats.
+for m, x, y in ((17.6875, 13, 11), (20.6875, 8, 13)):
+    e.line(m, x, m+0.3125, y)
+# 40 and 41: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((40.75, 8, 11), (41.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 51: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(51.375, 11, 51.625, 9)
+# 58: hold both lifts through the rest. Only the side with a new hit
+# needs to land.
+for m, x, y in ((58, 0, None), (58, 12, 11), (58.5, 0, 0), (58.5, 11, None)):
+    e.line(m, x, m+0.1875, y)
 save(e, 504, 31)

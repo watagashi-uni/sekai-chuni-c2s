@@ -115,4 +115,21 @@ for m, x in ((21.25, 5), (36+190/384, 1), (43.75, 2), (47.75, 12), (48.375, 4)):
 e.note(52.375, 0).width = 4
 # 56: alternate the two last outward swipes.
 e.note(56.875, 6).air = 'AUR'
+
+# 31: keep the right hand up from the hold release to the next slide
+# while the left follows the long note.
+e.line(31.375, 12, 31.5, 11)
+# 41: sustain the central slide release over the rest and land on the
+# tap.
+e.line(41, 0, 41.25, 0)
+# 49-54: keep both hands up from the slide releases to the next pair of
+# hits.
+for m, x, y in ((49+7/12, 4, 0), (49+7/12, 12, 7), (49+5/6, 1, 4), (49+5/6, 9, 12), (50+7/12, 4, 0),
+                (50+7/12, 12, 7), (50+5/6, 1, 5), (50+5/6, 9, 11), (53+7/12, 1, 3), (53+7/12, 9, 9),
+                (53+5/6, 4, 0), (53+5/6, 12, 7), (54+7/12, 1, 3), (54+7/12, 9, 9)):
+    e.line(m, x, m+1/6, y)
+# 54: carry both slide releases to the left in parallel across the
+# rest.
+e.line(54+5/6, 4, 55, 0)
+e.line(54+5/6, 12, 55, 7)
 save(e, 841, 30)

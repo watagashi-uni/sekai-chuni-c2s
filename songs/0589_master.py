@@ -109,4 +109,17 @@ for m, x, y in ((66, 3, 0), (66.125, 8, 11)):
     arm.kind = 'SLD'
     arm.ex = y == 11
     arm.points.insert(0, (e.t(m), 5, 6, True))
+
+# 18: alternate the flicks, starting on the right. Leave the long notes
+# to the opposite hand.
+for m, x in ((18, 11), (18.5, 0)):
+    e.line(m, x, m+0.25, x)
+# 25-33 and 50: sustain the flicks over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((25.5, 11, 12), (29.5, 0, 0), (33.5, 11, 11), (50.75, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 28 and 58: carry the centre slide releases across the gaps to the
+# next holds.
+for m in (28.25, 58.25):
+    e.line(m, 5, m+0.25, 5)
 save(e, 589, 29)

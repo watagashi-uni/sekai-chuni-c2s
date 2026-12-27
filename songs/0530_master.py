@@ -46,4 +46,36 @@ for m, x, y, a, b in ((13, 0, 9, 0, 9), (15, 0, 7, 4, 12), (17, 4, 11, 0, 9)):
     e.line(m, x, m+.25, a)
     e.line(m, y, m+.25, b)
 e.line(60, 7, 60.5)
+
+# 1: hold both flicks through the rest. Only the side with a new hit
+# needs to land.
+for m, x, y in ((1, 0, None), (1, 11, 8), (1.875, 0, 5), (1.875, 11, None)):
+    e.line(m, x, m+0.25, y)
+# 6 and 11: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((6.5, 12, 12), (11.375, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 26 and 70: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((26.75, 11, 12), (70.875, 3, 4)):
+    e.line(m, x, m+0.25, y)
+# 53: carry the left flick straight up to the next hold.
+e.line(53, 0, 53.25, 0)
+# 64 and 68: sustain the flicks over the offbeats on the other side.
+# Land on the next hit for that hand.
+for m, x in ((64.375, 4), (64.625, 12), (68.375, 8), (68.625, 0)):
+    e.line(m, x, m+0.25, x)
+# 80: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(80.375, 11, 80.625, 8)
+
+# 27: the left slide flicks out as the right lands. Swap on the next
+# chord. At 36.125 alternate from the release through the three
+# widening taps, 345 ms per hand.
+for m, x, way in ((27, 5, 'AUL'), (36.125, 4, 'AIR'), (36.25, 3, 'AIR'), (36.375, 1, 'AIR')):
+    e.air(m, x, way)
+# 8.125: as at 36, alternate from the narrow release to the full-width
+# tap. The hand on the slide gets 345 ms for its next lift.
+e.air(8.125, 5)
+e.air(8.25, 3)
 save(e, 530, 28)

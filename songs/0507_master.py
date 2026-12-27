@@ -52,4 +52,26 @@ for m, x, y in ((41.875, 3, 0), (43.875, 7, 11), (45.875, 3, 0)):
     e.clear(m, m+.13)
     e.slide((m, 5, 5), (m+.125*(x-5)/(y-5), x, 5), (m+.125, y, 5))
 e.place(46.25, 0, 12, 4)
+
+# 5 and 36: carry the left-hand flicks to the next taps while the right
+# hand takes the offbeats.
+for m, x, y in ((5, 0, 3), (36.25, 1, 5)):
+    e.line(m, x, m+0.1875, y)
+# 8 and 10: alternate the flicks, starting on the right. Leave the
+# ground notes to the opposite hand.
+for m, x in ((8.5625, 8), (10.5625, 4)):
+    e.line(m, x, m+0.25, x)
+# 24: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(24, 11, 24.25, 11)
+# 30 and 56: alternate the slide releases over the rests, starting on
+# the left.
+for m, x, y in ((30.75, 0, 0), (56.75, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 33 and 59: hold both flicks through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((33.6875, 0, None), (33.6875, 8, 8), (59.6875, 0, 5), (59.6875, 8, None)):
+    e.line(m, x, m+0.1875, y)
+# 36: carry the right flick outwards to the next tap.
+e.line(36, 9, 36.25, 12)
 save(e, 507, 29)

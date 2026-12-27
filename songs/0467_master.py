@@ -63,4 +63,14 @@ e.clear(45, 46.01)
 e.slide((45, 11, 5), (45.25, 0, 5), (45.5, 11, 5), (45.75, 0, 5),
         (45.875, 0, 5), (46, 0, 5), air='AIR')
 e.slide((45.5, 0, 5), (45.5+1/11, 4, 5), (45.75, 11, 5))
+
+# 17, 19, 33, 49 and 51: hold both lifts through the rest. Only the
+# side with a new hit needs to land.
+for m, x, y in ((17.5, 0, None), (17.5, 12, 12), (19.5, 0, None), (19.5, 12, 8), (33.5, 0, 0),
+                (33.5, 12, None), (49.5, 4, 0), (49.5, 8, None), (51.5, 0, 0), (51.5, 11, None)):
+    e.line(m, x, m+0.25, y)
+# 66 and 67: sustain the flicks over the offbeats on the other side.
+# Land on the next hit for that hand.
+for m, x, y in ((66.25, 12, 8), (67.25, 0, 4), (67.75, 0, 4)):
+    e.line(m, x, m+0.1875, y)
 save(e, 467, 29)

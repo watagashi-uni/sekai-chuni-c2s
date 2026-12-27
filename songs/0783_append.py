@@ -39,8 +39,14 @@ for m, key in ((75.8125, 14), (75.875, 12), (75.9375, 8), (76, 5)): e.cut(m, key
 # sweep the field three times, 0.04 s a step: both hands. No AIR lines; the guides only lead the hands.
 e.c.lines = [l for l in e.c.lines if l.points[0][0] != e.t(49)]
 for key in (1, 14): e.long(49, key, end=True).air = 'AIR'
-# 42.25: a guide with five traces on it, 0.06 s apart, after the critical slide sweeps left: the
-# AIR SLIDE draft.py makes of it stands for the traces (compare.py lists three of them).
+# 42.25: the leftward slide is answered by five left-going
+# traces from the right wall. Sweep all five, so the other hand
+# can start the alternating taps at 42.5.
+e.c.lines = [l for l in e.c.lines if l.points[0][0] != e.t(42.25)]
+e.cut(42.25, 11)
+e.cut(42.5, 0)
+for i, x in enumerate((11, 8, 5, 3, 0)):
+    e.add('FLK', 42.25+i/16, x, 6 if x == 5 else 5, flick='L')
 # 102.75: the two slides end at the edges as the wide critical slide starts between them; the trace
 # flicks up on their ends cannot be lifted while the hands lie on that head: no FLK, no AIR.
 e.cut(102.7526, 1); e.cut(102.7526, 14)
@@ -51,6 +57,10 @@ l = e.long(102.75, 8); e.cut(102.75, 8); l.ex = True; l.points[0] = (l.tick, 4, 
 # are on the slide too, any touch holds it.
 # The short guides drawn on it (102.9-103.3) would stand alone among the sweeps: not drawn.
 e.c.crushes = [z for z in e.c.crushes if not e.t(102.75) <= z.tick < e.t(104)]
+# 105.75: four descending triples across the broad strip.
+# Each row of up traces is one stroke to the left. Keep the
+# twelve narrow keys and the single lift off the strip at 106.25.
+for i in range(4): e.flicks(105.75 + i/8, 1/24, 'LLL')
 # 110.875, the end: four flicks up, a critical trace in the gap between them, and guides that rise
 # to the last beat. The trace is the same movement as the flicks: it goes, the keys beside it close
 # the gap. The scroll leaps (10000x) right after, so the guides are never seen: no AIR lines, nothing drawn.
@@ -60,4 +70,22 @@ e.c.crushes = [z for z in e.c.crushes if not e.t(110.875) <= z.tick < e.t(111.3)
 # 110: three consecutive rows of flicked traces step right to
 # left. Each clears the field in one swipe before the next begins.
 for m in (110, 110.1875, 110.3125): e.swipe(m, 14, 'L')
+
+# 59: both brushes go left. They pass the keys of the next
+# left tap only 62 ms before it is struck.
+e.flow(59.375, 60)
+e.kind(60.0625, 1, 'CHR')
+
+# 24: hold both slide releases up to the next chord.
+e.line(24.375, 0, 24.625, 0)
+e.line(24.375, 11, 24.625, 9)
+
+# 72.125: the left can lift off the full-width strip under the right
+# taps. Bring it down on the next slide as the right hand lifts.
+e.air(72.125, 0)
+# 32.9583: flick up off the right tip while the left prepares the new
+# head. At 72.625 the right sweep returns to the edge for the other
+# half of the outward pair.
+e.air(32+23/24, 13)
+e.air(72.625, 12, 'AUR')
 save(e, 783, 38)

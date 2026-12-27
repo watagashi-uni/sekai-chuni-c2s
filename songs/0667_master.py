@@ -85,4 +85,20 @@ for m, x in ((42, 5), (44, 2), (46, 5)):
 for m, x, y in ((51.5, 1, 4), (51.5, 13, 11), (52, 13, 13), (52.5, 1, 1),
                 (55.5, 1, 4), (55.5, 13, 11), (56, 1, 1), (56.5, 13, 13)):
     e.line(m, x, m+.25, y)
+
+# 2, 4 and 6: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((2.25, 12, 9), (4.25, 1, 4), (6.25, 9, 9)):
+    e.line(m, x, m+0.3125, y)
+# 6, 60 and 64: carry the left-hand flicks to the next taps while the
+# right hand takes the offbeats.
+for m, x, y in ((6.75, 4, 0), (60.25, 4, 3), (64.25, 1, 0)):
+    e.line(m, x, m+0.1875, y)
+# 19 and 23: alternate the flicks over the rests, starting on the
+# right.
+for m, x in ((19.25, 8), (23.25, 5)):
+    e.line(m, x, m+0.25, x)
+# 46: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(46.75, 8, 47, 11)
 save(e, 667, 29)

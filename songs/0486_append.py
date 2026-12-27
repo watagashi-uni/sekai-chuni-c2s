@@ -82,4 +82,25 @@ e.swipe(4.75, 7, 'LLLRR', head='TAP')
 e.swipe(82.28125, 10, 'L')
 e.swipe(82.78125, 2, 'R')
 for x in (1, 5): e.long(82.5, x).ex = True
+
+# 69: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(69.5, 4, 69.75, 0)
+e.line(69.5, 8, 69.75)
+# 76, 78 and 84: bring each raised hand back on its next tap after the
+# gap.
+for m, x in ((76.25, 12), (78.25, 0), (84.25, 0)):
+    e.line(m, x, m+0.25, x)
+# 122: open out from the paired flicks to the next chord.
+e.line(122.25, 4, 122.5, 0)
+e.line(122.25, 8, 122.5, 12)
+
+# 39: the moving traces run from right to left, turn at the far edge
+# and come back once more. Keep all three independent gold beats.
+e.flicks(39, 1/16, 'LLLLLRRRRLLL')
+
+# 82.5: the seven leftward traces brush the third of four holds.
+# Protect it as well as the two trace starts. Keep the far right
+# hold independent and preserve all four release times.
+e.long(82.5, 8).ex = True
 save(e, 486, 37)

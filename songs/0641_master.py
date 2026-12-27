@@ -29,4 +29,27 @@ for n in e.c.notes:
 # simultaneous side flicks cover the full-width trace as they rise.
 e.kind(99.3125, 1, 'CHR')
 e.clear(101, 101.125, ('FLK',))
+
+# 22, 28 and 30: sustain the flicks over the ground notes on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((22.25, 0, 4), (28.25, 11, 12), (30.25, 11, 8)):
+    e.line(m, x, m+0.375, y)
+# 33: alternate the flicks, starting on the left. Leave the long notes
+# to the opposite hand.
+for m, x in ((33.25, 0), (33.75, 11)):
+    e.line(m, x, m+0.25, x)
+# 47 and 51: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((47, 12, 11), (51, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 53, 55 and 59: sustain the flicks over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((53, 11, 12), (55, 11, 12), (59, 0, 0)):
+    e.line(m, x, m+0.375, y)
+# 92: hold both flicks up to the next chord.
+e.line(92, 0, 92.25, 3)
+e.line(92, 8, 92.25, 9)
+# 96: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(96.75, 8, 97, 8)
 save(e, 641, 30)

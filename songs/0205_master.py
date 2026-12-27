@@ -23,4 +23,27 @@ for m, x, b, y in ((33.25, 0, 33.5, 5), (33.75, 12, 34, 7), (55, 0, 55.625, 0)):
 # Alternate hands instead of tying the six strikes together.
 for i in range(5):
     e.air(53.625+i/8, 7)
+
+# 4, 29 and 30: carry the right-hand flicks to the next taps while the
+# left hand takes the offbeats.
+for m, x, y in ((4.25, 12, 12), (29.75, 8, 12), (30.25, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 13, 14 and 51: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((13.125, 8, 12), (14.125, 4, 0), (51.25, 0, 4)):
+    e.line(m, x, m+0.125, y)
+# 41 and 45: alternate the flicks over the rests, starting on the
+# right.
+for m, x, y in ((41.75, 8, 12), (45.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 56: keep the left hand up from the slide release to the next hold
+# while the right follows the long note.
+e.line(56, 0, 56.25, 0)
+# 56: alternate the releases, starting on the right. Leave the long
+# notes to the opposite hand.
+for m, x in ((56.25, 8), (56.375, 0)):
+    e.line(m, x, m+0.125, x)
+# 56: keep the right hand up from the hold release to the next tap
+# while the left follows the long note.
+e.line(56.5, 8, 56.6875, 8)
 save(e, 205, 29)

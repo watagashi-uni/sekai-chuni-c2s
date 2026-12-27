@@ -20,4 +20,17 @@ e.line(55.375, 7, 55.625, 12)
 # Keep their positions and protect each attack with a gold head.
 e.kind(3.6875, 7, 'CHR')
 e.kind(62.25, 5, 'CHR')
+
+# 9 and 13: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((9.75, 4, 0), (13.75, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 19 and 35: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((19, 12, 8), (35, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 48 and 56: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((48, 12), (56, 0)):
+    e.line(m, x, m+0.25, x)
 save(e, 140, 27)

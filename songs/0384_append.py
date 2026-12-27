@@ -23,4 +23,8 @@ branches = [l for l in e.c.longs if l.tick == e.t(36 - 1/24)]
 assert len(branches) == 4
 for l in branches:
     l.ex = True
+
+# 33: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(33+5/6, 12, 33+23/24, 8)
 save(e, 384, 27)

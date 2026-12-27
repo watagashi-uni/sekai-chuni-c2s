@@ -28,6 +28,11 @@ for n in [n for n in e.c.notes if e.t(21) <= n.tick <= e.t(33.25) and n.width ==
 # 27.25, 27.75, 31.25, 31.75: the half flicked is the end of a hold: it lifts there, nothing to rub
 for m, key, air in ((27.25, 1, 'AIR'), (27.75, 14, 'AIR'), (31.25, 14, 'AIR'), (31.75, 1, 'AIR')):
     e.c.notes.remove(e.note(m, key, ('FLK',))); e.air(m, key, air)
+# 27.75 and 31.75: the other half of that accent starts the
+# new hold. Give its head the strike while the first hand lifts.
+for m, key in ((27.75, 1), (31.75, 14)):
+    e.cut(m, key)
+    e.long(m, key).ex = True
 # 27.5, 31.5 come 0.236 s after with the same hand
 for m, key in ((27.5, 1), (31.5, 14)): e.air(m, key, '')
 # 43.75, 55.75, 103.75: both hands go up together, and a beat after one of them is asked up again: the pair stays
@@ -77,4 +82,26 @@ for m, *keys in ((40.5, 5), (64, 1, 5, 9, 13)):
 # Sweep all five traces in each before the full-width lift.
 e.swipe(46.5, 1, 'R', head='TAP')
 e.swipe(46.75, 1, 'R', head='CHR')
+
+# 3.25: both brushes travel right. 51 and 63: the hand
+# opposite the lift crosses the field on three traces. Follow
+# the same sequence in the faster return at 99 and 111.
+e.flow(3.25, 3.375)
+for m in (51, 63, 99, 111):
+    e.flow(m, m+.5625)
+
+# 75 and 92: sustain the broad lifts across the two long rests.
+# The first ends over the whole chord before the scrub. Keep
+# the four attacks distinct. The second returns to one wide hit.
+e.line(75, 0, 75.75)
+e.line(92, 1, 92.75, 1)
+
+# 6: lift from the full-width hold with the left. It has a beat to
+# reach its slide while the other hand takes both right flicks.
+e.air(6, 0)
+
+# 30.75 and 32.75: strike across the whole field, then stay
+# down on the moving half and let the other hand take the taps.
+e.taper(30.75, 12)
+e.taper(32.75, 1)
 save(e, 668, 37)

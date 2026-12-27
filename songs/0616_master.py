@@ -50,4 +50,25 @@ for m, a, b, x, y in ((51.875, 5, 11, 3, 8), (52.125, 3, 8, 0, 5),
                        (52.875, 0, 5, 3, 8), (53.125, 3, 8, 5, 11)):
     e.line(m, a, m+.25, x)
     e.line(m, b, m+.25, y)
+
+# 14 and 15: alternate the slide releases, starting on the right. Leave
+# the offbeats to the opposite hand.
+for m, x in ((14.125, 11), (15.125, 0)):
+    e.line(m, x, m+0.25, x)
+# 39 and 47: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((39, 11), (47, 0)):
+    e.line(m, x, m+0.25, x)
+# 39 and 47: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((39.375, 0), (47.375, 11)):
+    e.line(m, x, m+0.25, x)
+# 40 and 48: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((40.5, 11, 8), (48.5, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 41, 42, 49, 50 and 64: bring each raised hand back on its next tap
+# after the gap.
+for m, x, y in ((41.5, 11, 11), (42, 0, 0), (49.5, 0, 0), (50, 11, 12), (64.25, 11, 8)):
+    e.line(m, x, m+0.25, y)
 save(e, 616, 29)

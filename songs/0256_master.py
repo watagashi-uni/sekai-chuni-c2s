@@ -12,4 +12,9 @@ e.line(46.5, 4, 46.75, 0)
 e.line(46.5, 8, 46.75, 12)
 e.line(50.5, 0, 50.75, 0)
 e.line(50.5, 12, 50.75, 12)
+
+# 34-36: all four centre ups return on the same six keys.
+# While raised, give the two arcs to the left, then to the right.
+for m in (34.875, 35.375, 35.875, 36.375):
+    e.line(m, 5, m+.25, 5)
 save(e, 256, 27)

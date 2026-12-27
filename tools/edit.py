@@ -5,7 +5,20 @@ note it names is not there, so a script cannot silently miss.
   e.line(67, 13, 67.375, 13)     an AIR HOLD / SLIDE from one note to the next
 """
 from c2s import RES, Crush, Line, Long, Note
-from draft import AIRS, APART, SLACK, STEP, glide_points, over, path, span, stroke
+from draft import (AIRS, APART, LINE_SECONDS, SLACK, STEP, SWEEP_SECONDS, bend, control_span,
+                   glide_points, hold_restrikes, over, path, span, stroke)
+
+
+def guide_points(g, nodes):
+    """Fit the guide between the given visible contacts. Resolve any
+    jumps at a single tick first: sampling the original at that tick
+    would see only one edge of the jump (ピッコーン！！ m36)."""
+    curve = Long('SLD', path(g))
+    out = [(*nodes[0], True)]
+    for a, b in zip(nodes, nodes[1:]):
+        out.extend(bend(a, b, curve))
+        out.append((*b, True))
+    return out
 
 
 class Edit:
@@ -39,11 +52,14 @@ class Edit:
             raise missing
 
     def line(self, m, key, m2, key2=None, via=(), height=5.0, ex=True):
-        """From the note at (m, key) to the note at (m2, key2), which becomes an
-        ExTAP (ex); key2 None: it ends in the air over the same keys. via:
+        """From the note at (m, key) to the note at (m2, key2). With
+        ex=True, plain taps at either end become ExTAPs. With key2=None
+        it ends in the air over the same keys. via:
         (measure, cell, width, height) in between; a fifth True: an ACTION."""
         t, cell, w, kind, obj = self.any(m, key)
         obj.air = ''
+        # Match the line's attachment to the upgraded pickup.
+        if ex and kind == 'TAP': obj.kind = kind = 'CHR'
         if key2 is None: end = (self.t(m2), cell, w)
         else:
             e = self.any(m2, key2); end = e[:3]
@@ -56,8 +72,73 @@ class Edit:
         self.c.lines = [l for l in self.c.lines if l.points[0][:3] != (t, cell, w)]
         self.c.lines.append(Line(kind, points))
 
+    def land_pair(self, m, left, right, m2, key):
+        """Land two lifts on one wide tap. Keep separate AIR tips and one strike."""
+        tap = self.note(m2, key, ('TAP', 'CHR'), slack=0)
+        a, b = self.any(m, left), self.any(m, right)
+        if a[0] != b[0] or a[1] + a[2] > b[1] or tap.width < 2 or tap.tick <= a[0]:
+            raise ValueError(f'cannot land both hands from {m} on {m2} key {key}')
+        tap.kind = 'CHR'
+        split = tap.cell + tap.width // 2
+        upright = tap.cell < a[1] + a[2] / 2 < split < b[1] + b[2] / 2 < tap.cell + tap.width
+        for hand, lo, hi in ((left, tap.cell, split), (right, split, tap.cell + tap.width)):
+            self.line(m, hand, m2)
+            # Hands already over their own halves can come straight down.
+            if upright: continue
+            tip = self.c.lines[-1].points
+            tip[-1] = (tap.tick, lo, hi - lo, *tip[-1][3:])
+
+    def up_run(self, m, m2, count, actions=()):
+        """Carry one hand through a row of upward trace flicks. Keep
+        the taper, or go straight up if the edges move by just one key.
+        Only the named beats and the last flick need another gesture."""
+        a, b = self.t(m), self.t(m2)
+        ups = {(n.tick, *span(n.cell, n.width)) for n in self.source.notes
+               if a <= n.tick <= b and n.trace and n.flick == 'U'}
+        row = sorted((n for n in self.c.notes if n.kind == 'FLK' and a <= n.tick <= b),
+                     key=lambda n: n.tick)
+        ticks = [n.tick for n in row]
+        marks = {self.t(q) for q in actions}
+        if (count < 3 or len(row) != count or len(set(ticks)) != count or ticks[0] != a or ticks[-1] != b
+                or any(n.air or (n.tick, n.cell, n.width) not in ups for n in row)
+                or max(n.cell for n in row) >= min(n.cell + n.width for n in row)
+                or not marks.issubset(ticks[1:-1]) or self.c.seconds(b) - self.c.seconds(a) < LINE_SECONDS):
+            raise ValueError(f'expected {count} overlapping upward trace flicks at {m}-{m2}')
+        head = row[0]
+        flat = all(abs(n.cell - head.cell) <= 1 and abs(n.cell+n.width - head.cell-head.width) <= 1 for n in row)
+        points = [(a, head.cell, head.width, 5, False)]
+        for n in row[1:]:
+            self.c.notes.remove(n)
+            action = n.tick in marks or n.tick == b
+            if flat and not action: continue
+            x, w = (head.cell, head.width) if flat else (n.cell, n.width)
+            points.append((n.tick, x, w, 5, action))
+        head.kind, head.flick = 'CHR', ''
+        line = Line('CHR', points)
+        self.c.lines.append(line)
+        return line
+
     def air(self, m, key, air='AIR'): self.any(m, key)[4].air = air
     def kind(self, m, key, kind): self.note(m, key).kind = kind
+
+    def flick(self, m, key, way):
+        """Give an existing stroke its swipe direction, keeping the beat and keys."""
+        if way not in ('L', 'R'): raise ValueError('a flick needs L or R')
+        n = self.note(m, key, ('TAP', 'CHR', 'FLK'))
+        n.kind, n.flick = 'FLK', way
+
+    def flicks(self, m, step, ways):
+        """Direct a single run of existing FLKs, including any turns.
+        Keep every tap on the other side. Reject gaps and two-hand rows."""
+        if not ways or set(ways) - {'L', 'R'} or step <= 0:
+            raise ValueError('expected a positive step and one L or R per FLK')
+        ticks = [self.t(m + i*step) for i in range(len(ways))]
+        row = sorted((n for n in self.c.notes if n.kind == 'FLK' and ticks[0] <= n.tick <= ticks[-1]),
+                     key=lambda n: n.tick)
+        if [n.tick for n in row] != ticks or len(set(ticks)) != len(ticks):
+            raise ValueError(f'expected one FLK per step from {m}')
+        for n, way in zip(row, ways): n.flick = way
+
     def place(self, m, key, cell, w):
         n = self.note(m, key); n.cell, n.width = cell, w
 
@@ -66,14 +147,95 @@ class Edit:
 
     def cut(self, m, key): self.c.notes.remove(self.note(m, key))
 
-    def restrike(self, m, key):
-        """Leave the actual tap on the beat and release its unjudged
+    def restrike(self, m, key, hold=False):
+        """Leave a real tap or HOLD on the beat and release its unjudged
         predecessor a little earlier, without losing a bend or an AIR."""
+        if hold:
+            pairs = [(a, off) for a, b, off in hold_restrikes(self.source, self.c)
+                     if b.tick == self.t(m) and a.points[-1][1] <= key < sum(a.points[-1][1:3])]
+            if len(pairs) != 1: raise ValueError(f'expected a HOLD after an unjudged tip at {m} key {key}')
+            l, off = pairs[0]
+            l.points[-1] = (off, *l.points[-1][1:])
+            return
         n = self.note(m, key, ('TAP', 'CHR'), slack=0)
         l = self.long(m, key, end=True, slack=0)
         if l.points[-1][1:3] != (n.cell, n.width) or l.air or l.last - l.points[-2][0] < APART + STEP:
             raise ValueError(f'cannot separate a strike at {m} key {key}')
         l.points[-1] = (n.tick - APART, *l.points[-1][1:])
+
+    def taper(self, m, key):
+        """A broad strike opens a narrower unjudged SLIDE. Use the
+        strike as its head, returning to the path within two ticks.
+        Several arms can share it if their starting edges agree."""
+        n = self.note(m, key, ('TAP', 'CHR'), slack=0)
+        t, x, w = n.tick, n.cell, n.width
+        arms = [l for l in self.c.longs if l.tick == t and over(x, w, *l.points[0][1:3])]
+        if (not arms or n.air or any(l.points[0][:3] == (t, x, w) for l in self.c.lines)
+                or any(l.kind != 'SLD' for l in arms) or len({l.points[0][1:3] for l in arms}) != 1):
+            raise ValueError(f'expected a grounded strike on one shared path at {m} key {key}')
+        a, v = arms[0].points[0][1:3]
+        if (v >= w or a < x or a+v > x+w or self.source is None or
+                not any(q.tick == t and not q.trace and not q.flick and span(q.cell, q.width) == (x, w)
+                        for q in self.source.notes)):
+            raise ValueError(f'expected a wide tap above the strip at {m} key {key}')
+        original = [l for l in self.source.longs if l.tick == t and l.kind != 'GUIDE'
+                    and span(*l.points[0][1:3]) == (a, v)]
+        if len(original) < len(arms) or any(l.head for l in original):
+            raise ValueError(f'expected unjudged arms at {m} key {key}')
+        gold = n.kind == 'CHR' or any(l.ex for l in arms)
+        for l in arms:
+            if l.points[1][0] > t+STEP:
+                l.points.insert(1, (t+STEP, *control_span(*l.at(t+STEP)), False))
+            l.points[0] = (t, x, w, True)
+            l.ex = gold
+        self.c.notes.remove(n)
+
+    def handoff(self, m, cell, w):
+        """Strike the free part of a wide head beside a releasing hand.
+        Keep the whole curve from two ticks in, including every bend."""
+        t = self.t(m)
+        heads = [l for l in self.c.longs if l.tick == t and l.kind == 'SLD'
+                 and l.points[0][1] <= cell and cell+w <= sum(l.points[0][1:3])]
+        tips = [l.points[-1][1:3] for l in self.c.longs if l.last == t]
+        if len(heads) != 1 or w < 2 or any(over(cell, w, *k) for k in tips):
+            raise ValueError(f'expected a free hand at {m} on {cell}+{w}')
+        l, = heads
+        x, v = l.points[0][1:3]
+        if not any(x <= y and y+u <= x+v for y, u in tips):
+            raise ValueError(f'no tip inside the head at {m} on {x}+{v}')
+        if self.source is not None:
+            original = [a for a in self.source.longs if a.tick == t and a.kind != 'GUIDE'
+                        and a.head and not a.trace_head and span(*a.points[0][1:3]) == (x, v)]
+            if len(original) != 1: raise ValueError(f'expected one real attack at {m} on {x}+{v}')
+            l.ex |= original[0].ex
+        if l.points[1][0] > t + STEP:
+            l.points.insert(1, (t + STEP, *control_span(*l.at(t + STEP)), False))
+        l.points[0] = (t, cell, w, True)
+
+    def lift_step(self, m, key, split):
+        """One hand lifts on an upward trace inside a SLIDE. The other
+        takes the remainder of the step as a gold head."""
+        t = self.t(m)
+        f = self.note(m, key, ('FLK',), slack=0)
+        steps = [(l, i) for l in self.c.longs if l.kind == 'SLD'
+                 for i, (u, x, w, show) in enumerate(l.points)
+                 if u == t and l.tick < t < l.last and show and x <= key < x+w]
+        if len(steps) != 1: raise ValueError(f'expected a single step at {m} key {key}')
+        l, i = steps[0]
+        _, x, w, _ = l.points[i]
+        a, b = (x, split-x), (split, x+w-split)
+        if key >= split: a, b = b, a
+        if min(a[1], b[1]) < 2 or (f.cell, f.width) not in (a, (x, w)):
+            raise ValueError(f'cannot share step at {m} key {split}')
+        if self.source is None or not any(n.tick == t and n.trace and n.flick == 'U'
+                and span(n.cell, n.width) == (f.cell, f.width) for n in self.source.notes):
+            raise ValueError(f'no upward trace at {m} key {key}')
+        before, after = l.points[:i], l.points[i+1:]
+        if before[-1][0] < t-STEP: before.append((t-STEP, *control_span(*l.at(t-STEP)), False))
+        if after[0][0] > t+STEP: after.insert(0, (t+STEP, *control_span(*l.at(t+STEP)), False))
+        self.c.notes.remove(f)
+        self.c.longs.append(Long('SLD', [(t, *b, True)] + after, ex=True, air=l.air))
+        l.points, l.air = before + [(t, *a, True)], 'AIR'
 
     def clear(self, m, m2, kinds=('TAP', 'CHR', 'FLK'), keys=(0, 16)):
         """Takes the notes starting in [m, m2) whose middle is in keys away."""
@@ -155,17 +317,7 @@ class Edit:
             if head: t, cell, w = head.tick, head.cell, head.width
             if not head and not before: continue
             nodes = [(t, cell, w)] + [(k, *span(n.cell, n.width)) for k, (_, n) in sorted(marks.items())]
-            # Between two steps it goes as the guide does, moved onto their keys.
-            bends = sorted({q[0] for q in path(Long('GUIDE', g.points, ease=g.ease))})
-            points = [(*nodes[0], True)]
-            for a, b in zip(nodes, nodes[1:]):
-                for k in (k for k in bends if a[0] + STEP < k < b[0] - STEP):
-                    f, sides = (k - a[0]) / (b[0] - a[0]), []
-                    for side in (lambda x, v: x, lambda x, v: x + v):
-                        moved = [side(*q[1:]) - side(*at(q[0])) for q in (a, b)]
-                        sides.append(min(16, max(0, side(*at(k)) + moved[0] * (1 - f) + moved[1] * f)))
-                    if sides[1] - sides[0] >= 1: points.append((k, round(sides[0], 2), round(sides[1] - sides[0], 2), False))
-                points.append((*b, True))
+            points = guide_points(g, nodes)
             self.c.lines.remove(line)
             keys = {k: q for k, *q in nodes[1:]}
             self.c.notes = [n for n in self.c.notes if n is not head and not (n.tick in keys and over(n.cell, n.width, *keys[n.tick]) and not any(
@@ -204,6 +356,94 @@ class Edit:
             obj.points += rest.points[1:]
             obj.air = rest.air
         if air is not None: obj.air = air
+        return obj
+
+    def lead_in(self, m, key, ticks, dest, *, side=None, tail=False):
+        """Sweep a tap or a held tip into a trace head. All intervening
+        dots are already on the held path. With simultaneous rows, name
+        the left or right stroke explicitly. Preserve the far release."""
+        t = self.t(m)
+        u = t + ticks
+        if not self.source or ticks < STEP or self.c.seconds(u)-self.c.seconds(t) > SWEEP_SECONDS+1e-9:
+            raise ValueError(f'expected a short sweep at {m}')
+        obj = self.long(m, key, end=True, slack=0) if tail else self.note(m, key, ('TAP', 'CHR'), slack=0)
+        start = obj.points[-1][:3] if tail else (t, obj.cell, obj.width)
+        arms = [l for l in self.c.longs if l.tick == u and l.points[0][1] <= dest < sum(l.points[0][1:3])]
+        if (len(arms) != 1 or obj.air or any(l.points[0][:3] == start for l in self.c.lines)
+                or any(t < n.tick <= u for n in self.c.notes)):
+            raise ValueError(f'check the other hand on the way to {dest} at {m}')
+        arm, = arms
+        end = arm.points[0][:3]
+        if not any(l.kind != 'GUIDE' and l.trace_head and (l.tick, *span(*l.points[0][1:3])) == end
+                   for l in self.source.longs):
+            raise ValueError(f'no original trace head on {dest} at {m}+{ticks} ticks')
+        dots = {}
+        for n in self.source.notes:
+            if t < n.tick < u and n.trace and not n.flick:
+                dots.setdefault(n.tick, []).append(span(n.cell, n.width))
+        nodes = [start]
+        for k, row in sorted(dots.items()):
+            if len(row) > 1:
+                if len(row) != 2 or side not in ('L', 'R'): raise ValueError(f'choose the side of the sweep at {m}')
+                row = [sorted(row)[side == 'R']]
+            nodes.append((k, *row[0]))
+        nodes.append(end)
+        guide = next((g for g in self.source.longs if g.kind == 'GUIDE' and
+                      (g.tick, *span(*g.points[0][1:3])) == start and (g.last, *span(*g.points[-1][1:3])) == end), None)
+        points = guide_points(guide, nodes) if guide else [(*q, True) for q in nodes]
+        if tail:
+            points = obj.points[:-1] + points
+            self.c.longs.remove(obj)
+        else:
+            self.c.notes.remove(obj)
+        arm.ex = obj.ex if tail else obj.kind == 'CHR'
+        arm.points = points + arm.points[1:]
+        if arm.kind == 'HLD':
+            for line in self.c.lines:
+                if line.target == 'HLD' and line.points[0][:3] == arm.points[-1][:3]:
+                    line.target = 'SLD'
+        arm.kind = 'SLD'
+        return arm
+
+    def guide_up(self, m, key, m2, via=()):
+        """Follow one guide to an upward trace on the floor. Each
+        named intermediate trace becomes a visible step. Keep the
+        guide's bends and all the notes played by the other hand."""
+        t, x, w, kind, obj = self.any(m, key)
+        end = self.t(m2)
+        g = self._guide(t, end, x, w)
+        anchors = {l.points[0][:3] for l in self.c.lines}
+        if (not g or g.tick != t or g.last != end or t != self.t(m) or obj.air or (t, x, w) in anchors
+                or kind not in ('TAP', 'CHR', 'SLD', 'HLD') or isinstance(obj, Long) and obj.last != t):
+            raise ValueError(f'expected a grounded guide from {m} key {key} to {m2}')
+        marks = [self.t(s) for s in via] + [end]
+        remove = []
+        nodes = [(t, x, w)]
+        for u in marks:
+            a, v = g.at(u)
+            traces = [n for n in self.source.notes if n.tick == u and n.trace
+                      and n.flick == ('U' if u == end else '') and over(n.cell, n.width, a, v)]
+            if len(traces) != 1 or u <= nodes[-1][0]:
+                raise ValueError(f'expected a trace on the guide at {u/RES + self.off}')
+            keys = span(traces[0].cell, traces[0].width)
+            if (u, *keys) in anchors or any(n.tick == u and not n.trace and over(*keys, *span(n.cell, n.width))
+                                           for n in self.source.notes):
+                raise ValueError(f'separate attack on guide at {u/RES + self.off}')
+            f, = [n for n in self.c.notes if n.tick == u and n.kind in ('CHR', 'FLK')
+                  and not n.air and (n.cell, n.width) == keys]
+            remove.append(f)
+            nodes.append((u, *keys))
+        points = guide_points(g, nodes)
+        for f in remove: self.c.notes.remove(f)
+        if isinstance(obj, Long):
+            obj.kind = 'SLD'
+            obj.points.extend(points[1:])
+        else:
+            self.c.notes.remove(obj)
+            still = not via and all(q[1:3] == (x, w) for q in points)
+            obj = Long('HLD' if still else 'SLD', [points[0], points[-1]] if still else points, ex=kind == 'CHR')
+            self.c.longs.append(obj)
+        obj.air = 'AIR'
         return obj
 
     def follow(self, m, key, air=None):

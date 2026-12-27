@@ -92,4 +92,29 @@ for g in e.source.longs:
 e.hold(78, 78.125, 9, 3, ex=True)
 e.hold(78.25, 78.375, 4, 3, ex=True)
 for x in (5, 8): e.add('CHR', 78.5, x, 3)
+
+# 9: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(9, 0, 9.25, 3)
+# 11, 15 and 27: sustain the flicks over the offbeats on the other
+# side. Land on the next slide for that hand.
+for m, x in ((11.75, 0), (15.75, 11), (27.75, 11)):
+    e.line(m, x, m+0.25, x)
+# 12, 16 and 28: sustain the slide releases over the long notes on the
+# other side. Land on the next tap for that hand.
+for m, x in ((12.25, 0), (16.25, 11), (28.25, 11)):
+    e.line(m, x, m+0.25, x)
+# 12, 16 and 28: sustain the flicks over the long notes on the other
+# side. Land on the next slide for that hand.
+for m, x, y in ((12.75, 0, 0), (16.75, 11, 12), (28.75, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 20: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(20.5, 9, 20.6875, 8)
+# 24: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(24.5, 4, 24.6875, 5)
+# 74: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(74.5, 8, 74.6875, 8)
 save(e, 653, 30)

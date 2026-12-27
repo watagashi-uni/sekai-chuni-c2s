@@ -27,4 +27,12 @@ e.crush(41.78125, 42.21875, 7, 3, height=2.5, cell2=3, w2=10, height2=6.5, every
 for m, cell in ((43.75, 4), (45.25, 0)):
     for i in range(8): e.cut(m+i/16, round(cell+(i+1)*4/3))
     e.slide((m, cell, 3), (m+7/16, cell+9, 3), ex=True)
+
+# 16: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(16.9375, 8, 17.1875, 8)
+# 19: sustain the central flick over the rest and land on the tap.
+e.line(19.9375, 4, 20.125, 7)
+# 27: sustain the central flick over the rest and land on the slide.
+e.line(27.5, 4, 27.75, 8)
 save(e, 456, 33)

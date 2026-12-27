@@ -82,4 +82,29 @@ for m in (80, 80.25): e.note(m, 8).flick = 'L'
 for m, x, m2, y in ((57.25, 2, 57.5, 6), (57.25, 12, 57.5, 14), (73.25, 7, 73.5, 2), (73.25, 13, 73.5, 8),
                     (75.25, 7, 75.5, 2), (75.25, 13, 75.5, 8)):
     e.line(m, x, m2, y)
+
+# 2, 4 and 6: alternate the hold releases, starting on the right. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((2.625, 9, 8), (4.625, 0, 5), (6.625, 9, 8)):
+    e.line(m, x, m+0.375, y)
+# 12 and 63: carry the right-hand slide releases to the next slides
+# while the left hand takes the long notes.
+for m in (12.25, 63.875):
+    e.line(m, 11, m+0.25, 11)
+# 17 and 19: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x in ((17.25, 0), (19.25, 11)):
+    e.line(m, x, m+0.25, x)
+# 26, 61 and 66: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((26.875, 12, 9), (61, 11, 8), (61.5, 0, 4), (66.25, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 34, 58 and 75: sustain the slide releases over the offbeats on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((34.875, 9, 12), (58.875, 9, 12), (75.875, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 37 and 69: alternate the flicks, starting on the left. Leave the
+# ground notes to the opposite hand.
+for m, x in ((37, 0), (69, 9)):
+    e.line(m, x, m+0.25, x)
 save(e, 580, 28)

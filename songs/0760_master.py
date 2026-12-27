@@ -164,4 +164,30 @@ e.kind(96.25, 4, 'CHR')
 e.clear(103, 105)
 e.add('CHR', 103, 0, 8)
 e.add('CHR', 104.25, 0, 16, air='AIR')
+
+# 28 and 33: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((28.75, 11, 11), (33, 0, 3)):
+    e.line(m, x, m+0.25, y)
+# 41-44 and 89: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((41.375, 12, 11), (42.125, 12, 8), (43.375, 0, 1), (44.125, 0, 4), (89.25, 4, 0)):
+    e.line(m, x, m+0.25, y)
+# 44: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(44.75, 0, 45.125, 0)
+# 65, 67 and 69: hold both flicks up to the next chord.
+for m, x, y in ((65, 0, 1), (65, 8, 12), (67, 0, 1), (67, 8, 11), (69, 0, 0), (69, 8, 11)):
+    e.line(m, x, m+0.5, y)
+# 80: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(80, 8, 80.5, 11)
+# 84: carry the paired slide releases over the gap to the two new
+# heads.
+e.line(84.5, 0, 85, 0)
+e.line(84.5, 8, 85, 11)
+
+# 40: both left gold hits travel outward in four ticks. The right
+# hand keeps the intervening taps.
+for m in (40.375, 40.625): e.add('FLK', m + 1/96, 1, 4, flick='L')
 save(e, 760, 30)

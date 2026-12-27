@@ -28,4 +28,16 @@ for key in (0, 5, 12):
 for l in e.c.longs:
     if l.tick == e.t(55.25):
         l.ex = True
+
+# 21: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(21, 0, 21.1875)
+e.line(21, 11, 21.1875, 9)
+# 27, 29 and 46: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((27.875, 11, 11), (29.875, 0, 1), (46.25, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 39: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(39, 11, 39.25, 9)
 save(e, 132, 28)

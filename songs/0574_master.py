@@ -64,4 +64,23 @@ for m in (57.25, 57.75):
 e.cut(65.875, 5)
 e.drop(65.984375, 7)
 e.slide((65.875, 5, 6), (65.984375, 7, 2, False), (66, 7, 2))
+
+# 1 and 2: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((1, 0, 4), (1.375, 11, 7), (1.75, 0, 3), (2.125, 9, 7)):
+    e.line(m, x, m+0.25, y)
+# 2: hold both flicks up to the next chord.
+e.line(2.75, 0, 3, 0)
+e.line(2.75, 8, 3, 8)
+# 59 and 61: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((59.75, 0, 0), (61.75, 9, 11)):
+    e.line(m, x, m+0.25, y)
+# 60: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(60, 11, 60.25, 11)
+# 60: alternate the slide releases, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((60.25, 0, 0), (60.5, 11, 9)):
+    e.line(m, x, m+0.25, y)
 save(e, 574, 29)

@@ -65,12 +65,12 @@ e.plates(*ups)
 # 40 and 42: the alternating ups share a wide contact area.
 # Stay in the air through the tremolo. The immediate return
 # and the final speed jump leave no room for a stack of plates.
-# The first four ups per line shape the entrance (reported by
-# compare), with the hand still rising for the first 174 ms.
+# Keep every 43 ms turn in the outline. Mark the midpoint and
+# the release so that each arm motion has a full 261 ms.
 for m, x in ((40.75, 0), (42.75, 8)):
     e.clear(m, m+.25+1/384, ('FLK',))
     e.add('CHR', m, x, 8)
-    via = [(n.tick/384, *span(n.cell, n.width), 5, n.tick-e.t(m) >= 40)
+    via = [(n.tick/384, *span(n.cell, n.width), 5, n.tick == e.t(m+.125))
            for n in e.source.notes if e.t(m) < n.tick < e.t(m+.25)
            and n.trace and n.flick == 'U']
     e.line(m, x, m+.25, via=via)
@@ -79,4 +79,22 @@ for m, x in ((40.75, 0), (42.75, 8)):
 for g in e.source.longs:
     if g.kind == 'GUIDE' and g.tick == e.t(43):
         e.c.crushes.extend(trail(g))
+
+# 4 and 6: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((4.75, 8, 8), (6.75, 0, 4)):
+    e.line(m, x, m+0.125, y)
+# 16 and 20: carry the centre flicks across the gaps to the next taps.
+for m, x, y in ((16, 5, 4), (20, 5, 8)):
+    e.line(m, x, m+0.125, y)
+# 24: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(24.5625, 11, 24.75, 12)
+# 29: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(29.5, 11, 29.6875, 9)
+# 32-36: sustain the slide releases over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((32.375, 11, 9), (33.875, 5, 4), (34.625, 3, 3), (36.125, 12, 9)):
+    e.line(m, x, m+0.125, y)
 save(e, 540, 29)

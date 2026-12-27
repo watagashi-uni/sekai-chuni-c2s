@@ -96,4 +96,31 @@ for m, x in ((100.5, 5), (101, 3), (101.5, 0)):
 e.clear(103.375, 103.5)
 e.slide(*[(103.375 + i/64, 5 if i%2 else 7, 6 if i%2 else 2, i%4 == 0)
           for i in range(9)])
+
+# 7 and 80: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((7, 8, 12), (80, 0, 4), (80.375, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 14: keep the left hand up from the hold release to the next tap while
+# the right follows the long note.
+e.line(14.75, 4, 15.125, 5)
+# 18: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(18.75, 0, 19, 0)
+e.line(18.75, 13, 19)
+# 35, 36 and 39: alternate the flicks, starting on the right. Leave the
+# ground notes to the opposite hand.
+for m, x, y in ((35.75, 9, 12), (36.75, 0, 0), (39.75, 9, 8)):
+    e.line(m, x, m+0.25, y)
+# 38: alternate the flicks over the rests, starting on the right.
+for m, x, y in ((38, 9, 12), (38.25, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 71 and 95: alternate the flicks over the rests, starting on the
+# right.
+for m, x, y in ((71.75, 9, 11), (95.75, 3, 4)):
+    e.line(m, x, m+0.25, y)
+# 75-87: alternate the releases, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x, y in ((75.25, 0, 0), (79.25, 11, 12), (83.25, 0, 0), (87.25, 11, 12)):
+    e.line(m, x, m+0.375, y)
 save(e, 814, 31)

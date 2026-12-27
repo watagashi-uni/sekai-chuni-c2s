@@ -31,4 +31,31 @@ e.line(33.875, 9, 34.125, 9)
 # Keep their positions and protect each attack with a gold head.
 e.long(61 + 104/384, 5).ex = True
 e.long(69 + 104/384, 5).ex = True
+
+# 9: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(9, 8, 9.375, 12)
+# 25: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(25, 0, 25.375, 0)
+# 29 and 62: carry the left-hand flicks to the next taps while the
+# right hand takes the long notes.
+for m, x, y in ((29.25, 0, 4), (62.25, 0, 3)):
+    e.line(m, x, m+0.25, y)
+# 34 and 67: carry the left-hand slide releases to the next taps while
+# the right hand takes the long notes.
+for m in (34.25, 67.25):
+    e.line(m, 0, m+0.25, 3)
+# 37 and 70: carry the left-hand flicks to the next slides while the
+# right hand takes the offbeats.
+for m in (37, 70):
+    e.line(m, 0, m+0.25, 0)
+# 54, 56 and 77: hold both lifts up to the next chord.
+for m, x, y in ((54.75, 0, 3), (54.75, 8, 11), (56.75, 3, 1), (56.75, 8, 12), (77, 0, 1), (77, 8, 13)):
+    e.line(m, x, m+0.25, y)
+
+# 61 and 69: carry both edge hits into the centre one after another.
+# Mirror the hands on the repeat and lift on the original tips.
+for m, x, y in ((61, 11, 5), (61.25, 0, 5), (69, 0, 5), (69.25, 11, 5)):
+    e.lead_in(m, x, 8, y)
 save(e, 710, 28)

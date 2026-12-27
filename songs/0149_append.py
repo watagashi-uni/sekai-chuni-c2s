@@ -26,4 +26,11 @@ for l in flashes:
             frames[t] = x, w
     for side in ((0, 1) if max(w for x, w in frames.values()) > 2 else (.5,)):
         e.draw(*((t/384, x + side*w) for t, (x, w) in frames.items()), color='YEL')
+
+# 38: sustain the central slide release over the rest and land on the
+# tap.
+e.line(38, 7, 38.5, 7)
+# 46: sustain the central slide release over the rest and land on the
+# hold.
+e.line(46, 7, 46.25, 5)
 save(e, 149, 24)

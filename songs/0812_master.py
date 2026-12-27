@@ -62,4 +62,27 @@ for m, xs in ((51.5, (1, 3, 5)), (52.5, (13, 12, 9))):
     e.line(m+.25, xs[1], m+.5, xs[2])
 # 75: the last taps lift and do not come down again.
 for x in (1, 13): e.line(75.75, x, 76)
+
+# 11: keep the right hand up from the flick to the next slide while the
+# left takes the intervening tap.
+e.line(11.25, 11, 11.5, 11)
+# 11 and 17: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((11.75, 11, 11), (17.75, 3, 0)):
+    e.line(m, x, m+0.25, y)
+# 20 and 24: carry the left-hand flicks to the next taps while the
+# right hand takes the offbeats.
+for m, x, y in ((20.25, 0, 1), (20.75, 0, 1), (24.25, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 24: carry the right flick straight up to the next tap.
+e.line(24.75, 7, 25, 7)
+# 55 and 63: hold both flicks through the rest. Only the side with a
+# new hit needs to land.
+for m in (55, 63):
+    e.line(m, 0, m+0.1875, 0)
+    e.line(m, 9, m+0.1875)
+# 64 and 65: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((64, 12, 9), (65, 0, 0)):
+    e.line(m, x, m+0.1875, y)
 save(e, 812, 29)

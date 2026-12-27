@@ -21,4 +21,16 @@ for m, x, y, t in ((48, 13, 5, 49+1/12), (50, 1, 9, 51+1/6)):
     e.long(m+.5, x).ex = True
     e.line(m+1/6, x, m+.5)
     e.line(m+1/6, y, t, y)
+
+# 29-35: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((29.75, 12, 8), (30, 0, 4), (30.25, 12, 8), (33, 0, 4), (35, 12, 8)):
+    e.line(m, x, m+1/6, y)
+# 33, 35 and 41: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((33.25, 12, 8), (35.25, 0, 4), (41, 12, 8), (41.25, 0, 4)):
+    e.line(m, x, m+1/6, y)
+# 40: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(40+2/3, 0, 40+5/6, 4)
 save(e, 156, 29)

@@ -101,11 +101,6 @@ for m, x in ((50.375, 0), (58.375, 11)):
 for m, side in ((51.25, 'L'), (51.75, 'R'), (52.25, 'LR'), (60.25, 'LR')):
     for way in side: e.place(m+4/384, 3 if way == 'L' else 12, 3 if way == 'L' else 11, 2)
 
-# 53 and 61-62: the strips change sides. A trace leads into each
-# new one, so its head takes any touch.
-for m, x in ((53+1/48, 0), (53.5+1/48, 8), (61.5+1/48, 8), (61.875+1/48, 0), (62.25+1/48, 8)):
-    e.long(m, x).ex = True
-
 # 62: two more ups off the floor after the release. The left
 # hand makes the last one while the right one starts its slide.
 e.note(62.625, 3).flick = 'L'
@@ -130,4 +125,41 @@ for m, x, m2, y in ((24.75, 0, 25, 0), (24.75, 9, 25, 12), (38.875, 0, 39.25, 0)
     e.line(m, x, m2, y)
     tip, (t, cell, w) = e.c.lines[-1].points, e.any(m2, y)[:3]
     if tip[-1][1] < cell or sum(tip[-1][1:3]) > cell + w: tip[-1] = (t, cell, w, *tip[-1][3:])
+
+# 21: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(21, 11, 21.25, 11)
+# 24 and 29: carry the left-hand slide releases to the next taps while
+# the right hand takes the offbeats.
+for m in (24.375, 29.25):
+    e.line(m, 0, m+0.25, 4)
+# 25-27 and 65-67: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((25.25, 3, 0), (27.25, 8, 12), (65.25, 1, 0), (65.75, 3, 0), (67.25, 9, 11)):
+    e.line(m, x, m+0.25, y)
+# 25 and 27: alternate the flicks, starting on the left. Leave the
+# ground notes to the opposite hand.
+for m, x, y in ((25.75, 3, 0), (27.75, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 29 and 30: alternate the flicks, starting on the right. Leave the
+# ground notes to the opposite hand.
+for m, x, y in ((29.75, 11, 12), (30.25, 0, 0)):
+    e.line(m, x, m+0.375, y)
+# 30, 31 and 33: carry the right-hand flicks to the next hits while the
+# left hand takes the offbeats.
+for m, x, y in ((30.75, 11, 11), (31.75, 12, 8), (33.625, 11, 12)):
+    e.line(m, x, m+0.25, y)
+
+# 66.375: the gold hit after the left lift sweeps two keys to
+# the right, leaving the next left strike independent.
+e.add('FLK', 66.375 + 1/96, 9, 4, flick='R')
+
+# 53 and 61: one hand stays on the middle strip. The other follows
+# the opening tap along the guides across the field, once at 53.5 and
+# twice at 61.875 and 62.25. Keep the two final releases.
+e.lead_in(53, 11, 8, 0)
+e.lead_in(53.5, 0, 8, 8, tail=True)
+e.lead_in(61.5, 0, 8, 8)
+e.lead_in(61.875, 11, 8, 0, tail=True)
+e.lead_in(62.25, 0, 8, 8, tail=True)
 save(e, 753, 29)

@@ -48,4 +48,19 @@ e.note(91.1875, 5).flick = 'R'
 
 # m102-103. Retain both sudden expansions and both scroll
 # jumps. The two hands are on the ground throughout.
+
+# 15 and 86: bring both hands in from the outer flicks to the narrower
+# chord.
+for m, x, y in ((15.5, 0, 4), (15.5, 11, 8), (86.5, 0, 4), (86.5, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 35: carry the left flick outwards to the next tap.
+e.line(35.75, 0, 36, 0)
+# 60 and 61: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x in ((60.25, 8), (60.5, 4), (61.25, 8), (61.5, 4)):
+    e.line(m, x, m+0.25, x)
+# 72: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(72.25, 0, 72.5)
+e.line(72.25, 11, 72.5, 12)
 save(e, 503, 32)

@@ -19,4 +19,8 @@ for m, x in ((25, 0), (26, 12), (29, 11)):
 e.kind(72, 5, 'CHR')
 e.line(72, 5, 72.25, 0)
 e.line(72, 11, 72.25, 11)
+
+# 37: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(37.5625, 0, 37.8125, 4)
 save(e, 253, 29)

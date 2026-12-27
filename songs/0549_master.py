@@ -54,4 +54,26 @@ e.long(68, 12).air = 'AUR'
 e.air(84, 7, '')
 e.drop(84.75, 7)
 e.c.crushes.extend(trail(next(l for l in source.longs if l.tick == e.t(84.75))))
+
+# 2 and 4: hold both flicks through the rest. Only the side with a new
+# hit needs to land.
+for m, x, y in ((2.25, 1, None), (2.25, 12, 8), (4.25, 1, 5), (4.25, 12, None)):
+    e.line(m, x, m+0.1875, y)
+# 10, 15, 19 and 74: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x in ((10.875, 11), (15.375, 9), (19.125, 0), (74.375, 9)):
+    e.line(m, x, m+0.25, x)
+# 49: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(49.875, 8, 50.125, 12)
+# 51: bring both hands in from the outer flicks to the narrower chord.
+e.line(51.75, 1, 52, 4)
+e.line(51.75, 12, 52, 9)
+
+# 62-63: change hands on the three broad starts beyond the
+# narrow tips. The last one contracts to the centre for the up.
+for m, x in ((62, 0), (62.5, 5), (63, 0)): e.handoff(m, x, 11)
+# 66: all four wedges come back to the middle. Strike the free
+# side on each change and carry the final wedge into the lift.
+for m, x in ((66, 9), (66.125, 0), (66.25, 9)): e.handoff(m, x, 7)
 save(e, 549, 31)

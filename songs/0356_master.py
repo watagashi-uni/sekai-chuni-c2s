@@ -31,4 +31,8 @@ for m, x in ((45, 8), (45.1875, 0)):
     arm = e.long(m, x)
     arm.points[:1] = [(arm.tick, x, 8, True), (arm.tick+2, 0, 16, False)]
 e.long(45.1875, 0).ex = True
+
+# 45: open out from the paired slide releases to the next chord.
+e.line(45.375, 0, 45.625, 0)
+e.line(45.375, 8, 45.625, 12)
 save(e, 356, 29)

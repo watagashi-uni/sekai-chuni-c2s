@@ -119,6 +119,14 @@ def diagonal_links(chart):
     for b in chart.longs:
         if b.kind == 'SLD': starts.setdefault(b.tick, []).append(b)
     anchors = {l.points[0][:3] for l in chart.lines}
+    landings = {}
+    strikes = {(n.tick, n.cell, n.width) for n in chart.notes if n.kind in ('TAP', 'CHR')}
+    for l in chart.lines:
+        t, x, w = l.points[-1][:3]
+        # A tap beside the handoff can already be the landing
+        # (一千光年 MASTER m71). It leaves the strip continuous.
+        if (t, x, w) in strikes: continue
+        landings.setdefault(t, []).append((x, w))
     for a in chart.longs:
         if a.kind != 'SLD' or a.air or a.points[-1][:3] in anchors: continue
         t, x, w, _ = a.points[-1]
@@ -126,6 +134,12 @@ def diagonal_links(chart):
             if b.points[0][:3] in anchors: continue
             _, y, v, _ = b.points[0]
             if min(x+w, y+v) != max(x, y): continue
+            # The hand coming down from an AIR line gets its own
+            # head, even when the other hand arrives alongside it.
+            if any(min(y+v, p+q) - max(y, p) >= min(v, q)/2 for p, q in landings.get(t, ())): continue
+            # A staggered pair with a common lifted release starts
+            # on two hands, one of which is still finishing a stroke.
+            if b.air and any(l.air and t < l.tick < l.last == b.last for l in chart.longs): continue
             d = 1 if x < y else -1
             i = moving_part(a.points[::-1], -d)
             j = moving_part(b.points, d)
@@ -163,6 +177,11 @@ RAPID_LIFT = 'AIR followed by three rapid taps within its span'
 
 def doubled(chart):
     """Possible leftovers of a sweep already rewritten by hand."""
+    paths = set()
+    for l in chart.longs:
+        path = l.kind, tuple(l.points)
+        if path in paths: yield l.tick, f'duplicate {l.kind} path on the same keys'
+        paths.add(path)
     taps = sorted((n for n in chart.notes if n.kind in ('TAP', 'CHR')), key=lambda n: n.tick)
     holds = [l for l in chart.longs if l.kind == 'HLD']
     for slide in chart.longs:
@@ -204,6 +223,27 @@ def rapid_lifts(chart):
             yield t
 
 
+def symmetric_turns(chart):
+    """One centre flick between two mirrored pairs. Two hands
+    moving in opposite directions on the same row can leave their
+    combined centre still (混沌ブギ APPEND m74)."""
+    rows = {}
+    for n in chart.notes:
+        if n.kind == 'FLK': rows.setdefault(n.tick, []).append(n)
+
+    def pair(row):
+        if len(row) != 2: return False
+        a, b = sorted(row, key=lambda n: n.cell)
+        return a.width == b.width and a.cell + a.width <= 8 and a.cell + b.cell + b.width == 16
+
+    ticks = sorted(rows)
+    for a, t, b in zip(ticks, ticks[1:], ticks[2:]):
+        if len(rows[t]) != 1 or not pair(rows[a]) or not pair(rows[b]): continue
+        f = rows[t][0]
+        if 2*f.cell + f.width == 16 and chart.seconds(b) - chart.seconds(a) < .2:
+            yield t
+
+
 def check(chart):
     found = []
     at = lambda t: f'{t // RES}:{t % RES:03d}'
@@ -216,6 +256,7 @@ def check(chart):
             if not (left >= 0 and width > 0 and left + width <= 16 + 1e-6):
                 say(t, f'{l.kind} point outside the slider at {left:g}+{width:g}')
     for t in rapid_lifts(chart): say(t, RAPID_LIFT)
+    for t in symmetric_turns(chart): say(t, 'central FLK between mirrored pairs may read no motion')
     for a, b in slide_links(chart):
         say(b.tick, f'SLIDE starts on a SLIDE tail after {S(b.tick) - S(a.last):.3f}s')
     for a, b, *_ in diagonal_links(chart):
@@ -248,8 +289,15 @@ def check(chart):
         else:
             attached = True
         if not attached: say(t, f'AIR line has no matching {line.target} at {x}-{x+w}')
-        for a, b in zip(line.points, line.points[1:]):
-            if b[4] and S(b[0]) - S(line.points[0][0]) < AIR_SECONDS: say(a[0], f'AIR line of {S(b[0]) - S(line.points[0][0]):.2f}s')
+        # Check the interval since the last gesture, ignoring hidden
+        # bends. A long ASD can still end in a burst of actions.
+        previous = t
+        for q in line.points[1:]:
+            if not q[4]: continue
+            gap = S(q[0]) - S(previous)
+            if gap < AIR_SECONDS - 1e-9:
+                say(previous, f'AIR line of {gap:.3f}s between actions')
+            previous = q[0]
     up = [(l.points[0][0], l.points[-1][0], l.points[0][1], sum(l.points[0][1:3])) for l in chart.lines]
     moved = {n.tick + k for n in chart.notes if n.air for k in range(-2, 8)} | {l.last + k for l in chart.longs if l.air for k in range(-2, 8)}
     moved |= {q[0] + k for l in chart.lines for q in l.points if q[4] for k in range(-2, 8)}
@@ -327,7 +375,13 @@ def check(chart):
     for n in chart.notes:
         if n.kind in ('TAP', 'CHR') and (n.cell, n.cell + n.width) in ends.get(n.tick, ()):
             say(n.tick, f'{n.kind} {n.cell}-{n.cell + n.width} on the end of a long note')
-        if n.kind == 'FLK' and any(-4 <= n.tick - l.last <= 10 and tuple(l.points[-1][1:3]) == (n.cell, n.width) for l in chart.longs): say(n.tick, f'FLK {n.cell}-{n.cell + n.width} on the end of a long note')
+        if n.kind != 'FLK': continue
+        # A centre flick can lie across two different releases. Check
+        # their union on this beat only. Later strokes can be independent.
+        tails = ends.get(n.tick, ())
+        covered = tails and all(any(a <= x < b for a, b in tails) for x in range(n.cell, n.cell + n.width))
+        if covered or any(-4 <= n.tick - l.last <= 10 and l.points[-1][1:3] == (n.cell, n.width) for l in chart.longs):
+            say(n.tick, f'FLK {n.cell}-{n.cell + n.width} on the end of a long note')
     # One hand alone under a line: how far it has to leap.
     for a, b, c, d in up:
         rows = [(t, min(x[0] for x in heads[t]), max(x[1] for x in heads[t])) for t in sorted(heads) if a < t < b]
@@ -335,7 +389,13 @@ def check(chart):
             gap = max(q[1] - p[2], p[1] - q[2], 0)
             for seconds, keys in LEAP:
                 if S(q[0]) - S(p[0]) < seconds and gap > keys: say(q[0], f'one hand leaps {gap} keys in {S(q[0]) - S(p[0]):.3f}s under an AIR line'); break
-    from draft import rushed
+    from draft import centred_pulses, flick_heads, rushed, slide_pickups
+    for l, _, _ in centred_pulses(chart):
+        say(l.tick, 'rounding moves the SLIDE centre across a plain strike')
+    for l, f in flick_heads(chart):
+        say(l.tick, f'plain {l.kind} head on a FLK path after {S(l.tick) - S(f.tick):.3f}s')
+    for n, cell, gap in slide_pickups(chart):
+        say(n.tick, f'SLIDE enters key {cell} {gap:.3f}s before a plain {n.kind}')
     for t, what in rushed(chart): say(t, f'{what} ends in the air while the scroll is fast: it rushes into the face')
     return sorted(set(found))
 

@@ -39,13 +39,10 @@ for m, key in ((51, 2), (55, 10), (59, 6), (63, 6)):
 for m in (67.875, 80.75):
     for k, a in ((2, 'AUL'), (12, 'AUR')): e.kind(m, k, 'CHR'); e.air(m, k, a)
     e.burst(m)
-# the end: the left hand runs up and stays up over the slide
-# (the run up to it is a SLIDE from the TAP: its last step is the key the line leaves from)
-l = next(l for l in e.c.longs if l.last == e.t(86.96875))
-l.points = l.points[:-1]; l.points[-1] = (*l.points[-1][:3], True)
-e.add('CHR', 86.96875, 9, 2)
-e.line(86.96875, 9, 89, via=[(87.5, 11, 2, 5), (88.2, 13, 3, 6)])
-e.c.lines[-1].points[-1] = (e.t(89), 14, 2, 7.0, True)
+# 86.75-89 (PJSK 85.75-88): the left hand travels through
+# the final trace into a trace-headed slide 52 ms later. Keep
+# the two hands side by side until both reach the left edge.
+# Let finish() fit the rising staircase before joining the turn.
 # 22 and 26 (PJSK 21 and 25): tap once, then sweep out and back.
 # The return starts on a trace beside the other hand's flick. Keep
 # the free-hand crossing at 64 and the one-way stairs at 77 and 83.
@@ -56,4 +53,21 @@ e.swipe(26.8125, 14, 'L')
 e.swipe(64.125, 1, 'R', head='TAP')
 e.swipe(77.75, 13, 'L', head='TAP')
 e.swipe(83.0625, 1, 'R')
+
+# 56: both hands rise on the chord. Land the left on the hold and let
+# the right finish in the air.
+e.line(56.25, 0, 56.4375, 0)
+e.line(56.25, 8, 56.4375)
+
+# 78: finish the descending stair with the left hand and flick the
+# middle key to the right. Reverse hands for the next double.
+e.air(78, 4, 'AUR')
+
+# 34.5: four left brushes, each from a fresh right tap. At 44.25 and
+# 44.75 sweep right from the edge while the other hand holds the wide
+# strip.
+for i in range(4):
+    e.flicks(34.5 + i/8 + 1/32, 1/32, 'LLL')
+for m in (44.25, 44.75):
+    e.flicks(m + 1/24, 1/24, 'RRR')
 save(e, 448, 36)

@@ -38,4 +38,18 @@ next(l for l in e.c.longs if l.tick == e.t(69.25) and l.points[0][2] == 10).ex =
 # 55.5: sweep left through the two intermediate flicks and lift
 # at the edge. Keep the gold attack and the final directional AIR.
 e.swipe(55.5, 12, 'L', head='CHR')
+
+# 11: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(11.75, 12, 12, 12)
+# 12: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(12.75, 0, 13, 4)
+# 44: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(44.25, 0, 44.4375)
+e.line(44.25, 8, 44.4375, 8)
+# 48: open out from the paired flicks to the next chord.
+e.line(48+2/3, 1, 49, 0)
+e.line(48+2/3, 9, 49, 12)
 save(e, 423, 30)

@@ -17,4 +17,19 @@ e.draw(*((a+i/384, x) for i, x in enumerate(crack)), color='YEL')
 for m, x, m2, y in ((12.625, 8, 12.875, 12), (12.875, 0, 13.125, 3), (36.75, 0, 36.9375, 3)):
     e.kind(m, x, 'CHR')
     e.line(m, x, m2, y)
+
+# 1 and 5: bring each raised hand back on its next tap after the gap.
+for m, x, y in ((1.25, 3, 0), (1.75, 8, 11), (5.25, 8, 11), (5.75, 3, 0)):
+    e.line(m, x, m+0.125, y)
+# 32, 36 and 40: bring each raised hand back on its next tap after the
+# gap.
+for m, x, y in ((32.625, 8, 11), (36.5, 0, 0), (36.625, 8, 11), (40.625, 8, 8)):
+    e.line(m, x, m+0.125, y)
+# 45, 49 and 52: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((45, 8, 12), (49, 0, 4), (52.5, 4, 0), (52.75, 8, 12)):
+    e.line(m, x, m+0.125, y)
+# 48: alternate the flicks over the rests, starting on the right.
+for m, x, y in ((48.5, 12, 8), (48.625, 4, 4), (48.75, 8, 12)):
+    e.line(m, x, m+0.125, y)
 save(e, 696, 29)

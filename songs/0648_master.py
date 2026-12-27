@@ -56,4 +56,28 @@ e.c.longs.append(Long('SLD', pts, ex=True, air='AIR'))
 # m11-15, 21-23, 31-32, 47-48, 52 and 56: these accents
 # really do cross the held strips. m49, 51 and 54 pair
 # the side lift with separate flick traces, not extra ups.
+
+# 11 and 24: carry the right-hand slide releases to the next taps while
+# the left hand takes the long notes.
+for m, x, y in ((11.625, 12, 13), (24.25, 12, 11)):
+    e.line(m, x, m+0.25, y)
+# 13: the paired slide releases lead to a single wide hit. Keep both
+# hands up to that beat.
+e.line(13+2/3, 3, 13+5/6)
+e.line(13+2/3, 8, 13+5/6, 8)
+# 14: carry the paired slide releases over the gap to the two new
+# heads.
+e.line(14+2/3, 5, 14.875, 3)
+e.line(14+2/3, 11, 14.875, 9)
+# 16 and 63: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((16.75, 0, 1), (16.75, 11, 9), (63.375, 0, 0), (63.375, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 33: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(33, 0, 33+5/24, 3)
+# 47: both hands rise on the chord. Land the left on the slide and let
+# the right finish in the air.
+e.line(47.875, 0, 48.125, 5)
+e.line(47.875, 9, 48.125)
 save(e, 648, 31)

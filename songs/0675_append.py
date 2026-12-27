@@ -65,4 +65,34 @@ e.long(44.25, 2).ex = True
 e.swipe(110.28125, 10, 'L')
 e.swipe(110.78125, 2, 'R')
 for x in (1, 5): e.long(110.5, x).ex = True
+
+# 213.125: the same short guide as メモリア 85.375.
+# Follow both traces to the right, clear of the other curve.
+e.carry(213.125, 1, (213.1875, 3, 2), (213.25, 4, 3))
+
+# 41, 42 and 43: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((41.5, 11), (42, 0), (42.5, 8), (43, 0)):
+    e.line(m, x, m+0.25, x)
+# 104, 106 and 112: bring each raised hand back on its next tap after
+# the gap.
+for m, x in ((104.25, 12), (106.25, 0), (112.25, 0)):
+    e.line(m, x, m+0.25, x)
+# 150, 166 and 167: hold both lifts up to the next chord.
+for m, x, y in ((150.25, 4, 0), (150.25, 8, 12), (166.5, 3, 1), (166.5, 11, 9), (166.875, 1, 0),
+                (166.875, 9, 8), (167.25, 0, 0), (167.25, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 170: sustain the central flick over the rest and land on the tap.
+e.line(170.25, 7, 170.5, 8)
+
+# 68.9375 and 85.5: as in the original song, finish the shrinking pulse
+# on the left and the outward sweep on the right with a lift on each
+# tip.
+e.air(68.9375, 0)
+e.air(85.5, 13, 'AUR')
+
+# 110.5: the seven leftward traces brush the third of four holds.
+# Protect it as well as the two trace starts. Keep the far right
+# hold independent and preserve all four release times.
+e.long(110.5, 8).ex = True
 save(e, 675, 37)

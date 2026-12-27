@@ -100,4 +100,9 @@ for key in (4, 6, 9, 12): e.air(57.75, key, 'AIR')
 # 64.125-66: the hold in the middle starts on a trace where both hands are already, on the slides (check.py's
 # note on a long note: PJSK's own, as the scroll slows to the end): ExTAP.
 e.long(64.125, 7).ex = True
+
+# 42, 52 and 53: sustain the slide releases over the long notes on the
+# other side. Land on the next slide for that hand.
+for m, x in ((42, 11), (42.5, 11), (52, 0), (52.5, 0), (53, 0)):
+    e.line(m, x, m+0.25, x)
 save(e, 585, 30)

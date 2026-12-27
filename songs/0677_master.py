@@ -95,4 +95,26 @@ for g in source.longs:
         start_x = {0: 0, 5: 4, 8: 8, 13: 12}[a]
         step = 1 if b > a else -1
         e.slide(*((m + i/16, start_x + step*i, 4) for i in range(5)), ex=m >= 84)
+
+# 32, 40 and 45: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((32.25, 11, 12), (32.5, 0, 0), (40.5, 11, 12), (45.75, 4, 4)):
+    e.line(m, x, m+0.25, y)
+# 38: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(38, 0, 38.25, 0)
+# 38: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(38.5, 12, 38.75, 12)
+# 54 and 62: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x in ((54.5, 0), (62.5, 12)):
+    e.line(m, x, m+0.25, x)
+# 57: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(57, 0, 57.25, 0)
+# 71: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(71.75, 0, 72)
+e.line(71.75, 8, 72, 12)
 save(e, 677, 31)

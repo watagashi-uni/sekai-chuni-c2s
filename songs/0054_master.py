@@ -23,4 +23,16 @@ for m, x, b, y in ((27.5, 12, 27.875, 12),
                    (35.375, 1, 35.625, 5), (35.875, 13, 36.125, 9)):
     e.kind(m, x, 'CHR')
     e.line(m, x, b, y)
+
+# 17, 18 and 30: bring each raised hand back on its next tap after the
+# gap.
+for m, x, y in ((17.125, 12, 11), (18.25, 0, 0), (30.5, 0, 3)):
+    e.line(m, x, m+0.125, y)
+# 30: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(30, 0, 30.125, 3)
+# 30, 38 and 39: sustain the flicks over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((30.25, 12, 9), (38.875, 12, 8), (39.875, 0, 4)):
+    e.line(m, x, m+0.125, y)
 save(e, 54, 29)

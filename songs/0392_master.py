@@ -23,4 +23,16 @@ for m, way, first, keys in (
 # m61-66: hold the far right throughout. The other hand
 # climbs over the opening strip, then repeats the growing gold
 # notes on the left. Keep both the full strip and the overlaps.
+
+# 10 and 14: alternate the flicks over the rests, starting on the left.
+for m, x in ((10.4375, 0), (14.4375, 12)):
+    e.line(m, x, m+0.25, x)
+# 23, 27, 49, 53 and 69: keep both hands up from the flicks to the next
+# pair of hits.
+for m in (23.75, 27.75, 49.75, 53.75, 69.75):
+    e.line(m, 0, m+0.25, 0)
+    e.line(m, 12, m+0.25, 12)
+# 73: the paired flicks lead to a single wide hit. Keep both hands up
+# to that beat.
+e.land_pair(73.75, 0, 12, 74, 4)
 save(e, 392, 30)

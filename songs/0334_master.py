@@ -26,4 +26,14 @@ e.air(28.5, 4, 'AUL')
 
 # m31.125. Both sides of the little braid are played. Keep
 # the two separate paths all the way through the crossings.
+
+# 15: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(15, 12, 15+5/24, 12)
+# 28: keep both hands up from the flicks to the next pair of hits.
+e.line(28.75, 0, 29, 0)
+e.line(28.75, 8, 29, 11)
+# 39: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(39, 0, 39+5/24, 2)
 save(e, 334, 31)

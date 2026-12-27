@@ -142,4 +142,51 @@ e.c.crushes.extend(trail(flash))
 e.swipe(27.375, 1, 'R')
 e.swipe(30.5, 14, 'L', head='CHR')
 
+# 14: carry the right slide release straight up to the next hold.
+e.line(14.75, 14, 15, 13)
+# 18: hold both slide releases up to the next chord.
+e.line(18.5, 1, 18.75, 0)
+e.line(18.5, 12, 18.75, 11)
+# 37 and 64: sustain the flicks over the offbeats on the other side.
+# Land on the next hit for that hand.
+for m, x, y in ((37.75, 12, 9), (64, 11, 8), (64.25, 3, 0)):
+    e.line(m, x, m+0.25, y)
+# 48: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(48.5, 12, 48.75, 8)
+# 56 and 57: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((56, 8, 12), (56.5, 0, 0), (57, 11, 12), (57.5, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 74 and 78: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((74.25, 0, 0), (78.25, 9, 8)):
+    e.line(m, x, m+0.25, y)
+
+# 58.5: retain all four alternating side flicks. At 76.25 the right
+# takes the offbeat after each chord, leaving the left free for the
+# three ups 239 ms apart.
+e.air(58.5, 7, 'AUR')
+e.air(58.625, 0, 'AUL')
+e.air(76.25, 3)
+
+# 44-47: the taps change sides after each new attack in
+# the middle. Bring that hand in to the open side of the tip,
+# freeing the opposite one for its tap. Follow the widening at 46.
+e.long(44, 5).ex = True
+for m, x, w in ((44.375, 5, 2), (44.875, 9, 2), (45.125, 5, 2),
+                (45.375, 9, 2), (45.625, 5, 2), (46, 9, 3),
+                (46.375, 4, 3), (46.625, 9, 3), (46.875, 4, 3)):
+    e.handoff(m, x, w)
+# 48-50: the same exchanges now follow the curves. Keep
+# the left and right edge hits clear through the slowdown.
+e.long(48, 5).ex = True
+for m, x in ((48.375, 3), (48.875, 7), (49.125, 3), (49.375, 12), (49.625, 3)):
+    e.handoff(m, x, 4)
+
+# 62.75: the right hand takes both pairs of quick swipes.
+# The left is free to lift on all three accents, 240 ms
+# apart. Protect the broad middle one from the first brush.
+e.kind(62.75, 0, 'CHR')
+e.air(62.75, 0)
 save(e, 814, 34)

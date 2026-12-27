@@ -44,4 +44,15 @@ for m, m2, pairs in ((35.375, 35.75, ((0, 0), (8, 7))), (49.375, 49.625, ((0, 0)
         # A flick over half the field closes onto the narrow key.
         t, _, _, h, action = e.c.lines[-1].points[-1]
         e.c.lines[-1].points[-1] = (t, *e.any(m2, y)[1:3], h, action)
+
+# 19: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x, y in ((19.125, 0, 4), (19.875, 8, 8)):
+    e.line(m, x, m+0.1875, y)
+# 23: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(23.75, 12, 24, 12)
+# 31: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(31.375, 12, 31.625, 8)
 save(e, 460, 28)

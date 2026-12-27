@@ -58,4 +58,14 @@ for m in (81, 81.375, 83, 83.375):
 # 83.75: the right arc and the central tap lift together. The left
 # pair 0.176 s later belongs to the other hand.
 e.long(83.75, 12, end=True).air = 'AUR'
+
+# 16: open out from the paired slide releases to the next chord.
+e.line(16.5, 3, 16.75, 0)
+e.line(16.5, 8, 16.75, 11)
+# 18: carry the right flick straight up to the next tap.
+e.line(18.75, 12, 19, 11)
+# 22: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(22, 0, 22.25)
+e.line(22, 11, 22.25, 12)
 save(e, 198, 27)

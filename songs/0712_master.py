@@ -57,4 +57,33 @@ left = e.long(104.375, 2, end=True)
 for i, w in enumerate((7, 5, 4), 1):
     left.points.append((e.t(104.375) + i * 16, 0, w, True))
 e.slide((104.375, 8, 8), (104 + 160/384, 7, 6), (104 + 176/384, 5, 6), (104.5, 4, 4), ex=True)
+
+# 5-12 and 17: sustain the flicks over the offbeats on the other side.
+# Land on the next hit for that hand.
+for m, x, y in ((5.75, 11, 11), (7.75, 0, 0), (9.75, 0, 3), (10.25, 11, 8), (12, 8, 9), (17.75, 1, 4)):
+    e.line(m, x, m+0.25, y)
+# 26: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x, y in ((26.25, 3, 0), (26.5, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 32 and 33: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((32.75, 11, 8), (33.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 37, 42 and 45: sustain the flicks over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((37.75, 11, 8), (42.25, 3, 0), (45.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 47: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(47.75, 11, 48, 11)
+# 48, 49 and 50: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((48.25, 3, 3), (48.75, 8, 9), (49.75, 0, 0), (50.25, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 86-94: sustain the flicks over the offbeats on the other side. Land
+# on the next hit for that hand.
+for m, x, y in ((86, 3, 0), (89.25, 0, 4), (89.75, 9, 11), (91.25, 0, 4), (91.75, 0, 0), (93.25, 9, 8),
+                (93.75, 0, 4), (94.25, 9, 8)):
+    e.line(m, x, m+0.25, y)
 save(e, 712, 30)

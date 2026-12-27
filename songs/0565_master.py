@@ -56,4 +56,22 @@ for i, n in enumerate(run):
     elif on and on.tick-n.tick <= 48: way = on.cell-n.cell
     else: way = -1
     n.flick = 'R' if way > 0 else 'L'
+
+# 21: hold both lifts up to the next chord.
+e.line(21, 5, 21.25, 4)
+e.line(21, 8, 21.25, 9)
+# 36: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(36, 11, 36.25, 11)
+# 36: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x, y in ((36.25, 0, 4), (36.5, 11, 8), (36.75, 0, 4)):
+    e.line(m, x, m+0.1875, y)
+# 43 and 47: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((43, 0, 0), (47, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 43 and 47: carry the centre slide releases across the gaps to the
+# next taps.
+for m, x, y in ((43.375, 5, 8), (47.375, 5, 4)):
+    e.line(m, x, m+0.125, y)
 save(e, 565, 28)

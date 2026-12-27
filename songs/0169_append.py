@@ -67,4 +67,21 @@ for g in pjsk.longs:
     assert n.width == w and n.cell == a and not n.air
     e.c.notes.remove(n)
     e.long(g.tick/384, a).ex = True
+
+# 10 and 12: carry the left-hand flicks to the next taps while the
+# right hand takes the long notes.
+for m in (10.5, 12.5):
+    e.line(m, 0, m+0.25, 0)
+# 12 and 71: carry the right-hand flicks to the next taps while the
+# left hand takes the offbeats.
+for m in (12, 71.25):
+    e.line(m, 12, m+0.25, 12)
+# 14, 33 and 50: alternate the slide releases, starting on the right.
+# Leave the long notes to the opposite hand.
+for m, x in ((14.5, 12), (33, 0), (50.25, 11)):
+    e.line(m, x, m+0.25, x)
+# 42 and 59: alternate the flicks, starting on the left. Leave the
+# ground notes to the opposite hand.
+for m, x, y in ((42, 0, 0), (59.25, 11, 12)):
+    e.line(m, x, m+0.375, y)
 save(e, 169, 27)

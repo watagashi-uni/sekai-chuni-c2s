@@ -17,4 +17,11 @@ e.line(47.5, 12, 47.75, 12)
 e.kind(48.5, 5, 'CHR')
 e.line(48.5, 0, 48.75, 7)
 e.line(48.5, 5, 48.75, 13)
+
+# 10: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(10, 0, 10.1875, 4)
+# 15: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(15, 12, 15.1875, 12)
 save(e, 207, 28)

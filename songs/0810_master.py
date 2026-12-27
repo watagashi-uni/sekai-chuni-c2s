@@ -107,7 +107,8 @@ e.c.longs.remove(b)
 
 # 52-57: original taps feed stationary upward traces. Start on the
 # floor, then keep the first up through all further pulses. The
-# opposite hand is still playing taps in 52, 55 and 56.
+# opposite hand plays the stairs or holds a curve. Leave the
+# arm up for 536 ms without three successive 179 ms actions.
 for m, x, w in ((52.75, 11, 5), (55.5, 0, 4), (56.75, 0, 5)):
     e.cut(m, x)
     y, z = (5, 6) if m == 55.5 else (x, w)
@@ -116,7 +117,7 @@ for m, x, w in ((52.75, 11, 5), (55.5, 0, 4), (56.75, 0, 5)):
         e.hold(m, m+.125, x, w)
     else:
         e.slide((m, x, w), (m+.03125, y, z), (m+.125, y, z))
-    e.line(m+.125, y, m+.5, via=[(m+i/8, y, z, 5, True) for i in (2, 3)])
+    e.line(m+.125, y, m+.5)
 # 53 and 57: keep the three separated flicks in sweep order.
 for n in e.c.notes:
     if n.kind == 'FLK' and n.tick//384 in (53, 57):
@@ -135,4 +136,30 @@ e.plates(*[(t, 7, 2, 5) for t in (54.625, 54.75, 54.875)])
 e.cut(62, 1)
 e.clear(62.125, 63.83, keys=(0, 16), kinds=('FLK', 'CHR'))
 e.glide(3, *((62+i/8, x) for i, x in enumerate((1, 4, 7, 9, 12, 9, 7, 4, 1, 4, 7, 9, 12, 9, 7))), air='AIR')
+
+# 2, 72 and 78: sustain the slide releases over the offbeats on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((2, 0, 0), (72.625, 11, 12), (78.625, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 7 and 76: keep both hands up from the lifts to the next pair of hits.
+for m, x, y in ((7.75, 3, 0), (7.75, 11, 12), (76.25, 0, 0), (76.25, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 11 and 63: carry the right slide releases across the gaps to the next
+# taps.
+for m, x, y in ((11.75, 9, 12), (63.75, 7, 7)):
+    e.line(m, x, m+0.25, y)
+# 39: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(39.5, 0, 39.75, 0)
+# 43: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(43.5, 0, 43.75, 4)
+# 73: keep the left hand up from the slide release to the next tap
+# while the right takes the two taps.
+e.line(73.5, 0, 73.875, 4)
+
+# 24.5 and 26.5: press the middle of the chord to sweep out onto the
+# arc. Keep the tap at the opposite edge independent.
+e.lead_in(24.5, 5, 6, 8)
+e.lead_in(26.5, 5, 6, 3)
 save(e, 810, 30)

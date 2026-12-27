@@ -32,4 +32,25 @@ for arm in e.c.longs:
         t = e.t(68.75)
         x = 5 if arm.tick == t else 8
         arm.points[:1] = [(t, x, 3, True), (t+2, *arm.at(t+2), False)]
+
+# 6, 16 and 35: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((6.5, 0, 4), (6.5, 11, 8), (16.75, 3, 0), (16.75, 8, 11), (35.5, 0, 0), (35.5, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 9 and 13: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((9.75, 0, 0), (13.75, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 10, 14 and 26: bring each raised hand back on its next tap after the
+# gap.
+for m, x, y in ((10.75, 8, 11), (14.75, 0, 0), (26.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 27 and 31: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((27.75, 0), (31.75, 12)):
+    e.line(m, x, m+1/6, x)
+# 48 and 52: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((48.75, 0), (52.75, 8)):
+    e.line(m, x, m+0.25, x)
 save(e, 458, 29)

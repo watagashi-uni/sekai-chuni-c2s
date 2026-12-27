@@ -15,4 +15,19 @@ for m in (37, 38):
 # its next note. The other one only taps meanwhile.
 for m, x, y in ((35, 9, 10), (35.25, 4, 5), (35.5, 12, 13)):
     e.line(m, x, m+.25, y)
+
+# 15: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(15.75, 0, 16, 0)
+# 37-38 and 45-46: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((37.125, 8, 8), (37.375, 3, 5), (38.375, 0, 3), (45.125, 3, 3), (45.375, 8, 8),
+                (46.375, 11, 11)):
+    e.line(m, x, m+0.1875, y)
+
+# 54.75: take the three full-width ups left, right, left after the
+# right tap. The same hand gets 214 ms, including the return to the
+# left slide.
+for m in (54.75, 54.8125):
+    e.air(m, 0)
 save(e, 55, 28)

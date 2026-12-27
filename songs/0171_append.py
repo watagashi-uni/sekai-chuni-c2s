@@ -40,4 +40,26 @@ for m, x, w, first, second in ((81, 13, 3, (10, 4), (8, 5)),
 # lift off their holds. Not a FLK on the two ends.
 e.cut(115.5, 8)
 for key in (1, 14): e.long(115.5, key, end=True).air = 'AIR'
+
+# 4, 6 and 90: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((4, 0, 4), (4.5, 12, 8), (6, 0, 3), (6.5, 12, 9), (90.5, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 5: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x, y in ((5, 0, 3), (5.5, 12, 8)):
+    e.line(m, x, m+0.375, y)
+# 24: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(24, 11, 24.25, 12)
+# 26-30: carry the right-hand slide releases to the next taps while the
+# left hand takes the long notes.
+for m, x, y in ((26, 11, 12), (28, 11, 11), (29, 11, 11), (30, 11, 9)):
+    e.line(m, x, m+0.25, y)
+
+# 43 and 51: mirror the side flicks. Both fingers lift together at the
+# edges. On the two inner pairs only the outer key rises, leaving 300
+# ms between lifts for each hand.
+for m, x, way in ((43, 4, 'AUL'), (43.125, 9, 'AUR'), (51, 12, 'AUR'), (51.125, 3, 'AUL')):
+    e.air(m, x, way)
 save(e, 171, 33)

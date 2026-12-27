@@ -116,4 +116,22 @@ for g in e.source.longs:
 for m, x, m2, y in ((50, 1, 50.25, 1), (54, 13, 54.25, 13),
                     (52, 13, 52.25, 13), (52.375, 13, 52.625, 13), (56, 1, 56.25, 1), (56.375, 1, 56.625, 1)):
     e.line(m, x, m2, y)
+
+# 8 and 9: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((8.25, 0, 0), (8.75, 9, 12), (9.25, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 10: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(10, 0, 10.25, 0)
+# 15: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(15.5, 0, 15.75, 0)
+# 19: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(19, 11, 19.1875, 11)
+# 57: both hands rise on the chord. Land the left on the slide and let
+# the right finish in the air.
+e.line(57.375, 0, 57.625, 0)
+e.line(57.375, 8, 57.625)
 save(e, 735, 29)

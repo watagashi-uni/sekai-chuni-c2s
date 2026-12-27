@@ -27,4 +27,13 @@ pts = [(e.t(56), 5, 4, True)]
 for m, cell in ((56.25, 7), (56.5, 5), (56.75, 7)):
     pts += [(e.t(m) - 2, pts[-1][1], 4, False), (e.t(m), cell, 4, True)]
 l.points = pts + [(e.t(57), 7, 4, True)]
+
+# 34 and 35: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((34+23/24, 0), (35+11/24, 11)):
+    e.line(m, x, m+1/6, x)
+
+# 57: the stepped centre strip ends with the right lift.
+# Begin the long sweep on the open left of the new attack.
+e.handoff(57, 0, 7)
 save(e, 187, 30)

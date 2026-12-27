@@ -112,4 +112,43 @@ e.slide((73.75, 0, 16), *((n.tick/384, *span(n.cell, n.width), n.tick == e.t(74)
 # end in PJSK. Draw both edges without adding a third action.
 e.drop(79.5, 7)
 e.c.crushes.extend(trail(next(l for l in source.longs if l.tick == e.t(79.5))))
+
+# 11 and 14: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((11, 12, 13), (14.25, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 17, 19 and 21: bring each raised hand back on its next tap after the
+# gap.
+for m, x, y in ((17.25, 0, 0), (19.25, 0, 4), (21.25, 12, 12)):
+    e.line(m, x, m+0.25, y)
+# 18 and 22: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x in ((18.125, 12), (22.125, 0)):
+    e.line(m, x, m+0.25, x)
+# 33-35 and 41-43: sustain the flicks over the offbeats on the other
+# side. Land on the next slide for that hand.
+for m, x, y in ((33.75, 0, 0), (35.75, 0, 4), (41.75, 13, 8), (43.75, 13, 8)):
+    e.line(m, x, m+0.25, y)
+# 49-54: sustain the flicks over the ground notes on the other side.
+# Land on the next hit for that hand.
+for m, x, y in ((49.25, 5, 0), (49.75, 8, 8), (50.25, 5, 0), (51.75, 0, 0), (53.25, 8, 11),
+                (53.75, 5, 0), (54.25, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 50 and 54: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((50.75, 8), (54.75, 5)):
+    e.line(m, x, m+0.25, x)
+
+# 32.5: the shaking right half has finished. The left takes the
+# broad attack and contracts to the wall under the next letter.
+e.handoff(32.5, 0, 8)
+
+# 52.5-53: eight real starts, 88 ms apart. Enter to the right
+# of the short hold. Each tip leaves eight keys for the next hand.
+# The source flicks up at 53. Let the alternating slides end
+# flat at full width so the last hand can simply release.
+e.handoff(52.5, 9, 4)
+for i in range(1, 8):
+    e.handoff(52.5 + i/16, 0 if i % 2 else 5, 8)
+e.long(53, 7, end=True, slack=0).air = ''
 save(e, 515, 31)

@@ -20,4 +20,19 @@ e.line(24.375, 5, 24+2/3, 0)
 e.line(24.375, 12, 24.75, 7)
 e.line(25.375, 7, 25+2/3, 12)
 e.line(25.375, 0, 25.75, 5)
+
+# 14: carry the left flick outwards to the next tap.
+e.line(14, 0, 14.25, 0)
+# 14: keep the right hand up from the flick to the next hold while the
+# left takes the intervening tap.
+e.line(14.25, 8, 14+2/3, 12)
+# 49 and 57: alternate the flicks over the rests, starting on the left.
+for m, x in ((49.75, 0), (57.25, 11)):
+    e.line(m, x, m+0.25, x)
+# 51: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(51, 0, 51.25, 0)
+# 56 and 58: hold both lifts up to the next chord.
+for m, x, y in ((56.25, 0, 0), (56.25, 12, 12), (58.25, 0, 0), (58.25, 8, 11)):
+    e.line(m, x, m+0.25, y)
 save(e, 320, 29)

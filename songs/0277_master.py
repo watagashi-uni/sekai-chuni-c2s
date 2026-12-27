@@ -34,4 +34,9 @@ for m, a, b, x, y in ((56.5, 0, 4, 4, 12), (80.5, 8, 12, 0, 12),
 # 98: a late three-panel touch on 7-8 can brush lane 9
 # before the last offbeat in the middle.
 e.kind(98.1875, 9, 'CHR')
+
+# 44 and 52: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((44.25, 12), (52.25, 0)):
+    e.line(m, x, m+0.25, x)
 save(e, 277, 29)

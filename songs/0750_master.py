@@ -66,4 +66,40 @@ for x, edge in [(0, 0), (8, 14)]:
     e.line(100.875, x, 102)
     e.c.lines[-1].points[-1] = (e.t(102), edge, 2, 5, True)
 
+
+# 34: the two taps on the right each slide a step to the left.
+# The first goes alongside a separate curve.
+e.flow(34.125, 34.40625)
+
+# 5-10: sustain the flicks over the offbeats on the other side. Land on
+# the next tap for that hand.
+for m, x, y in ((5.25, 11, 8), (6.25, 11, 11), (7.25, 0, 4), (7.75, 11, 8), (9.25, 0, 4),
+                (10.25, 0, 0), (10.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 21-30: sustain the flicks over the long notes on the other side. Land
+# on the next hit for that hand.
+for m, x, y in ((21, 0, 4), (25, 0, 4), (27, 3, 0), (30.625, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 38 and 40: carry the right-hand flicks to the next hits while the
+# left hand takes the long notes.
+for m, x, y in ((38.625, 11, 8), (40.875, 11, 9)):
+    e.line(m, x, m+0.25, y)
+# 40: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(40.125, 0, 40.5, 0)
+# 62: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(62.75, 12, 63, 11)
+# 69, 75 and 77: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((69.625, 11, 8), (75.625, 0, 3), (77.625, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 88, 89 and 90: alternate the flicks, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((88.875, 0, 4), (89.875, 11, 8), (90.875, 0, 4)):
+    e.line(m, x, m+0.25, y)
+
+# 79.125: carry the one-tick gold pickup around the right
+# wall to the up beside the left tap. Lift both hands together.
+e.guide_up(79.125, 5, 79.375)
 save(e, 750, 31)

@@ -165,4 +165,27 @@ e.clear(109.375, 109.41, ('FLK',))
 l = e.long(109, 13)
 pts = steps(109.375, 9)
 l.points.extend(pts[:-1]+[(pts[-1][0], 8, 8, True)])
+
+# 18: hold both slide releases up to the next chord.
+e.line(18.375, 0, 18.75, 0)
+e.line(18.375, 11, 18.75, 11)
+# 26: hold both slide releases up to the next chord.
+e.line(26.375, 0, 26.75, 0)
+e.line(26.375, 9, 26.75, 11)
+# 35, 51 and 59: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((35.5, 0, 0), (35.5, 9, 11), (51.625, 0, 0), (51.625, 11, 12), (59.625, 0, 0),
+                (59.625, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 52 and 60: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((52.625, 12), (60.625, 0)):
+    e.line(m, x, m+0.25, x)
+# 77, 78 and 79: alternate the hold releases, starting on the right.
+# Leave the long notes to the opposite hand.
+for m, x, y in ((77.75, 12, 11), (78.75, 0, 0), (79.75, 12, 9)):
+    e.line(m, x, m+0.25, y)
+# 96: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(96.75, 11, 97, 11)
 save(e, 685, 31)

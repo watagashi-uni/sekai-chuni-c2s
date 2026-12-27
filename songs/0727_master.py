@@ -46,4 +46,17 @@ for m, x in ((39, 1), (41, 12)):
 # 53, 57: the free hand can repeat its up 210 ms before the downbeat.
 e.air(53.625, 8)
 e.air(57.625, 6)
+
+# 21 and 25: hold both flicks up to the next chord.
+for m in (21.75, 25.75):
+    e.line(m, 0, m+0.25, 0)
+    e.line(m, 8, m+0.25, 11)
+# 22 and 26: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((22.8125, 0, 0), (26.8125, 8, 11)):
+    e.line(m, x, m+0.1875, y)
+# 60 and 64: hold both flicks through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((60.75, 0, None), (60.75, 8, 8), (64.75, 0, 4), (64.75, 8, None)):
+    e.line(m, x, m+0.25, y)
 save(e, 727, 30)

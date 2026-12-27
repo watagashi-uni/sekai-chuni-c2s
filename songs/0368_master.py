@@ -60,7 +60,9 @@ e.long(44.5, 11).ex = True
 for m, x, y in ((42.25, 0, 5), (44.25, 11, 11), (55.25, 0, 0),
                 (55.25, 13, 8), (63.25, 0, 0), (63.25, 12, 8)):
     e.line(m, x, m+.25, y)
-e.line(61, 0, 61.25)
+# 61: land in the middle after the widening hits. Leave the outside
+# red tap clear as the hands split again.
+e.line(61, 0, 61.25, 7)
 
 # 68-70: one hand plays four air accents while the other steps
 # back and forth without lifting. Each 56 ms link starts on
@@ -84,4 +86,14 @@ for m, x, a, b, way in ((75.5, 0, 3, 5, 'AUL'), (76, 11, 8, 6, 'AUR')):
     knots = [(e.t(m+.25+i/16), p) for i, p in enumerate((x, a, b, a, x))]
     arm.points.extend(glide_points(knots, 5, set())[1:])
     arm.air = way
+
+# 1: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(1, 12, 1.375, 12)
+# 16: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(16.5, 12, 16.6875, 8)
+# 82: open out from the paired flicks to the next chord.
+e.line(82.25, 0, 82.5, 0)
+e.line(82.25, 8, 82.5, 12)
 save(e, 368, 29)

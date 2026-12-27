@@ -22,4 +22,21 @@ e.air(131.25, 9, '')
 # middle key as the left hand's).
 e.air(139.125, 8, 'AUR')
 # 124-127.75, 65-65.5: runs of flicks one hand makes every 0.233 s keep only their last AIR (draft).
+
+# 26: carry the left slide release straight up to the next tap.
+e.line(26, 0, 26.25, 0)
+# 46 and 47: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((46, 0, 4), (46.5, 12, 8), (47, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 47: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(47.5, 12, 47.75, 8)
+# 89: hold both slide releases up to the next chord.
+e.line(89.5, 0, 90, 0)
+e.line(89.5, 9, 90, 12)
+# 108 and 109: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x in ((108, 0), (108.5, 12), (109, 0), (109.5, 11)):
+    e.line(m, x, m+0.25, x)
 save(e, 162, 36)

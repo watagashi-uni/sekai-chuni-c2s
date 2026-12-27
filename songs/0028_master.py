@@ -20,4 +20,19 @@ e.air(59.875, 6, 'AUL')
 # m52 and 67.5. Keep the short and long shaking slides intact.
 # At 66.6875 the three inward slide tails alternate R-L-R, so
 # all three outward flicks have a free hand.
+
+# 2: carry the left slide release inwards to the next tap.
+e.line(2.4375, 4, 2.625, 5)
+# 19 and 20: alternate the slide releases over the rests, starting on
+# the right.
+for m, x in ((19.0625, 12), (20.0625, 0)):
+    e.line(m, x, m+0.1875, x)
+# 28: keep the left hand up from the flick to the next hold while the
+# right takes the intervening tap.
+e.line(28.875, 4, 29.125, 4)
+# 39: sustain the central slide release over the rest and land on the
+# slide.
+e.line(39+1/6, 7, 39.5, 5)
+# 43: carry the left flick inwards to the next tap.
+e.line(43+11/12, 5, 44.0625, 7)
 save(e, 28, 32)

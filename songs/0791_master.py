@@ -119,4 +119,8 @@ e.plates(*((m, 0, 16, 5) for m in (48.5, 48.75, 49)))
 # the next head of the same hand a beat later.
 for m, x, y in ((30.75, 14, 13), (59.25, 13, 13), (59.5, 2, 8)): e.line(m, x, m + .25, y)
 for m, x in ((31, 13), (59.5, 13)): e.long(m, x).ex = True
+
+# 33: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(33.625, 0, 33.875, 4)
 save(e, 791, 29)

@@ -61,4 +61,18 @@ e.clear(47, 48.375, ('FLK',))
 # the last long, flashing centre passage.
 e.long(53.25, 12).ex = True
 e.line(53, 12, 53.25, 12)
+
+# 16 and 18: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x in ((16.25, 9), (18.25, 3)):
+    e.line(m, x, m+0.25, x)
+# 31: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(31.5, 3, 31.625, 0)
+e.line(31.5, 9, 31.625)
+# 32: hold both flicks up to the next chord.
+e.line(32, 0, 32.125, 3)
+e.line(32, 12, 32.125, 11)
+# 45: carry the right flick straight up to the next slide.
+e.line(45.625, 11, 46, 8)
 save(e, 571, 29)

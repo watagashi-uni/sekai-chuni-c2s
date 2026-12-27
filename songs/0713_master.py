@@ -37,4 +37,13 @@ for x in (0, 11):
 for g in e.source.longs:
     if g.kind == 'GUIDE' and g.tick == e.t(66.5):
         e.c.crushes.extend(trail(Long('GUIDE', g.points[-2:], ex=g.ex)))
+
+# 47, 51 and 57: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((47, 0, 3), (51, 11, 8), (57.125, 0, 0)):
+    e.line(m, x, m+0.1875, y)
+
+# 12.75: start with the left on the first double, then lift right and
+# left on the next two beats as the right slide starts.
+e.air(12.75, 0)
 save(e, 713, 31)

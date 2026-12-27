@@ -61,4 +61,26 @@ e.c.longs.remove(a)
 l = e.long(79.28125, 1)
 l.points.insert(0, (e.t(79 + 17/64), 0, 5, True))
 l.ex = True
+
+# 6 and 7: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x, y in ((6.875, 0, 0), (7.375, 9, 12)):
+    e.line(m, x, m+0.25, y)
+# 18 and 22: carry the right-hand flicks to the next taps while the
+# left hand takes the offbeats.
+for m, x, y in ((18.25, 9, 12), (22.25, 9, 9)):
+    e.line(m, x, m+0.25, y)
+# 20: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(20.75, 0, 21.125, 3)
+# 30: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(30, 0, 30.375, 0)
+# 38-42: sustain the flicks over the long notes on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((38.375, 0, 4), (38.875, 8, 12), (40.375, 11, 8), (41.875, 9, 7), (42.875, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 75: hold both flicks up to the next chord.
+e.line(75.5, 0, 75.75, 0)
+e.line(75.5, 8, 75.75, 11)
 save(e, 569, 30)

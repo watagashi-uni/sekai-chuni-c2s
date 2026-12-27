@@ -118,4 +118,29 @@ e.long(71.375, 6).points.extend([(e.t(72.1875), 3, 5, True), (e.t(72.25), 0, 5, 
 
 # 71: the returning centre slide can brush the next gold left head.
 e.long(71.625, 1).ex = True
+
+# 2 and 6: carry the right-hand slide releases to the next hits while
+# the left hand takes the long notes.
+for m, x, y in ((2.375, 12, 8), (6.375, 12, 9)):
+    e.line(m, x, m+0.25, y)
+# 4, 35 and 63: hold both flicks through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((4.75, 4, None), (4.75, 8, 11), (35.75, 4, None), (35.75, 8, 11), (63.25, 1, 0),
+                (63.25, 9, None)):
+    e.line(m, x, m+0.25, y)
+# 19: hold both slide releases up to the next chord.
+e.line(19.75, 5, 20, 4)
+e.line(19.75, 12, 20, 12)
+# 22: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x, y in ((22.4375, 4, 3), (22.875, 11, 9)):
+    e.line(m, x, m+0.1875, y)
+# 43, 67 and 70: sustain the flicks over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x in ((43, 11), (67.875, 0), (70.25, 3)):
+    e.line(m, x, m+0.25, x)
+# 56 and 68: alternate the slide releases, starting on the left. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((56.875, 3, 4), (68.125, 11, 11)):
+    e.line(m, x, m+0.25, y)
 save(e, 733, 30)

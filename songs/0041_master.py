@@ -44,4 +44,15 @@ e.line(21, 0, 21.25)
 e.line(21, 12, 21.25, 12)
 e.line(38.75, 0, 39, 0)
 e.line(38.75, 8, 39, 5)
+
+# 14: carry the left flick inwards to the next tap.
+e.line(14.9375, 0, 15.125, 4)
+# 25: carry the right flick straight up to the next tap.
+e.line(25, 11, 25.25, 12)
+# 35: keep the right hand up from the flick to the next slide while the
+# left takes the intervening tap.
+e.line(35.25, 8, 35.4375, 12)
+# 52: carry both flicks to the right in parallel across the rest.
+e.line(52.5, 1, 53, 5)
+e.line(52.5, 9, 53, 12)
 save(e, 41, 27)

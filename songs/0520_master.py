@@ -50,4 +50,27 @@ e.hold(98.5, 99, 8, 8, air='AIR')
 e.clear(108.25, 109, ('FLK',))
 e.glide(3, *((108.25 + i/8, 5 if i%2 else 8) for i in range(6)), ex=True)
 
+# 9, 82 and 90: alternate the flicks, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x in ((9, 0), (82, 11), (90, 0)):
+    e.line(m, x, m+0.25, x)
+# 20, 55 and 95: bring each raised hand back on its next tap after the
+# gap.
+for m, x, y in ((20, 12, 9), (55, 0, 0), (55.5, 11, 11), (95, 11, 11), (95.5, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 26, 28 and 32: hold both lifts through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((26, 0, None), (26, 11, 8), (28, 0, 3), (28, 13, None), (32, 0, 4), (32, 12, None)):
+    e.line(m, x, m+0.25, y)
+# 27 and 29: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x, y in ((27, 0, 3), (29, 11, 11)):
+    e.line(m, x, m+0.375, y)
+# 30: bring both hands in from the outer lifts to the narrower chord.
+e.line(30, 0, 30.375, 4)
+e.line(30, 11, 30.375, 9)
+# 54: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x in ((54, 0), (54.25, 11)):
+    e.line(m, x, m+0.25, x)
 save(e, 520, 30)

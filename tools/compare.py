@@ -1,7 +1,7 @@
 """A c2s chart beside the PJSK chart it is made from, and beside the game's own
 chart of the song.
 
-  compare.py append.json ours.c2s [official.c2s --offset 2] [--from 85 --to 110] [--flick-taps] [--lifts]
+  compare.py append.json ours.c2s [official.c2s --offset 2] [--from 85 --to 110] [--flick-taps] [--lifts] [--swipes] [--handoffs]
 
 First every PJSK note nothing in ours is hit for: a key that went missing, or
 one changed on purpose (say so in songs/<name>.py). Every long note that ours
@@ -17,7 +17,9 @@ import argparse
 from bisect import bisect_left, bisect_right
 from collections import Counter
 from c2s import RES, Long, load_c2s, load_pjsk
-from draft import SLACK, FLK_SECONDS, SWEEP_SECONDS, SWEPT_SECONDS, over, span, sweep_paths, sweep_relays, tail_traces
+from draft import (SLACK, FLK_SECONDS, LINE_SECONDS, RUN_SECONDS, SWEEP_SECONDS, SWEPT_SECONDS,
+                   STEP, guided_swipes, hold_restrikes, late_branches, over, path, shared_heads, span,
+                   sweep_paths, sweep_relays, tail_traces, trace_pickups)
 from settings import early_master
 
 
@@ -31,7 +33,8 @@ def hit(c):
 
 def missing(p, c, slack=5):
     """[(tick, cell, width, what)] of PJSK notes with nothing of c on them.
-    A trace along a long note is the hand that is there already."""
+    A trace along a long note is the hand that is there already.
+    A trace head on the same strip can also start by contact."""
     at = {}
     for h in hit(c):
         for t in range(h[0] - slack, h[0] + slack + 1): at.setdefault(t, []).append(h)
@@ -43,8 +46,13 @@ def missing(p, c, slack=5):
         if covered(n.tick, n.cell, n.width) or n.trace and held(n.tick, n.cell, n.width): continue
         out.append((n.tick, n.cell, n.width, ('critical ' if n.crit else '') + ('trace' if n.trace else 'tap') + (' flick' if n.flick else '')))
     for l in p.longs:
-        q = l.points[0]
-        if l.kind != 'GUIDE' and l.head and not covered(*q[:3]): out.append((*q[:3], 'head of a long note'))
+        if l.kind == 'GUIDE' or not l.head: continue
+        t, x, w, _ = l.points[0]
+        if covered(t, x, w): continue
+        # Keep a genuine strike and partial overlaps visible. A
+        # colour change on a held strip needs no second attack.
+        if l.trace_head and any(a.tick < t < a.last and a.at(t) == span(x, w) for a in c.longs): continue
+        out.append((t, x, w, 'head of a long note'))
     return sorted(out)
 
 
@@ -66,6 +74,51 @@ def lost_attacks(p, c):
             yield l.tick, x, w
 
 
+def merged_chords(p, c):
+    """An independent arm of a simultaneous long chord has only
+    a step on the finished path. Ignore trace heads, a branch
+    sharing an attack and exact handoffs at a source release."""
+    rows, ends, starts = {}, {}, {}
+    for l in p.longs:
+        if l.kind == 'GUIDE': continue
+        ends.setdefault(l.last, []).append(span(*l.points[-1][1:3]))
+        if l.head and not l.trace_head and l.last-l.tick >= 2:
+            rows.setdefault(l.tick, []).append(span(*l.points[0][1:3]))
+    for l in c.longs:
+        if l.kind != 'GUIDE': starts.setdefault(l.tick, []).append(l.points[0][1:3])
+    for t, row in rows.items():
+        if len(row) < 2: continue
+        for x, w in row:
+            if all(over(x, w, *k) for k in row): continue
+            if any(over(x, w, *k) for k in starts.get(t, ())): continue
+            if any(x <= a+v and a <= x+w for a, v in ends.get(t, ())): continue
+            if any(l.tick < t < l.last and over(x, w, *l.at(t)) for l in c.longs):
+                yield t, x, w
+
+
+def covered_pickups(p, c):
+    """A real wide attack over an unjudged narrow tip became a step.
+    Another hand might take the open side. Keep continuous steps when
+    the free hand already plays the accents or the whole strip pulses."""
+    tips, steps, heads = {}, set(), {}
+    for l in p.longs:
+        if not l.end and l.kind != 'GUIDE':
+            tips.setdefault(l.last, []).append(span(*l.points[-1][1:3]))
+    for l in c.longs:
+        if l.kind == 'SLD':
+            steps.update(q[:3] for q in l.points[1:-1] if q[3])
+    for t, x, w, kind in c.heads():
+        if kind in ('TAP', 'CHR', 'HLD', 'SLD'): heads.setdefault(t, []).append((x, w))
+    for l in p.longs:
+        if l.kind == 'GUIDE' or not l.head or l.trace_head or l.last-l.tick < 2: continue
+        t, (x, w) = l.tick, span(*l.points[0][1:3])
+        if w < 6 or (t, x, w) not in steps or any(over(x, w, *a) for a in heads.get(t, ())): continue
+        for y, v in tips.get(t, ()):
+            if x <= y and y+v <= x+w and max(y-x, x+w-y-v) >= 2:
+                yield t, x, w, y, v
+                break
+
+
 def relay_taps(p, c):
     """Original taps covered only by a visible step. The path already
     reaches them, but check whether the other hand needs a separate
@@ -82,6 +135,25 @@ def relay_taps(p, c):
         if any(over(x, w, *q) for q in heads.get(n.tick, ())): continue
         if any(over(x, w, *q) for q in steps[n.tick]):
             yield n.tick, x, w
+
+
+def guide_entries(p, c):
+    """Very short guides linking a grounded hit or a held tip to
+    a trace head. A separate FLK can already carry that motion."""
+    guides = [g for g in p.longs if g.kind == 'GUIDE' and g.tick < g.last
+              and p.seconds(g.last)-p.seconds(g.tick) <= SWEEP_SECONDS+1e-9]
+    if not guides: return
+    contacts = {(l.tick, *span(*l.points[0][1:3])) for l in p.longs if l.trace_head and l.kind != 'GUIDE'}
+    heads = contacts & {l.points[0][:3] for l in c.longs}
+    starts = {(n.tick, n.cell, n.width) for n in c.notes if n.kind in ('TAP', 'CHR') and not n.air}
+    starts.update(l.points[-1][:3] for l in c.longs if not l.air)
+    starts.difference_update(l.points[0][:3] for l in c.lines)
+    strikes = sorted(n.tick for n in c.notes)
+    for g in guides:
+        start = g.tick, *span(*g.points[0][1:3])
+        end = g.last, *span(*g.points[-1][1:3])
+        if start in starts and end in heads and bisect_right(strikes, g.tick) == bisect_right(strikes, g.last):
+            yield start, end
 
 
 def trace_restarts(p, c):
@@ -159,11 +231,137 @@ def sweep_landings(p, c):
     return out
 
 
+def source_flicks(p):
+    for n in p.notes:
+        if n.flick: yield n.tick, *span(n.cell, n.width), n.flick, n.trace
+    for l in p.longs:
+        if l.kind != 'GUIDE' and l.flick:
+            yield l.last, *span(*l.points[-1][1:3]), l.flick, False
+
+
+def guide_jumps(p, c):
+    """A slide follows both ends of a guide, but misses a sharp
+    change of position or width. Allow two ticks to make the jump
+    on either side of the beat. Check separately drawn effects."""
+    at = {}
+    for i, l in enumerate(c.longs):
+        if l.kind == 'SLD':
+            for q in l.points:
+                if q[3]: at.setdefault(q[:3], set()).add(i)
+
+    def distance(a, b): return max(abs(a[0]-b[0]), abs(sum(a)-sum(b)))
+
+    def reached(l, q):
+        return any(distance(l.at(t), q[1:3]) < .8 for t in range(q[0]-STEP, q[0]+STEP+1))
+
+    for g in p.longs:
+        if g.kind != 'GUIDE' or g.last-g.tick < 2*STEP: continue
+        if not any(b[0]-a[0] <= STEP and distance(a[1:3], b[1:3]) >= 1
+                   for a, b in zip(g.points, g.points[1:])): continue
+        keys = lambda q: (q[0], *span(*q[1:3]))
+        arms = at.get(keys(g.points[0]), set()) & at.get(keys(g.points[-1]), set())
+        if len(arms) != 1: continue
+        arm = c.longs[next(iter(arms))]
+        pts = path(g)
+        for a, b in zip(pts, pts[1:]):
+            if b[0]-a[0] > STEP or distance(a[1:3], b[1:3]) < 1: continue
+            if not reached(arm, a) or not reached(arm, b):
+                yield a[0], g.tick, g.last
+                break
+
+
+def guide_steps(p, c):
+    """A plain trace just before the last turn of a guide may be
+    counted twice, as a FLK and as the strip it already follows."""
+    guides = {(g.tick, g.last) for g in p.longs if g.kind == 'GUIDE'}
+    if not guides: return
+    dots = {(n.tick, *span(n.cell, n.width)) for n in p.notes if n.trace and not n.flick}
+    strokes = [n for n in c.notes if n.kind == 'FLK' and not n.air and (n.tick, n.cell, n.width) in dots]
+    for l in c.longs:
+        if l.kind != 'SLD' or (l.tick, l.last) not in guides: continue
+        for f in strokes:
+            if not l.tick < f.tick < l.last or c.seconds(l.last)-c.seconds(f.tick) > SWEEP_SECONDS: continue
+            x, w = l.at(f.tick)
+            if min(x+w, f.cell+f.width) - max(x, f.cell) >= .75*f.width:
+                yield f, l
+
+
+def guided_ups(p, c):
+    """An UP trace at the end of a guide was written as a rub.
+    Check whether the incoming hand can follow the guide and lift.
+    A short outgoing sweep may be a better fit on the floor."""
+    ups, strokes = {}, {}
+    for n in p.notes:
+        if n.trace and n.flick == 'U': ups.setdefault(n.tick, []).append(span(n.cell, n.width))
+    if not ups: return
+    lifts = {l.points[0][:3] for l in c.lines}
+    for n in c.notes:
+        if n.kind == 'FLK' and not n.air and n.tick in ups and (n.tick, n.cell, n.width) not in lifts:
+            strokes.setdefault(n.tick, []).append(n)
+    for g in p.longs:
+        if g.kind != 'GUIDE' or p.seconds(g.last)-p.seconds(g.tick) <= SWEEP_SECONDS: continue
+        x, w = span(*g.points[-1][1:3])
+        for t in range(g.last-SLACK, g.last+SLACK+1):
+            for f in strokes.get(t, ()):
+                if any(over(x, w, a, v) and over(a, v, f.cell, f.width) for a, v in ups[t]):
+                    yield g, f
+
+
+def up_rubs(p, c):
+    """A run of FLKs on common keys from repeated upward flicks.
+    See whether the hand can stay up. An intervening tap or a long
+    note may need it on the floor throughout."""
+    ups = {(t, x, w) for t, x, w, way, trace in source_flicks(p) if trace and way == 'U'}
+    if not ups: return
+    strokes = sorted((n for n in c.notes if n.kind == 'FLK'), key=lambda n: n.tick)
+    counts = Counter(n.tick for n in strokes)
+    runs = []
+    run = []
+    for n in strokes:
+        if n.air or counts[n.tick] > 1 or (n.tick, n.cell, n.width) not in ups:
+            run = []
+            continue
+        if (not run or c.seconds(n.tick) - c.seconds(run[-1].tick) > .2
+                or not over(n.cell, n.width, left, right-left)):
+            run = []
+            runs.append(run)
+            left, right = n.cell, n.cell + n.width
+        left, right = max(left, n.cell), min(right, n.cell + n.width)
+        run.append(n)
+    for run in runs:
+        if len(run) >= 4 and c.seconds(run[-1].tick) - c.seconds(run[0].tick) >= LINE_SECONDS:
+            yield run[0].tick, run[-1].tick, len(run)
+
+
+def unlifted_lines(p, c):
+    """Ground pickups without a source flick. AHD continuations
+    and drawn turns are not new pickups. Check repeated ups that
+    begin just after a strike by hand."""
+    flicks = {}
+    for t, x, w, _, _ in source_flicks(p):
+        flicks.setdefault(t, []).append((x, w))
+    for l in c.lines:
+        if l.target not in ('TAP', 'CHR', 'FLK', 'HLD', 'SLD'): continue
+        t, x, w = l.points[0][:3]
+        if not any(over(x, w, a, v) for u in range(t-SLACK, t+SLACK+1)
+                   for a, v in flicks.get(u, ())):
+            yield t, x, w
+
+
 def missing_lifts(p, c):
     """Ordinary flicks, flicked releases and trace flicks on converted
-    tails without a corresponding lift. Review the hand, never auto-add."""
+    tails without a corresponding lift. Check an upward trace even
+    when the unjudged tip became a step. Review the hand, never auto-add."""
     lifts = [(n.tick, n.cell, n.width) for n in c.notes if n.air or n.kind == 'AIR']
     tips = [l.points[-1][:3] for l in c.longs]
+    steps, ends = {}, {}
+    for l in c.longs:
+        if l.kind != 'SLD': continue
+        for t, x, w, visible in l.points[1:-1]:
+            if visible: steps.setdefault(t, []).append((x, w))
+    for l in p.longs:
+        if not l.end and l.kind != 'GUIDE' and l.last in steps:
+            ends.setdefault(l.last, []).append(span(*l.points[-1][1:3]))
     lifts.extend(l.points[-1][:3] for l in c.longs if l.air)
     lifts.extend(l.points[0][:3] for l in c.lines)
     lifts.sort()
@@ -176,12 +374,134 @@ def missing_lifts(p, c):
             i += 1
         return False
 
-    events = [(n.tick, *span(n.cell, n.width), n.flick, n.trace) for n in p.notes if n.flick]
-    events.extend((l.last, *span(*l.points[-1][1:3]), l.flick, False)
-                  for l in p.longs if l.kind != 'GUIDE' and l.flick)
-    for t, x, w, direction, trace in sorted(events):
-        if trace and not touches(tips, t, x, w): continue
+    for t, x, w, direction, trace in sorted(source_flicks(p)):
+        if trace and not touches(tips, t, x, w):
+            if direction != 'U' or not any(a <= x and x+w <= a+v for a, v in ends.get(t, ())): continue
+            if not any(over(x, w, *k) for k in steps[t]): continue
         if not touches(lifts, t, x, w): yield t, x, w, direction
+
+
+def opposed_swipes(p, c):
+    """A plain trace may have acquired an outward arrow against
+    its guide. Use the arriving segment at a turn and skip an
+    ambiguous crossing. Two hands can still trade the swipe."""
+    guides = [g for g in p.longs if g.kind == 'GUIDE']
+    if not guides: return
+    traces = {(n.tick, *span(n.cell, n.width)) for n in p.notes if n.trace and n.flick in ('', 'U')}
+    for f in c.notes:
+        if f.kind != 'FLK' or f.air or (f.tick, f.cell, f.width) not in traces: continue
+        directions = set()
+        for g in guides:
+            if not g.tick < f.tick <= g.last: continue
+            x, w = g.at(f.tick)
+            if abs(x + w/2 - f.cell - f.width/2) > 1: continue
+            prev = max(q[0] for q in g.points if q[0] < f.tick)
+            y, v = g.at(max(prev, f.tick-24))
+            shift = x + w/2 - y - v/2
+            if abs(shift) >= 1 - 1e-9: directions.add('R' if shift > 0 else 'L')
+        if len(directions) == 1 and f.flick not in directions:
+            yield f, directions.pop()
+
+
+def swipe_turns(p, c):
+    """Arrows against a run of three or more moving traces. Keep
+    the incoming direction on the turn itself. A repeated position,
+    a jump or two simultaneous swipes can start a different gesture.
+    A drawn guide has its own check in opposed_swipes()."""
+    dots = {(n.tick, *span(n.cell, n.width)): n.flick for n in p.notes if n.trace and n.flick in ('', 'U')}
+    if not dots: return
+    guides = [l for l in p.longs if l.kind == 'GUIDE']
+    strokes = sorted((n for n in c.notes if n.kind == 'FLK'), key=lambda n: n.tick)
+    counts = Counter(f.tick for f in strokes)
+    mid = lambda f: f.cell + f.width / 2
+    dot = lambda f: dots.get((f.tick, f.cell, f.width))
+    tips = {}
+    for l in c.longs:
+        t, x, w, _ = l.points[0]
+        if l.ex and (t, x, w) in dots: tips.setdefault(t, []).append(x+w/2)
+
+    def guided(f):
+        # A wide trace can straddle the end of one guide and the
+        # beginning of the next (99 Glooms MASTER m14.75).
+        for g in guides:
+            if not g.tick <= f.tick <= g.last: continue
+            x, w = g.at(f.tick)
+            # Fast rows of upward traces can travel inside a
+            # single wide background (ULTIM@TE☆BE∀M!! m105).
+            if dot(f) == 'U' and w >= 3*f.width: continue
+            if min(x+w, f.cell+f.width) - max(x, f.cell) >= min(w, f.width)/2: return True
+        return False
+
+    runs = []
+    run = []
+    for f in strokes:
+        if f.air or counts[f.tick] > 1 or dot(f) is None:
+            run = []
+            continue
+        if (not run or dot(f) != dot(run[-1]) or c.seconds(f.tick) - c.seconds(run[-1].tick) > RUN_SECONDS
+                or not .5 <= abs(mid(f) - mid(run[-1])) <= 6):
+            run = []
+            runs.append(run)
+        run.append(f)
+    for run in runs:
+        if len(run) < 2: continue
+        ways = ['R' if mid(a) < mid(b) else 'L' for a, b in zip(run, run[1:])]
+        if len(run) == 2:
+            # A gold hold can be the last trace of a quick sweep.
+            a, b = run
+            t = b.tick + (b.tick-a.tick)
+            if b.tick-a.tick > 12 or counts[t] or len(tips.get(t, ())) != 1: continue
+            dx = tips[t][0] - mid(b)
+            if not .5 <= abs(dx) <= 5 or dx*(mid(b)-mid(a)) <= 0: continue
+            ways.append(ways[0])
+        for i, f in enumerate(run):
+            j = max(0, i-1)
+            if f.flick == ways[j]: continue
+            continues = j > 0 and ways[j-1] == ways[j] or j+1 < len(ways) and ways[j+1] == ways[j]
+            if continues and not guided(f): yield f, ways[j]
+
+
+def swipe_pauses(p, c):
+    """Two strokes connected by a stationary guide. A hand may
+    be able to hold the outer edge until the return stroke."""
+    flicks = {(n.tick, n.cell, n.width) for n in c.notes if n.kind == 'FLK' and not n.air}
+    if not flicks: return
+    dots = {(n.tick, *span(n.cell, n.width)) for n in p.notes if n.trace and not n.flick}
+    for g in p.longs:
+        if g.kind != 'GUIDE' or len(g.points) < 4 or g.last-g.tick < 8: continue
+        pts = path(g)
+        for a, b, d, e in zip(pts, pts[1:], pts[2:], pts[3:]):
+            if b[1:3] != d[1:3] or a[1:3] == b[1:3] or d[1:3] == e[1:3]: continue
+            if not all(q[:3] in dots and q[:3] in flicks for q in (a, b, d, e)): continue
+            if (c.seconds(d[0])-c.seconds(b[0]) >= RUN_SECONDS
+                    and max(c.seconds(b[0])-c.seconds(a[0]), c.seconds(e[0])-c.seconds(d[0])) < FLK_SECONDS):
+                yield b[0], d[0], b[1], b[2]
+
+
+def narrow_swipes(p, c):
+    """A two-lane critical trace can shrink to a red two-key hit
+    in the middle of a swipe. Check either end of a run too. A
+    real tap or an AIR line landing can be a separate attack."""
+    dots = {(n.tick, *span(n.cell, n.width)) for n in p.notes
+            if n.trace and n.crit and not n.flick and abs(n.width - 8/3) < .01}
+    if not dots: return
+    taps = {}
+    for n in p.notes:
+        if not n.trace: taps.setdefault(n.tick, []).append(span(n.cell, n.width))
+    anchors = {q[:3] for l in c.lines for q in (l.points[0], l.points[-1])}
+    flicks = sorted((n for n in c.notes if n.kind == 'FLK'), key=lambda n: n.tick)
+    times = [c.seconds(n.tick) for n in flicks]
+    for n in c.notes:
+        if n.kind not in ('TAP', 'CHR') or n.width != 2 or n.air: continue
+        key = n.tick, n.cell, n.width
+        if key not in dots or key in anchors: continue
+        if any(over(n.cell, n.width, x, w) for x, w in taps.get(n.tick, ())): continue
+        t = c.seconds(n.tick)
+        for i in range(bisect_right(times, t-RUN_SECONDS), bisect_left(times, t+RUN_SECONDS)):
+            f = flicks[i]
+            if f.tick != n.tick and abs(f.cell + f.width/2 - n.cell - n.width/2) <= 5:
+                yield n
+                break
 
 
 def flick_taps(p, c):
@@ -358,7 +678,9 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('source'); ap.add_argument('ours'); ap.add_argument('official', nargs='?')
     ap.add_argument('--offset', type=int, default=0)
-    ap.add_argument('--lifts', action='store_true', help='review source flicks without a lift')
+    ap.add_argument('--lifts', action='store_true', help='review missing lifts and AIR lines without a source flick')
+    ap.add_argument('--handoffs', action='store_true', help='review wide heads, re-strikes and short guides into trace heads')
+    ap.add_argument('--swipes', action='store_true', help='review FLK directions on guides and trace runs, and narrow traces in swipes')
     ap.add_argument('--flick-taps', action='store_true', help='also list FLKs near ordinary TAPs for manual review')
     ap.add_argument('--from', dest='first', type=int, default=0); ap.add_argument('--to', type=int, default=9999)
     a = ap.parse_args()
@@ -369,17 +691,59 @@ if __name__ == '__main__':
     for t, cell, w, what in gone: print(f'  {t / RES:8.3f}  keys {cell:.0f}-{cell + w - 1:.0f}  {what}')
     for t, x, w in lost_attacks(source, ours):
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  original MASTER long note lost its head')
+    for t, x, w in merged_chords(source, ours):
+        if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  chord head has only a SLIDE step')
     for t, x, w in relay_taps(source, ours):
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  original tap has only a SLIDE step')
+    for n, arms in shared_heads(source, ours):
+        if inside(n.tick / RES): print(f'  {n.tick / RES:8.4f}  {n.kind} {n.cell}+{n.width} duplicates the head of {len(arms)} unjudged arm(s)')
+    for t, start, stop in guide_jumps(source, ours):
+        if inside(t / RES): print(f'  {t / RES:8.4f}  check jump on guide {start / RES:.4f}-{stop / RES:.4f} against SLIDE or drawing')
+    if a.handoffs:
+        for (t, x, w), (u, y, v) in guide_entries(source, ours):
+            if inside(t / RES):
+                print(f'  {t / RES:8.4f}  guide from {x}+{w} into trace head {y}+{v} after {u-t} ticks')
+        for _, h, _ in hold_restrikes(source, ours):
+            t, x, w, _ = h.points[0]
+            if inside(t / RES): print(f'  {t / RES:8.4f}  HOLD {x}+{w} starts on a stationary SLIDE tip')
+        for t, x, w, y, v in covered_pickups(source, ours):
+            if inside(t / RES): print(f'  {t / RES:8.4f}  head {x}+{w} over tip {y}+{v} became a step: check for a hand change')
     if a.lifts:
         for t, x, w, direction in missing_lifts(source, ours):
             if inside(t / RES): print(f'  {t / RES:8.4f}  keys {x}-{x+w-1}  flick {direction} without lift')
+        for g, f in guided_ups(source, ours):
+            if inside(f.tick / RES): print(f'  {f.tick / RES:8.4f}  FLK {f.cell}+{f.width} on an up trace from guide at {g.tick / RES:.4f}')
+        for t, x, w in unlifted_lines(source, ours):
+            if inside(t / RES): print(f'  {t / RES:8.4f}  keys {x}-{x+w-1}  AIR line without a source flick')
+    if a.swipes:
+        for f, l in guide_steps(source, ours):
+            if inside(f.tick / RES): print(f'  {f.tick / RES:8.4f}  FLK on guided SLIDE ending at {l.last / RES:.4f}')
+        for (t, x, w), n, way in guided_swipes(source, ours):
+            if inside(t / RES):
+                what = n.kind if n else 'no separate stroke'
+                print(f'  {t / RES:8.4f}  {what} at {x}+{w} after a short guide {way}')
+        for t, end, count in up_rubs(source, ours):
+            if inside(t / RES): print(f'  {t / RES:8.4f}-{end / RES:.4f}  {count} FLKs from repeated upward traces')
+        for f, way in opposed_swipes(source, ours):
+            if inside(f.tick / RES): print(f'  {f.tick / RES:8.4f}  FLK {f.cell}+{f.width} {f.flick} against guide {way}')
+        for f, way in swipe_turns(source, ours):
+            if inside(f.tick / RES): print(f'  {f.tick / RES:8.4f}  FLK {f.cell}+{f.width} {f.flick} against trace run {way}')
+        for t, u, x, w in swipe_pauses(source, ours):
+            if inside(t / RES): print(f'  {t / RES:8.4f}-{u / RES:.4f}  stationary guide {x}+{w} between two brushes')
+        for n in narrow_swipes(source, ours):
+            if inside(n.tick / RES): print(f'  {n.tick / RES:8.4f}  {n.kind} {n.cell}+{n.width} from a narrow trace beside a FLK')
     if a.flick_taps:
         for f, tap in flick_taps(source, ours):
             if not inside(tap.tick / RES): continue
             dt = ours.seconds(tap.tick) - ours.seconds(f.tick)
             print(f'  {tap.tick / RES:8.4f}  TAP {tap.cell}+{tap.width} near FLK {f.cell}+{f.width} '
                   f'{f.flick} at {f.tick / RES:.4f} ({dt * 1000:.0f} ms)')
+    for l in late_branches(source, ours):
+        t, x, w, _ = l.points[0]
+        if inside(t / RES): print(f'  {t / RES:8.4f}  keys {x}-{x + w - 1}  headless branch starts one tick late')
+    for l in trace_pickups(source, ours):
+        t, x, w, _ = l.points[0]
+        if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  trace starts a plain long note')
     for t, x, w in trace_restarts(source, ours):
         if inside(t / RES): print(f'  {t / RES:8.3f}  keys {x}-{x + w - 1}  trace head after a long note: check for a held path')
     for t, x, w in sweep_restarts(source, ours):

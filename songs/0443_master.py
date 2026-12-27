@@ -42,4 +42,20 @@ for m, x, y in ((45, 0, 0), (53, 12, 11), (91.5, 12, 11), (99.5, 0, 0)):
 # accents comes down on the strip that opens over the whole field.
 e.line(63.25, 0, 63.625, 4)
 e.line(107, 7, 107.5, 7)
+
+# 12-13 and 20-21: sustain the hold releases over the long notes on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((12.25, 0, 4), (12.5, 8, 12), (13, 12, 12), (20.25, 12, 8), (20.5, 4, 0), (21, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 17 and 18: keep both hands up from the slide releases to the next
+# pair of hits.
+for m, x, y in ((17.75, 0, 0), (17.75, 12, 8), (18.75, 0, 0), (18.75, 12, 7)):
+    e.line(m, x, m+0.25, y)
+# 43 and 51: alternate the flicks over the rests, starting on the
+# right.
+for m, x, y in ((43.25, 8, 9), (51.25, 3, 3)):
+    e.line(m, x, m+0.25, y)
+# 47: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(47.5, 8, 47.75, 12)
 save(e, 443, 28)

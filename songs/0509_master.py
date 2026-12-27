@@ -14,13 +14,10 @@ for m, x, direction in ((9.625, 7, 'R'), (62.625, 8, 'R'),
 for m, direction in ((66.625, 'R'), (78.625, 'L'), (83.625, 'R')):
     e.long(m, 8, end=True).air = 'AU' + direction
 
-# m16-17: swipes reach the holds and the two central heads
-# within 22 ms. m19: the gold tap itself starts the right arm.
+# m16: swipes reach the short holds within 22 ms.
+# m19: the gold tap itself starts the right arm.
 for m, x in ((16.53125, 1), (16.71875, 12), (16.90625, 1)):
     e.long(m, x).ex = True
-for l in e.c.longs:
-    if l.tick == e.t(17 + 1/64):
-        l.ex = True
 e.cut(19.5, 9)
 e.long(19.5, 9).ex = True
 
@@ -140,4 +137,36 @@ for m in (4, 74):
     stem.air = tip.air
     e.c.longs.remove(run)
     e.c.longs.remove(tip)
+
+# 6, 7 and 48: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((6.75, 0, 0), (7.25, 11, 11), (7.75, 0, 4), (48.625, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 32: hold both flicks up to the next chord.
+e.line(32, 0, 32.25, 0)
+e.line(32, 8, 32.25, 8)
+# 43 and 44: carry the left-hand flicks to the next holds while the
+# right hand takes the ground notes.
+for m in (43, 44):
+    e.line(m, 0, m+0.25, 0)
+# 69: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x, y in ((69, 8, 11), (69.5, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 73: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((73.5, 0, 0), (73.6875, 9, 8)):
+    e.line(m, x, m+0.1875, y)
+
+# 17: bring the left hold and the right tap together over the broad
+# trace. Each feeds its own half of the opening fan. Keep both
+# outward flicks and the earlier rubs.
+left, right = sorted((l for l in e.c.longs if l.tick == e.t(17)+6),
+                     key=lambda l: l.points[-1][1])
+tip = e.long(17, 0, end=True)
+e.c.longs.remove(tip)
+e.cut(17, 12)
+left.points[:0] = tip.points + [(e.t(17)+3, 3, 5, True)]
+left.ex = tip.ex
+right.points[:0] = [(e.t(17), 11, 5, True), (e.t(17)+3, 8, 5, True)]
+right.ex = False
 save(e, 509, 31)

@@ -119,4 +119,29 @@ for m, x, w in ((71.125, 9, 6), (89.5, 4, 8)):
     arm = next(l for l in e.c.longs if l.last == e.t(m) and l.tick == e.t(m)-(48 if m < 80 else 96))
     end, y, v, _ = arm.points[-1]
     arm.points[-1:] = [(end-2, *arm.at(end-2), False), (end, x, w, True)]
+
+# 7 and 84: carry the left-hand slide releases to the next hits while
+# the right hand takes the ground notes.
+for m in (7.25, 84.75):
+    e.line(m, 4, m+0.25, 0)
+# 7: carry the right slide release outwards to the next hold.
+e.line(7.75, 7, 8, 8)
+# 8: keep the right hand up from the hold release to the next tap while
+# the left follows the long note.
+e.line(8.25, 8, 8.5, 8)
+# 11, 38 and 39: alternate the flicks, starting on the right. Leave the
+# ground notes to the opposite hand.
+for m, x, y in ((11.75, 12, 8), (38.75, 0, 0), (39.25, 12, 12)):
+    e.line(m, x, m+0.375, y)
+# 33: keep the right hand up from the flick to the next slide while the
+# left takes the intervening tap.
+e.line(33.25, 12, 33.5, 9)
+# 33, 39, 53 and 65: keep both hands up from the lifts to the next pair
+# of hits.
+for m, x, y in ((33.75, 3, 4), (33.75, 8, 12), (39.75, 3, 4), (39.75, 9, 8), (53.75, 3, 0),
+                (53.75, 9, 9), (65.75, 0, 0), (65.75, 9, 8)):
+    e.line(m, x, m+0.25, y)
+# 44: keep the right hand up from the flick to the next slide while the
+# left takes the intervening tap.
+e.line(44.75, 8, 45, 8)
 save(e, 729, 29)

@@ -149,4 +149,31 @@ for m, x, y in ((104.625, 0, 8), (105.125, 11, 3), (105.625, 3, 11), (106.125, 8
     e.glide(5, (m, x), (m + .1875, y), (m + .375, x),
             ex=True, air='AIR' if m == 106.125 else '')
 
+# 3-5 and 58-62: carry the right-hand slide releases to the next slides
+# while the left hand takes the long notes.
+for m in (3, 3.5, 5, 5.5, 58.5, 62.5):
+    e.line(m, 9, m+0.25, 9)
+# 6 and 59: keep both hands up from the slide releases to the next pair
+# of hits.
+for m, x, y in ((6, 1, 3), (6, 9, 9), (59, 0, 5), (59, 9, 11)):
+    e.line(m, x, m+0.25, y)
+# 60, 66, 70 and 82: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((60.25, 12, 11), (60.75, 12, 8), (66.5, 0, 0), (70, 0, 0), (70.5, 12, 12),
+                (82.875, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 66: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(66, 11, 66.25, 11)
+# 72: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(72, 11, 72.25, 11)
+# 96: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(96.25, 0, 96.5)
+e.line(96.25, 8, 96.5, 8)
+
+# 81.625: the wide key at the end of the three flicks belongs to the
+# left hand. Put the right lift between the two lefts.
+e.air(81.625, 8, 'AUR')
 save(e, 502, 30)

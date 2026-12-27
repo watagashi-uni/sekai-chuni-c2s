@@ -28,7 +28,11 @@ for l in e.c.longs[:]:
             e.c.longs.remove(l)
 e.cut(6, 7)
 e.cut(9, 7)
-e.kind(3.90625, 11, 'CHR')  # Right swipes onto the two-key tip.
+# The flares at 0.9375 and 2.8125 start with centre traces.
+# At 3.90625 the two-key tip belongs to the rightward brush.
+e.flick(.9375, 7, 'R')
+e.flick(2.8125, 7, 'L')
+e.flick(3.90625, 11, 'R')
 
 # m18.75 and 62-68. These guides begin with taps or plain traces,
 # never flicks. The first pair walks right together and lifts. Later
@@ -198,4 +202,30 @@ rail.points.extend(tail.points)
 rail.air = 'AUL'
 e.c.longs.remove(tail)
 e.cut(102.5, 7)
+
+# 11: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(11.6875, 8, 12, 11)
+# 19: hold both slide releases up to the next chord.
+e.line(19, 5, 19.25, 0)
+e.line(19, 13, 19.25, 13)
+# 33: keep the left hand up from the slide release to the next slide
+# while the right follows the long note.
+e.line(33, 0, 33.1875, 0)
+# 33: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(33.75, 11, 33.9375, 11)
+# 44: open out from the paired flicks to the next chord.
+e.line(44.6875, 3, 44.875, 0)
+e.line(44.6875, 8, 44.875, 11)
+# 62 and 65: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((62.625, 11, 12), (65.125, 0, 0)):
+    e.line(m, x, m+0.1875, y)
+
+# 73-75: enter each of the five spreading strips from its own gold
+# strike. Preserve the intervening left lifts and all five paths
+# after the last trace.
+for i, (x, y) in enumerate(((4, 9), (3, 8), (1, 7), (0, 5), (0, 4))):
+    e.lead_in(73.6875 + 3*i/8, x, 8, y)
 save(e, 813, 33)

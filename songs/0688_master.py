@@ -70,6 +70,9 @@ for m, end in ((64.5, 65), (84.75, 85)):
         for t in range(g.tick + 16, e.t(end) + 1, 16):
             pair = sorted(span(n.cell, n.width) for n in source.notes if n.tick == t and n.trace)
             pts.append((t, *pair[int(g.points[0][1] >= 8)], t == e.t(end)))
+        # 84.75: finish the last zigzag at the wall. Both
+        # strips stay narrow until the two-tick opening at 85.
+        if end == 85: pts.insert(-1, (e.t(end)-2, *pts[-3][1:3], False))
         e.c.longs.append(Long('SLD', pts, ex=True, air='AIR'))
 
 # m65.75 and 67.75. Right takes the full lift while left
@@ -81,4 +84,24 @@ for m, end in ((64.5, 65), (84.75, 85)):
 for m, k in ((90, 3), (90, 12), (95.75, 1), (97.75, 13)):
     e.cut(m, k)
     e.long(m, k).ex = True
+
+# 3: alternate the flicks, starting on the right. Leave the long notes
+# to the opposite hand.
+for m, x in ((3, 12), (3.5, 0)):
+    e.line(m, x, m+0.25, x)
+# 25, 47 and 63: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((25.75, 11, 11), (47, 8, 11), (47.5, 0, 1), (63.25, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 40 and 85: hold both lifts through the rest. Only the side with a new
+# hit needs to land.
+for m, x, y in ((40, 0, None), (40, 8, 8), (85, 0, None), (85, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 56 and 100: hold both flicks up to the next chord.
+for m, x, y in ((56.25, 3, 0), (56.25, 9, 12), (100.75, 0, 3), (100.75, 11, 9)):
+    e.line(m, x, m+0.25, y)
+# 61 and 62: carry the left-hand flicks to the next taps while the
+# right hand takes the offbeats.
+for m in (61.25, 62.25):
+    e.line(m, 0, m+0.375, 4)
 save(e, 688, 32)

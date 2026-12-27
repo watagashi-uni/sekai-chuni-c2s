@@ -85,4 +85,27 @@ e.air(78.625, 0, 'AUL')
 # right half. Swipe towards it from the two left strikes.
 for m in (80.25, 80.5):
     e.note(m+1/48, 3).flick = 'R'
+
+# 6, 66 and 79: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((6, 11), (66.875, 0), (79, 11)):
+    e.line(m, x, m+0.25, x)
+# 18, 69 and 71: hold both lifts up to the next chord.
+for m, x, y in ((18.5, 0, 0), (18.5, 11, 12), (69.25, 0, 0), (69.25, 8, 8), (71.25, 0, 0),
+                (71.25, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 28, 37 and 60: sustain the releases over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((28.875, 13, 8), (37.875, 0, 0), (60.5, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 66: keep the left hand up from the flick to the next slide while the
+# right takes the intervening tap.
+e.line(66.125, 0, 66.375, 0)
+# 77 and 78: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x in ((77.75, 11), (78.75, 0)):
+    e.line(m, x, m+0.25, x)
+# 79: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(79.25, 0, 79.5, 0)
 save(e, 511, 29)

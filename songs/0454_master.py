@@ -93,4 +93,15 @@ for x, nodes in ((0, ((0, 0), (3, 4), (8, 5), (12, 0), (16, 5),
 for g in e.source.longs:
     if g.kind == 'GUIDE' and g.tick == e.t(76):
         e.c.crushes.extend(trail(g))
+
+# 41, 42 and 51: alternate the slide releases, starting on the right.
+# Leave the long notes to the opposite hand.
+for m, x, y in ((41, 12, 12), (41.5, 0, 0), (42, 12, 9), (51, 5, 3)):
+    e.line(m, x, m+0.25, y)
+# 55: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(55.75, 1, 56, 0)
+# 61: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(61.625, 0, 61.875, 0)
 save(e, 454, 29)

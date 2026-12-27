@@ -23,4 +23,23 @@ for m, first, to in ((42.75, (0, 7), 8), (44.75, (9, 7), 0)):
 # wide as they are. 50: the full-width flick up after it stays.
 # (draft: sweeps()). 75.5: the critical trace on the ends of the two held ones is their end, not a key.
 e.cut(75.5, 8)
+
+# 16: carry the left flick outwards to the next tap.
+e.line(16.25, 3, 16.5, 0)
+
+# 55 and 57: one gold tap leads into fifteen traces a few keys apart.
+# Follow all four waves on the floor, showing the original turns.
+# Strike the separate taps with the free hand.
+for m, key, turns in ((55, 11, (2, 4, 6, 8, 10, 12, 14)), (57, 5, (1, 3, 5, 7, 9, 11, 13))):
+    head = e.note(m, key)
+    dots = sorted((n for n in e.c.notes if n.kind == 'FLK' and e.t(m) < n.tick < e.t(m+1)),
+                  key=lambda n: n.tick)
+    assert [n.tick for n in dots] == [e.t(m + i/16) for i in range(1, 16)]
+    e.cut(m, key)
+    e.clear(m, m+1, ('FLK',))
+    e.slide(*((m + i/16, n.cell, n.width, i in (0, 15) or i in turns)
+              for i, n in enumerate([head, *dots])), ex=True)
+# 56: the first wave lands between the two inner keys. Keep
+# their new attacks clear of the returning finger 82 ms later.
+for key in (4, 8): e.long(56, key).ex = True
 save(e, 745, 36)

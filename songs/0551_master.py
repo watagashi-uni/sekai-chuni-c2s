@@ -44,4 +44,16 @@ for x, mid, y in ((0, 3, 4), (9, 8, 8)):
 e.air(62.75, 1, 'AUL')
 e.air(62.75, 12, 'AUR')
 e.air(62.875, 12, 'AUR')
+
+# 12 and 14: carry the right-hand flicks to the next holds while the
+# left hand takes the offbeats.
+for m in (12.6875, 14.6875):
+    e.line(m, 8, m+0.1875, 12)
+# 41: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(41.75, 0, 41.9375, 4)
+# 43 and 44: carry the right-hand flicks to the next taps while the
+# left hand takes the offbeats.
+for m in (43.375, 44.375):
+    e.line(m, 11, m+0.25, 11)
 save(e, 551, 30)

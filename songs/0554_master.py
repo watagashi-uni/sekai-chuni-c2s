@@ -4,6 +4,13 @@ from draft import span, trail
 e = start()
 source = load_pjsk(sys.argv[1])
 
+# 59.5 and 59.75: the two shaking strips have separate gold
+# attacks. The second tap is right where the first shake ends.
+# Protect it while leaving the short gap between the two strips.
+for m, key in ((59.5, 4), (59.75, 0)):
+    e.long(m, key).ex = True
+e.kind(59.75, 12, 'CHR')
+
 def sweep(m, last, x, *, ex=True, air=''):
     a = e.t(m)
     n = e.note(m, x)
@@ -97,4 +104,35 @@ sweep(45.625, 48, 9, ex=False)
 # m50: both leftward sweeps have critical starts.
 e.long(50.5, 6).ex = True
 e.long(50.75, 12).ex = True
+
+# 1: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(1.25, 0, 1.625)
+e.line(1.25, 12, 1.625, 8)
+# 4: carry the right slide release straight up to the next tap.
+e.line(4, 12, 4.25, 12)
+# 4 and 9-11: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((4.875, 12, 12), (9.5, 1, 3), (10.5, 11, 9), (11.5, 1, 3)):
+    e.line(m, x, m+0.25, y)
+# 18: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(18.25, 11, 18.4375, 12)
+# 18: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(18.75, 0, 19.125, 0)
+# 23: the paired slide releases lead to a single wide hit. Keep both
+# hands up to that beat.
+e.land_pair(23.5, 0, 13, 23.75, 4)
+# 30: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(30.25, 0, 30.5, 0)
+# 48: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(48.8125, 11, 49, 11)
+
+# 42: each gold attack jumps straight to one side. Show
+# the right first, then start the left beside the right tip.
+e.long(42, 8).ex = True
+e.handoff(42.125, 0, 8)
 save(e, 554, 31)

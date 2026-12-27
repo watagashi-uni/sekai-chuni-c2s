@@ -63,4 +63,31 @@ for m, x, y in ((51.25, 3, 11), (53.25, 0, None), (55.25, 3, 11), (57.25, 0, 8))
         e.cut(m, y)
         e.long(m, y).ex = True
 e.line(51, 12, 51.25, 12)
+
+# 3 and 7: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((3.75, 0), (7.75, 11)):
+    e.line(m, x, m+0.25, x)
+# 18: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(18.375, 0, 18.625)
+e.line(18.375, 12, 18.625, 8)
+# 23: alternate the flicks, starting on the left. Leave the long notes
+# to the opposite hand.
+for m, x in ((23, 0), (23.5, 11)):
+    e.line(m, x, m+0.25, x)
+# 31, 32, 41 and 78: alternate the flicks, starting on the right. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((31.75, 8, 11), (32.75, 3, 0), (41.5, 8, 11), (78, 0, 0), (78.25, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 46: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(46.75, 0, 47, 0)
+# 59 and 61: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((59, 12, 8), (61, 0, 3)):
+    e.line(m, x, m+0.25, y)
+# 79: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(79, 11, 79.375, 11)
 save(e, 555, 30)

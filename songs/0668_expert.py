@@ -62,4 +62,25 @@ for m in (47, 51, 51.25, 63, 63.25, 76, 76.25, 99, 99.25):
 for k, d in ((4, 'AUL'), (8, 'AUR')):
     e.air(111, k, d)
     e.air(111.5, k, '')
+
+# 17: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(17, 8, 17.5, 8)
+# 26-32: bring each raised hand back on its next tap after the gap.
+for m, x, y in ((26, 11, 8), (26.25, 0, 0), (28, 11, 8), (28.25, 0, 0), (30, 0, 4), (30.25, 11, 11),
+                (32, 0, 4), (32.25, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 54 and 102: alternate the flicks, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((54.5, 4, 4), (102.5, 11, 7)):
+    e.line(m, x, m+0.25, y)
+# 98: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x in ((98.25, 11), (98.5, 0)):
+    e.line(m, x, m+0.25, x)
+# 113, 114 and 116: keep both hands up from the lifts to the next pair
+# of hits.
+for m, x, y in ((113.25, 0, 0), (113.25, 8, 8), (114, 0, 0), (114, 8, 11), (116.875, 0, 3),
+                (116.875, 11, 9)):
+    e.line(m, x, m+0.25, y)
 save(e, 668, 31)

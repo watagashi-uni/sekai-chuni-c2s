@@ -79,4 +79,25 @@ e.cut(83.75, 8)
 for l in e.c.longs:
     if l.tick == e.t(83.75):
         l.points[0] = (l.tick, 5 if l.air == 'AUL' else 8, 3, True)
+
+# 14-17 and 22-26: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((14.25, 11, 11), (15.25, 11, 11), (16.25, 0, 0), (17.25, 0, 3), (22.25, 9, 9),
+                (23.25, 9, 9), (25.25, 1, 0), (26.25, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 14-16 and 22-26: alternate the flicks, starting on the right. Leave
+# the ground notes to the opposite hand.
+for m, x in ((14.75, 11), (16.75, 0), (22.75, 9), (26.75, 0)):
+    e.line(m, x, m+0.25, x)
+# 27 and 29: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((27.25, 0, 0), (29.25, 8, 9)):
+    e.line(m, x, m+0.25, y)
+# 54 and 56: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((54.75, 0, 0), (56.75, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 69: open out from the paired lifts to the next chord.
+e.line(69.5, 5, 69.75, 3)
+e.line(69.5, 8, 69.75, 11)
 save(e, 559, 32)

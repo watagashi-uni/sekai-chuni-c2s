@@ -35,4 +35,21 @@ e.kind(19.375, 0, 'CHR')
 e.line(19.375, 0, 19.625)
 e.line(62, 0, 62.25, 5)
 e.line(66, 12, 66.25, 7)
+
+# 17 and 19: alternate the flicks over the rests, starting on the
+# right.
+for m, x, y in ((17.875, 11, 8), (19.875, 0, 5)):
+    e.line(m, x, m+0.25, y)
+# 62-67: sustain the flicks over the ground notes on the other side.
+# Land on the next tap for that hand.
+for m, x in ((62.25, 11), (63.25, 11), (66.25, 0), (67.25, 0)):
+    e.line(m, x, m+0.25, x)
+# 65, 69 and 71: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((65.25, 11, 11), (69.25, 0, 0), (71.75, 0, 5)):
+    e.line(m, x, m+0.25, y)
+# 72: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(72.375, 5, 72.625)
+e.line(72.375, 13, 72.625, 8)
 save(e, 218, 26)

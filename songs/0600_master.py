@@ -173,4 +173,14 @@ e.air(65.4375, 1, 'AUL')
 e.air(65.6875, 3, 'AUL')
 for m in (65.25, 65.4375, 65.5, 65.6875, 65.75, 65.9375, 66):
     edges(m, m+.06)
+
+# 21 and 25: alternate the slide releases over the rests, starting on
+# the left.
+for m, x in ((21.5, 0), (25, 12)):
+    e.line(m, x, m+0.25, x)
+# 49: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(49, 0, 49.25, 0)
+# 58: carry the left flick straight up to the next slide.
+e.line(58.75, 0, 59, 0)
 save(e, 600, 29)

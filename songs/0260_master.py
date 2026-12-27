@@ -23,4 +23,13 @@ e.air(43.75, 4)
 for m, x in ((47.5, 5), (47.625, 4), (47.75, 3), (47.875, 1)):
     e.air(m, x)
 e.line(48, 8, 48.375)
+
+# 7: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(7, 0, 7.25)
+e.line(7, 8, 7.25, 12)
+# 32-37: sustain the flicks over the ground notes on the other side.
+# Land on the next tap for that hand.
+for m, x in ((32.625, 0), (33.625, 12), (36.625, 12), (37.625, 0)):
+    e.line(m, x, m+0.1875, x)
 save(e, 260, 29)

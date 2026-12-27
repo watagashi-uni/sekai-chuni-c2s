@@ -35,4 +35,20 @@ l.ex, l.air = True, 'AUL'
 for m, k in ((133.5, 12), (134.125, 1), (135.5, 12),
              (137.5, 1), (138.125, 12), (139.5, 1)):
     e.air(m, k)
+
+# 32, 34, 59 and 67: alternate the flicks, starting on the left. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((32.75, 0, 4), (34.75, 11, 8), (59.75, 0, 3), (67.75, 9, 7)):
+    e.line(m, x, m+0.375, y)
+# 52: carry the paired slide releases over the gap to the two new
+# heads.
+e.line(52, 0, 52.5, 0)
+e.line(52, 11, 52.5, 11)
+# 125: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(125.25, 0, 125.75, 3)
+# 135: carry the right flick straight up to the next tap.
+e.line(135.75, 8, 136.125, 9)
+# 139: carry the left flick straight up to the next tap.
+e.line(139.75, 0, 140.125, 0)
 save(e, 708, 30)

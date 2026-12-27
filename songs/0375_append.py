@@ -26,4 +26,12 @@ sweep = e.long(59.40625, 12)
 l.points.append((*sweep.points[0][:3], False))
 l.points.extend(sweep.points[1:])
 e.c.longs.remove(sweep)
+
+# 45: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(45.375, 8, 45.75, 7)
+# 46-50: alternate the flicks, starting on the right. Leave the long
+# notes to the opposite hand.
+for m, x, y in ((46.375, 13, 12), (47.375, 0, 0), (48.375, 13, 12), (49.375, 0, 0), (50.375, 13, 12)):
+    e.line(m, x, m+0.25, y)
 save(e, 375, 28)

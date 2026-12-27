@@ -31,4 +31,19 @@ assert branch.points[-1][1:3] == fan.points[0][1:3] == (12, 4)
 branch.points.extend(fan.points)
 branch.air = fan.air
 e.c.longs.remove(fan)
+
+# 15: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(15, 4, 15.375)
+e.line(15, 8, 15.375, 12)
+# 16: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(16.5, 4, 16.75, 4)
+# 32 and 56: hold both flicks up to the next chord.
+for m, x, y in ((32.75, 0, 4), (32.75, 12, 8), (56.75, 0, 4), (56.75, 12, 12)):
+    e.line(m, x, m+0.25, y)
+
+# 24.75: the last trace of the fan flicks left. Lift on the full-width
+# tip, leaving 400 ms to return to the chord.
+e.air(24.75, 0, 'AUL')
 save(e, 1, 26)

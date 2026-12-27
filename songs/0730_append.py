@@ -42,6 +42,11 @@ for g in fan:
     ts = [g.tick + (g.last - g.tick) * k // 8 for k in range(9)]
     e.draw(*((t / 384, g.at(t)[0] + g.at(t)[1] / 2) for t in ts), color='YEL')
 # 32.25-32.75: a critical slide inside the held one, drawn as black trails on it (draft).
+# 32.25: the up trace on the left and the real gold tap
+# on the right split the full-width step between the hands.
+# Let that tap take the strip while the left hand lifts.
+e.cut(32.25, 11)
+e.lift_step(32.25, 0, 11)
 # 36: both hands flick the full-width critical taps left as a slide with no head in PJSK begins under them
 # and swings left: one hand has to stay on it. The left one (the slide comes its way): no AIR there; the
 # right one goes up. The slide's head is struck with the taps: an ExTAP.
@@ -84,4 +89,25 @@ e.c.longs = [l for l in e.c.longs if not T(59.04) <= l.tick <= T(59.13)]
 for l in pjsk.longs:
     if l.kind != 'GUIDE' and T(59.04) <= l.tick <= T(59.13): e.c.crushes += trail(l, color='YEL')
 # 69-70: a quaver drawn by a guide while the scroll slows: trails (draft).
+
+# 9, 11 and 57: hold both lifts up to the next chord.
+for m, x, y in ((9.75, 0, 0), (9.75, 11, 11), (11.75, 0, 0), (11.75, 11, 11), (57.375, 1, 4),
+                (57.375, 9, 9)):
+    e.line(m, x, m+0.25, y)
+# 15: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(15.75, 12, 15.9375, 8)
+# 34: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(34.875, 12, 35.125, 11)
+
+# 39.4375: follow the four rightward traces from the old hold. Only the
+# outermost tip lifts, 514 ms before the next pair.
+e.air(39.4375, 12, 'AUR')
+
+# 33.375: all three short holds fit under the right hand
+# on the broad strip. Keep the free left hand up until
+# the next edge tap, then take the up at 33.75.
+e.kind(33.375, 0, 'CHR')
+e.line(33.375, 0, 33.625, 0)
 save(e, 730, 30)

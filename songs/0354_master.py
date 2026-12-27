@@ -31,4 +31,17 @@ e.air(84.625, 5, 'AUR')
 
 # m85.875 and 86.0625. Keep all three hits in each group. The
 # last two lifts belong to opposite hands, L-R then R-L.
+
+# 19, 20 and 60: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((19.5, 0, 4), (19.75, 12, 8), (20, 0, 4), (20.25, 12, 8), (60, 0, 4)):
+    e.line(m, x, m+0.1875, y)
+# 29 and 37: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x in ((29.4375, 4), (37.4375, 8)):
+    e.line(m, x, m+0.25, x)
+# 69 and 73: alternate the flicks over the rests, starting on the
+# right.
+for m, x, y in ((69.4375, 8, 8), (73.4375, 0, 4)):
+    e.line(m, x, m+0.1875, y)
 save(e, 354, 32)

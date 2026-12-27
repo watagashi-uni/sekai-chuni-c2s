@@ -57,4 +57,25 @@ for m, m2, pairs in ((8.75, 9, ((0, 0), (9, 11))), (31.875, 32.5, ((0, 0), (8, 1
         # A flick over half the field closes onto the narrow key.
         t, _, _, h, action = e.c.lines[-1].points[-1]
         e.c.lines[-1].points[-1] = (t, *e.any(m2, y)[1:3], h, action)
+
+# 8: both hands rise on the chord. Land the left on the tap and let the
+# right finish in the air.
+e.line(8.25, 0, 8.5, 5)
+e.line(8.25, 12, 8.5)
+# 10: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(10.875, 11, 11, 11)
+# 19, 33 and 35: bring each raised hand back on its next slide after
+# the gap.
+for m, x in ((19.875, 11), (33.5, 12), (35.5, 0)):
+    e.line(m, x, m+0.125, x)
+# 21: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(21.25, 12, 21.5, 12)
+# 21: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(21.75, 12, 21.875, 12)
+# 22: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(22.25, 0, 22.4375, 4)
 save(e, 471, 28)

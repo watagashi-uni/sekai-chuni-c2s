@@ -77,4 +77,35 @@ arm.ex = True
 for m, x, y, m2 in ((16.75, 0, 5, 17), (16.75, 12, 8, 17), (18.75, 0, 0, 19), (18.75, 13, 7, 19),
                     (20.75, 5, 0, 21), (20.75, 8, 12, 21), (28.75, 1, 0, 29), (28.75, 13, 12, 29)):
     e.line(m, x, m2, y)
+
+# 7: both hands rise on the chord. Land the left on the tap and let the
+# right finish in the air.
+e.line(7.75, 3, 8, 1)
+e.line(7.75, 8, 8)
+# 8: carry the paired slide releases over the gap to the two new heads.
+e.line(8.75, 1, 9, 3)
+e.line(8.75, 8, 9, 12)
+# 31 and 37: sustain the slide releases over the long notes on the
+# other side. Land on the next tap for that hand.
+for m, x, y in ((31.75, 9, 12), (37.125, 11, 11), (37.625, 0, 0)):
+    e.line(m, x, m+0.125, y)
+# 33 and 34: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((33.5, 0, 0), (34.5, 12, 11)):
+    e.line(m, x, m+0.125, y)
+# 35: hold both slide releases up to the next chord.
+e.line(35.5, 0, 35.625, 0)
+e.line(35.5, 12, 35.625, 12)
+
+# 8: land into a pair of short outward strokes off one gold key.
+# Repeat from the next two hits. The same fan precedes the roll at 32.
+for m, left, right in ((8, (0, 3), (8, 3)), (8.25, (7, 2), (13, 3)),
+                       (8.5, (1, 3), (7, 2)), (32, (3, 2), (11, 2))):
+    e.add('FLK', m + 1/96, *left, flick='L')
+    e.add('FLK', m + 1/96, *right, flick='R')
+
+# 43.625: keep the central pair under the left hand. Start the
+# widening right strip on the exposed three keys and return to the
+# full fan over two ticks. Both sides lift at 43.75.
+right = e.long(43.625, 10)
+right.points[:1] = [(right.tick, 9, 3, True), (right.tick+2, *right.at(right.tick+2), False)]
 save(e, 716, 29)

@@ -29,4 +29,9 @@ e.place(56.625, 0, 8, 8)
 # 61: the last short guide runs from a tap straight into the final slide.
 # Give its head the same protection as the preceding guided swipes.
 e.long(61, 3).ex = True
+
+# 24 and 48: hold both slide releases through the rest. Only the side
+# with a new hit needs to land.
+for m, x, y in ((24.75, 1, None), (24.75, 9, 12), (48.75, 1, 0), (48.75, 9, None)):
+    e.line(m, x, m+0.25, y)
 save(e, 429, 29)

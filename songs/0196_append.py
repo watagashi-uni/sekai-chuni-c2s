@@ -25,4 +25,9 @@ e.glide(6, (24.625, 1), (24 + 16/24, 2), (24 + 17/24, 3),
 # 24.708: show the crossing trace only on the moving strip.
 straight = e.long(24.5, 8)
 straight.points = [q for q in straight.points if q[0] != e.t(24 + 17/24)]
+
+# 16: bring both hands in from the outer hold releases to the narrower
+# chord.
+e.line(16, 0, 16.125, 4)
+e.line(16, 12, 16.125, 9)
 save(e, 196, 24)

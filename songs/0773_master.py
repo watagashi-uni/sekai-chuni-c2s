@@ -65,4 +65,27 @@ for m, x, a, air in ((58, 8, 8, 'AUR'), (59, 5, 0, 'AUL')):
     e.cut(m, x)
     e.cut(m + .5, a)
     e.c.longs.append(Long('SLD', path(guides[e.t(m)]), air=air))
+
+# 3 and 61: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((3.75, 1, 0), (61.75, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 14, 18, 24 and 80: sustain the flicks over the ground notes on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((14, 0, 0), (18, 12, 12), (24.5, 11, 8), (24.75, 0, 0), (80.5, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 38-48: sustain the flicks over the offbeats on the other side. Land
+# on the next hit for that hand.
+for m, x, y in ((38.25, 1, 3), (39.25, 9, 9), (42.25, 9, 11), (43.25, 1, 1), (46.25, 9, 12),
+                (47.25, 1, 0), (48.5, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 62-67: sustain the flicks over the offbeats on the other side. Land
+# on the next slide for that hand.
+for m, x, y in ((62.25, 1, 3), (63.25, 9, 8), (66.25, 9, 8), (67.25, 1, 3)):
+    e.line(m, x, m+0.25, y)
+# 89, 90 and 91: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((89.5, 0, 0), (89.5, 8, 11), (90.875, 0, 0), (90.875, 8, 8), (91.25, 0, 0),
+                (91.25, 8, 8)):
+    e.line(m, x, m+0.25, y)
 save(e, 773, 30)

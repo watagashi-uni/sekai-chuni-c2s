@@ -63,4 +63,23 @@ for i in range(12):
 # where the wide contact can trigger it ahead of the beat.
 for m in (29, 49, 50):
     for t in (.625, .875): e.kind(m + t, 7, 'CHR')
+
+# 0, 1 and 2: carry the paired flicks over the gap to the two new
+# heads.
+for m, x, y in ((0.625, 3, 0), (0.625, 8, 11), (1.625, 1, 0), (1.625, 8, 9), (2.625, 0, 0),
+                (2.625, 8, 8)):
+    e.line(m, x, m+0.1875, y)
+# 4: hold both flicks up to the next chord.
+e.line(4, 0, 4.125, 1)
+e.line(4, 9, 4.125, 9)
+# 23: open out from the paired lifts to the next chord.
+e.line(23, 5, 23.5, 0)
+e.line(23, 8, 23.5, 9)
+# 37 and 38: alternate the flicks over the rests, starting on the
+# right.
+for m, x, y in ((37.875, 9, 13), (38.875, 1, 0)):
+    e.line(m, x, m+0.125, y)
+# 39: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(39.4375, 5, 39+7/12, 3)
 save(e, 542, 30)

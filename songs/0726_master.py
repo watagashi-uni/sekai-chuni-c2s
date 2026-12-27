@@ -135,4 +135,29 @@ for l in e.c.longs:
 
 # 68: reserve the near side for the independent gold tap on the relay.
 e.place(68.375, 6, 4, 3)
+
+# 2: keep the left hand up from the slide release to the next tap while
+# the right follows the long note.
+e.line(2, 4, 2.25, 3)
+# 9-26: sustain the slide releases over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((9.75, 12, 9), (13.75, 12, 9), (14.875, 0, 0), (18, 11, 12), (22, 11, 8), (25, 0, 3),
+                (26, 12, 11), (26.5, 0, 3)):
+    e.line(m, x, m+0.25, y)
+# 30: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x, y in ((30, 3, 3), (30.25, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 38: alternate the releases, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((38, 4), (38.375, 8)):
+    e.line(m, x, m+0.25, x)
+# 46 and 48: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((46, 8, 8), (48, 5, 0)):
+    e.line(m, x, m+0.25, y)
+# 49 and 50: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((49, 13), (49.5, 5), (50, 13)):
+    e.line(m, x, m+0.25, x)
 save(e, 726, 30)

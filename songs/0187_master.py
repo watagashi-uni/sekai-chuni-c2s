@@ -19,4 +19,9 @@ for i in range(5):
 
 # m39. The two close pairs of ups move in opposite directions
 # with a different hand for each lift. Keep all four.
+
+# 46.875 and 47.875: lift clear of the other hand's broad arc.
+# Return to the same half as that arc recedes. Mirror it a bar later.
+e.line(46.875, 8, 47.125, 8)
+e.line(47.875, 0, 48.125, 0)
 save(e, 187, 31)

@@ -112,4 +112,27 @@ e.air(67.125, 5)
 e.clear(68, 68.5)
 for g in e.source.longs:
     if g.kind == 'GUIDE' and g.tick == e.t(68): e.c.crushes.extend(trail(g))
+
+# 4, 5 and 6: alternate the flicks, starting on the left. Leave the
+# ground notes to the opposite hand.
+for m, x in ((4.25, 0), (5.25, 9), (6.25, 0)):
+    e.line(m, x, m+0.25, x)
+# 4, 5 and 6: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((4.75, 0, 0), (5.75, 9, 12), (6.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 32: hold both slide releases up to the next chord.
+e.line(32.25, 0, 32.5, 3)
+e.line(32.25, 9, 32.5, 12)
+# 37 and 74: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x in ((37.75, 11), (74.25, 0)):
+    e.line(m, x, m+0.25, x)
+# 39 and 75: carry the right-hand flicks to the next hits while the
+# left hand takes the long notes.
+for m in (39.75, 75.75):
+    e.line(m, 9, m+0.25, 12)
+# 45: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(45.75, 8, 46, 9)
 save(e, 636, 30)

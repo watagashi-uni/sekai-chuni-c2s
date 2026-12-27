@@ -133,4 +133,33 @@ for m, x, out in ((81.75, 13, 12), (82.75, 0, 1), (85.75, 5, 4),
     h = e.long(m, x, end=True)
     h.kind = 'SLD'
     h.points.append((e.t(m)+6, out, 3, True))
+
+# 20: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(20.5, 11, 20.875, 12)
+# 25 and 29: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((25.375, 0), (29.375, 12)):
+    e.line(m, x, m+0.25, x)
+# 25 and 29: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((25.625, 12), (29.625, 0)):
+    e.line(m, x, m+0.25, x)
+# 32: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(32.375, 0, 32.875, 4)
+# 40, 41 and 84: alternate the flicks, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((40, 0, 0), (41, 11, 11), (84.5, 0, 3)):
+    e.line(m, x, m+0.25, y)
+# 59: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(59.25, 2, 59.4375)
+e.line(59.25, 9, 59.4375, 8)
+# 60: bring both hands in from the outer lifts to the narrower chord.
+e.line(60.5, 0, 60.6875, 4)
+e.line(60.5, 12, 60.6875, 9)
+# 73: hold both lifts up to the next chord.
+e.line(73, 0, 73.25, 0)
+e.line(73, 8, 73.25, 11)
 save(e, 757, 30)

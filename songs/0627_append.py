@@ -27,4 +27,16 @@ for n in pjsk.notes:
         tap.cell, tap.width = cell, width
         if n.tick == e.t(43.625):
             tap.kind = 'CHR'
+
+# 34, 46 and 50: sustain the flicks over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((34, 12, 11), (46, 8, 12), (50, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 45 and 49: alternate the flicks over the rests, starting on the
+# right.
+for m, x, y in ((45, 8, 11), (49, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 47: keep the right hand up from the flick to the next tap while the
+# left takes the two taps.
+e.line(47.5, 8, 47.875, 8)
 save(e, 627, 29)

@@ -87,4 +87,21 @@ for t, key in ((e.t(70), 7), (e.t(70)+28, 2)):
         if t < n.tick <= t+8 and n.trace:
             l.points.append((n.tick, *span(n.cell, n.width), n.tick == t+8))
 e.clear(70, 70.1, ('FLK',))
+
+# 8-13 and 19: sustain the flicks over the offbeats on the other side.
+# Land on the next hit for that hand.
+for m, x, y in ((8.5, 9, 12), (8.75, 0, 0), (9.5, 8, 12), (13.5, 1, 0), (19.5, 3, 3)):
+    e.line(m, x, m+19/96, y)
+# 10: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(10, 0, 10.25, 4)
+# 14: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(14+67/96, 9, 14.875, 8)
+# 16: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(16+67/96, 0, 16.875, 0)
+# 20: bring both hands in from the outer flicks to the narrower chord.
+e.line(20+67/96, 0, 20.875, 5)
+e.line(20+67/96, 12, 20.875, 8)
 save(e, 433, 31)

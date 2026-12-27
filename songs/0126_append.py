@@ -54,4 +54,13 @@ for m, key in ((42 + 6 / 384, 6), (42 + 54 / 384, 9), (42 + 102 / 384, 11), (42 
 # start where the slide before ends): drawn once each in grey, by their two edges.
 for key in (0, 12):
     e.c.crushes += trail(next(l for l in pjsk.longs if l.kind == 'GUIDE' and l.tick == e.t(42.625) and l.points[0][1] == key))
+
+# 17 and 19: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((17.125, 0, 4), (19.125, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 20: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(20.625, 0, 20.8125, 0)
+e.line(20.625, 12, 20.8125)
 save(e, 126, 29)

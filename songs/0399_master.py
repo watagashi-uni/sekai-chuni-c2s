@@ -20,4 +20,18 @@ e.air(17.9375, 12, 'AUR')
 # ups alternate R-L-R-L, just as the wider ones that follow.
 for i in range(4):
     e.air(25 + i/8, 7)
+
+# 3, 7 and 68: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((3.9375, 8, 8), (7.9375, 5, 4), (68.5, 9, 8)):
+    e.line(m, x, m+0.1875, y)
+# 34: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(34.5, 0, 34.75, 5)
+# 69-74: sustain the flicks over the long notes on the other side. Land
+# on the next hit for that hand.
+for m, x, y in ((69.75, 11, 12), (70.75, 1, 0), (73.75, 1, 0), (74.75, 11, 13)):
+    e.line(m, x, m+0.25, y)
+# 75: carry the left flick straight up to the next hold.
+e.line(75.75, 3, 76.0625, 7)
 save(e, 399, 30)

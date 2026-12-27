@@ -39,4 +39,13 @@ for m, a, b in ((59.5, 11, 8), (60, 0, 3), (60.5, 11, 8)):
     l = e.long(m + 12/384, 7)
     l.points[:0] = [(e.t(m), a, 5, True), (e.t(m) + 6, b, 5, False)]
     l.ex = True
+
+# 7, 21, 24 and 47: keep both hands up from the lifts to the next pair
+# of hits.
+for m, x, y in ((7, 0, 5), (7, 12, 11), (21, 0, 0), (21, 8, 11), (24.75, 3, 0), (24.75, 9, 12),
+                (47.75, 0, 4), (47.75, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 10: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(10, 11, 10.25, 9)
 save(e, 45, 26)

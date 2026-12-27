@@ -40,4 +40,27 @@ e.line(22.5, 3, 22 + 17/24, 0)
 e.line(22.5, 11, 22 + 17/24)
 e.line(26, 0, 26.25, 0)
 e.line(26, 9, 26.25, 11)
+
+# 5: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(5, 8, 5.25, 8)
+# 6: keep the left hand up from the slide release to the next tap while
+# the right takes the intervening tap.
+e.line(6, 4, 6.25, 4)
+# 19: alternate the flicks over the rests, starting on the right.
+for m, x, y in ((19, 8, 12), (19.375, 0, 0), (19.875, 5, 8)):
+    e.line(m, x, m+0.125, y)
+# 30: carry the paired slide releases over the gap to the two new
+# heads.
+e.line(30, 0, 30.25, 0)
+e.line(30, 8, 30.25, 11)
+
+# 6.25 and 7.25: swipe outwards off the landing and its answer
+# on the mirrored guide. The hit stays where the hand comes down.
+for m, x in ((6.25, 0), (7.25, 11)):
+    e.add('FLK', m + 1/96, x, 5, flick='R' if x else 'L')
+
+# 22: the two middle strikes open the heart. Each gold head
+# follows its own half out to the lifted release.
+for x in (7, 8): e.taper(22+1/3, x)
 save(e, 805, 27)

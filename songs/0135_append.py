@@ -14,4 +14,13 @@ e.kind(80.75, 4, 'CHR'); e.place(80.75, 4, 0, 8); e.place(80.75, 11, 8, 8)
 e.air(80.75, 1, 'AUL'); e.air(80.75, 12, 'AUR')
 # the last note: both arms up, a bar of the fading tempo, down
 e.split(92.375, 1); e.air(92.375, 1, 'AUL'); e.air(92.375, 13, 'AUR'); e.burst(92.375)
+
+# 51 and 75: sweep left from the right tap. The opposite side
+# still gets its lift at the end of each three-trace run.
+for m in (51, 75):
+    e.flow(m+.375, m+.5)
+
+# 36 and 86: hold both flicks up to the next chord.
+for m, x, y in ((36, 3, 4), (36, 8, 8), (86.5, 0, 0), (86.5, 11, 11)):
+    e.line(m, x, m+0.25, y)
 save(e, 135, 35)

@@ -49,4 +49,11 @@ e.add('CHR', 71.5, 5, 6, 'AIR'); e.add('TAP', 71.5, 3, 2); e.add('TAP', 71.5, 11
 l = e.long(72, 8); l.points = [(l.tick, 6, 5, True)] + [q for q in l.points[1:] if q[0] > l.tick + 4]
 e.cut(72, 1); e.add('CHR', 72, 0, 6, 'AIR'); e.add('TAP', 72, 11, 5)
 # 60.25, 61.25: two held notes whose edges shake: an effect, kept as PJSK draws it.
+
+# 16 and 18: carry the left-hand flicks to the next holds while the
+# right hand takes the offbeats.
+for m in (16.25, 18.25):
+    e.line(m, 0, m+0.25, 4)
+# 44: sustain the central flick over the rest and land on the tap.
+e.line(44, 0, 44.25, 0)
 save(e, 561, 34)

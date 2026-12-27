@@ -71,4 +71,21 @@ e.swipe(76.875, 8, 'R', head='TAP')
 e.place(76.8125, 4, 2, 3)
 e.place(76.9375, 11, 11, 3)
 e.long(77, 14).ex = True
+
+# 24: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(24.75, 12, 24+23/24, 12)
+# 53, 63 and 72: carry the left releases across the gaps to the next
+# taps.
+for m in (53.25, 63.25, 72.5):
+    e.line(m, 0, m+0.125, 0)
+# 67: alternate the flicks, starting on the right. Leave the long notes
+# to the opposite hand.
+for m, x in ((67, 11), (67.5, 0)):
+    e.line(m, x, m+0.125, x)
+# 72: keep the right hand up from the slide release to the next slide
+# while the left takes the intervening tap.
+e.line(72.75, 11, 72+23/24, 11)
+# 73: sustain the central flick over the rest and land on the tap.
+e.line(73.125, 5, 73.25, 7)
 save(e, 446, 30)

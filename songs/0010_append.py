@@ -73,4 +73,15 @@ e.c.longs.append(Long('SLD', [(p[0], *span(p[1], p[2]), True) for p in g.points]
 # the last AIR; they come back as at 29 and 33.
 for m, side in ((50, 'R'), (50.125, 'L'), (50.25, 'R'), (54, 'L'), (54.125, 'R'), (54.25, 'L')):
     for key in ((6, 10) if side == 'R' else (2, 8)): e.air(m, key, 'AU' + side)
+
+# 37-42 and 58-62: bring each raised hand back on its next hit after
+# the gap.
+for m, x, y in ((37.875, 0, 0), (38.875, 11, 11), (41.875, 11, 11), (42.875, 0, 0), (58.875, 11, 7),
+                (62.875, 0, 4)):
+    e.line(m, x, m+0.125, y)
+# 39-43 and 60-64: bring each raised hand back on its next tap after
+# the gap.
+for m, x, y in ((39.75, 0, 4), (43.75, 11, 8), (60.25, 0, 4), (60.75, 11, 8), (64.25, 11, 8),
+                (64.75, 0, 5)):
+    e.line(m, x, m+0.125, y)
 save(e, 10, 29)

@@ -211,4 +211,23 @@ for g in e.source.longs:
     if g.tick == e.t(92) and g.kind == 'GUIDE':
         e.c.crushes.extend(trail(g))
 
+
+# 21 and 29: a short guide points in from the right-hand hit.
+for m in (21.875, 29.875):
+    e.flow(m, m+1/64)
+
+# 33: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(33.5, 12, 33.75, 9)
+# 51: open out from the paired lifts to the next chord.
+e.line(51.75, 0, 52, 0)
+e.line(51.75, 8, 52, 12)
+# 65: carry the right flick outwards to the next slide.
+e.line(65.75, 8, 66, 12)
+
+# 52, 58 and 66: as each incoming hand reaches the middle,
+# send it back along the guide. The other takes the gold curve
+# on the outer five keys. Keep both quick swipes on their beats.
+for m, x in ((52.25, 0), (58.25, 11), (66.25, 0)):
+    e.handoff(m, x, 5)
 save(e, 782, 31)

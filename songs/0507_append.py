@@ -29,4 +29,13 @@ e.long(38.5625, 14).ex = True
 # 59.4375-59.8125: a tap with a guide running beside each slide to the same place, by turns left and right:
 # both are written as slides into one, the hand pressing both and carried over (draft).
 # 60.875: three slides that meet and go on as one (PJSK's own, the two outer ones the same from there on).
+
+# 26.75: the two ups land on the first two keys of the triple.
+e.line(26.75, 0, 27, 0)
+e.line(26.75, 5, 27, 7)
+# 27.75 and 28.75: both right fingers rise as the left starts
+# its arc. Only the outside finger returns on the second landing.
+for m in (27.75, 28.75):
+    e.line(m, 8, m+.25, 8 if m < 28 else None)
+    e.line(m, 12, m+.25, 12)
 save(e, 507, 30)

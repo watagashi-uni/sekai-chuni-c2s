@@ -73,4 +73,28 @@ for m, a, b, w in ((62.25, 8, 4, 4), (66.25, 4, 8, 4), (84.5, 0, 11, 5)):
         dx = 4 if x in (0, 8) else -4
         e.cut(t, x)
         e.glide(w, (t, x), (t + .0625, x + dx//2), (t + .125, x + dx), ex=True)
+
+# 21: the two successive right-hand starts each send a brush
+# left. The first trace is still on the right half.
+e.flow(21.25, 21.55)
+
+# 0, 1 and 15: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((0.75, 8, 13), (1.75, 3, 0), (15.25, 9, 11)):
+    e.line(m, x, m+0.25, y)
+# 4: sustain the central slide release over the rest and land on the
+# tap.
+e.line(4, 5, 4.25, 5)
+# 10, 11 and 39: alternate the flicks, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((10.875, 0, 0), (11.375, 11, 12), (39.375, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 54 and 64: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((54.25, 4, 0), (54.25, 8, 11), (64.25, 0, 0), (64.25, 9, 12)):
+    e.line(m, x, m+0.25, y)
+# 82: keep both hands up from the slide releases to the next pair of
+# hits.
+e.line(82.5, 0, 82.75, 0)
+e.line(82.5, 11, 82.75, 12)
 save(e, 652, 30)

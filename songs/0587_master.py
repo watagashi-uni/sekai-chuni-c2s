@@ -64,4 +64,35 @@ for m, x in ((27, 12), (31, 0)):
     steps = e.long(m+.25, x)
     steps.points[:0] = [hold.points[0], (steps.tick-2, x, 4, False)]
     e.c.longs.remove(hold)
+
+# 20-25: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((20.25, 11, 9), (22.25, 0, 3), (23.25, 8, 8), (24.25, 0, 0), (25.25, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 33 and 58: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((33.75, 11, 8), (58.75, 1, 5)):
+    e.line(m, x, m+0.25, y)
+# 35 and 38: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((35.25, 0, 0), (35.75, 11, 11), (38.25, 11, 9)):
+    e.line(m, x, m+0.25, y)
+# 81: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(81, 0, 81.25, 4)
+# 82: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(82.75, 0, 83, 0)
+# 93 and 95: alternate the flicks, starting on the left. Leave the
+# ground notes to the opposite hand.
+for m, x in ((93.75, 0), (95.25, 11)):
+    e.line(m, x, m+0.375, x)
+# 99: hold both slide releases up to the next chord.
+e.line(99, 0, 99.25, 0)
+e.line(99, 11, 99.25, 11)
+
+# 96.5 and 97: mirror the half-width releases. Hand the
+# sweeping strip across between the two outward flicks.
+e.handoff(96.5, 8, 8)
+e.handoff(97, 0, 8)
 save(e, 587, 31)

@@ -121,4 +121,8 @@ for m, x, m2, y in ((14.25, 5, 14.5, 5), (16.25, 5, 16.5, 5), (24.5, 0, 24.75, 5
     e.line(m, x, m2, y)
     t, _, _, h, action = e.c.lines[-1].points[-1]
     e.c.lines[-1].points[-1] = (t, *e.any(m2, y)[1:3], h, action)
+
+# 17: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(17.875, 12, 18.125, 8)
 save(e, 490, 28)

@@ -43,4 +43,21 @@ for g in e.source.longs:
         if key not in seen:
             e.c.crushes.extend(trail(g, color='BLK'))
             seen.add(key)
+
+# 22 and 24: alternate the flicks over the rests, starting on the
+# right.
+for m, x in ((22.5, 12), (24.5, 0)):
+    e.line(m, x, m+0.25, x)
+# 25: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(25.5, 0, 25.875, 0)
+# 57: keep the right hand up from the flick to the next slide while the
+# left takes the intervening tap.
+e.line(57.75, 12, 58, 12)
+# 65: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(65, 12, 65.25, 11)
+# 66: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(66, 0, 66.25, 0)
 save(e, 417, 29)

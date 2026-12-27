@@ -28,4 +28,10 @@ for m in (51.1875, 55.1875): e.air(m, 8, 'AUL')
 e.cut(53.125, 1); e.cut(53.375, 13)
 # 60-61: the last slide shrinks to the middle, flashes to full width every 1/128 (an effect, kept) and the
 # guides over it draw a roof while the scroll leaps: drawn as trails (draft).
+
+# 1-4: each wave releases one hand as the other swings through.
+# Link each release back to its next arc. The last one in each
+# group comes down on a tap before the following run.
+for m, x in ((1.5, 8), (1.75, 4), (2.5, 4), (3.5, 4), (3.75, 8), (4.5, 8)):
+    e.line(m, x, m+.25, x)
 save(e, 522, 30)

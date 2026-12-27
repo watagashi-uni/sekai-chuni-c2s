@@ -40,4 +40,12 @@ for m, a, b, key in ((66, 0, 1, 3), (66.25, 11, 9, 8)):
     e.cut(m + 6/384, b)
     l.points[:0] = [(e.t(m), a, 5, True), (e.t(m) + 6, b, 6, False)]
     l.ex = True
+
+# 24: bring both hands in from the outer flicks to the narrower chord.
+e.line(24.5, 0, 24.75, 3)
+e.line(24.5, 11, 24.75, 9)
+# 47 and 48: alternate the flicks over the rests, starting on the
+# right.
+for m, x in ((47.75, 11), (48.75, 0)):
+    e.line(m, x, m+0.25, x)
 save(e, 256, 28)

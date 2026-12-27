@@ -6,9 +6,10 @@ e = start()
 for m, x in ((1.375, 11), (5.375, 0), (40.75, 0)):
     e.kind(m, x, 'CHR')
     e.line(m, x, m+.25, x)
-for m in (15.75, 36.75):
-    e.kind(m, 8, 'CHR')
-    e.line(m, 8, m+.25)
+# 15.75: lead into the right end of the descending stair.
+# The repeat has a double, so leave that one centred.
+e.line(15.75, 8, 16, 11)
+e.line(36.75, 8, 37)
 
 # 19, 20 and 56: one arm steps through all three ups (221 ms),
 # the other taps a stationary lane between them. Hold the last up
@@ -26,4 +27,13 @@ for m, x, y, a, b in ((69.6875, 7, 12, 0, 5), (73.6875, 5, 0, 12, 7)):
     e.kind(m, x, 'CHR')
     e.line(m, x, m+.1875, y)
     e.line(m, a, m+.1875, b)
+
+# 8 and 12: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((8, 0, 4), (12, 12, 8)):
+    e.line(m, x, m+0.1875, y)
+# 10 and 14: alternate the slide releases, starting on the right. Leave
+# the offbeats to the opposite hand.
+for m, x in ((10, 11), (14, 0)):
+    e.line(m, x, m+0.1875, x)
 save(e, 252, 29)

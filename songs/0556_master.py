@@ -62,4 +62,23 @@ for m, x, y, tip in ((60.5, 5, 6, 9), (62.5, 9, 6, 3)):
     e.long(m, x).ex = True
     arm = e.long(m-.25, y)
     arm.points[-1] = (arm.last, tip, 4, True)
+
+# 9, 10 and 11: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((9.75, 0, 4), (10.25, 7, 12), (10.75, 4, 0), (11.25, 7, 12)):
+    e.line(m, x, m+0.25, y)
+# 21 and 41: hold both slide releases up to the next chord.
+for m, x, y in ((21.5, 0, 3), (21.5, 12, 9), (41.75, 5, 0), (41.75, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 52: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(52.25, 0, 52.5, 3)
+# 54: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(54, 11, 54.25, 11)
+# 65, 66 and 67: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((65.25, 0, 0), (65.75, 0, 4), (66.25, 8, 12), (66.75, 8, 8), (67.25, 0, 4),
+                (67.75, 8, 12)):
+    e.line(m, x, m+0.25, y)
 save(e, 556, 28)

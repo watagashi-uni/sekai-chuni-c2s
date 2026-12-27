@@ -52,4 +52,31 @@ e.long(46.5, 7).points.extend([(e.t(46 + 11/12), 0, 4, True),
 
 # 56: the three ups go right to left, nearly a quarter-second apart.
 e.air(56.5, 11)
+
+# 5 and 6: alternate the slide releases, starting on the left. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((5.25, 0, 3), (6.25, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 7: keep the left hand up from the slide release to the next tap while
+# the right takes the intervening tap.
+e.line(7.25, 0, 7.4375, 4)
+# 7: carry the right slide release straight up to the next slide.
+e.line(7.75, 11, 8, 11)
+# 9, 21, 24 and 56: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((9.25, 3, 5), (21.25, 8, 9), (24.75, 9, 8), (56.75, 0, 4)):
+    e.line(m, x, m+0.1875, y)
+# 9, 23 and 47: sustain the flicks over the offbeats on the other side.
+# Land on the next hit for that hand.
+for m, x, y in ((9.75, 11, 13), (23.75, 9, 8), (47.75, 4, 0)):
+    e.line(m, x, m+0.25, y)
+# 26, 48 and 58: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((26.75, 0, 4), (26.75, 8, 11), (48.75, 0, 0), (48.75, 8, 13), (58.75, 0, 4),
+                (58.75, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 34 and 53: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((34.75, 0, 1), (53, 11, 13)):
+    e.line(m, x, m+0.1875, y)
 save(e, 746, 30)

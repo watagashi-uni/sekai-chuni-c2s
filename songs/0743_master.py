@@ -122,4 +122,19 @@ for m, x, y in ((45.25, 3, 11), (47.25, 6, 9)):
     e.line(m-.25, 1, m)
     e.line(m-.25, 14, m)
     for k in (x, y): e.kind(m, k, 'CHR')
+
+# 12: carry the left hold release outwards to the next slide.
+e.line(12.4375, 4, 12.75, 0)
+# 19: sustain the central flick over the rest and land on the tap.
+e.line(19, 5, 19.25, 0)
+# 21 and 27: the paired lifts lead to a single wide hit. Keep both
+# hands up to that beat.
+e.land_pair(21, 0, 9, 21.25, 0)
+e.land_pair(27, 0, 9, 27.25, 0)
+# 33: open out from the paired slide releases to the next chord.
+e.line(33.25, 0, 33.5, 0)
+e.line(33.25, 8, 33.5, 12)
+# 41: the paired lifts lead to a single wide hit. Keep both hands up to
+# that beat.
+e.land_pair(41.5, 0, 12, 41.75, 4)
 save(e, 743, 29)

@@ -17,6 +17,13 @@ e.slide(*((n.tick/384, 6.5 if 6 < n.cell < 8 else round(n.cell), 3,
 e.note(10.5625, 2).flick = 'R'
 n = e.note(10.75, 8)
 n.kind, n.flick, n.air = 'CHR', '', 'AIR'
+# 28.5 and 30.5: four rising pulses per hand, first right then left,
+# then the mirror image. Stay up for each group. At 31 the last
+# right accent coincides with a separate tap and slide on the left.
+for m in (28.5, 28.75, 30.5):
+    e.up_run(m, m + 3/16, 4)
+e.up_run(30.75, 31, 5)
+e.long(29, 4).ex = True
 # 29, 57: long notes that shake several keys to and fro every few ticks: an effect, kept as PJSK draws it.
 # 29.375: a guide that only leads the hand over the three flicks: no line
 e.c.crushes = []
@@ -29,4 +36,13 @@ for i in range(4):
     e.clear(m + 1/32, m + 1/8, ('FLK',))
     e.slide((m, 4, 8), (m + 1/16, 1 if i % 2 else 11, 4),
             (m + 3/32, 0 if i % 2 else 13, 3))
+
+# 44: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(44, 0, 44.1875, 0)
+e.line(44, 9, 44.1875)
+# 47 and 55: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((47, 0, 4), (47, 9, 9), (55, 0, 4), (55, 11, 9)):
+    e.line(m, x, m+0.25, y)
 save(e, 583, 32)

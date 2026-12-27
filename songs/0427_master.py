@@ -39,4 +39,24 @@ for m, x, air in ((53.5, 11, 'AUL'), (54.5, 0, 'AUR'),
 # 57: return from the two final arcs into the narrow chord.
 e.line(57.5, 0, 57.75, 4)
 e.line(57.5, 11, 57.75, 9)
+
+# 5 and 9: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((5, 0, 0), (5.5, 12, 8), (9, 11, 11), (9.5, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 29 and 31: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((29.25, 11, 8), (31.25, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 35, 36, 45 and 53: alternate the flicks, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((35.25, 12), (35.75, 0), (36.25, 12), (45, 0), (53, 11)):
+    e.line(m, x, m+0.25, x)
+# 49: keep the right hand up from the slide release to the next slide
+# while the left follows the long note.
+e.line(49, 11, 49.25, 11)
+# 59, 61 and 63: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((59, 1, 0), (61.25, 11, 11), (61.5, 0, 4), (63.25, 1, 0), (63.5, 11, 8)):
+    e.line(m, x, m+0.25, y)
 save(e, 427, 29)

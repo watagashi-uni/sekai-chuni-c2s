@@ -24,13 +24,19 @@ l = e.long(56.5, 2); l.points = [q for q in l.points if q[0] < e.t(56.62)] + [(e
 # 41: 1/32 of critical traces over the whole width -> one scrub of 1/16, left and right
 e.clear(41, 41.76, ('CHR', 'FLK'))
 for i in range(13): e.add('FLK', 41 + i / 16, 5 * (i % 2), 11)
-# 90.5, 91.5: 1/32 of traces over the whole width, and critical ones between that close in and open again: the
-# hands rub inwards and out with those, 1/16 (no AIR lines: the arms would cross).
+# 90.5 and 91.5: close both hands, let the left one take the
+# shared centre trace, then open again. Keep the right edge of
+# that middle flick one cell short to separate the contacts.
 for m in (90.5, 91.5):
     e.c.lines = [l for l in e.c.lines if l.points[0][0] != e.t(m)]
-    for i, keys in enumerate((((4, 4), (8, 4)), ((5, 6),), ((4, 4), (8, 4)))):
-        for cell, w in keys: e.add('FLK', m + (i + 1) / 16, cell, w)
-    for key, way in ((2, 'L'), (13, 'R')): n = e.note(m + .25, key); n.kind, n.flick = 'FLK', way
+    width = 4 if m == 90.5 else 5
+    for x, way in ((8-width, 'R'), (8, 'L')):
+        e.add('FLK', m+1/16, x, width, flick=way)
+        e.add('FLK', m+3/16, x, width, flick='L' if way == 'R' else 'R')
+    e.add('FLK', m+2/16, 5, 5, flick='R')
+    for key, way in ((2, 'L'), (13, 'R')):
+        n = e.note(m+.25, key)
+        n.kind, n.flick = 'FLK', way
 # 96, 97.5: a hit and a trace up on it, as one: the AIR is the hit's.
 for m, key, cell, w in ((96, 4, 4, 12), (97.5, 0, 0, 16)):
     e.c.notes.remove(e.note(m, key, ('FLK',))); e.place(m, key + 2, cell, w); e.air(m, key + 2)
@@ -38,4 +44,32 @@ for m, key, cell, w in ((96, 4, 4, 12), (97.5, 0, 0, 16)):
 # 65.75: one gold hit and five traces move left in a tenth of
 # a second. Flick straight across, then take the next full hit.
 e.swipe(65.75, 13, 'L', head='CHR')
+
+# 42: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x in ((42.25, 12), (42.75, 0)):
+    e.line(m, x, m+0.5, x)
+# 43: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(43.375, 0, 43.75, 0)
+# 44 and 45: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((44.375, 12, 12), (44.75, 0, 4), (45.375, 0, 0)):
+    e.line(m, x, m+0.375, y)
+# 53: keep the right hand up from the flick to the next slide while the
+# left takes the intervening tap.
+e.line(53.75, 12, 54, 8)
+# 56: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(56, 0, 56.25, 0)
+# 57: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(57.25, 0, 57.5, 0)
+e.line(57.25, 11, 57.5)
+
+# 94-95: mirror the gold flick triples. Alternate left-right-left then
+# right-left-right, leaving 324 ms between lifts of the same hand.
+e.air(94.5, 3, 'AUR')
+e.air(95.375, 8, 'AUR')
+e.air(95.5, 0, 'AUL')
 save(e, 502, 32)

@@ -26,4 +26,18 @@ for key, a, b in ((0, 3, 5), (12, 8, 8)):
     l.points.extend([(t + 3, a, 5, False), (t + 6, b, 3, False),
                      (t + 48, b, 3, False), (t + 51, a, 5, False),
                      (t + 54, key, 4, True)])
+
+# 3, 7, 16, 35 and 44: sustain the flicks over the long notes on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((3.25, 9, 9), (7.25, 3, 3), (16.75, 12, 8), (35, 12, 8), (44.875, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 11: carry the left hold release inwards to the next hold.
+e.line(11.25, 0, 11.5, 3)
+# 34: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(34.375, 0, 34.625, 0)
+e.line(34.375, 11, 34.625)
+# 47: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(47, 11, 47.5, 11)
 save(e, 690, 28)

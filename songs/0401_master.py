@@ -32,4 +32,24 @@ for m, x, y in ((48.75, 12, 7), (64.75, 0, 0)):
     e.line(m, x, m+.25, y)
 e.kind(50.3125, 12, 'CHR')
 e.kind(66.3125, 0, 'CHR')
+
+# 26: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(26.75, 0, 27, 5)
+# 28 and 30: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((28.75, 12, 8), (30.25, 0, 0)):
+    e.line(m, x, m+0.5, y)
+# 55 and 71: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((55, 0), (71, 12)):
+    e.line(m, x, m+0.25, x)
+# 55, 56 and 58: alternate the slide releases, starting on the right.
+# Leave the long notes to the opposite hand.
+for m, x in ((55.5, 12), (56, 0), (56.5, 12), (58, 0), (58.25, 12)):
+    e.line(m, x, m+0.25, x)
+# 71, 72 and 74: alternate the slide releases, starting on the left.
+# Leave the long notes to the opposite hand.
+for m, x in ((71.5, 0), (72, 12), (72.5, 0), (74, 12), (74.25, 0)):
+    e.line(m, x, m+0.25, x)
 save(e, 401, 29)

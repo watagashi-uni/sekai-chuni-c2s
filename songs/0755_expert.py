@@ -53,4 +53,29 @@ for m in (45, 46):
 for m in (130, 131):
     e.kind(m + 9/16, 7, 'CHR')
     e.kind(m + 17/16, 5, 'CHR')
+
+# 16, 29 and 30: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((16.5, 12, 8), (29.5, 8, 8), (30.5, 4, 4)):
+    e.line(m, x, m+0.375, y)
+# 41-44: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((41.5, 3, 0), (42, 8, 8), (42.5, 11, 8), (43, 8, 12), (43.5, 8, 12), (44, 3, 0),
+                (44.5, 3, 0)):
+    e.line(m, x, m+0.25, y)
+# 51, 54, 65, 110 and 124: sustain the flicks over the long notes on
+# the other side. Land on the next hit for that hand.
+for m, x, y in ((51, 0, 0), (54, 9, 12), (65, 12, 12), (110, 11, 11), (124, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 70: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(70, 12, 70.25, 12)
+# 74 and 98: keep both hands up from the flicks to the next pair of
+# hits.
+for m, x, y in ((74.125, 0, 0), (74.125, 12, 9), (74.625, 0, 0), (74.625, 9, 8), (98.125, 0, 0),
+                (98.125, 9, 9)):
+    e.line(m, x, m+0.375, y)
+# 119: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((119, 0, 4), (119.25, 8, 12), (119.5, 0, 0)):
+    e.line(m, x, m+0.25, y)
 save(e, 755, 31)

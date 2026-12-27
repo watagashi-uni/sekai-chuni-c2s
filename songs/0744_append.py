@@ -104,7 +104,8 @@ rest = Long('SLD', [(b, *pos(l, b), True)] + [q for q in l.points if q[0] > b], 
 l.points = [q for q in l.points if q[0] < a] + [(a, *pos(l, a), True)]; l.air = 'AIR'
 e.c.longs.append(rest)
 e.c.notes = [n for n in e.c.notes if not (n.tick in (a, b) and n.kind == 'FLK' and n.width <= 7)]
-# 43-44.5: slides that step or shake every tick, straightened
+# 43-44.5: keep the tick-by-tick steps and shakes. Only the
+# releases that need a free hand move earlier.
 reshape(43, 2, (43, 0, 5), (43.0625, 8, 5), (43.25, 8, 5))
 reshape(43.25, 4, (43.25, 3, 5), (43.3125, 11, 5, False), (43.375, 9, 7, False), (43.5, 5, 11))
 # 43.5: a critical tap with two slides on it, judged nowhere, one smooth and one shaking the same
@@ -135,7 +136,12 @@ head(47.875, 2); head(47.875, 13)
 reshape(47.875, 2, (47.875, 0, 5), (48, 4, 4, False), (48.125, 5, 3, False), (48.25, 4, 4, False), (48.375, 3, 5, False), (48.5, 0, 7))
 reshape(47.875, 13, (47.875, 11, 5), (48, 8, 4, False), (48.125, 8, 3, False), (48.25, 8, 4, False), (48.375, 8, 5, False), (48.5, 9, 7))
 
-# 49: two edge slides that shake their width every tick: holds
+# 49: keep both shaking edge strips. Follow the guide on
+# the way in, then back to centre from each release. The
+# upward traces are the successive steps of those sweeps.
+for m, way in ((49, 'L'), (49.125, 'R'), (49.25, 'R'), (49.375, 'L')):
+    first = m if m == 49.125 else m+1/64
+    e.flicks(first, 1/64, way * (3 if m == 49.125 else 2))
 reshape(49.0469, 1, (49.0469, 0, 4), (49.25, 0, 4))
 reshape(49.1719, 13, (49.1719, 12, 4), (49.375, 12, 4))
 # 49.5-50.375: full-width critical traces that slow down from 1/32 to 1/8 under a rain of guides. A rub
@@ -179,7 +185,7 @@ head(54.875, 12)
 reshape(54.875, 12, (54.875, 8, 8), (54.9375, 12, 4, False), (55.375, 12, 4, False), (55.5, 8, 8))
 reshape(55.125, 8, (55.125, 0, 5), (55.375, 0, 4, False), (55.5, 0, 8), ex=False)
 
-# 60.5: two halves that swap every tick and cross over just before they flick out: two holds
+# 60.5: hold both halves through the swaps and the crossing before the outward flicks.
 head(60.5, 12)
 reshape(60.5, 2, (60.5, 0, 8), (61, 0, 8)); reshape(60.5, 12, (60.5, 8, 8), (61, 8, 8))
 # 68.5: a slide that shakes down to the middle and opens out again to the full-width flick up
@@ -191,4 +197,38 @@ e.slide((76.5, 7, 1), (77, 0, 3), ex=True, air='AIR')
 e.slide((76.5, 8, 1), (77, 13, 3), ex=True, air='AIR')
 # 54.5: the right hand comes down 0.025 s after its flick up, on the jittering run (a SLIDE): no lift.
 e.long(54.5, 13, end=True).air = ''
+
+# 24: keep the right hand up from the flick to the next tap while the
+# left takes the two taps.
+e.line(24.25, 12, 24.4375, 11)
+
+# 54.875: the shaking sweep ends on an up trace in the left half.
+# Release it while the right starts the next strip.
+e.air(54.875, 0)
+
+# 81: all three traces start the falling guides. Swipe from the middle
+# out to the left before the slow section.
+e.flicks(81, 1/64, 'LLL')
+
+# 44.5-45: the right hand stays up through five upward traces
+# while the left follows the widening strip. Round the turn at
+# 44.625 and match the slopes through the action at 44.75.
+for m, x in ((44.625, 1), (44.75, 3), (44.8125, 4), (44.875, 4), (44.9375, 5)):
+    e.cut(m, x)
+via = []
+for i in range(1, 32):
+    u = i / 8  # eighth notes from the lift
+    if u <= 1:
+        center = 4.5 + 5 * (1 - u)**2
+    elif u <= 2:
+        center = 4.5 + 2.5 * (u - 1)**2 * (3 - u)
+    else:
+        center = 9.5 - 2.5 * ((4 - u) / 2)**2
+    width = 8 - .75 * (u - 2)**2
+    via.append((44.5 + i/64, center - width/2, width, 5, i == 16))
+e.line(44.5, 7, 45, via=via)
+
+# 68.75: the free hand lifts over the shaking strip.
+f = e.note(68.75, 8, ('FLK',))
+f.kind, f.flick, f.air = 'CHR', '', 'AIR'
 save(e, 744, 35)

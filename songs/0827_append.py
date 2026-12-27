@@ -104,4 +104,12 @@ for l in e.c.longs:
         l.ex = l.ex or n.kind == 'CHR'
 e.ground()
 e.flow()
+
+# 65: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(65.125, 11, 65.5, 11)
+
+# 57: the two inward brushes reach the inner keys of the next chord.
+# Mark only that side of each pair.
+for m, x in ((57.125, 7), (57.625, 5)): e.kind(m, x, 'CHR')
 save(e, 827, 37)

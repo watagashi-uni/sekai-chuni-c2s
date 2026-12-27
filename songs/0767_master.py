@@ -32,4 +32,24 @@ e.kind(38.25, 12, 'CHR')
 e.kind(39.75, 12, 'CHR')
 e.kind(62.75, 5, 'CHR')
 e.kind(63.25, 5, 'CHR')
+
+# 11, 15, 35 and 58: alternate the flicks, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((11, 11, 9), (15, 0, 4), (35, 11, 12), (58, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 23: carry the right flick straight up to the next tap.
+e.line(23, 11, 23.25, 12)
+# 39 and 68: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((39, 0, 0), (68, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 41 and 70: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x in ((41.875, 0), (70.875, 11)):
+    e.line(m, x, m+0.25, x)
+
+# 59: the tapping side changes at the middle of the arc.
+# Trade the strip there and carry the up to the first right tap.
+e.kind(59, 4, 'CHR')
+e.line(59, 4, 59.25, 11)
 save(e, 767, 28)

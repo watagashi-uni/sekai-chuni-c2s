@@ -12,4 +12,28 @@ for m, key, cell in ((52.25, 3, 2), (52.5, 3, 2), (52.625, 3, 2), (53.25, 12, 10
 # 58.25-58.875: five slides from the left edge to the right, 0.15 s each, every one flicked up: the
 # hands take turns, so each has 0.29 s from one AIR to the next. The draft counted them as one hand's.
 for m, key in ((58.375, 8), (58.5, 9), (58.625, 10), (58.75, 12)): e.long(m, key, end=True).air = 'AIR'
+
+# 16-22 and 96-102: a gold tap travels through one trace onto
+# the headless arc 37 ms later. One press, preserving the arc.
+for m in (16, 18, 20, 22, 96, 98, 100, 102):
+    left = m in (16, 18, 100, 102)
+    e.carry(m+.875, 9 if left else 5, (m+57/64, 5, 6),
+            (m+58/64, 3 if left else 8, 5))
+# 48-50: two inward strokes beside the other hand's lift.
+for m in (48, 49, 50):
+    e.flow(m+.625, m+.75)
+
+# 17-21 and 97-101: sustain the slide releases over the long notes on
+# the other side. Land on the next tap for that hand.
+for m, x, y in ((17.25, 9, 9), (19.25, 9, 11), (21.25, 0, 0), (97.25, 0, 0), (99.25, 0, 0),
+                (101.25, 9, 9)):
+    e.line(m, x, m+0.25, y)
+# 17-21 and 97-101: sustain the slide releases over the offbeats on the
+# other side. Land on the next slide for that hand.
+for m, x, y in ((17.5, 0, 4), (21.5, 12, 7), (97.5, 12, 7), (101.5, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 80, 83 and 85: hold both flicks up to the next chord.
+for m, x, y in ((80.875, 0, 3), (80.875, 9, 11), (83.875, 1, 0), (83.875, 8, 9), (85.875, 0, 0),
+                (85.875, 8, 11)):
+    e.line(m, x, m+0.25, y)
 save(e, 396, 34)

@@ -1,11 +1,11 @@
 """透明なパレット MASTER"""
 from song import *
-from draft import edge
+from draft import edge, path
 e = start()
 # 2-32 and 85-92: every guide begins on a trace, and nothing
 # is flicked, so no hand rises. A pair of traces 12 ms apart
 # is one stroke. Play each stroke, outwards and back alike,
-# as a pair of FLKs in the direction the hand moves.
+# in its actual direction, joining the stationary parts below.
 e.c.lines.clear()
 traces = sorted((n for n in e.source.notes if n.trace and not n.air), key=lambda n: n.tick)
 for a in traces:
@@ -15,6 +15,26 @@ for a in traces:
                 x, y = edge(n.cell), edge(n.cell+n.width)
                 e.c.notes = [o for o in e.c.notes if (o.tick, o.cell) != (n.tick, x)]
                 e.c.notes.append(Note('FLK', n.tick, x, y-x, flick='R' if b.cell > a.cell else 'L'))
+
+# 2-8, 17-23 and 27-31: on sixteen guides the finger can
+# stay at the wall between the two strokes. Keep the FLKs
+# outside both ends. Follow the two extra turns in the longer
+# phrases at 17, 19, 21 and 23. Single quick pairs stay intact.
+returns = [g for g in e.source.longs if g.kind == 'GUIDE' and g.tick < e.t(32)
+           and g.last-g.tick > 4]
+assert len(returns) == 16
+for g in returns:
+    row = path(g)[1:-1]
+    assert len(row) in (2, 4)
+    for t, x, w, _ in row:
+        f = e.note(t/384, x, ('FLK',), slack=0)
+        assert (f.cell, f.width) == (x, w)
+        e.c.notes.remove(f)
+    if len(row) == 2:
+        assert row[0][1:3] == row[1][1:3]
+        e.hold(row[0][0]/384, row[1][0]/384, *row[0][1:3], ex=True)
+    else:
+        e.slide(*[(t/384, x, w) for t, x, w, _ in row], ex=True)
 
 # 28-30: the broad side accents lift by turns and come down
 # together with the partner on each full-width beat.
@@ -82,4 +102,33 @@ for m, a, b, w in ((58.75, 5, 8, 3), (82.75, 0, 8, 8)):
             x = a if arm.points[-1][1] < 5 else b
             arm.points[:1] = [(arm.tick, x, w, True), (arm.tick+2, *arm.at(arm.tick+2), False)]
             arm.ex = True
+
+# 32 and 58: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((32.5, 3, 0), (32.5, 8, 9), (58.5, 0, 5), (58.5, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 49-52: alternate the flicks, starting on the right. Leave the long
+# notes to the opposite hand.
+for m, x in ((49.75, 12), (50.75, 0), (51.75, 11), (52.75, 0)):
+    e.line(m, x, m+0.25, x)
+# 57: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(57, 0, 57.25, 0)
+# 65 and 66: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((65.75, 12), (66.75, 0)):
+    e.line(m, x, m+0.25, x)
+# 67: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(67.75, 11, 68, 11)
+# 73: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(73.75, 0, 74, 0)
+# 75: keep the right hand up from the flick to the next slide while the
+# left takes the intervening tap.
+e.line(75.75, 11, 76, 11)
+
+# 39: the first gold hit starts the narrow arm on its left.
+# Let it follow the curve. The other accents still cross the arm.
+e.taper(39, 5)
 save(e, 646, 29)

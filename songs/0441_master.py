@@ -38,4 +38,16 @@ e.line(17.625, 2, 18, 2)
 e.line(25, 2, 25 + 11/24, 1)
 e.line(49.5, 2, 49 + 23/24, 1)
 e.line(62.5, 13, 62.875, 10)
+
+# 20-24 and 48-52: sustain the flicks over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((20.25, 0, 0), (24.25, 9, 11), (48.75, 9, 11), (52.75, 0, 0)):
+    e.line(m, x, m+5/24, y)
+# 56: keep the left hand up from the slide release to the next slide
+# while the right takes the intervening tap.
+e.line(56.5, 0, 56+17/24, 0)
+# 57 and 59: carry the paired slide releases over the gap to the two
+# new heads.
+for m, x, y in ((57.375, 0, 5), (57.375, 12, 12), (59.375, 0, 0), (59.375, 12, 7)):
+    e.line(m, x, m+0.125, y)
 save(e, 441, 28)

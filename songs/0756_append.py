@@ -86,4 +86,12 @@ right = e.long(19.4375, 13)
 tail = e.long(19.5, 10)
 right.points.append(tail.points[-1])
 e.c.longs.remove(tail)
+
+# 26, 28 and 45: bring both hands in from the outer lifts to the
+# narrower chord.
+for m, x, y in ((26.25, 0, 4), (26.25, 12, 8), (28.25, 0, 4), (28.25, 12, 8), (45.25, 0, 4),
+                (45.25, 11, 8)):
+    e.line(m, x, m+0.125, y)
+# 49: sustain the central flick over the rest and land on the tap.
+e.line(49.75, 5, 49.875, 4)
 save(e, 756, 29)

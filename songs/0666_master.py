@@ -66,5 +66,14 @@ parts = [l for l in e.c.longs if e.t(39) <= l.tick < e.t(46)
 for l in parts: e.c.longs.remove(l)
 finish(e.source, e.c)
 e.c.longs.extend(parts)
+
+# 17 and 25: alternate the flicks, starting on the right. Leave the
+# ground notes to the opposite hand.
+for m, x, y in ((17.75, 12, 9), (25.75, 0, 3)):
+    e.line(m, x, m+0.375, y)
+# 35 and 36: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x in ((35.5, 0), (36, 11)):
+    e.line(m, x, m+0.5, x)
 guard(e.c)
 save_c2s(e.c.sort(), sys.argv[2], 666, level=30)

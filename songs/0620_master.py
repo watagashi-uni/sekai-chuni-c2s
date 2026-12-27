@@ -42,4 +42,23 @@ e.line(56.25, 7, 56.5, 7)
 # Keep the 94 ms gap and the original AIR, guarding just its tap.
 e.kind(.25, 12, 'CHR')
 
+# 0-3 and 44-45: bring each raised hand back on its next tap after the
+# gap.
+for m, x, y in ((0.25, 12, 12), (1.25, 0, 0), (2.25, 12, 12), (3.25, 0, 0), (44.8125, 8, 8),
+                (45.8125, 7, 8)):
+    e.line(m, x, m+0.1875, y)
+# 28, 36 and 54: hold both lifts up to the next chord.
+for m, x, y in ((28.25, 0, 0), (28.25, 8, 7), (36.25, 1, 5), (36.25, 9, 12), (54.875, 0, 0),
+                (54.875, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 31: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(31, 11, 31.25, 12)
+# 31, 34, 66 and 74: sustain the flicks over the offbeats on the other
+# side. Land on the next hit for that hand.
+for m, x in ((31.25, 0), (34, 0), (66, 11), (74.75, 0)):
+    e.line(m, x, m+0.25, x)
+# 55: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(55.25, 8, 55.5, 11)
 save(e, 620, 30)

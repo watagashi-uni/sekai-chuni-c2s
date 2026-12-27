@@ -150,4 +150,21 @@ for m, start, mid, end in ((60, 12, 9, 7), (60.1875, 1, 4, 7), (60.375, 11, 8, 5
 e.cut(90.5, 1)
 e.clear(90.5625, 90.8125, ('FLK',))
 e.slide((90.5, 0, 3), (90.625, 3, 5), (90.75, 5, 8), ex=True)
+
+# 16 and 81: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((16, 8, 12), (81.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 28: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(28.875, 8, 29.25, 12)
+# 30: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(30, 0, 30.375, 0)
+# 57: hold both slide releases up to the next chord.
+e.line(57.75, 0, 58, 0)
+e.line(57.75, 9, 58, 12)
+# 79: open out from the paired flicks to the next chord.
+e.line(79.375, 0, 79.625, 0)
+e.line(79.375, 8, 79.625, 12)
 save(e, 588, 33)

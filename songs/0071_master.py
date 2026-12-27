@@ -20,4 +20,9 @@ for m, x, end, y in ((31.25, 0, 31.5, 7), (35.25, 13, 35.625, 11),
 # apart with nothing between. Keep every lift.
 for m, x in ((54.625, 0), (54.75, 9), (58.625, 13), (58.75, 4)):
     e.air(m, x)
+
+# 6 and 7: hold both flicks through the rest. Only the side with a new
+# hit needs to land.
+for m, x, y in ((6.5, 0, None), (6.5, 13, 8), (7, 0, 0), (7, 13, None)):
+    e.line(m, x, m+0.375, y)
 save(e, 71, 28)

@@ -35,4 +35,22 @@ for key in (5, 9): e.air(23.875, key, 'AUR')
 # 82 ms. Strike each outside tap once, then sweep through four flicks.
 e.swipe(36.75, 13, 'L', head='TAP')
 for m in (61.75, 61.875): e.swipe(m, 13, 'L', head='CHR')
+
+# 9: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(9, 11, 9.25, 8)
+# 9 and 13: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((9.375, 4), (13.375, 8)):
+    e.line(m, x, m+0.25, x)
+# 20: carry the right flick inwards to the next tap.
+e.line(20.375, 12, 20.625, 8)
+
+# 36.875 and 62: the left sweep crosses the next centre tap before
+# reaching the wall. Keep the return strike clear.
+for m, x in ((36.875, 5), (62, 4)): e.kind(m, x, 'CHR')
+
+# 0.75: the middle tap starts the left edge of the silent
+# curve. Keep the wide hit and the little loop drawn over it.
+e.taper(.75, 5)
 save(e, 134, 31)

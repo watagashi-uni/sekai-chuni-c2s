@@ -135,4 +135,30 @@ e.cut(94, 7)
 left.points.extend([(e.t(93.96875), 3, 4, False), (e.t(94), 5, 6, True)])
 for m, key in ((94, 14), (96.21875, 14), (97.25, 1)):
     e.long(m, key).ex = True
+
+# 0 and 4: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((0, 8, 8), (0.875, 0, 0), (4.875, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 17 and 89: carry the paired lifts over the gap to the two new heads.
+for m, x, y in ((17.5, 4, 3), (17.5, 8, 9), (89.75, 0, 0), (89.75, 8, 9)):
+    e.line(m, x, m+0.25, y)
+# 25, 92 and 94: sustain the flicks over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((25, 8, 8), (92.375, 12, 12), (92.75, 0, 0), (94.375, 4, 0)):
+    e.line(m, x, m+0.25, y)
+# 40: keep the left hand up from the slide release to the next slide
+# while the right follows the long note.
+e.line(40, 0, 40.25, 3)
+# 76: open out from the paired flicks to the next chord.
+e.line(76, 0, 76.25, 0)
+e.line(76, 8, 76.25, 12)
+# 76 and 77: carry the right-hand flicks to the next hits while the
+# left hand takes the offbeats.
+for m, x, y in ((76.75, 8, 9), (77.75, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 84 and 85: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((84.75, 12, 8), (85.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
 save(e, 584, 32)

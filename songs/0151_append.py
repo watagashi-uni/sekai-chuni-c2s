@@ -28,4 +28,16 @@ e.long(72.8125, 13).ex = True
 # 60-61: a middle hold with taps on both sides of it (check.py's notes on a long note): PJSK's own.
 # 23-23.5: the full-width lattice of crossing slides, 42.75, 46.5-47.25, 51.5, 54.5-55.25: the drawings on
 # the wide slide and holds (a star, bubbles), drawn in black (draft).
+
+# 22: carry the right slide release inwards to the next tap.
+e.line(22, 11, 22.1875, 8)
+# 22: carry the left flick straight up to the next tap.
+e.line(22.5, 0, 22.6875, 0)
+# 31: keep the right hand up from the flick to the next tap while the
+# left takes the two taps.
+e.line(31, 11, 31.25, 8)
+# 31: bring both hands in from the outer slide releases to the narrower
+# chord.
+e.line(31.75, 3, 32, 5)
+e.line(31.75, 8, 32, 8)
 save(e, 151, 30)

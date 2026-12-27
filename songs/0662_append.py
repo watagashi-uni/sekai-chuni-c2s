@@ -36,4 +36,8 @@ for g in guides:
 assert e.clear(23.75, 24, ('FLK',)) == 2
 # 12.375: the two wide-spaced pairs are each within one hand.
 # Keep the staggered presses and the original fan.
+
+# 14: bring each raised hand back on its next tap after the gap.
+for m, x, y in ((14.375, 11, 8), (14.5, 0, 4), (14.625, 11, 7), (14.875, 11, 11)):
+    e.line(m, x, m+1/12, y)
 save(e, 662, 27)

@@ -67,4 +67,25 @@ for m, pairs in ((32, ((4, 5), (12, 11))), (36, ((0, 4), (7, 9))), (48, ((5, 5),
         if m == 48: continue
         t, _, _, h, action = e.c.lines[-1].points[-1]
         e.c.lines[-1].points[-1] = (t, *e.any(m+1, y)[1:3], h, action)
+
+# 13: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(13.5, 0, 13.75, 4)
+# 22: carry the paired lifts over the gap to the two new heads.
+e.line(22.875, 0, 23, 0)
+e.line(22.875, 13, 23, 12)
+# 34 and 50: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((34.25, 12, 8), (50, 0, 0), (50.25, 11, 12)):
+    e.line(m, x, m+0.125, y)
+# 34: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(34.5, 0, 34.75, 5)
+e.line(34.5, 12, 34.75)
+# 38: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(38.5, 0, 38.75, 0)
+# 38: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(38.75, 9, 38.875, 8)
 save(e, 457, 28)

@@ -35,5 +35,14 @@ for m, k, direction in ((110.25, 10, 'AUR'), (110 + 5/12, 2, 'AUL'), (110.5, 10,
 e.kind(28.0625, 5, 'CHR')
 e.kind(122.3125, 7, 'CHR')
 
+# 2: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(2.875, 0, 3.25, 0)
+# 26: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(26.25, 12, 26.5, 12)
+# 50: carry the paired flicks over the gap to the two new heads.
+e.line(50.25, 0, 50.625, 0)
+e.line(50.25, 8, 50.625, 11)
 guard(e.c)
 save_c2s(e.c.sort(), sys.argv[2], 329, level=32)

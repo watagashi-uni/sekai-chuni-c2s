@@ -39,4 +39,19 @@ e.kind(45.875, 0, 'CHR')
 e.kind(45.875, 13, 'CHR')
 e.line(45.875, 0, 46.125, 6)
 e.line(45.875, 13, 46.125, 13)
+
+# 23, 24 and 25: alternate the flicks, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x in ((23.75, 0), (24.75, 11), (25.75, 0)):
+    e.line(m, x, m+0.25, x)
+# 51-54: sustain the flicks over the long notes on the other side. Land
+# on the next tap for that hand.
+for m, x in ((51, 11), (51.25, 11), (52, 0), (52.25, 0), (53, 11), (53.25, 11), (54, 0), (54.25, 0)):
+    e.line(m, x, m+0.1875, x)
+# 54: carry the right flick straight up to the next tap.
+e.line(54.75, 11, 55, 11)
+# 55 and 57: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((55.25, 11, 12), (57.25, 0, 0)):
+    e.line(m, x, m+0.25, y)
 save(e, 578, 28)

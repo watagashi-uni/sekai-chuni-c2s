@@ -42,4 +42,22 @@ e.long(69.875, 12).ex = True
 # Stay down to the end rather than rubbing after the first pair.
 e.cut(92.5, 7)
 e.long(92.25, 7).points[-1] = (e.t(92.5), 7, 2, True)
+
+# 46 and 87-89: keep both hands up from the flicks to the next pair of
+# hits.
+for m, x, y in ((46.875, 0, 0), (46.875, 12, 11), (87.5, 3, 3), (87.5, 8, 8), (88.5, 1, 1),
+                (88.5, 8, 8), (89.5, 0, 0), (89.5, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 52: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(52, 11, 52.25, 11)
+# 60 and 62: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((60.875, 0, 0), (62.875, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 68: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(68.5, 3, 68.75, 0)
+# 87 and 88: hold both slide releases up to the next chord.
+for m, x, y in ((87.875, 0, 1), (87.875, 11, 9), (88.875, 0, 0), (88.875, 9, 9)):
+    e.line(m, x, m+0.25, y)
 save(e, 562, 31)

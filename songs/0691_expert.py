@@ -88,4 +88,24 @@ e.place(140 + 9/16, 11, 11, 3)
 # guides after them without requiring either hand to stay.
 for g in guides:
     if g.tick >= e.t(145): e.c.crushes.extend(trail(g))
+
+# 15: keep the left hand up from the flick to the next hold while the
+# right follows the long note.
+e.line(15, 0, 15.25, 3)
+# 23: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(23.75, 9, 24.25, 12)
+# 56 and 80: hold both lifts up to the next chord.
+for m, x, y in ((56.25, 1, 5), (56.25, 8, 12), (80.25, 0, 0), (80.25, 9, 12)):
+    e.line(m, x, m+0.25, y)
+# 73: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(73.5, 11, 74, 11)
+# 83: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(83.625, 8, 84, 8)
+# 86, 87 and 88: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((86.25, 0, 3), (87, 9, 8), (88.5, 3, 4)):
+    e.line(m, x, m+0.25, y)
 save(e, 691, 31)

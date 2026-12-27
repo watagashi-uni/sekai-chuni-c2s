@@ -93,4 +93,28 @@ for bar in (59, 63, 65, 67, 71):
             l.kind = 'SLD'
             l.ex = n.kind == 'CHR'
             l.points[:0] = [(n.tick, n.cell, n.width, True)] + run
+
+# 1: open out from the paired flicks to the next chord.
+e.line(1.75, 4, 2, 0)
+e.line(1.75, 8, 2, 12)
+# 59-63 and 69: sustain the flicks over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x in ((59, 11), (61.5, 0), (63, 0), (69.5, 11)):
+    e.line(m, x, m+0.25, x)
+# 59-71: sustain the slide releases over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x in ((59.5, 0), (63.5, 11), (67.5, 11), (71.5, 0)):
+    e.line(m, x, m+0.25, x)
+# 60-72: hold both lifts up to the next chord.
+for m in (60, 64, 68, 72):
+    e.line(m, 0, m+0.25, 0)
+    e.line(m, 11, m+0.25, 11)
+# 84 and 88: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((84, 11, 8), (88, 0, 0)):
+    e.line(m, x, m+0.25, y)
+
+# 54.5 and 56.5: each mirrored stroke reaches two keys into the
+# centre attack 74 ms later. Keep the hit in place.
+for m in (54.5, 56.5): e.kind(m, 5, 'CHR')
 save(e, 521, 31)

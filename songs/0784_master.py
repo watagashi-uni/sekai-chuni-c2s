@@ -121,4 +121,32 @@ for i in range(9, 16):
 
 # 67: the held arm is still moving when the other hand lands.
 e.kind(67.125, 6, 'CHR')
+
+# 29: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(29, 11, 29.25, 11)
+# 29 and 37: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((29.5, 11), (37.25, 0)):
+    e.line(m, x, m+0.25, x)
+# 31: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(31.875, 11, 32.125, 11)
+# 45: keep the right hand up from the slide release to the next slide
+# while the left follows the long note.
+e.line(45, 11, 45.5, 11)
+# 50: carry the paired slide releases over the gap to the two new
+# heads.
+e.line(50.25, 0, 50.5, 0)
+e.line(50.25, 8, 50.5, 8)
+# 50: the paired slide releases lead to a single wide hit. Keep both
+# hands up to that beat.
+e.line(50.75, 0, 51)
+e.line(50.75, 8, 51, 8)
+# 51: sustain the central slide release over the rest and land on the
+# tap.
+e.line(51.5, 0, 51.75, 0)
+# 56: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(56.875, 11, 57.125, 11)
 save(e, 784, 30)

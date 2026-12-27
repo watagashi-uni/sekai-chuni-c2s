@@ -102,4 +102,31 @@ for n in source.notes:
 # with the middle pair on the ground, 136 ms between attacks.
 for k in (5, 11):
     e.air(114.625, k)
+
+# 17-19 and 25-27: alternate the flicks, starting on the right. Leave
+# the ground notes to the opposite hand.
+for m, x, y in ((17.75, 8, 12), (19.75, 4, 0), (25.75, 12, 12), (27.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 18-26: sustain the flicks over the offbeats on the other side. Land
+# on the next hit for that hand.
+for m, x, y in ((18.75, 8, 12), (20.75, 4, 0), (21.75, 8, 12), (22.25, 8, 12), (22.75, 8, 12),
+                (23.75, 4, 0), (24.25, 4, 0), (26.75, 12, 12)):
+    e.line(m, x, m+0.25, y)
+# 53 and 83: alternate the slide releases, starting on the right. Leave
+# the ground notes to the opposite hand.
+for m, x, y in ((53.5, 12, 11), (83.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 65 and 66: alternate the flicks, starting on the right. Leave the
+# ground notes to the opposite hand.
+for m, x, y in ((65.5, 11, 7), (66, 0, 3)):
+    e.line(m, x, m+0.25, y)
+# 105-110: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((105.125, 0, 0), (105.5, 11, 11), (106.25, 11, 8), (106.75, 0, 0), (107.125, 11, 11),
+                (107.5, 0, 0), (110.25, 0, 4), (110.75, 11, 8)):
+    e.line(m, x, m+0.25, y)
+
+# 6: the left stops tapping and takes the new wide strip
+# beside the centre tip. Keep its full width under the right taps.
+e.handoff(6, 1, 4)
 save(e, 766, 32)

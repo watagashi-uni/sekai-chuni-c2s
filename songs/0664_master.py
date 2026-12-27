@@ -192,4 +192,32 @@ e.slide((74, 0, 13), (74.0625, 0, 13), (74.125, 0, 12),
         (74.1875, 0, 11), (74.25, 0, 9), (74.3125, 0, 7),
         (74.375, 0, 4), (74.5, 0, 4), ex=True, air='AIR')
 e.long(77.25, 1).ex = True  # 77: a contact joins the widening right side.
+
+# 5, 28 and 29: sustain the flicks over the ground notes on the other
+# side. Land on the next hit for that hand.
+for m, x in ((5, 11), (28.25, 12), (29.25, 0)):
+    e.line(m, x, m+0.25, x)
+# 5: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(5.5, 11, 5.75, 11)
+# 7: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(7, 0, 7.1875, 4)
+# 11 and 14: bring both hands in from the outer lifts to the narrower
+# chord.
+for m, x, y in ((11.75, 0, 5), (11.75, 13, 8), (14.75, 0, 4), (14.75, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 28 and 29: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((28.75, 12, 9), (29.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 35 and 63: carry the paired slide releases over the gap to the two
+# new heads.
+for m in (35.5, 63.5):
+    e.line(m, 0, m+0.25, 0)
+    e.line(m, 12, m+0.25, 12)
+# 47: both hands rise on the chord. Land the left on the slide and let
+# the right finish in the air.
+e.line(47.75, 0, 48, 1)
+e.line(47.75, 8, 48)
 save(e, 664, 30)

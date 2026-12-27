@@ -22,4 +22,22 @@ e.air(43.875, 1)
 # 61-63: keep the short holds between taps separate. At 72.9375
 # one hand keeps hitting the middle while the other takes the growing
 # strokes. Lift on the last, as in the medley.
+
+# 3 and 5: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((3.5625, 4, 0), (5.0625, 8, 8)):
+    e.line(m, x, m+0.1875, y)
+# 17: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(17.0625, 0, 17.3125, 5)
+# 44 and 51: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((44, 4, 0), (51.3125, 12, 8)):
+    e.line(m, x, m+0.125, y)
+# 63: keep the right hand up from the slide release to the next tap
+# while the left takes the two taps.
+e.line(63.3125, 11, 63.5625, 8)
+# 66: the paired slide releases lead to a single wide hit. Keep both
+# hands up to that beat.
+e.land_pair(66.625, 0, 11, 66.875, 0)
 save(e, 249, 34)

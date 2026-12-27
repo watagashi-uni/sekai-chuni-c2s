@@ -75,4 +75,24 @@ for m, k in ((91.875, 12), (92.875, 2)):
     l.ex = True
     e.c.notes.remove(a)
     e.c.notes.remove(b)
+
+# 16-19: sustain the flicks over the offbeats on the other side. Land
+# on the next slide for that hand.
+for m, x, y in ((16.625, 0, 0), (17.5, 0, 4), (18.625, 12, 9), (19.5, 12, 7)):
+    e.line(m, x, m+0.25, y)
+# 20-22 and 100-102: sustain the slide releases over the long notes on
+# the other side. Land on the next tap for that hand.
+for m, x in ((20, 9), (22, 0), (100, 0), (102, 9)):
+    e.line(m, x, m+0.25, x)
+# 24, 104 and 108: hold both flicks up to the next chord.
+for m, x, y in ((24, 0, 0), (24, 11, 7), (104, 0, 5), (104, 11, 11), (108, 0, 0), (108, 11, 7)):
+    e.line(m, x, m+0.25, y)
+# 81-84: alternate the flicks, starting on the left. Leave the offbeats
+# to the opposite hand.
+for m, x in ((81.25, 0), (82.25, 11), (83.25, 0), (84.25, 11)):
+    e.line(m, x, m+0.25, x)
+# 96-99: sustain the flicks over the offbeats on the other side. Land
+# on the next slide for that hand.
+for m, x, y in ((96.625, 12, 9), (97.5, 12, 7), (98.625, 0, 0), (99.5, 0, 4)):
+    e.line(m, x, m+0.25, y)
 save(e, 396, 31)

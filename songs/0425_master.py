@@ -57,4 +57,27 @@ for m, a, b in ((50.25, 13, 11), (52.25, 0, 3)):
 # the next right note in the trill. Protect just that return.
 for m in (35.5625, 39.5625):
     e.kind(m, 9, 'CHR')
+
+# 24, 30 and 48: sustain the flicks over the offbeats on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((24.5, 8, 8), (30.75, 11, 11), (48.75, 3, 0)):
+    e.line(m, x, m+0.25, y)
+# 37-41 and 67-69: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((37.25, 12, 8), (41.25, 8, 8), (67.5, 0, 4), (69.5, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 48, 102 and 103: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((48, 3, 0), (48.375, 8, 11), (102, 3, 1), (102.375, 9, 8), (103, 8, 9),
+                (103.375, 1, 3)):
+    e.line(m, x, m+0.375, y)
+# 66: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(66, 4, 66.375, 4)
+# 66 and 68: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((66.5, 0, 4), (68.5, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 71: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(71.5, 0, 71.75, 0)
 save(e, 425, 29)

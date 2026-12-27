@@ -60,8 +60,6 @@ for i, m in enumerate((48.3125, 48.25, 48.125, 48)):
     l.kind, l.air = 'SLD', r.air
     l.points[1:] = r.points
     e.c.longs.remove(r)
-# 49.25-50: each hand moves between short critical holds over critical traces 1/128 before them.
-swept((49.2656, 5), (49.3828, 11), (49.5078, 5), (49.7656, 5), (49.8828, 0), (50.0078, 5))
 # 53: both slides meet in the middle and burst out to the edges 1/128 later over traces onto two
 # crossing slides: the hands stay on the floor, so the critical one's up-flick there is no AIR.
 # 53.375-53.5: the hands come back across over the traces to the next slides.
@@ -74,4 +72,28 @@ flick('L', (53.4062, 11), (53.4375, 9), (53.4688, 4))
 # critical key over the slide's turn: PJSK's own (check.py's notes on long notes).
 # 22.875-24: the same hand flicks again 0.24 s later: the draft keeps the later AIR of each pair.
 # 52.5-52.875: up-flicked traces beside two held slides: FLKs (draft), both hands hold.
+
+# 10: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(10.75, 11, 10.9375, 8)
+# 12: carry the right flick straight up to the next tap.
+e.line(12.75, 11, 13, 11)
+# 40: bring both hands in from the outer flicks to the narrower chord.
+e.line(40.5, 0, 40.875, 4)
+e.line(40.5, 8, 40.875, 8)
+
+# 52.5-53: the arcs close together. Cover both in the
+# middle while the free hand takes each outer up, right,
+# left, right. Both hands are down again for the next fork.
+for m, x in ((52.5, 9), (52.6875, 0), (52.875, 9)):
+    e.kind(m, x, 'CHR')
+    e.air(m, x)
+
+# 49.25 and 49.75: each edge hit moves to the middle, pauses, and
+# goes back out and in. Carry the short holds through the trace
+# heads. Do not take away the opposite hand’s two real taps.
+for m, edge, mid in ((49.25, 11, 8), (49.75, 0, 3)):
+    e.lead_in(m, edge, 6, 5)
+    for dt, x, y in ((.125, 5, edge), (.25, edge, 5)):
+        e.carry(m+dt-3/384, x, (m+dt, mid, 5), (m+dt+3/384, y, 6 if y == 5 else 5))
 save(e, 398, 29)

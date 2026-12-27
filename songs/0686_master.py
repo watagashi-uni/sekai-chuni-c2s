@@ -178,4 +178,25 @@ e.add('TAP', 136.75, 9, 7)
 for n in source.notes:
     if n.trace and e.t(136.75) < n.tick < e.t(137):
         e.add('FLK', n.tick/384, *span(n.cell, n.width), flick='L' if n.tick < e.t(136.875) else 'R')
+
+# 12 and 16: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((12.25, 0, 4), (16.25, 8, 8)):
+    e.line(m, x, m+0.375, y)
+# 13 and 17: alternate the flicks, starting on the left. Leave the
+# ground notes to the opposite hand.
+for m, x, y in ((13.25, 0, 4), (17.25, 8, 8)):
+    e.line(m, x, m+0.375, y)
+# 30 and 32: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((30.125, 3, 5), (32.125, 8, 8)):
+    e.line(m, x, m+0.375, y)
+# 76, 91 and 99: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((76.125, 0, 4), (91.25, 0, 3), (99.25, 11, 8)):
+    e.line(m, x, m+0.375, y)
+
+# 2.75: the last right flick lands 56 ms before the full-width
+# repeats. Protect only their first attack.
+e.kind(2.75, 0, 'CHR')
 save(e, 686, 33)

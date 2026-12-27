@@ -15,4 +15,13 @@ e.line(12, 12, 12.375, 9)
 e.line(12, 8, 12.5, 1)
 e.line(28.5, 6, 28.875, 4)
 e.line(28.5, 13, 28.875, 8)
+
+# 11: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(11.125, 4, 11.3125, 4)
+# 14: carry the left flick inwards to the next tap.
+e.line(14.875, 5, 15.0625, 8)
+# 66: the paired flicks lead to a single wide hit. Keep both hands up
+# to that beat.
+e.land_pair(66.75, 3, 8, 67, 0)
 save(e, 143, 28)

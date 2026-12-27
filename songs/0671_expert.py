@@ -81,4 +81,29 @@ for l in e.c.longs:
         x = 0 if l.points[-1][1] == 0 else 8
         l.points[:1] = [(l.tick, x, 8, True), (l.tick + 2, *l.at(l.tick + 2), False)]
         l.ex = True
+
+# 15, 16 and 19: hold both flicks up to the next chord.
+for m, x, y in ((15.75, 0, 0), (15.75, 9, 9), (16.75, 0, 0), (16.75, 9, 11), (19.75, 0, 0),
+                (19.75, 9, 9)):
+    e.line(m, x, m+0.25, y)
+# 20, 26, 34 and 64: hold both lifts through the rest. Only the side
+# with a new hit needs to land.
+for m, x, y in ((20.75, 0, None), (20.75, 9, 11), (26, 0, None), (26, 9, 9), (34, 0, None), (34, 9, 8),
+                (64.5, 0, 4), (64.5, 8, None)):
+    e.line(m, x, m+0.25, y)
+# 35: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(35, 0, 35.375, 4)
+# 65 and 66: the paired slide releases lead to a single wide hit. Keep
+# both hands up to that beat.
+for m in (65.75, 66.75):
+    e.line(m, 0, m+0.25)
+    e.line(m, 8, m+0.25, 8)
+# 89: keep the right hand up from the flick to the next slide while the
+# left takes the two taps.
+e.line(89, 8, 89.375, 8)
+
+# 74: the last trace opens to a full-width up. Lift on that tip,
+# leaving 409 ms to separate for the left head and right accent.
+e.air(74, 0)
 save(e, 671, 32)

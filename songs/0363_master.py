@@ -38,4 +38,25 @@ for m, b in ((83.5, 84), (87.5, 87.75)):
 e.long(23, 5).ex = True
 for m in (81.25, 83.25, 85.25, 87.25):
     e.kind(m, 8, 'CHR')
+
+# 8 and 12: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((8.5, 3, 5), (12.5, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 9 and 13: alternate the flicks, starting on the left. Leave the
+# ground notes to the opposite hand.
+for m, x, y in ((9.5, 3, 5), (13.5, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 32-37: alternate the slide releases, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((32, 4, 4), (33, 12, 8), (34, 0, 0), (35, 8, 12), (36, 4, 4), (36.5, 12, 8),
+                (37, 0, 4), (37.5, 12, 8)):
+    e.line(m, x, m+0.1875, y)
+# 47: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(47, 12, 47+1/6, 12)
+# 47: alternate the slide releases, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((47+1/6, 4, 0), (47+1/3, 8, 12), (47.5, 4, 0)):
+    e.line(m, x, m+1/6, y)
 save(e, 363, 29)

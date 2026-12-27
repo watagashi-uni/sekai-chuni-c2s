@@ -92,4 +92,30 @@ e.air(55, 0, 'AUL')
 echo = next(g for g in e.source.longs if g.tick == e.t(56.5)+1)
 e.c.longs.remove(next(l for l in e.c.longs if l.tick == echo.tick))
 e.c.crushes.extend(trail(echo))
+
+# 2: both hands rise on the chord. Land the left on the tap and let the
+# right finish in the air.
+e.line(2, 1, 2.25, 4)
+e.line(2, 12, 2.25)
+# 3: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(3.75, 0, 4, 0)
+# 7, 38 and 39: alternate the flicks over the rests, starting on the
+# centre.
+for m, x, y in ((7.625, 4, 7), (38.5, 8, 8), (38.75, 4, 3), (39, 0, 3), (39.25, 4, 8)):
+    e.line(m, x, m+0.125, y)
+# 14 and 15: carry the right-hand hold releases to the next hits while
+# the left hand takes the offbeats.
+for m, x, y in ((14.75, 12, 12), (15.25, 12, 9)):
+    e.line(m, x, m+0.25, y)
+# 17: keep the right hand up from the hold release to the next slide
+# while the left takes the intervening tap.
+e.line(17.25, 12, 17.4375, 12)
+# 18: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(18.75, 0, 19, 3)
+# 41: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x in ((41.5, 11), (41.75, 0)):
+    e.line(m, x, m+0.25, x)
 save(e, 557, 29)

@@ -21,4 +21,11 @@ e.long(62, 1).ex = True
 
 # 85: stay up on the left while the right hand follows the arc.
 e.line(85.5, 1, 85.75, 1)
+
+# 9: keep the left hand up from the slide release to the next tap while
+# the right follows the long note.
+e.line(9.75, 0, 10, 0)
+# 85: carry the paired lifts over the gap to the two new heads.
+e.line(85.75, 0, 86, 0)
+e.line(85.75, 8, 86, 8)
 save(e, 216, 29)

@@ -15,4 +15,13 @@ e.line(45.5, 12, 46, 13)
 # 33: the line narrows to the key it lands on instead of staying 11 wide.
 l = next(l for l in e.c.lines if l.points[0][0] == e.t(32.5))
 l.points[-1] = (e.t(33), 5, 4, *l.points[-1][3:])
+
+# 46: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x in ((46, 0), (46.25, 12)):
+    e.line(m, x, m+0.25, x)
+# 56 and 60: alternate the slide releases, starting on the right. Leave
+# the offbeats to the opposite hand.
+for m, x in ((56.75, 12), (60.75, 0)):
+    e.line(m, x, m+0.25, x)
 save(e, 348, 28)

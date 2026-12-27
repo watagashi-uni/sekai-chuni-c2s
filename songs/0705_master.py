@@ -95,4 +95,29 @@ e.c.longs = [l for l in e.c.longs if l.tick < e.t(94)]
 for x in (0, 8):
     times = [n.tick/384 for n in e.source.notes if n.tick >= e.t(94) and n.cell == x]
     e.slide((94, x, 8), *((m, x, 8) for m in times))
+
+# 9 and 13: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((9.875, 8, 8), (13.875, 0, 3)):
+    e.line(m, x, m+0.25, y)
+# 20 and 22: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((20.75, 8, 11), (22.75, 3, 0)):
+    e.line(m, x, m+0.25, y)
+# 52 and 90: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((52.25, 11, 9), (90.25, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 52, 53 and 54: sustain the slide releases over the offbeats on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((52.5, 0, 0), (53, 0, 0), (53.5, 0, 0), (54.5, 9, 11)):
+    e.line(m, x, m+0.25, y)
+# 65 and 87: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((65.75, 0, 0), (65.75, 8, 11), (87.25, 0, 3), (87.25, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 90, 91 and 92: sustain the slide releases over the offbeats on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((90.5, 11, 11), (91, 9, 11), (91.5, 8, 8), (92.5, 0, 0)):
+    e.line(m, x, m+0.25, y)
 save(e, 705, 30)

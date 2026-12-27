@@ -1,9 +1,17 @@
 """超最終鬼畜妹フランドール・Ｓ APPEND"""
 from song import *
+from draft import path
 e = start(2)
-# 32: one guide alone across the bar: the arm goes over, nothing else
-e.kind(33, 6, 'CHR'); e.note(33, 6).flick = ''
-e.line(32, 1, 33, 6, via=[(32.25, 9, 3, 5.0), (32.5, 12, 3, 5.0), (32.75, 10, 3, 5.0)])
+# 32 (PJSK 30): the right hand flicks out. The left has an
+# ordinary tap and a guide that swings out and returns to a
+# left flick. Ride that arc on the ground and lift on its end.
+guide, = (g for g in e.source.longs if g.kind == 'GUIDE' and g.tick == e.t(32))
+e.cut(32, 1)
+e.cut(33, 6)
+arc_points = [(e.t(32.5), 13, 3, True) if q[0] == e.t(32.5) else q
+              for q in path(guide) if q[0] < e.t(33)]
+arc_points.append((e.t(33), 5, 3, True))
+e.c.longs.append(Long('SLD', arc_points, air='AUL'))
 e.c.crushes = [z for z in e.c.crushes if not e.t(32)<=z.tick<e.t(33.6)]
 # 33.25 (PJSK 31.25): five flicks on the right. Lift once from the
 # first hit and put the four repeats on its line, clear of the left hand.
@@ -110,4 +118,39 @@ e.c.longs.remove(sweep)
 # Keep the independent lifts on the other hand.
 e.swipe(36.78125, 9, 'LLLLRRRR')
 e.swipe(40.75, 10, 'L', head='CHR')
+
+# 92.625 (PJSK 90.625): both traces after the right pickup
+# travel left. Leave the tap on the other hand at 92.75.
+e.flow(92.625, 92.75)
+
+# 16 and 28: hold both flicks up to the next chord.
+for m, x in ((16.875, 4), (16.875, 12), (28.875, 0), (28.875, 11)):
+    e.line(m, x, m+0.25, x)
+# 75 and 78: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((75.25, 0, 0), (78.25, 12, 11)):
+    e.line(m, x, m+0.25, y)
+
+# 27.75-28: take the short fans to either edge and lift while the other
+# hand taps. At 31.75 the first rightward fan releases as the second
+# starts from the left.
+e.air(27.75, 11, 'AUR')
+e.air(28, 0, 'AUL')
+e.air(31.75, 11, 'AUR')
+
+# 84.75: the left tips release together. Brush off the right gold hit
+# through the first trace beside it as well as the three continuing
+# left.
+e.add('FLK', 84.75 + 3/384, 8, 5, flick='L')
+e.flicks(84.75 + 3/384, 3/384, 'LLLL')
+
+# 102.5 (PJSK 100.5): the preceding right stroke brushes the
+# critical left tap. Keep its gold head on the out-and-back slide.
+e.long(102.5, 0).ex = True
+
+# 37 and 40.84375 (PJSK 35 and 38.84375): protect the half-chord the
+# returning brush passes through. Keep the outer stroke on the
+# opposite hand.
+e.kind(37, 4, 'CHR')
+e.kind(40.84375, 8, 'CHR')
 save(e, 503, 35)

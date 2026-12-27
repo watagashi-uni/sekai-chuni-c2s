@@ -40,4 +40,23 @@ e.long(50.625, 4).ex = True
 # 62: the last left up returns one group inward.
 e.kind(62.125, 0, 'CHR')
 e.line(62.125, 0, 62.375, 5)
+
+# 19-25: alternate the flicks over the rests, starting on the left.
+for m, x in ((19, 0), (20, 8), (21, 0), (23, 8), (24, 0), (25, 8)):
+    e.line(m, x, m+0.125, x)
+# 19-25: alternate the flicks over the rests, starting on the right.
+for m, x, y in ((19.125, 8, 8), (23.125, 0, 0), (24.125, 8, 13), (25.125, 0, 5)):
+    e.line(m, x, m+0.1875, y)
+# 39 and 72: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((39.6875, 0, 4), (72.6875, 12, 8)):
+    e.line(m, x, m+0.1875, y)
+# 40 and 73: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((40.6875, 0), (73.6875, 12)):
+    e.line(m, x, m+0.1875, x)
+# 40 and 73: alternate the slide releases over the rests, starting on
+# the right.
+for m, x in ((40.875, 12), (73.875, 0)):
+    e.line(m, x, m+0.125, x)
 save(e, 336, 29)

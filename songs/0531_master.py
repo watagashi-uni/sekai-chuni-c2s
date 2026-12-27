@@ -68,4 +68,32 @@ left = e.long(86 + 58/64, 1)
 left.points[:0] = [(e.t(86.875), 4, 4, True), (e.t(86)+342, 1, 7, False)]
 left.ex = True
 e.slide((86.875, 8, 4), (86 + 57/64, 8, 7, False), (86 + 58/64, 9, 7), ex=True)
+
+# 6 and 10: sustain the flicks over the long notes on the other side.
+# Land on the next hit for that hand.
+for m, x, y in ((6.875, 4, 0), (10, 12, 12), (10.875, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 8 and 20: carry the left-hand slide releases to the next taps while
+# the right hand takes the long notes.
+for m, x, y in ((8.375, 0, 0), (20.875, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 22: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(22, 0, 22.375, 0)
+# 27: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(27, 3, 27.25, 3)
+# 28: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(28.25, 11, 28.5, 12)
+# 48: keep the left hand up from the slide release to the next slide
+# while the right follows the long note.
+e.line(48, 0, 48.5, 0)
+# 75: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(75.5, 0, 75.75, 0)
+# 80 and 84: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((80, 0), (80.5, 12), (84.5, 0)):
+    e.line(m, x, m+0.25, x)
 save(e, 531, 31)

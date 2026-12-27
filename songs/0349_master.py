@@ -21,4 +21,8 @@ for m, x, y in ((39.875, 0, 0), (42.875, 5, 5),
 # 64: a late three-panel hit at the left of the ending
 # can brush the middle tap of the final three notes.
 e.kind(64.5625, 5, 'CHR')
+
+# 51: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(51.25, 11, 51.5, 11)
 save(e, 349, 29)

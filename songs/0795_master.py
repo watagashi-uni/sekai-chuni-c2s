@@ -59,11 +59,6 @@ e.drop(58.53125, 1)
 e.cut(58.5, 0)
 e.slide((58.5, 0, 8), *[(58.5+i/32, 0, 16) for i in range(1, 16, 2)], ex=True)
 
-# m61: the hands can already be on the next short holds as
-# they cross the traces. Keep each hold separate and gold.
-for m, x in [(61.25, 7), (61.5, 4), (61.5, 11), (61.75, 0), (61.75, 7)]:
-    e.long(m+9/384, x).ex = True
-
 # m67: the tiny repeats on each side are critical strikes.
 for i, x in enumerate((11, 8, 5, 3, 0)):
     e.long(67+i/8, x).ex = True
@@ -90,4 +85,43 @@ e.drop(25.875, 2)
 arm = e.long(26, 2)
 arm.points[:0] = [(e.t(25.75), 0, 7, True), (e.t(25.875), 0, 8, True)]
 arm.ex = True
+
+# 20-22 and 40: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((20.75, 8, 9), (21.75, 4, 3), (22.75, 11, 9), (40.25, 0, 5)):
+    e.line(m, x, m+0.25, y)
+# 34: carry the right flick outwards to the next slide.
+e.line(34.75, 8, 35, 8)
+# 40: bring both hands in from the outer lifts to the narrower chord.
+e.line(40.875, 0, 41.125, 3)
+e.line(40.875, 12, 41.125, 9)
+# 48 and 49: alternate the flicks, starting on the right. Leave the
+# ground notes to the opposite hand.
+for m, x in ((48.5, 11), (49.5, 0)):
+    e.line(m, x, m+0.5, x)
+# 51: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(51.5, 11, 51.75, 9)
+# 74: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(74.75, 0, 75.125, 0)
+# 82: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(82.75, 0, 83.125, 0)
+
+# 62.875: let the right take the three free keys beside the
+# left tip. Left returns to its tap while the arc swings out.
+e.handoff(62.875, 9, 3)
+
+# 42: sweep left over the two traces off each strike. At 61.25 the
+# right starts first. At 61.5 the left joins it for a trip to the
+# right and back. Preserve both holds between jumps and both lifts at
+# 62.
+for m, x in ((42, 12), (42.25, 4), (42.5, 12)):
+    e.lead_in(m, x, 9, x-4)
+e.lead_in(61.25, 11, 9, 7)
+e.lead_in(61.5, 0, 9, 4, side='L')
+e.lead_in(61.5, 7, 9, 11, side='R', tail=True)
+e.lead_in(61.75, 4, 9, 0, side='L', tail=True)
+e.lead_in(61.75, 11, 9, 7, side='R', tail=True)
 save(e, 795, 31)

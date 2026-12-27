@@ -114,4 +114,23 @@ for side in (0, 1):
         points.extend(l.points)
         e.c.longs.remove(l)
     e.c.longs.append(Long('SLD', points, ex=bool(side), air='AUR'))
+
+# 11, 15, 23, 27 and 60: keep both hands up from the lifts to the next
+# pair of hits.
+for m, x, y in ((11.75, 3, 5), (11.75, 11, 12), (15.75, 0, 5), (15.75, 11, 11), (23.75, 3, 0),
+                (23.75, 11, 12), (27.75, 0, 0), (27.75, 11, 11), (60.25, 0, 3), (60.25, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 18: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(18, 8, 18.25, 12)
+# 32: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(32.25, 11, 32.5, 11)
+# 37: hold both flicks up to the next chord.
+e.line(37.1875, 1, 37.375, 0)
+e.line(37.1875, 8, 37.375, 8)
+# 54 and 55: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((54, 0), (55, 11)):
+    e.line(m, x, m+0.1875, x)
 save(e, 601, 30)

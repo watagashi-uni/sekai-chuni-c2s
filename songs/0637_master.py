@@ -97,4 +97,26 @@ l.ex = True
 l.points = [(l.tick, 5, 6, True), (l.tick+6, 5, 7, False)] + [
     (l.tick + 12 + j*24, 7 if j % 2 == 0 else 1, 8, True) for j in range(8)
 ] + [(e.t(79.375), 4, 7, True)]
+
+# 9: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(9.5, 8, 9.75, 8)
+# 29 and 37: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((29.875, 8, 11), (37.875, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 33 and 55: carry the paired lifts over the gap to the two new heads.
+for m, x, y in ((33.625, 0, 0), (33.625, 11, 11), (55.125, 0, 0), (55.125, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 36 and 37: carry the left-hand flicks to the next taps while the
+# right hand takes the offbeats.
+for m, x, y in ((36.25, 0, 5), (37.25, 0, 4)):
+    e.line(m, x, m+0.375, y)
+# 36: keep the right hand up from the flick to the next tap while the
+# left plays the run.
+e.line(36.75, 11, 37.25, 8)
+# 70-74: sustain the flicks over the offbeats on the other side. Land
+# on the next hit for that hand.
+for m, x, y in ((70.375, 0, 0), (72.375, 11, 12), (72.875, 0, 3), (73.875, 11, 9), (74.875, 11, 8)):
+    e.line(m, x, m+0.25, y)
 save(e, 637, 30)

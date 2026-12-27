@@ -22,4 +22,9 @@ e.long(84, 8, end=True).air = ''
 # 84.25 and 84.5: the right edge stays held. Strike and lift
 # on the free part of each real full-width flick.
 for m in (84.25, 84.5): e.note(m, 2).width = 11
+
+# 68: lift the left hand twice against the strip on the right.
+# Land first on the short hold, then on the edge of the chord.
+e.line(68, 0, 68.25, 0)
+e.line(68.75, 0, 69, 0)
 save(e, 647, 36)

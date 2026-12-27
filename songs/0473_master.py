@@ -78,4 +78,28 @@ for m, x, m2, y in ((26.25, 0, 26.5, 0), (26.25, 8, 26.5, 11), (47.5, 0, 48.5, 0
     # A flick over half the field closes onto the narrow key.
     t, _, _, h, action = e.c.lines[-1].points[-1]
     e.c.lines[-1].points[-1] = (t, *e.any(m2, y)[1:3], h, action)
+
+# 5-9 and 33-36: sustain the flicks over the offbeats on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((5.5, 0, 4), (9.5, 11, 8), (33.25, 11, 11), (34.25, 11, 12), (36.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 34: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(34.75, 0, 35, 0)
+# 35 and 76: carry the right-hand releases to the next hits while the
+# left hand takes the long notes.
+for m, x in ((35.25, 11), (76, 8), (76.5, 8)):
+    e.line(m, x, m+0.25, x)
+# 38: hold both slide releases up to the next chord.
+e.line(38.75, 0, 39, 3)
+e.line(38.75, 8, 39, 8)
+# 63: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(63, 0, 63.5, 0)
+# 66: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(66, 0, 66+1/6, 5)
+# 74: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(74.5, 0, 74.75, 0)
 save(e, 473, 28)

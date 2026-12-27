@@ -13,4 +13,11 @@ e.air(39.125, 10)
 e.air(39.25, 6)
 
 # m44/46: both hands stay on the original interlocking loops.
+
+# 9: hold both flicks up to the next chord.
+e.line(9.875, 0, 10.125, 0)
+e.line(9.875, 12, 10.125, 7)
+# 25: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(25, 0, 25.25, 4)
 save(e, 15, 30)

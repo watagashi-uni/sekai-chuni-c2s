@@ -100,4 +100,20 @@ for m, x, y in ((26.5, 11, 0), (42.5, 12, 3), (44.5, 11, 0)):
 for m, x in ((45.25, 11), (46.25, 0), (47.25, 11), (48.25, 0)):
     e.kind(m, x, 'CHR')
     e.line(m, x, m+.5, x)
+
+# 9-12: sustain the flicks over the offbeats on the other side. Land on
+# the next tap for that hand.
+for m, x in ((9.25, 11), (9.75, 11), (10.25, 11), (11.25, 0), (11.75, 0), (12.25, 0)):
+    e.line(m, x, m+0.25, x)
+# 19: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(19, 0, 19.25, 0)
+# 49: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(49.75, 7, 50, 7)
+# 54-62: hold both slide releases through the rest. Only the side with
+# a new hit needs to land.
+for m, x, y in ((54.5, 0, None), (54.5, 11, 8), (56.5, 0, 4), (56.5, 11, None), (58.5, 0, None),
+                (58.5, 11, 12), (62.5, 0, None), (62.5, 11, 11)):
+    e.line(m, x, m+0.1875, y)
 save(e, 632, 29)

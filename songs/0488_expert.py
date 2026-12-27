@@ -88,4 +88,30 @@ for start in (123.125, 124.34375):
         l.points += e.c.longs.pop().points[1:]
     else:
         e.glide(3, *ticks, ex=True)
+
+# 4-6 and 12-14: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((4.125, 11, 11), (4.375, 0, 4), (6.125, 0, 0), (6.375, 11, 8), (12.125, 0, 0),
+                (12.375, 11, 8), (14.125, 11, 11), (14.375, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 22, 25 and 30: alternate the flicks, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x in ((22, 4), (25.375, 11), (30, 0), (30.375, 11)):
+    e.line(m, x, m+0.25, x)
+# 46 and 47: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((46.25, 12, 12), (47, 12, 12), (47.5, 4, 0)):
+    e.line(m, x, m+0.25, y)
+# 53: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(53.75, 11, 54, 12)
+# 54-58: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((54.25, 0, 0), (55, 0, 0), (55.5, 8, 11), (57.75, 0, 3), (58.25, 11, 9)):
+    e.line(m, x, m+0.25, y)
+# 92-101: sustain the flicks over the offbeats on the other side. Land
+# on the next hit for that hand.
+for m, x, y in ((92.25, 0, 0), (93, 12, 12), (93.5, 12, 11), (97.75, 8, 13), (100.25, 12, 12),
+                (101, 0, 0), (101.5, 0, 0)):
+    e.line(m, x, m+0.25, y)
 save(e, 488, 31)

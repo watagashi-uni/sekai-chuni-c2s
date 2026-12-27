@@ -108,4 +108,28 @@ for m in (87.5, 87.75, 95.5, 95.75): e.air(m, 1, 'AUL')
 for m in (86.75, 88.5, 88.75, 89.75): e.air(m, 7, '')
 # 98.375-98.75: PJSK's alternating full traces are already covered
 # by the two shifting strips. Preserve all their width changes.
+
+# 26 and 74: keep both hands up from the slide releases to the next
+# pair of hits.
+for m, x, y in ((26.75, 0, 0), (26.75, 8, 8), (74.75, 0, 0), (74.75, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 28, 30 and 32: keep both hands up from the lifts to the next pair of
+# hits.
+for m in (28.5, 30.5, 32.5):
+    e.line(m, 0, m+0.5, 0)
+    e.line(m, 8, m+0.5, 8)
+# 34: both hands rise on the chord. Land the left on the slide and let
+# the right finish in the air.
+e.line(34.5, 0, 34.75, 0)
+e.line(34.5, 8, 34.75)
+# 41: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(41, 3, 41.25, 1)
+
+# 7.5-8.625: take the inner of each pair with the free hand and finish
+# on the outside. The next middle tap is back on the first hand, 293 ms
+# later.
+e.air(7.5, 7, 'AUR')
+e.air(8, 1, 'AUL')
+e.air(8.5, 4, 'AUR')
 save(e, 697, 33)

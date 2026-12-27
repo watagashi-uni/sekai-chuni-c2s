@@ -1,6 +1,7 @@
 """tools/fingers.py on charts made up here: 120 BPM, so a measure is 2 s and 1/16 is 0.125 s."""
 import contextlib
 import io
+import json
 import random
 import sys
 import tempfile
@@ -14,6 +15,7 @@ import fingers   # noqa: E402
 from c2s import RES, Chart, Line, Long, Note, load_pjsk, save_c2s   # noqa: E402
 from demo import Score, demo   # noqa: E402
 from draft import draft   # noqa: E402
+from edit import Edit   # noqa: E402
 from fingers import INDEX, LITTLE, MIDDLE, THUMB, perform   # noqa: E402
 from hands import play   # noqa: E402
 
@@ -426,6 +428,19 @@ class Fingers(unittest.TestCase):
         c = chart([Note('TAP', RES, 2, 3)], [hold(RES, RES + BEAT, 11, 3)], [Line('HLD', [(RES + BEAT, 11, 3, 5.0, False), (2 * RES, 11, 3, 5.0, True)])])   # off the end of one
         self.assertEqual(perform(c).lifts, [(RES + BEAT, 1)])
 
+    def test_staggered_releases_use_both_hands(self):
+        for first, second in ((9, 0), (0, 9)):
+            with self.subTest(first=first), tempfile.TemporaryDirectory() as d:
+                s = Score(bpm=220)
+                s.chain((1, first, 3), (1.25, first, 3), flick=True)
+                s.chain((1, second, 3), (1.28125, second, 3), flick=True)
+                path = Path(d) / 'score.json'
+                path.write_text(json.dumps(s.json()))
+                e = Edit(draft(load_pjsk(path))[0])
+                e.line(1.25, first * 4 // 3, 2)
+                e.line(1.28125, second * 4 // 3, 2)
+                self.assertEqual(perform(e.c).lifts, [(480, int(first > 0)), (492, int(second > 0))])
+
     def test_mirrored(self):
         for c in (chart(taps(BEAT // 4, 1, 4, 9, 12, 9, 5, 2)), chart(taps(BEAT // 4, *(9, 13) * 4, start=RES + BEAT), [hold(RES, 3 * RES, 1, 3)])):
             a, b = perform(c).touches, perform(mirror(c)).touches
@@ -465,7 +480,6 @@ class Fingers(unittest.TestCase):
     def test_the_demo_and_the_command_line(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'score.json'
-            import json
             path.write_text(json.dumps(demo()))
             c, _ = draft(load_pjsk(path))
             save_c2s(c, Path(folder) / 'demo.c2s')

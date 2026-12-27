@@ -49,4 +49,9 @@ for m in (67, 69, 71, 75, 77, 79):
 # 82.953125: four wide flicked traces run across the two held
 # strips. Sweep to the right as they release, without a third hold.
 e.swipe(83 - 3/64, 1, 'R')
+
+# 33 and 86-96: bring each raised hand back on its next tap after the
+# gap.
+for m, x, y in ((33, 8, 12), (86.5, 8, 11), (88.5, 3, 0), (92.5, 0, 3), (94.5, 11, 8), (96.5, 0, 3)):
+    e.line(m, x, m+0.25, y)
 save(e, 267, 28)

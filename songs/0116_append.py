@@ -24,4 +24,27 @@ for m, end in ((61.875, 62.5), (63.75, 64.25)):
               for i, n in enumerate(run)), ex=True)
 # 68.75: four fingers, two per side. All the wide traces are on
 # the held keys. Keep the staggered releases and no extra rubs.
+
+# 8: open out from the paired hold releases to the next chord.
+e.line(8, 4, 8.25, 0)
+e.line(8, 8, 8.25, 12)
+# 27 and 32: keep both hands up from the flicks to the next pair of
+# hits.
+for m, x, y in ((27.5, 4, 0), (27.5, 8, 8), (32, 0, 0), (32, 8, 8), (32.5, 0, 4), (32.5, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 38 and 85: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((38.375, 0, 4), (85.625, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 40: bring both hands in from the outer flicks to the narrower chord.
+e.line(40.625, 0, 40.875, 4)
+e.line(40.625, 12, 40.875, 8)
+# 74 and 79: keep both hands up from the flicks to the next pair of
+# hits.
+for m, x, y in ((74.75, 4, 4), (74.75, 8, 12), (79.25, 4, 4), (79.25, 12, 12), (79.75, 4, 0),
+                (79.75, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 87: bring both hands in from the outer flicks to the narrower chord.
+e.line(87.875, 0, 88.125, 4)
+e.line(87.875, 12, 88.125, 8)
 save(e, 116, 25)

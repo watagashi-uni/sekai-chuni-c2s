@@ -78,4 +78,25 @@ e.cut(77.875, 13)
 e.cut(78.75, 6)
 e.glide(5, (77.875, 11), (78.125, 0), (78.375, 11),
         (78.625, 0), (78.75, 5), ex=True)
+
+# 2, 4, 6, 26 and 34: alternate the flicks, starting on the right.
+# Leave the offbeats to the opposite hand.
+for m, x, y in ((2.375, 9, 9), (4.375, 4, 4), (6.375, 9, 9), (26.75, 0, 0), (34.75, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 13 and 14: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x in ((13, 0), (13.5, 12), (14, 0), (14.5, 12)):
+    e.line(m, x, m+0.25, x)
+# 46, 50 and 52: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((46.75, 11), (50.75, 0), (52.5, 11)):
+    e.line(m, x, m+0.25, x)
+# 47 and 49: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((47.25, 11, 8), (47.75, 11, 7), (49.25, 0, 3), (49.75, 0, 4)):
+    e.line(m, x, m+1/6, y)
+# 48 and 50: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x in ((48.25, 11), (50.25, 0)):
+    e.line(m, x, m+0.25, x)
 save(e, 626, 30)

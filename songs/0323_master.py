@@ -34,4 +34,15 @@ for m, x, y in ((64.25, 8, 5), (64.75, 11, 8), (65.25, 3, 0),
 for m, x in ((96, 0), (98, 11), (100, 0)):
     e.kind(m, x, 'CHR')
     e.line(m, x, m+.3125, 7)
+
+# 53: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(53.875, 12, 54.125, 12)
+# 54: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(54.25, 0, 54.5, 0)
+# 90: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(90.5, 0, 90.75, 0)
+e.line(90.5, 11, 90.75)
 save(e, 323, 29)

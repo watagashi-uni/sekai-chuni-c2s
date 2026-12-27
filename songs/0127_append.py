@@ -1,6 +1,9 @@
 """トンデモワンダーズ APPEND"""
 from song import *
 e = start()
+# 6: the five full-width critical traces all flick up. Keep the
+# hand up for one beat. Leave the gap before the alternating doubles.
+e.up_run(6, 6.25, 5)
 # 8.75-9: PJSK marks each beat with a trace and starts the short holds 6 ticks after it, ending them
 # 6 ticks before the next. Where the trace is on the hold's own keys (4-8 at 8.75, 8-12 at 8.875) the
 # draft has a FLK / ExTAP and the hold's head 6 ticks (0.013 s) later on the same keys: two touches
@@ -32,4 +35,19 @@ for m in (26.25, 26.75, 27.25, 27.75):
 for m in (29.75, 57.75, 65.75): e.long(m, 13, end=True).air = 'AIR'
 # 37.125, 37.375: three notes across the whole field (0-4, 4-12, 12-16). check.py counts 3 hands;
 # they are two: each palm takes an outer note and half of the 8-key middle one.
+
+# 0.625: each outer flick returns as the opposite hand plays
+# the next chord. The left lands on the hold, the right on a tap.
+e.line(.625, 0, .875, 0)
+e.line(.875, 11, 1.125, 13)
+# 9.75: the two right releases lead to two of the four short
+# holds. Open the grip slightly on the way down.
+e.line(9.75, 11, 10, 8)
+e.line(9.75, 13, 10, 13)
+
+# 15: the three wide traces run left after each double. Lift on the
+# left half and keep the right hand down for the sweep 44 ms later.
+for m, x in ((15, 11), (15.25, 9), (15.5, 8), (15.75, 8)):
+    e.air(m, x, '')
+    e.flicks(m + 1/32, 1/32, 'LLL')
 save(e, 127, 34)

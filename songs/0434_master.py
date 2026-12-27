@@ -25,4 +25,14 @@ e.line(8.625, 3, 8 + 10/12, 4); e.line(8.625, 12, 8 + 10/12, 11)
 e.line(9.625, 6, 9.875, 2); e.line(9.625, 13, 9 + 23/24, 10)
 e.line(13.625, 1, 13 + 23/24, 6); e.line(13.625, 8, 13.875, 13)
 e.line(36.75, 3, 37, 2); e.line(36.75, 12, 37, 12)
+
+# 35: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(35.25, 11, 35.5, 9)
+# 37: keep the left hand up from the flick to the next tap while the
+# right plays the run.
+e.line(37.25, 0, 37.5, 0)
+# 38: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(38.75, 0, 38.875, 0)
 save(e, 434, 28)

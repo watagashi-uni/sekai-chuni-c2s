@@ -1,10 +1,15 @@
 """虚ろを扇ぐ APPEND"""
 from song import *
+from draft import trail
 e = start()
 pjsk = load_pjsk(sys.argv[1])
-# 1-3.75: lone traces in the middle, each with a guide to the next (two that open into a lens, one that
-# waves from edge to edge): CHRs and AIR lines along the guides (draft). 3.875: the critical traces flicked
-# outwards, then PJSK leaps 10000x: FLKs; the guides inside the leap are not seen.
+# 1-3.75: all nine traces stay on the same central pair of keys.
+# Keep the gold pulses. Only the drawing branches and winds all
+# the way across. The first actual flicks go outwards at 3.875.
+e.c.lines = [l for l in e.c.lines if l.points[0][0] >= e.t(3.875)]
+for g in pjsk.longs:
+    if g.kind == 'GUIDE' and e.t(1) <= g.tick < e.t(3.75) and len(g.points) > 2:
+        e.c.crushes.extend(trail(g))
 # 28.9375-29.125: the right hand's tap and five critical traces 1/32 (0.0605 s, just past a sweep) apart
 # creeping left and one step back: FLKs (draft), the arrows the way the hand goes; it runs on into the
 # critical slide at 5-11 0.06 s after the last, whose head is an ExTAP.
@@ -17,8 +22,15 @@ for m in (29.25, 64.375): e.long(m, 13, end=True).air = 'AIR'
 # 74.625: the right hand flicks right off 8-13, the left flicks 4-12 left 1/8 later: two hands, so the AIR
 # the draft dropped (taking 4-12, the middle, for the right hand) goes back on.
 e.air(74.625, 10, 'AUR')
-# 31.125-31.75: PJSK's stop-and-go scroll over the wide slides; the guides held at the edges after them are
-# drawn (draft) and the traces flicked up at their ends are FLKs.
+# 31.125-31.75: keep the stops on the wide strips. Both hands
+# stay down on the outside four keys after the last stop.
+# Use the real edge ups for the two releases.
+for x in (0, 12):
+    arm = e.carry(31.5, x, (31.75, x, 4), air='AIR')
+    arm.points.insert(-1, (e.t(31.5)+2, x, 4, False))
+edges = [z for z in e.c.crushes if z.tick == e.t(31.5) and z.duration == 96 and not z.interval]
+assert len(edges) == 4
+for z in edges: e.c.crushes.remove(z)
 # 45.625-49.875: a tap flicked aside and a trace 1/96 later just past it that way: AIR and the trace as FLK
 # or (critical) CHR (draft; hands.py's tight leaps are this swipe).
 # 60.25: the scroll leaps and slows while guides fly out from the middle: drawn as trails (draft).
@@ -31,4 +43,26 @@ for g in [l for l in pjsk.longs if l.kind == 'GUIDE' and e.t(67.5) <= l.tick < e
     e.draw((t0 / 384, a + w), (t1 / 384, b + v), color='BLK')
 # 78-78.875: the left hand rests on a guide at 0-4 with a trace on it each beat beside its taps at 5-8:
 # FLK and TAP together (draft).
+
+# 28 and 64: carry the centre slide releases across the gaps to the
+# next taps.
+for m, x, y in ((28.5, 5, 8), (64.5, 5, 4)):
+    e.line(m, x, m+0.25, y)
+# 32, 33 and 34: sustain the flicks over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x in ((32.875, 12), (33.375, 12), (34.875, 0)):
+    e.line(m, x, m+0.25, x)
+# 36 and 37: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x in ((36.875, 0), (37.125, 11)):
+    e.line(m, x, m+0.25, x)
+
+# 29.125: the turning stroke brushes the left head 61 ms before
+# it starts. Protect that attack beside the gold trace head.
+e.long(29.125, 0).ex = True
+
+# 30.875: one gold hit spans both silent halves. Strike
+# the two heads together and keep both paths through the stops.
+e.cut(30.875, 7)
+for x in (0, 8): e.long(30.875, x).ex = True
 save(e, 280, 30)

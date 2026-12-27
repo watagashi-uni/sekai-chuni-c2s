@@ -97,4 +97,11 @@ for t in at:
         y = 8-x
     steps.append((t, x, y-x, True))
 e.c.longs.append(Long('SLD', [(right.tick, 0, 8, True), (right.tick+2, 0, 15.9, False)]+steps, ex=True))
+
+# 45 and 73: carry the right-hand slide releases to the next taps while
+# the left hand takes the long notes.
+for m, x, y in ((45.875, 11, 11), (73, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 68: carry the left slide release inwards to the next tap.
+e.line(68.75, 0, 69, 4)
 save(e, 645, 29)

@@ -30,4 +30,23 @@ for m, x, way in ((54, 2, 'AUL'), (54.125, 2, 'AUL'), (54.375, 12, 'AUR'), (54.5
 for x in (1, 8): e.kind(31, x, 'CHR')
 for m, x, y in ((31, 1, 6), (31, 8, 13), (31.625, 1, 1), (31.625, 8, 13)):
     e.line(m, x, m+.25, y)
+
+# 7: hold both flicks up to the next chord.
+e.line(7.5, 0, 8, 0)
+e.line(7.5, 12, 8, 12)
+# 9-15: alternate the flicks, starting on the left. Leave the offbeats
+# to the opposite hand.
+for m, x, y in ((9.4375, 0, 0), (11.4375, 12, 12), (13.4375, 0, 0), (15.4375, 12, 11)):
+    e.line(m, x, m+0.3125, y)
+# 19: hold both flicks up to the next chord.
+e.line(19.875, 0, 20.125, 0)
+e.line(19.875, 12, 20.125, 12)
+# 47 and 51: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x in ((47.875, 0), (51.875, 8)):
+    e.line(m, x, m+0.125, x)
+# 60 and 62: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((60.8125, 0, 0), (62.8125, 8, 12)):
+    e.line(m, x, m+0.1875, y)
 save(e, 69, 28)

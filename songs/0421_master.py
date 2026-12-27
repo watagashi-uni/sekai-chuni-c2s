@@ -53,4 +53,20 @@ e.line(25, 2, 25.25, 2); e.line(25, 13, 25.375, 13)
 # beside it. The hand rolls into it.
 for m, x in ((40.0625, 1), (40.3125, 13), (40.5625, 1), (44.0625, 13), (44.3125, 1), (44.5625, 13)):
     e.carry(m, x, (m+1/48, 5, 6))
+
+# 4, 6 and 7: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((4.5, 0, 0), (6.5, 8, 13), (7.5, 0, 3)):
+    e.line(m, x, m+0.25, y)
+# 5 and 7: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((5, 0, 5), (7, 8, 11)):
+    e.line(m, x, m+0.1875, y)
+# 5 and 7: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((5.75, 0, 5), (7.75, 8, 8)):
+    e.line(m, x, m+0.125, y)
+# 10: keep the right hand up from the flick to the next tap while the
+# left takes the two taps.
+e.line(10.25, 8, 10.5625, 8)
 save(e, 421, 28)

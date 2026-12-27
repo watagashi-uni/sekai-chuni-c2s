@@ -54,4 +54,34 @@ for x in (1, 12):
 e.kind(16 + 64/384, 9, 'CHR')
 e.long(34 + 16/384, 1).ex = True
 e.long(34 + 16/384, 12).ex = True
+
+# 39 and 41: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((39+11/12, 7, 12), (41+11/12, 4, 0)):
+    e.line(m, x, m+0.25, y)
+# 53 and 59: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x, y in ((53, 0, 4), (59, 12, 12)):
+    e.line(m, x, m+1/6, y)
+# 57: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(57, 0, 57+1/6, 0)
+# 57: alternate the slide releases, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((57.25, 12), (57.5, 0), (57.75, 12)):
+    e.line(m, x, m+1/6, x)
+# 60: keep the right hand up from the flick to the next tap while the
+# left takes the two taps.
+e.line(60, 8, 60.25, 12)
+
+# 31: take the exposed right five keys and let the left play
+# the three offbeats. At 33 pass the last broad attack back.
+e.handoff(31, 11, 5)
+e.handoff(33, 0, 9)
+
+# 41-41.75: three quick transfers from one side to the other are
+# linked by guides. Hold the moving arm through all three bends and
+# keep the other hand on its curve.
+for m, x, y in ((41, 11, 3), (41.25, 1, 9), (41.5, 9, 1)):
+    e.lead_in(m, x, 8, y, tail=True)
 save(e, 742, 27)

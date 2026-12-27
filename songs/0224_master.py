@@ -17,4 +17,18 @@ e.kind(60.5, 6, "CHR")
 e.kind(64.5, 6, "CHR")
 e.line(60.5, 6, 60.875, 1)
 e.line(64.5, 6, 65, 13)
+
+# 23: open out from the paired flicks to the next chord.
+e.line(23.625, 0, 23.875, 0)
+e.line(23.625, 8, 23.875, 12)
+# 26-31: sustain the flicks over the long notes on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((26, 0, 4), (26.375, 8, 12), (26.75, 0, 4), (27.125, 8, 12), (30, 12, 8),
+                (30.375, 4, 0), (30.75, 12, 8), (31.125, 4, 0)):
+    e.line(m, x, m+0.25, y)
+# 65-71: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((65, 12, 8), (65.75, 0, 4), (67, 0, 4), (67.75, 12, 8), (69, 0, 4), (69.75, 12, 8),
+                (71, 12, 8), (71.75, 0, 4)):
+    e.line(m, x, m+0.25, y)
 save(e, 224, 29)

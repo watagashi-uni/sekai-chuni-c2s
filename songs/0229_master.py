@@ -32,4 +32,7 @@ e.air(80.125, 2, '')
 # m54.75. Right lifts first. Left takes the full-width up while
 # right returns for the next downbeat.
 e.air(54.75, 10)
+
+# 53: sustain the central flick over the rest and land on the tap.
+e.line(53.6875, 4, 54, 0)
 save(e, 229, 32)

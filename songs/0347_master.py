@@ -13,4 +13,17 @@ e.line(71.5, 0, 71.75, 7)
 e.line(71.5, 5, 71.75, 12)
 e.line(74.5, 8, 74.75, 0)
 e.line(74.5, 13, 74.75, 5)
+
+# 6-7 and 12-13: bring each raised hand back on its next tap after the
+# gap.
+for m, x in ((6.25, 0), (7.75, 0), (12.25, 12), (13.75, 12)):
+    e.line(m, x, m+0.25, x)
+# 54-55 and 60-61: bring each raised hand back on its next tap after
+# the gap.
+for m, x in ((54.25, 0), (55.75, 0), (60.25, 12), (61.75, 12)):
+    e.line(m, x, m+0.25, x)
+# 66 and 67: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((66.25, 0), (67.75, 12)):
+    e.line(m, x, m+0.25, x)
 save(e, 347, 28)

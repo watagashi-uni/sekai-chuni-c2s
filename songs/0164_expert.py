@@ -22,5 +22,31 @@ e.line(118.5, 5, 119, 12)
 # 57 and 97: each diagonal has a separate attack on the
 # next group of keys. Keep all three changes of hand in
 # this pre-trace chart before protecting the swept notes.
+
+# 16 and 20: the paired flicks lead to a single wide hit. Keep both
+# hands up to that beat.
+e.land_pair(16, 0, 12, 16.25, 4)
+e.land_pair(20, 0, 12, 20.25, 4)
+# 27: keep the left hand up from the flick to the next slide while the
+# right takes the intervening tap.
+e.line(27.625, 0, 28, 0)
+# 34: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(34, 0, 34.25, 0)
+# 36 and 37: alternate the flicks over the rests, starting on the
+# right.
+for m, x in ((36.5, 12), (37.5, 0)):
+    e.line(m, x, m+0.25, x)
+# 44 and 48: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x in ((44, 11), (48, 0)):
+    e.line(m, x, m+0.25, x)
+# 88 and 103: alternate the flicks, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x in ((88.5, 0), (103.25, 11)):
+    e.line(m, x, m+0.25, x)
+# 102: keep the left hand up from the flick to the next hold while the
+# right follows the long note.
+e.line(102.5, 0, 102.75, 0)
 guard(e.c)
 save_c2s(e.c.sort(), sys.argv[2], 164, level=30)

@@ -137,4 +137,35 @@ for m, last, x in ((92.25, 94.25, 7), (96 + 5/12, 97.25, 5), (100 + 1/12, 101, 8
         e.c.longs.remove(l)
     base.points.extend(parts[-1].points[1:])
     base.air = parts[-1].air
+
+# 51.25 and 51.5: two short guides, one outward stroke
+# each. Keep the 230 ms gap between them.
+for m in (51.25, 51.5):
+    e.flick(m, 11, 'R')
+
+# 3: both hands rise on the chord. Land the left on the tap and let the
+# right finish in the air.
+e.line(3.375, 4, 3.75, 1)
+e.line(3.375, 10, 3.75)
+# 40-48: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((40, 4, 5), (41.5, 9, 8), (43, 11, 12), (44.5, 3, 1), (46.5, 0, 1), (48, 12, 12)):
+    e.line(m, x, m+0.25, y)
+# 74: hold both lifts up to the next chord.
+e.line(74.25, 0, 74.5, 0)
+e.line(74.25, 8, 74.5, 5)
+# 120: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(120.75, 11, 121, 8)
+# 123, 124 and 125: alternate the flicks, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((123.375, 12), (124.125, 0), (124.875, 12), (125.625, 0)):
+    e.line(m, x, m+0.25, x)
+
+# 81-84 and 109-112: the arcing strokes reach the following hits 63
+# ms early. Mark each return in gold, including the attack on the
+# opposite half at the change of direction.
+for m, x in ((81.4375, 7), (82.9375, 4), (84.8125, 8),
+             (109.125, 0), (110.625, 8), (112.5625, 0)):
+    e.kind(m, x, 'CHR')
 save(e, 691, 34)

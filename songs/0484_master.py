@@ -82,4 +82,24 @@ for g in e.source.longs:
                                           for t, _, w, _ in path(g)]))
         else:
             e.c.crushes.extend(trail(g))
+
+# 5 and 6: alternate the flicks over the rests, starting on the right.
+for m, x, y in ((5.5, 11, 8), (6.25, 3, 5)):
+    e.line(m, x, m+0.25, y)
+# 27: hold both slide releases up to the next chord.
+e.line(27.5, 0, 27.75, 0)
+e.line(27.5, 11, 27.75, 11)
+# 32, 60 and 64: carry the left-hand flicks to the next hits while the
+# right hand takes the offbeats.
+for m in (32.75, 60.5, 64.75):
+    e.line(m, 0, m+0.25, 0)
+# 34: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(34.875, 12, 35.125, 11)
+# 71: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(71.25, 0, 71.5, 0)
+# 72: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(72.75, 1, 73, 4)
 save(e, 484, 29)

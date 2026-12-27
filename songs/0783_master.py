@@ -456,4 +456,31 @@ for i in range(8):
 swipe(92.75, 93.09, 'L')
 for i in range(3):
     swipe(108.875 + i/8, 108.875 + (i + 1)/8, 'RL'[i % 2])
+
+# 11, 12 and 18: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((11.875, 1, 5), (11.875, 8, 8), (12.5, 1, 0), (12.5, 8, 8), (18.25, 0, 1),
+                (18.25, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 26: carry the right flick straight up to the next slide.
+e.line(26.625, 9, 26.875, 9)
+# 84: the paired slide releases lead to a single wide hit. Keep both
+# hands up to that beat.
+e.land_pair(84.125, 0, 8, 84.5, 0)
+
+# 66.5-67.75: take each wide pair with opposite hands. Alternate the
+# starting side on successive pairs, leaving the middle hits down.
+for m, x, way in ((66.5, 0, 'AUR'), (66.875, 0, 'AUL'), (67.25, 0, 'AUR'), (67.625, 0, 'AUL')):
+    e.air(m, x, way)
+
+# 47.25: each gold hit opens through two traces in ten ms. One
+# outward swipe per hand, followed by the original empty beat.
+for x, way in ((0, 'L'), (12, 'R')): e.add('FLK', 47.25 + 1/96, x, 4, flick=way)
+
+# 55.5: all four guides start on critical taps. Keep all
+# four heads gold, including the two rightward sweeps.
+for x, m in ((4, 55.5), (7, 55.75)): e.long(m, x).ex = True
+# 92-93: each left brush still passes through the right
+# tap after the left downbeat. Keep both right repeats.
+for m in (92 + 11/12, 93 + 1/6): e.kind(m, 8, 'CHR')
 save(e, 783, 35)

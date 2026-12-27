@@ -16,10 +16,13 @@ sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
 import build, constants, marks, preview, publish, settings   # noqa: E401,E402
 from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
 from check import check, overlapping_tips, slide_links   # noqa: E402
-from compare import (missing_lifts, flick_taps, forgiven, long_trace_rubs, lost_attacks, made_up, missing, relay_taps, repeated_sweeps,
-                     scrub_slides, sweep_landings, sweep_restarts, trace_restarts)   # noqa: E402
+from compare import (covered_pickups, flick_taps, forgiven, guide_entries, guide_jumps, guide_steps, guided_ups, long_trace_rubs, lost_attacks,
+                     made_up, merged_chords, missing, missing_lifts, narrow_swipes, opposed_swipes,
+                     relay_taps, repeated_sweeps, scrub_slides, sweep_landings, sweep_restarts, swipe_pauses, swipe_turns,
+                     trace_restarts, unlifted_lines, up_rubs)   # noqa: E402
 from demo import Score, demo   # noqa: E402
-from draft import approach, draft, finish, guard, sweep_paths, sweep_relays, tail_traces   # noqa: E402
+from draft import (approach, draft, finish, guard, guided_swipes, hold_restrikes, late_branches, shared_heads, slide_pickups,
+                   sweep_paths, sweep_relays, tail_traces, trace_pickups)   # noqa: E402
 from edit import Edit   # noqa: E402
 from hands import play   # noqa: E402
 
@@ -41,6 +44,250 @@ class Charts(unittest.TestCase):
 
 
 class Lifts(Charts):
+    def test_a_guide_to_an_up_keeps_both_sides_of_a_jump_and_an_independent_tap(self):
+        s = Score()
+        s.tap(1, 0, 3, crit=True)
+        s.chain((1, 0, 3), (1.125, 0, 3), (1.125, 6, 3), (1.5, 6, 3), guide=True)
+        s.trace(1.25, 6, 3)
+        s.add(1.5, 6, 3, base=11, category=8)
+        s.tap(1.25, 0, 3)
+        s.chain((2, 6, 3), (2.125, 6, 3))
+        s.chain((2.125, 6, 3), (2.5, 6, 3), guide=True)
+        s.add(2.5, 6, 3, base=11, category=8)
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0], offset=2, source=p)
+        self.assertEqual([f.tick for _, f in guided_ups(p, e.c)], [576, 960])
+        e.guide_up(3, 1, 3.5, via=(3.25,))
+        e.guide_up(4.125, 9, 4.5)
+        c = self.again(finish(p, e.c))
+        a, b = c.longs
+        self.assertEqual(a.points[1:4], [(432, 0, 4, False), (434, 8, 4, False), (480, 8, 4, True)])
+        self.assertTrue(a.ex and a.air and b.air)
+        self.assertEqual([q[0] for q in b.points], [768, 816, 960])
+        self.assertEqual([(n.tick, n.cell) for n in c.notes], [(480, 0)])
+        self.assertFalse(list(guided_ups(p, c)) or list(guide_jumps(p, c)) or missing(p, c))
+        del a.points[1:3]
+        self.assertEqual(list(guide_jumps(p, c)), [(432, 384, 576)])
+
+    def test_only_a_grounded_start_and_an_up_trace_can_make_a_lifting_guide(self):
+        s = Score()
+        s.tap(1, 0, 3)
+        s.chain((1, 0, 3), (1.25, 0, 3), guide=True)
+        s.add(1.25, 0, 3, base=11, category=8)
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0], source=p)
+        p.notes[-1].flick = 'R'
+        with self.assertRaises(ValueError): e.guide_up(1, 0, 1.25)
+        self.assertFalse(list(guided_ups(p, e.c)))
+        p.notes[-1].flick = 'U'
+        e.air(1, 0)
+        with self.assertRaises(ValueError): e.guide_up(1, 0, 1.25)
+        e.air(1, 0, '')
+        with self.assertRaises(ValueError): e.guide_up(1, 0, 1.25, via=(1.125,))
+        self.assertEqual(e.guide_up(1, 0, 1.25).kind, 'HLD')
+        self.assertFalse(e.c.notes)
+
+    def test_an_up_on_a_joined_step_can_pass_the_strip_to_the_other_hand(self):
+        s = Score()
+        s.chain((1, 0, 3, 2), (1.5, 3, 6))
+        s.notes[-1]['noteBaseType'] = 12
+        s.add(1.5, 3, 6, base=11, category=8)
+        s.chain((1.5, 3, 6, 1), (2, 9, 3), flick=True)
+        s.notes[-2]['noteBaseType'] = 9
+        s.tap(1.75, 0, 3)
+        p = self.pjsk(s)
+        for up, end, head in ((4, 4, 8), (10, 8, 4)):
+            e = Edit(draft(p)[0], source=p)
+            self.assertEqual(list(missing_lifts(p, e.c)), [(576, 4, 8, 'U')])
+            with self.assertRaises(ValueError): e.lift_step(1.5, up, 5)
+            e.lift_step(1.5, up, 8)
+            self.assertEqual([l.air for l in e.c.longs], ['AIR', 'AIR'])
+            if up == 4: e.line(1.5, up, 1.75, 0)
+            c = self.again(finish(p, e.c))
+            a, b = c.longs
+            self.assertEqual(a.points[-1], (576, end, 4, True))
+            self.assertEqual(b.points[0], (576, head, 4, True))
+            self.assertEqual((a.points[-2][0], b.points[1][0]), (574, 578))
+            self.assertTrue(b.ex and b.air)
+            self.assertEqual([n.tick for n in c.notes], [672])
+            self.assertFalse(list(missing_lifts(p, c)) or missing(p, c) or check(c))
+        p.notes[0].flick = 'L'
+        e = Edit(draft(p)[0], source=p)
+        self.assertEqual(list(missing_lifts(p, e.c)), [])
+        with self.assertRaises(ValueError): e.lift_step(1.5, 4, 8)
+
+    def test_rising_traces_keep_the_taper_and_the_other_hands_hits(self):
+        s = Score(bpm=180)
+        for i in range(9): s.add(1 + i/16, i, 12-i, base=11, category=8, crit=True)
+        s.tap(1.5, 0, 3)
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0], offset=2, source=p)
+        self.assertEqual(list(up_rubs(p, e.c)), [(384, 576, 9)])
+        e.up_run(3, 3.5, 9, actions=(3.25,))
+        c = self.again(e.c)
+        self.assertEqual([(n.tick, n.kind) for n in c.notes], [(384, 'CHR'), (576, 'TAP')])
+        l, = c.lines
+        self.assertEqual(l.target, 'CHR')
+        self.assertEqual([q[1] for q in l.points], [0, 1, 3, 4, 5, 7, 8, 9, 11])
+        self.assertEqual([q[0] for q in l.points if q[4]], [480, 576])
+        self.assertFalse(c.crushes or check(c) or list(up_rubs(p, c)) or list(unlifted_lines(p, c)))
+
+    def test_two_separate_up_runs_stay_vertical(self):
+        s = Score()
+        for i in range(8):
+            s.add(1 + i/16, (6 if i < 4 else 0) + i%2, 5, base=11, category=8)
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0], source=p)
+        self.assertEqual(list(up_rubs(p, e.c)), [(384, 456, 4), (480, 552, 4)])
+        with self.assertRaises(ValueError): e.up_run(1, 1+7/16, 8)
+        with self.assertRaises(ValueError): e.up_run(1, 1+3/16, 4, actions=(1.01,))
+        e.up_run(1, 1+3/16, 4)
+        e.up_run(1.25, 1+7/16, 4)
+        c = self.again(e.c)
+        self.assertEqual([[q[1] for q in l.points] for l in c.lines], [[8, 8], [0, 0]])
+        self.assertFalse(c.crushes or check(c))
+
+    def test_no_up_run_when_the_flick_turns_or_splits(self):
+        s = Score()
+        for m in (1, 2):
+            for i in range(4):
+                s.add(m + i/16, 0, 3, base=11, category=8, direction=int(m == 1 and i == 1))
+        s.add(2.125, 9, 3, base=11, category=8)
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0], source=p)
+        self.assertFalse(list(up_rubs(p, e.c)))
+        for m in (1, 2):
+            with self.assertRaises(ValueError): e.up_run(m, m+3/16, 4)
+        self.assertFalse(e.c.lines)
+        self.assertEqual(len(e.c.notes), 9)
+
+    def test_line_origins_include_releases_and_ignore_continuations(self):
+        s = Score()
+        s.tap(1, 0, 3)
+        s.flick(1, 9, 3)
+        s.chain((2, 3, 3), (2.25, 6, 3), flick=True)
+        s.add(3 + 4/RES, 0, 3, base=11, category=8)
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0])
+        e.line(1, 0, 1.5, via=[(1.25, 0, 4, 5, True)])
+        e.line(1, 12, 1.5)
+        e.line(2.25, 8, 2.5)
+        e.add('CHR', 3, 0, 4)
+        e.line(3, 0, 3.25)
+        self.assertEqual(list(unlifted_lines(p, self.again(e.c))), [(384, 0, 4)])
+
+    def test_swipe_uses_the_incoming_guide_and_skips_a_crossing(self):
+        s = Score()
+        s.chain((1, 0, 3), (1.25, 6, 3), (1.5, 0, 3), guide=True)
+        s.chain((1, 6, 3), (1.25, 0, 3), guide=True)
+        for m, x in ((1.125, 3), (1.25, 6), (1.375, 3)): s.trace(m, x, 3)
+        s.add(1.5, 0, 3, base=11, category=8, direction=2)
+        e = Edit(Chart())
+        for m, x, way in ((1.125, 4, 'L'), (1.25, 8, 'L'), (1.375, 4, 'R'), (1.5, 0, 'R')):
+            e.add('FLK', m, x, 4, flick=way)
+        self.assertEqual([(n.tick, way) for n, way in opposed_swipes(self.pjsk(s), self.again(e.c))],
+                         [(480, 'R'), (528, 'L')])
+
+    def test_up_traces_can_move_sideways_under_a_wide_guide(self):
+        s = Score()
+        s.chain((1, 0, 12), (1.5, 0, 12), guide=True)
+        e = Edit(Chart())
+        for i, (lane, x) in enumerate(((8, 11), (5, 7), (2, 3))):
+            s.add(1+i/24, lane, 2, base=11, category=8)
+            e.add('FLK', 1+i/24, x, 2, flick='R')
+        p = self.pjsk(s)
+        self.assertFalse(list(opposed_swipes(p, e.c)))
+        self.assertEqual([(f.tick, way) for f, way in swipe_turns(p, e.c)],
+                         [(384, 'L'), (400, 'L'), (416, 'L')])
+        e.flicks(1, 1/24, 'LLL')
+        self.assertFalse(list(swipe_turns(p, self.again(e.c))))
+
+    def test_a_sweep_can_finish_on_a_trace_hold(self):
+        s = Score()
+        for i, x in enumerate((5, 3, 1)): s.trace(1+i/96, x, 2)
+        e = Edit(Chart())
+        e.add('FLK', 1, 7, 2, flick='R')
+        e.add('FLK', 1+1/96, 4, 3, flick='L')
+        e.hold(1+2/96, 1.5, 1, 3)
+        p = self.pjsk(s)
+        self.assertFalse(list(swipe_turns(p, e.c)))
+        e.c.longs[0].ex = True
+        self.assertEqual([(f.tick, way) for f, way in swipe_turns(p, e.c)], [(384, 'L')])
+
+    def test_returning_brush_separated_by_a_stationary_guide(self):
+        s = Score()
+        e = Edit(Chart(bpms=[(0, 180)]))
+        row = [(1, 8, 2), (1+1/96, 10, 2), (1.25, 10, 2), (1.25+1/96, 8, 2)]
+        s.chain(*row, guide=True)
+        for i, (m, x, w) in enumerate(row):
+            s.trace(m, x, w)
+            e.add('FLK', m, 11 if x == 8 else 13, 2 if x == 8 else 3, flick='L' if i > 1 else 'R')
+        p = self.pjsk(s)
+        self.assertEqual(list(swipe_pauses(p, e.c)), [(388, 480, 13, 3)])
+        e.cut(1+1/96, 13)
+        e.cut(1.25, 13)
+        e.hold(1+1/96, 1.25, 13, 3, ex=True)
+        c = self.again(e.c)
+        self.assertFalse(list(swipe_pauses(p, c)) or missing(p, c) or check(c))
+
+    def test_run_keeps_the_incoming_arrow_at_a_turn(self):
+        s = Score()
+        for i, lane in enumerate((0, 3, 6, 3, 0)): s.trace(1+i/16, lane, 3)
+        s.tap(1.125, 9, 3)
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0])
+        self.assertEqual([(n.tick, way) for n, way in swipe_turns(p, self.again(e.c))],
+                         [(384, 'R'), (408, 'R')])
+        e.flicks(1, 1/16, 'RRRLL')
+        c = self.again(e.c)
+        self.assertFalse(list(swipe_turns(p, c)))
+        self.assertEqual([(n.tick, n.cell) for n in c.notes if n.kind == 'TAP'], [(432, 12)])
+        self.assertEqual(''.join(n.flick for n in c.notes), 'RRRLL')
+
+    def test_run_ignores_ambiguous_rows_and_explicit_directions(self):
+        s = Score()
+        for m in (1, 2, 3):
+            s.trace(m, 0, 3)
+            s.trace(m+.125, 6, 3)
+        s.add(1.0625, 3, 3, base=11, category=8, direction=1)
+        s.trace(2.0625, 3, 3)
+        s.trace(2.0625, 9, 3)
+        s.trace(3.0625, 6, 3)
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0])
+        self.assertFalse(list(swipe_turns(p, e.c)))
+        before = [n.flick for n in e.c.notes]
+        for m, step, ways in ((2, 1/16, 'RRR'), (3, 1/16, 'LLLL'), (1, 1/16, 'R?L')):
+            with self.assertRaises(ValueError): e.flicks(m, step, ways)
+        self.assertEqual([n.flick for n in e.c.notes], before)
+
+    def test_trace_run_respects_a_guide_start_under_a_wide_trace(self):
+        s = Score()
+        for i, lane in enumerate((0, 3, 6)): s.trace(1+i/16, lane, 6)
+        s.chain((1.0625, 3, 3), (1.5, 0, 3), guide=True)
+        p = self.pjsk(s)
+        e = Edit(Chart(bpms=p.bpms))
+        for i in range(3): e.add('FLK', 1+i/16, i*4, 8, flick='L')
+        self.assertEqual([f.tick for f, _ in swipe_turns(p, e.c)], [384, 432])
+
+    def test_narrow_trace_inside_a_swipe_and_independent_hits(self):
+        s = Score(bpm=200)
+        e = Edit(Chart(bpms=[(0, 200)]))
+        for m in (1, 2, 3, 4, 5):
+            s.trace(m, 5, 2, crit=True)
+            e.add('TAP', m, 7, 2)
+            e.add('FLK', m+(.125 if m == 3 else 1/32), 0 if m == 4 else 9, 3, flick='R')
+        s.tap(2, 5, 2)
+        e.add('CHR', 4.75, 7, 2)
+        e.line(4.75, 7, 5, 7)
+        p = self.pjsk(s)
+        self.assertEqual([n.tick for n in narrow_swipes(p, self.again(e.c))], [384])
+        e.flick(1, 7, 'R')
+        c = self.again(e.c)
+        self.assertEqual((c.notes[0].cell, c.notes[0].width, c.notes[0].flick), (7, 2, 'R'))
+        self.assertFalse(list(narrow_swipes(p, c)))
+        with self.assertRaises(ValueError): e.flick(1, 7, 'U')
+
     def test_opposite_hand_and_line_start(self):
         s = Score()
         s.flick(1, 0, 3)
@@ -66,6 +313,203 @@ class Lifts(Charts):
 
 
 class Draft(Charts):
+    def test_a_held_strip_receives_an_exact_trace_head_but_not_a_new_strike(self):
+        s = Score()
+        for m, width in ((1, 3), (2, 3), (3, 6), (4, 3)):
+            s.chain((m, 3, width), (m+.25, 3, width), crit=True)
+            if m != 2: s.notes[-2].update(noteBaseType=4, category=4)
+        e = Edit(Chart())
+        e.hold(.75, 3.5, 4, 4)
+        self.assertEqual([(t, what) for t, _, _, what in missing(self.pjsk(s), self.again(e.c))],
+                         [(2*RES, 'head of a long note'), (3*RES, 'head of a long note'),
+                          (4*RES, 'head of a long note')])
+
+    def test_check_for_a_trace_counted_as_a_swipe_on_its_guide(self):
+        s, e = Score(), Edit(Chart())
+        for m in (1, 2, 3, 4, 5):
+            tip = m+.25 + (36 if m == 3 else 4)/RES
+            if m != 5: s.chain((m, 4, 3), (m+.25, 3, 6), (tip, 9, 3), guide=True)
+            if m == 4: s.add(m+.25, 3, 6, base=11, category=8)
+            else: s.trace(m+.25, 3, 6)
+            e.slide((m, 5, 4), (m+.25, 4, 8, False), (tip, 12, 4))
+            e.add('FLK', m+.25, 4, 8, flick='R', air='AUR' if m == 2 else '')
+        p, c = self.pjsk(s), self.again(e.c)
+        self.assertEqual([(n.tick, l.last) for n, l in guide_steps(p, c)], [(480, 484)])
+        c.notes[0].cell = 0
+        self.assertFalse(list(guide_steps(p, c)))
+
+    def test_a_strike_starts_the_unjudged_arms_once(self):
+        s, e = Score(), Edit(Chart())
+        s.tap(1, 3, 3, crit=True)
+        e.add('CHR', 1, 4, 4)
+        for lane in (0, 9):
+            s.chain((1, 3, 3), (1.5, lane, 3), flick=True)
+            s.notes[-2].update(noteBaseType=9)
+            e.slide((1, 4, 4), (1.5, lane*4//3, 4), air='AIR')
+        # A collapsed short hold is also a strike. Its silent
+        # continuation is already sitting on the same tick.
+        s.chain((2, 0, 3), (2, 0, 3))
+        s.chain((2+1/RES, 0, 3), (2.5, 0, 3))
+        s.notes[-2].update(noteBaseType=9)
+        e.add('TAP', 2, 0, 4)
+        e.hold(2, 2.5, 0, 4)
+        p = self.pjsk(s)
+        self.assertEqual([(n.tick, len(arms)) for n, arms in shared_heads(p, e.c)], [(384, 2), (768, 1)])
+        c = self.again(finish(p, e.c))
+        self.assertFalse(c.notes)
+        self.assertEqual([(l.ex, l.air, l.points[-1][:2]) for l in c.longs],
+                         [(True, 'AIR', (576, 0)), (True, 'AIR', (576, 12)), (False, '', (960, 0))])
+        self.assertEqual(self.again(finish(p, c)), c)
+
+    def test_keep_lifts_and_independent_attacks_on_a_shared_head(self):
+        s, e = Score(), Edit(Chart())
+        for m in (1, 2, 3, 4, 5, 6):
+            if m == 1: s.flick(m, 0, 3)
+            elif m == 5: s.trace(m, 0, 3)
+            else: s.tap(m, 0, 3)
+            s.chain((m + (1/RES if m == 6 else 0), 0, 3), (m+.5, 3, 3))
+            if m != 3: s.notes[-2].update(noteBaseType=9)
+            if m == 6: s.tap(m+1/RES, 0, 3)
+            e.add('CHR', m, 0, 4, air='AIR' if m == 1 else '')
+            e.slide((m, 0, 3 if m == 4 else 4), (m+.5, 4, 4))
+        e.line(2, 0, 2.25)
+        p = self.pjsk(s)
+        self.assertFalse(list(shared_heads(p, e.c)))
+        e.air(1, 0, '')
+        self.assertEqual([n.tick for n, arms in shared_heads(p, e.c)], [384])
+
+    def test_fast_guides_leave_a_swipe_off_the_tap_or_release(self):
+        s = Score()
+        s.tap(1, 0, 3, crit=True)
+        s.chain((1.5, 9, 3), (2, 9, 3))
+        for m, a, b in ((1, 0, 3), (2, 9, 6)):
+            s.chain((m, a, 3), (m+1/64, b, 3), guide=True)
+            s.trace(m+1/64, b, 3, crit=True)
+        p = self.pjsk(s)
+        c = draft(p)[0]
+        self.assertEqual([(t, d) for (t, x, w), n, d in guided_swipes(p, c)], [(390, 'R'), (774, 'L')])
+        c = self.again(finish(p, c))
+        self.assertEqual([(n.tick, n.kind, n.flick) for n in c.notes],
+                         [(384, 'CHR', ''), (390, 'FLK', 'R'), (774, 'FLK', 'L')])
+        self.assertEqual(c.longs[0].last, 768)
+        self.assertFalse(list(guided_swipes(p, c)) or check(c))
+
+    def test_short_guide_checks_exposed_keys_and_preserves_a_landing(self):
+        s = Score()
+        for m in (1, 2, 3, 4):
+            s.tap(m, 0, 6)
+            s.chain((m, 0, 6), (m+1/96, 3, 6), guide=True)
+            s.trace(m+1/96, 3, 6, crit=True)
+        s.tap(2+1/96, 6, 3)
+        s.chain((2.75, 3, 6), (3+1/96, 3, 6))
+        p = self.pjsk(s)
+        e = Edit(Chart())
+        for m in (1, 2, 3, 4): e.add('TAP', m, 0, 8)
+        e.add('CHR', 2+1/96, 8, 4)
+        e.hold(2.75, 3+1/96, 4, 8)
+        e.add('FLK', 4+1/96, 8, 4, flick='R')
+        self.assertEqual(list(guided_swipes(p, e.c)), [((388, 4, 8), None, 'R')])
+        c = self.again(finish(p, e.c))
+        self.assertEqual([n.tick for n in c.notes if n.kind == 'FLK'], [4*RES+4])
+        self.assertEqual(c.longs[0].last, 3*RES+4)
+
+    def test_headless_branch_shares_the_head_and_keeps_its_path(self):
+        s = Score()
+        for m in (1, 2, 3):
+            s.chain((m, 6, 3), (m+.5, 9, 3), flick=True)
+            lag = (2 if m == 3 else 1)/RES
+            s.chain((m+lag, 6, 3), (m+.375, 6, 3), (m+.75, 0, 3), flick=True)
+            if m != 2: s.notes[-3].update(noteBaseType=9)
+        p = self.pjsk(s)
+        c = draft(p)[0]
+        arm, = late_branches(p, c)
+        self.assertEqual(arm.tick, 385)
+        bends = arm.points[1:]
+        r = self.again(finish(p, c))
+        self.assertEqual([l.tick for l in r.longs], [384, 384, 768, 769, 1152, 1154])
+        self.assertEqual(r.longs[1].points[1:], bends)
+        self.assertTrue(all(l.air == 'AIR' for l in r.longs))
+        self.assertFalse(list(late_branches(p, r)))
+        self.assertEqual(self.again(finish(p, r)), r)
+
+    def test_fork_from_a_trace_shares_the_gold_head(self):
+        s = Score()
+        for x in (0, 9): s.chain((1, 5, 2), (1.5, x, 3))
+        s.notes[0].update(category=6, noteBaseType=8)
+        s.notes[2].update(noteBaseType=9)
+        p = self.pjsk(s)
+        c = self.again(finish(p, draft(p)[0]))
+        self.assertEqual([(l.ex, l.points[-1][1]) for l in c.longs], [(True, 0), (True, 12)])
+        self.assertFalse(list(trace_pickups(p, c)))
+
+    def test_trace_head_survives_a_rebuilt_hold_or_sweep(self):
+        s = Score()
+        s.chain((1, 9, 3), (1.25, 9, 3))
+        s.notes[0].update(category=6, noteBaseType=8)
+        s.add(1.5, 9, 3, base=11, category=8)
+        for i in range(4): s.trace(2 + i/32, i*2, 3)
+        s.tap(2, 9, 3)
+        p = self.pjsk(s)
+        e = Edit(Chart(bpms=p.bpms))
+        e.hold(1, 1.5, 12, 4, air='AIR')
+        e.glide(4, (2, 0), (2 + 3/32, 8))
+        e.add('TAP', 2, 12, 4)
+        self.assertEqual([l.tick for l in trace_pickups(p, e.c)], [RES, 2*RES])
+        c = self.again(finish(p, e.c))
+        self.assertEqual([(l.kind, l.ex, l.air) for l in c.longs],
+                         [('HLD', True, 'AIR'), ('SLD', True, '')])
+        self.assertFalse(list(trace_pickups(p, c)))
+        self.assertEqual(self.again(finish(p, c)), c)
+
+    def test_trace_pickups_leave_ambiguous_starts_alone(self):
+        s = Score()
+        e = Edit(Chart())
+        for m in range(1, 7):
+            s.trace(m, 3, 3)
+            e.hold(m, m+.25, 4, 4 if m != 1 else 3)
+        s.tap(2, 4, 2)
+        s.chain((3, 3, 3), (3.25, 3, 3))
+        e.add('CHR', 4, 4, 4)
+        e.slide((5, 4, 4), (5.25, 8, 4), ex=True)
+        s.tap(6 - 2/RES, 3, 3)
+        p = self.pjsk(s)
+        self.assertFalse(list(trace_pickups(p, e.c)))
+        c = self.again(finish(p, e.c))
+        self.assertEqual([l.kind for l in c.longs if l.ex], ['SLD'])
+
+    def test_contact_heads_keep_their_colour_across_silent_changes(self):
+        s = Score()
+        s.chain((1, 0, 3), (1.25, 3, 3))
+        s.notes[0].update(category=6, noteBaseType=8)
+        s.notes[1].update(noteBaseType=12)
+        s.chain((1.25, 3, 3), (1.5, 6, 3))
+        s.notes[2].update(noteBaseType=9)
+        s.chain((2, 3, 3), (2.25, 3, 3))
+        s.notes[-2].update(category=6, noteBaseType=8)
+        s.chain((3, 3, 3), (3.25, 3, 3), crit=True)
+        p = self.pjsk(s)
+        c = self.again(finish(p, draft(p)[0]))
+        self.assertEqual([(l.kind, l.ex, l.last) for l in c.longs],
+                         [('SLD', True, 576), ('HLD', True, 864), ('HLD', False, 1248)])
+
+    def test_swipe_protects_overlapping_heads_only_within_one_step(self):
+        s = Score(bpm=250)
+        s.trace(1, 3, 3)
+        s.chain((1, 0, 3), (1.25, 0, 3))
+        s.chain((1.0625, 4, 3), (1.25, 7, 3))
+        s.chain((1.0625, 9, 3), (1.25, 9, 3))
+        s.trace(2, 3, 3)
+        s.chain((2 + 25/384, 3, 3), (2.25, 3, 3))
+        e = Edit(draft(self.pjsk(s))[0])
+        # A simultaneous rub, an adjacent pickup and a later strike
+        # retain their timings. The 60 ms arrival gets a gold head.
+        e.add('FLK', 1, 0, 4)
+        self.assertEqual([t for t, msg in check(e.c) if 'on a FLK path' in msg], [408])
+        self.assertEqual(guard(e.c), 1)
+        self.assertEqual(guard(e.c), 0)
+        self.assertEqual([l.ex for l in self.again(e.c).longs], [False, True, False, False])
+        self.assertFalse(any('on a FLK path' in msg for _, msg in check(e.c)))
+
     def test_trace_head_on_a_dotted_strip_is_not_a_new_attack(self):
         s = Score(bpm=200)
         s.chain((1, 3, 3), (1.25, 3, 3))
@@ -178,6 +622,120 @@ class Draft(Charts):
         self.assertEqual(missing(p, result), [])
         self.assertEqual(self.again(finish(p, self.again(result))), result)
 
+    def test_a_hand_change_keeps_the_critical_head_and_the_entire_bend(self):
+        s = Score()
+        s.chain((1, 0, 12), (1.25, 9, 3))
+        s.notes[-1]['noteBaseType'] = 12
+        s.chain((1.25, 0, 12, 1), (1.75, 0, 3), flick=True, crit=True)
+        p = self.pjsk(s)
+        held = self.again(finish(p, draft(p)[0]))
+        self.assertEqual(list(covered_pickups(p, held)), [(480, 0, 16, 12, 4)])
+        e = Edit(draft(p)[0], offset=2, source=p)
+        tip, curve = e.c.longs
+        shape = curve.points[1:]
+        x, w = curve.at(482)
+        e.handoff(3.25, 0, 12)
+        a, b = self.again(finish(p, e.c)).longs
+        self.assertEqual(a.points, tip.points)
+        self.assertEqual(b.points[0], (480, 0, 12, True))
+        self.assertEqual(b.points[1], (482, round(x, 3), round(w, 3), False))
+        self.assertEqual(b.points[2:], shape)
+        self.assertTrue(b.ex and b.air)
+        self.assertEqual(list(covered_pickups(p, e.c)), [])
+        self.assertFalse(missing(p, e.c))
+
+    def test_a_hand_change_cannot_take_a_trace_or_a_live_key(self):
+        s = Score()
+        s.chain((1, 0, 12), (1.25, 0, 3))
+        s.notes[-1]['noteBaseType'] = 12
+        s.chain((1.25, 0, 9), (1.5, 9, 3))
+        s.notes[-2]['noteBaseType'] = 4
+        p = self.pjsk(s)
+        self.assertFalse(list(covered_pickups(p, finish(p, draft(p)[0]))))
+        e = Edit(draft(p)[0], source=p)
+        with self.assertRaises(ValueError): e.handoff(1.25, 4, 8)
+        p.longs[1].trace_head = False
+        for x, w in ((3, 9), (4, 9), (4, 1)):
+            with self.assertRaises(ValueError): e.handoff(1.25, x, w)
+        e.c.longs[1].points.insert(1, (482, 4, 9, False))
+        e.handoff(1.25, 4, 8)
+        a, b = self.again(finish(p, e.c)).longs
+        self.assertEqual(b.points[:2], [(480, 4, 8, True), (482, 4, 9, False)])
+
+    def test_alternating_attacks_do_not_join_across_the_other_hand(self):
+        s = Score(bpm=170)
+        for i in range(8):
+            s.chain((1 + i/16, 0, 12), (1 + (i+1)/16, 0 if i % 2 else 9, 3))
+            if i < 7: s.notes[-1]['noteBaseType'] = 12
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0], source=p)
+        for i in range(1, 8): e.handoff(1 + i/16, 0 if i % 2 else 4, 12)
+        c = self.again(finish(p, e.c))
+        self.assertEqual([l.tick for l in c.longs], [384 + 24*i for i in range(8)])
+        self.assertTrue(all(l.last - l.tick == 24 for l in c.longs))
+        self.assertEqual(self.again(finish(p, c)), c)
+
+    def test_separate_chord_after_the_final_trace(self):
+        s = Score(bpm=180)
+        s.tap(1, 3, 3, crit=True)
+        s.trace(1.125, 6, 3)
+        for x in (0, 3, 6, 9):
+            s.chain((1.1875, x, 3), (1.375, x+1, 2))
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0])
+        e.cut(1, 4)
+        e.cut(1.125, 8)
+        e.slide((1, 4, 4), (1.125, 8, 4), ex=True)
+        c = self.again(finish(p, e.c))
+        self.assertEqual([l.tick for l in c.longs], [384, 456, 456, 456, 456])
+        self.assertEqual(c.longs[0].last, 432)
+        self.assertFalse(list(merged_chords(p, c)))
+        old = self.again(finish(None, c))
+        self.assertEqual(missing(p, old), [])
+        self.assertEqual(list(merged_chords(p, old)), [(456, 8, 4)])
+
+    def test_a_wide_attack_after_a_narrow_trace_has_its_own_head(self):
+        s = Score(bpm=200)
+        s.trace(1, 9, 3)
+        s.trace(1.25, 0, 3)
+        s.chain((1.3125, 0, 12), (1.75, 6, 3), crit=True)
+        p = self.pjsk(s)
+        e = Edit(Chart(bpms=p.bpms))
+        e.slide((1, 12, 4), (1.25, 0, 4), ex=True)
+        e.slide((1.3125, 0, 16), (1.75, 8, 4), ex=True)
+        r = self.again(finish(p, e.c))
+        self.assertEqual([(l.tick, l.last) for l in r.longs], [(384, 480), (504, 672)])
+        self.assertFalse(missing(p, r))
+
+    def test_a_slowdown_leaves_the_rest_before_a_new_trace(self):
+        s = Score(bpm=150, speeds=[(0, .5)])
+        s.chain((1, 11, 1), (1.375, 8, 4))
+        s.chain((1.375, 4, 4), (1.5, 4, 4))
+        s.trace(1.5, 11, 1)
+        s.trace(1.9375, 0, 1)
+        p = self.pjsk(s)
+        e = Edit(Chart(bpms=p.bpms, sfl=p.sfl))
+        e.slide((1, 14, 2), (1.375, 11, 5))
+        e.hold(1.375, 1.5, 5, 6)
+        e.slide((1.5, 14, 2), (1.9375, 0, 2), ex=True)
+        self.assertEqual(len(list(slide_links(e.c))), 1)
+        self.assertEqual([l.tick for l in self.again(finish(p, e.c)).longs], [384, 528, 576])
+
+    def test_strike_at_release_marks_the_rest_before_a_moving_attack(self):
+        # The tap is clear of the first tip and reaches into the
+        # next head. The second head can also be a trace instead.
+        for trace, count in ((False, 2), (True, 1)):
+            s = Score(bpm=180)
+            s.chain((1, 3, 3), (1.125, 0, 3))
+            s.tap(1.125, 3, 9)
+            s.chain((1.1875, 1, 3), (1.3125, 4, 3))
+            if trace: s.notes[-2].update(category=6, noteBaseType=8)
+            p = self.pjsk(s)
+            c = self.again(finish(p, draft(p)[0]))
+            self.assertEqual(len(c.longs), count)
+            self.assertEqual([(n.tick, n.cell) for n in c.notes], [(432, 4)])
+            self.assertEqual(self.again(finish(p, c)), c)
+
     def test_sustained_slides_also_keep_a_visible_eighth_rest(self):
         s = Score(bpm=240)
         for m, length, left, right in ((1, .25, 3, 3), (2, .25, 3, 5),
@@ -275,6 +833,53 @@ class Draft(Charts):
             self.assertTrue(l.ex)
             self.assertEqual(l.air, 'AIR')
 
+    def test_diagonal_contact_keeps_an_air_landing_and_staggered_chord(self):
+        s = Score()
+        s.flick(1, 6, 3)
+        s.chain((1, 0, 3), (1.25, 3, 3))
+        s.chain((1.25, 6, 3), (1.5, 9, 3))
+        s.chain((2, 9, 3), (2.25, 6, 3))
+        s.chain((2.25, 3, 3), (2.5, 0, 3), flick=True)
+        s.chain((2.3125, 6, 3), (2.5, 9, 3), flick=True)
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0])
+        e.line(1, 8, 1.25, 8)
+        c = self.again(finish(p, e.c))
+        self.assertEqual([l.tick for l in c.longs], [384, 480, 768, 864, 888])
+        self.assertEqual([l.last for l in c.longs if l.air], [960, 960])
+        self.assertFalse(any('edge to edge' in msg for _, msg in check(c)))
+
+    def test_diagonal_contact_keeps_a_marked_critical_attack_beside_a_release(self):
+        s = Score()
+        for m in (1, 2, 3):
+            s.chain((m, 9, 3), (m+.25, 6, 3))
+            if m == 3: s.notes[-1].update(noteBaseType=12)
+            s.chain((m+.25, 3, 3), (m+.5, 0, 3), crit=m != 2)
+        p = self.pjsk(s)
+        c = draft(p)[0]
+        for l in c.longs: l.ex = True
+        c = self.again(finish(p, c))
+        self.assertEqual([l.tick for l in c.longs], [384, 480, 768, 1152])
+        self.assertTrue(c.longs[1].ex)
+        self.assertFalse(c.notes)
+
+    def test_tap_beside_a_continuous_slide_can_take_the_landing(self):
+        s = Score()
+        s.flick(1, 0, 3)
+        s.chain((1, 9, 3), (1.25, 6, 3))
+        s.notes[-1].update(noteBaseType=12)
+        s.chain((1.25, 3, 3), (1.5, 0, 3))
+        s.notes[-2].update(noteBaseType=9)
+        s.tap(1.25, 3, 6, crit=True)
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0])
+        e.place(1.25, 4, 4, 2)
+        e.line(1, 0, 1.25, 4)
+        c = self.again(finish(p, e.c))
+        l, = c.longs
+        self.assertEqual(l.at(480), (6, 4))
+        self.assertEqual(c.lines[0].points[-1][:3], (480, 4, 2))
+
     def test_touching_eased_arcs_keep_their_original_easing(self):
         # At half-time the first arc has travelled one quarter
         # of the way, even after extending its reach to the step.
@@ -331,6 +936,29 @@ class Draft(Charts):
             if case == 'flick': e.add('FLK', 1.25, 5, 6)
             count = len(e.c.longs)
             self.assertEqual(len(finish(None, e.c).longs), count, case)
+
+    def test_a_pulsing_strip_stays_centred_at_a_sensor_boundary(self):
+        s = Score()
+        for i, lane in enumerate((0, 3, 6, 9)):
+            m = i+1
+            s.chain((m, lane, 3), (m+3/RES, lane+1, 1), (m+6/RES, lane, 3),
+                    (m+9/RES, lane+1, 1), (m+.25, lane, 3))
+            s.tap(m+.3125, lane, 3)
+        s.chain((5, 0, 3), (5+3/RES, 1, 1), (5.25, 0, 3))
+        s.tap(5.3125, 9, 3)
+        s.tap(5.5, 0, 3)
+        p = self.pjsk(s)
+        c = self.again(draft(p)[0])
+        self.assertEqual([t for t, msg in check(c) if 'rounding moves' in msg], [384, 768, 1152, 1536])
+        outside = c.longs[-1].points.copy()
+        c = self.again(finish(p, c))
+        self.assertEqual(len(c.longs), 5)
+        for arm, mid in zip(c.longs, (2, 6, 10, 14)):
+            self.assertEqual([w for _, _, w, _ in arm.points], [4, 1.334, 4, 1.334, 4])
+            for t, x, w, _ in arm.points: self.assertAlmostEqual(x+w/2, mid)
+        self.assertEqual(c.longs[-1].points, outside)
+        self.assertFalse(any('rounding moves' in msg for _, msg in check(c)))
+        self.assertEqual(self.again(finish(p, c)), c)
 
     def test_a_taper_at_the_wall_stays_inside_after_rounding(self):
         s = Score()
@@ -589,6 +1217,37 @@ class Draft(Charts):
         c.notes[0].width = 4   # folern: the half beyond the held hand
         self.assertEqual(list(tail_traces(p, c)), [])
 
+    def test_hold_restrike_has_a_clear_sample_between_tip_and_press(self):
+        for bpm, gap in ((90, 6), (128, 7), (224, 12)):
+            s = Score(bpm=bpm)
+            s.chain((1, 0, 3), (1.125, 3, 3), (1.25, 3, 3))
+            s.notes[-1]['noteBaseType'] = 12
+            s.chain((1.25, 3, 3), (1.5, 3, 3), flick=True)
+            p = self.pjsk(s)
+            e = Edit(draft(p)[0], source=p)
+            self.assertEqual([t for _, _, t in hold_restrikes(p, e.c)], [480-gap])
+            e.restrike(1.25, 5, hold=True)
+            c = self.again(finish(p, e.c))
+            a, b = c.longs
+            self.assertEqual((a.last, b.tick, b.last, b.air), (480-gap, 480, 576, 'AIR'))
+            self.assertEqual(a.points[-2][0], 432)
+            self.assertGreaterEqual(c.seconds(b.tick)-c.seconds(a.last), 2/60)
+            self.assertFalse(list(hold_restrikes(p, c)) or missing(p, c))
+
+    def test_hold_restrike_cannot_remove_a_real_release_or_shorten_a_bend(self):
+        s = Score(bpm=224)
+        s.chain((1, 0, 3), (1.125, 3, 3), (1.25, 3, 3))
+        s.chain((1.25, 3, 3), (1.5, 3, 3))
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0], source=p)
+        with self.assertRaises(ValueError): e.restrike(1.25, 5, hold=True)
+        p.longs[0].end = False
+        e.c.longs[0].points.insert(-1, (470, 4, 4, False))
+        with self.assertRaises(ValueError): e.restrike(1.25, 5, hold=True)
+        e.c.longs[0].points.pop(-2)
+        e.line(1.25, 5, 1.75)
+        with self.assertRaises(ValueError): e.restrike(1.25, 5, hold=True)
+
     def test_real_restrike_stays_on_the_beat(self):
         for start, gold in ((3, False), (0, True)):
             s = Score()
@@ -659,6 +1318,61 @@ class Draft(Charts):
         c, _ = draft(self.pjsk(s)); guard(c)
         self.assertEqual({n.cell: n.kind for n in c.notes}[0], 'TAP')
         self.assertEqual({n.cell: n.kind for n in c.notes if n.cell}.popitem()[1], 'CHR')
+
+    def test_last_sensor_of_a_slide_protects_mirrored_restrikes(self):
+        s = Score(bpm=120)
+        s.chain((1, 0, 3), (1.25, 3, 3))
+        s.chain((1, 9, 3), (1.25, 6, 3))
+        m = 1.25 + 14/RES
+        s.tap(m, 3, 3)
+        s.chain((m, 6, 3), (1.75, 9, 3))
+        s.tap(m, 0, 3)
+        e = Edit(draft(self.pjsk(s))[0])
+        e.line(m, 4, 1.5, ex=False)
+        self.assertEqual(sorted((n.kind, cell) for n, cell, _ in slide_pickups(e.c)),
+                         [('SLD', 9), ('TAP', 6)])
+        self.assertEqual(sum('SLIDE enters key' in what for _, what in check(e.c)), 2)
+        self.assertEqual(guard(e.c), 2)
+        self.assertEqual(guard(e.c), 0)
+        c = self.again(e.c)
+        self.assertEqual([(n.cell, n.kind) for n in c.notes], [(0, 'TAP'), (4, 'CHR')])
+        self.assertTrue(c.longs[-1].ex)
+        self.assertEqual(c.lines[0].target, 'CHR')
+        self.assertFalse(any('SLIDE enters key' in text or 'no matching' in text for _, text in check(c)))
+
+    def test_slow_sensor_crossing_and_an_unrelated_hold(self):
+        s = Score(bpm=120)
+        s.chain((1, 0, 6), (3, 0, 12))
+        s.chain((4, 3, 3), (5, 3, 3))
+        s.tap(1.5 + 14/RES, 3, 3)
+        s.tap(4.5, 3, 3)
+        c = draft(self.pjsk(s))[0]
+        self.assertEqual([(n.tick, x) for n, x, _ in slide_pickups(c)], [(590, 5)])
+        guard(c)
+        self.assertEqual([n.kind for n in c.notes], ['CHR', 'TAP'])
+
+    def test_a_stationary_tip_and_a_clear_gap_keep_plain_taps(self):
+        s = Score(bpm=120)
+        for m in (1, 2):
+            s.chain((m, 0, 3), (m+.25, 3, 3))
+            s.tap(m+.25 + (5 if m == 1 else 20)/RES, 3, 3)
+        s.chain((3, 3, 3), (3.25, 3, 3))
+        s.tap(3.25 + 14/RES, 3, 3)
+        c = draft(self.pjsk(s))[0]
+        self.assertFalse(list(slide_pickups(c)))
+        guard(c)
+        self.assertEqual([n.kind for n in c.notes], ['TAP']*3)
+
+    def test_a_sensor_crossed_just_after_a_sample_is_read_one_frame_later(self):
+        s = Score(bpm=120)
+        s.chain((1, 0, 3), (1.25, 3, 3), (1.25 + 8/RES, 3, 3))
+        s.chain((2, 0, 3), (2.25, 3, 3))
+        for m in (1.25, 2.25): s.tap(m + 18/RES, 3, 3)   # 93.75 ms after crossing
+        c = draft(self.pjsk(s))[0]
+        (n, cell, gap), = slide_pickups(c)
+        self.assertEqual((cell, gap), (6, .09375))
+        guard(c)
+        self.assertEqual([v.kind for v in c.notes], ['CHR', 'TAP'])
 
     def test_lane_edges_are_fixed_keys(self):
         # Each lane edge at the nearest key edge, mirrored: every 3 lanes are 4 keys
@@ -797,6 +1511,135 @@ class Draft(Charts):
 
 
 class Edits(Charts):
+    def test_follow_fast_guides_through_a_pause_to_a_lifting_hold(self):
+        s, e = Score(), Edit(Chart())
+        s.tap(1, 0, 3, crit=True)
+        e.add('CHR', 1, 0, 4)
+        for m, x, y in ((1, 0, 6), (1.125, 6, 0)):
+            s.chain((m, x, 3), (m+8/RES, y, 3), guide=True)
+            s.trace(m+4/RES, 3, 3)
+            s.chain((m+8/RES, y, 3), (m+.125, y, 3), flick=m > 1)
+            s.notes[-2].update(noteBaseType=4, category=4)
+            e.hold(m+8/RES, m+.125, y*4//3, 4, ex=True, air='AIR' if m > 1 else '')
+        e.line(1.25, 0, 1.5)
+        p = e.source = self.pjsk(s)
+        self.assertEqual(list(guide_entries(p, e.c)), [((384, 0, 4), (392, 8, 4)), ((432, 8, 4), (440, 0, 4))])
+        e.lead_in(1, 0, 8, 8)
+        e.lead_in(1.125, 8, 8, 0, tail=True)
+        c = self.again(finish(p, e.c))
+        arm, = c.longs
+        self.assertTrue(arm.ex)
+        self.assertEqual([(t, x) for t, x, w, show in arm.points if show],
+                         [(384, 0), (388, 4), (392, 8), (432, 8), (436, 4), (440, 0), (480, 0)])
+        self.assertEqual(c.lines[0].target, 'SLD')
+        self.assertFalse(c.notes or list(guide_entries(p, c)) or check(c))
+
+    def test_moving_into_a_hold_keeps_an_independent_adjacent_head(self):
+        s = Score()
+        s.tap(1, 9, 3)
+        s.chain((1+6/RES, 6, 3), (1.25, 6, 3))
+        s.notes[-2].update(noteBaseType=4, category=4)
+        s.chain((1.25, 3, 4), (1.75, 0, 3))
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0], source=p)
+        e.lead_in(1, 12, 6, 8)
+        c = self.again(finish(p, e.c))
+        self.assertEqual([l.points[0][:3] for l in c.longs], [(384, 12, 4), (480, 4, 5)])
+        self.assertEqual(c.longs[0].last, 480)
+        self.assertFalse(c.longs[0].ex)
+
+    def test_named_sweeps_keep_both_hands_and_reject_a_lift_or_a_real_head(self):
+        s, e = Score(), Edit(Chart())
+        for start, middle, end in ((0, 2, 3), (9, 7, 6)):
+            s.tap(1, start, 3)
+            s.trace(1+3/RES, middle, 3)
+            s.chain((1+6/RES, end, 3), (1.25, end, 3), flick=True)
+            s.notes[-2].update(noteBaseType=4, category=4)
+            e.add('TAP', 1, start*4//3, 4)
+            e.hold(1+6/RES, 1.25, end*4//3, 4, ex=True, air='AIR')
+        s.tap(2, 0, 3)
+        s.chain((2+6/RES, 3, 3), (2.25, 3, 3))
+        e.add('TAP', 2, 0, 4)
+        e.hold(2+6/RES, 2.25, 4, 4)
+        e.source = self.pjsk(s)
+        with self.assertRaises(ValueError): e.lead_in(2, 0, 6, 4)
+        with self.assertRaises(ValueError): e.lead_in(1, 0, 6, 4)
+        e.air(1, 0)
+        with self.assertRaises(ValueError): e.lead_in(1, 0, 6, 4, side='L')
+        e.air(1, 0, '')
+        e.lead_in(1, 0, 6, 4, side='L')
+        e.lead_in(1, 12, 6, 8, side='R')
+        c = self.again(finish(e.source, e.c))
+        self.assertEqual([l.points[1][:2] for l in c.longs if l.air], [(387, 3), (387, 9)])
+        self.assertEqual([n.tick for n in c.notes], [768])
+
+    def test_a_wide_pickup_keeps_each_unjudged_arm_and_the_other_tap(self):
+        s, e = Score(), Edit(Chart())
+        s.tap(1, 3, 6, crit=True)
+        s.tap(1, 9, 3)
+        e.add('CHR', 1, 4, 8)
+        e.add('TAP', 1, 12, 4)
+        for lane in (0, 9):
+            s.chain((1, 3, 3), (1.25, lane, 3), flick=True)
+            s.notes[-2].update(noteBaseType=9)
+            e.slide((1, 4, 4), (1.25, 4*lane//3, 4), air='AIR')
+        e.source = self.pjsk(s)
+        before = [l.at(386) for l in e.c.longs]
+        e.taper(1, 5)
+        c = self.again(finish(e.source, e.c))
+        self.assertEqual([(n.tick, n.cell) for n in c.notes], [(384, 12)])
+        self.assertEqual([l.points[-1] for l in c.longs], [(480, 0, 4, True), (480, 12, 4, True)])
+        for l, (x, w) in zip(c.longs, before):
+            self.assertTrue(l.ex)
+            self.assertEqual(l.air, 'AIR')
+            self.assertEqual(l.points[0], (384, 4, 8, True))
+            self.assertEqual(l.points[1][::3], (386, False))
+            self.assertAlmostEqual(l.at(386)[0], x, places=3)
+            self.assertAlmostEqual(l.at(386)[1], w, places=3)
+
+    def test_taper_rejects_another_head_an_offset_tap_and_a_lift(self):
+        s, e = Score(), Edit(Chart())
+        for m in (1, 2, 3, 4, 5):
+            s.tap(m, 3, 6)
+            s.chain((m, 3, 3), (m+.5, 9, 3))
+            if m != 1: s.notes[-2].update(noteBaseType=9)
+            e.add('TAP', m, 5 if m == 2 else 4, 8, air='AIR' if m == 3 else '')
+            e.slide((m, 4, 4), (m+.5, 12, 4))
+        e.line(4, 5, 4.25)
+        e.slide((5, 8, 4), (5.5, 0, 4))
+        e.source = self.pjsk(s)
+        for m in (1, 2, 3, 4, 5):
+            with self.assertRaises(ValueError): e.taper(m, 5)
+        self.assertEqual(len(e.c.notes), 5)
+
+    def test_pair_lands_on_one_tap(self):
+        s = Score()
+        for m in (1, 2):
+            s.flick(m, 0, 3)
+            s.flick(m, 9, 3)
+        s.tap(1.25, 3, 6)
+        s.tap(2.25, 0, 12)
+        e = Edit(draft(self.pjsk(s))[0])
+        with self.assertRaises(ValueError): e.land_pair(1, 0, 1, 1.25, 8)
+        for m in (1, 2): e.land_pair(m, 0, 12, m+.25, 8)
+        c = self.again(e.c)
+        self.assertEqual([n.kind for n in c.notes], ['CHR'] * 6)
+        self.assertEqual([l.points[-1][1:3] for l in c.lines], [(4, 4), (8, 4), (0, 4), (12, 4)])
+        self.assertFalse(check(c))
+
+    def test_line_converts_both_taps_and_attaches_to_the_gold_pickup(self):
+        s = Score()
+        for m in (1, 2):
+            s.flick(m, 0, 3)
+            s.tap(m+.25, 6, 3)
+        e = Edit(draft(self.pjsk(s))[0])
+        e.line(1, 0, 1.25, 8)
+        e.line(2, 0, 2.25, 8, ex=False)
+        c = self.again(e.c)
+        self.assertEqual([n.kind for n in c.notes], ['CHR', 'CHR', 'TAP', 'TAP'])
+        self.assertEqual([l.target for l in c.lines], ['CHR', 'TAP'])
+        self.assertFalse(check(c))
+
     def chart(self, score=None):
         return draft(self.pjsk(score or demo()))[0]
 
@@ -1105,6 +1948,44 @@ class Edits(Charts):
 
 
 class Check(Charts):
+    def test_mirrored_swipes_can_cancel_at_the_turn(self):
+        s = Score(bpm=190)
+        for m in (1, 2):
+            step = 1/32 if m == 1 else 1/8
+            for t in (m, m+2*step):
+                s.trace(t, 2, 4)
+                s.trace(t, 6, 4)
+            s.trace(m+step, 3, 6)
+        c = draft(self.pjsk(s))[0]
+        self.assertEqual([t for t, msg in check(c) if 'mirrored pairs' in msg], [396])
+        Edit(c).place(1 + 1/32, 5, 4, 7)
+        self.assertFalse(any('mirrored pairs' in msg for _, msg in check(self.again(c))))
+
+    def test_duplicate_path_includes_every_bend(self):
+        s = Score()
+        for mid in (3, 6, 3): s.chain((1, 0, 3), (1.25, mid, 3), (1.5, 9, 3))
+        c = draft(self.pjsk(s))[0]
+        self.assertEqual([t for t, msg in check(self.again(c)) if 'duplicate SLD path' in msg], [RES])
+
+    def test_two_tails_together_cover_a_flick(self):
+        s = Score()
+        s.chain((1, 0, 6), (1.5, 0, 6))
+        s.chain((1, 6, 6), (1.5, 6, 6))
+        s.add(1.5, 3, 6, base=11, category=8)
+        self.assertIn('FLK 4-12 on the end', self.found(s))
+        s.notes[2]['laneStart'] += 1
+        s.notes[3]['laneStart'] += 1
+        self.assertNotIn('on the end', self.found(s))
+
+    def test_air_action_interval_counts_from_last_action_not_last_bend(self):
+        s = Score(bpm=150)
+        s.flick(1, 0, 3)
+        e = Edit(draft(self.pjsk(s))[0])
+        e.line(1, 0, 1.375, via=[(1.25, 4, 4, 5, True), (1.3125, 3, 4, 5)])
+        self.assertFalse(check(self.again(e.c)))  # 200 ms exactly
+        e.line(1, 0, 1.375, via=[(1.3125, 4, 4, 5, True), (1.34375, 3, 4, 5)])
+        self.assertEqual([t for t, msg in check(self.again(e.c)) if 'between actions' in msg], [504])
+
     def test_air_line_needs_the_actual_ground_key_or_release(self):
         # A red tap became gold, and a SLIDE release was accidentally
         # swallowed by a longer path. Both break the original attachments.

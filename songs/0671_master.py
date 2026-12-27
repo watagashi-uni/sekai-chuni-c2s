@@ -154,10 +154,10 @@ for m, key in ((67, 13), (68, 1)):
     l.points.extend(path(g)[1:])
     l.air = 'AIR'
     e.cut(m + .75, 8)
-    e.long(m + .75, 8).ex = True
-    # 67.75 and 68.75: the other path goes from the middle into
-    # the next full-width block. No lift on those two joins.
-    e.long(m + .75, 8, end=True).air = ''
+    # 67.75 and 68.75: lift in the middle. Take the new gold
+    # attack where it contracts next, clear of that release.
+    # The other strip is still wide enough to cover with this hand.
+    e.handoff(m + .75, 0 if m == 67 else 11, 5)
 
 # 69: the releases and the five pairs all flick apart, 182 ms per pair.
 # Lift on the releases, the second pair and the last. Strike all the others.
@@ -305,4 +305,15 @@ for g in source.longs:
         points = [(t, *span(x, w), i == 0 or i == len(g.points) - 1)
                   for i, (t, x, w, _) in enumerate(g.points)]
         e.c.longs.append(Long('SLD', points, ex=g.ex))
+
+# 82: carry the paired flicks over the gap to the two new heads.
+e.line(82.75, 0, 83, 0)
+e.line(82.75, 8, 83, 8)
+
+# 16.5 and 20.5: the full hit contracts to a short strip.
+# Change hands on each new attack, right then left. At 20.625
+# the right still holds its quarter as the left takes the last up.
+e.handoff(16.5, 5, 10)
+e.handoff(16.625, 1, 10)
+e.handoff(20.5, 11, 4)
 save(e, 671, 35)

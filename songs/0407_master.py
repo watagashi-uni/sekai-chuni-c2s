@@ -24,7 +24,28 @@ for m, x in ((56.25, 12), (56.75, 0), (57.25, 12), (57.75, 0)):
 # 64 and 70: carry the full-width ups through the two long
 # rests. Keep the entire changing-tempo double wave at 76-88.
 e.line(64, 0, 64.5)
-e.line(70, 0, 71.5)
+# 70: return to the first right tap of the trill after two seconds
+# aloft. The left takes the second one.
+e.line(70, 0, 71.5, 8)
 e.line(72, 0, 72.25, 0)
 e.line(72, 12, 72.25, 8)
+
+# 16 and 72: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((16.25, 12, 8), (72.25, 0, 4)):
+    e.line(m, x, m+0.5, y)
+# 17 and 73: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((17.25, 12, 8), (73.25, 0, 4)):
+    e.line(m, x, m+0.375, y)
+# 20 and 29-36: carry the right-hand flicks to the next hits while the
+# left hand takes the long notes.
+for m in (20, 29.75, 32.75, 34.75, 36):
+    e.line(m, 12, m+0.25, 12)
+# 31: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(31.25, 0, 31.625, 0)
+# 33: keep the left hand up from the flick to the next slide while the
+# right takes the intervening tap.
+e.line(33.25, 0, 33.5, 0)
 save(e, 407, 29)

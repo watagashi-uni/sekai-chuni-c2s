@@ -51,4 +51,28 @@ for m in (29.875, 37.875):
 for m, key, direction in ((42, 9, 'L'), (44, 4, 'R')):
     e.note(m+7/32, key).flick = direction
     e.long(m+.25, 7).ex = True
+
+# 5, 7 and 78: hold both lifts through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((5.875, 4, None), (5.875, 8, 12), (7.875, 4, None), (7.875, 8, 8), (78.875, 4, 0),
+                (78.875, 8, None)):
+    e.line(m, x, m+0.25, y)
+# 9, 10 and 13: sustain the slide releases over the long notes on the
+# other side. Land on the next hit for that hand.
+for m, x in ((9.75, 0), (10.75, 0), (13.75, 11)):
+    e.line(m, x, m+0.25, x)
+# 17, 19 and 21: alternate the flicks over the rests, starting on the
+# left.
+for m, x, y in ((17.125, 4, 5), (19.125, 8, 7), (21.125, 4, 5)):
+    e.line(m, x, m+0.25, y)
+# 30 and 38: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((30.75, 11), (38.75, 0)):
+    e.line(m, x, m+0.25, x)
+# 51: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(51, 8, 51.25, 11)
+# 63: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(63.875, 0, 64.125, 0)
 save(e, 606, 31)

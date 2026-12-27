@@ -55,4 +55,23 @@ for x, y in ((0, 0), (11, 7)):
 e.clear(47.75, 48.01)
 e.slide((47.75, 0, 5), (47.75+1/11, 4, 5), (47.75+2/11, 8, 5),
         (48, 11, 5))
+
+# 7: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(7.25, 11, 7+43/96, 12)
+# 10: the paired lifts lead to a single wide hit. Keep both hands up to
+# that beat.
+e.land_pair(10.5, 0, 8, 10.75, 5)
+# 26, 34, 54 and 62: alternate the flicks, starting on the right. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((26, 8, 11), (34, 4, 0), (54, 8, 11), (62, 4, 0)):
+    e.line(m, x, m+19/96, y)
+# 26, 34, 54 and 62: carry the centre slide releases across the gaps to
+# the next holds.
+for m in (26+43/96, 34+43/96, 54+43/96, 62+43/96):
+    e.line(m, 5, m+13/96, 5)
+# 45 and 46: alternate the flicks over the rests, starting on the
+# right.
+for m, x, y in ((45.25, 11, 8), (45.75, 0, 3), (46.25, 11, 8), (46.75, 0, 3)):
+    e.line(m, x, m+0.125, y)
 save(e, 517, 29)

@@ -29,4 +29,20 @@ for m, a, b, x, y in ((31.875, 0, 5, 4, 12), (32.875, 4, 8, 0, 12),
 e.long(49.25, 0).ex = True
 e.line(48.75, 0, 49.25, 0)
 e.line(48.75, 5, 49.25, 12)
+
+# 21, 59 and 88: sustain the flicks over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((21.5, 0, 0), (59, 0, 0), (88, 9, 12)):
+    e.line(m, x, m+0.25, y)
+# 37: carry the paired slide releases over the gap to the two new
+# heads.
+e.line(37.75, 0, 38.125, 0)
+e.line(37.75, 11, 38.125, 12)
+# 59: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(59.25, 12, 59.5, 12)
+# 69: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(69.625, 3, 69.875, 5)
+e.line(69.625, 11, 69.875)
 save(e, 331, 29)

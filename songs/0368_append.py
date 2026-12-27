@@ -112,4 +112,21 @@ for m in (45.625, 81.625):
     for n in e.c.notes:
         if n.tick == e.t(m):
             n.air = ''
+
+# 19: the paired slide releases lead to a single wide hit. Keep both
+# hands up to that beat.
+e.line(19.25, 0, 19.5)
+e.line(19.25, 9, 19.5, 9)
+# 31: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(31.5, 9, 31.75, 8)
+# 44: sustain the central flick over the rest and land on the tap.
+e.line(44.5, 0, 44.875, 0)
+# 61: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(61, 8, 61.375, 8)
+# 61: both hands rise on the chord. Land the right on the hold and let
+# the left finish in the air.
+e.line(61.5, 0, 61.6875)
+e.line(61.5, 11, 61.6875, 8)
 save(e, 368, 26)

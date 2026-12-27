@@ -105,4 +105,27 @@ for m, x, y, w in ((62.25, 3, 5, 2), (62.5, 9, 12, 3)):
 
 # 63: the centre tap is the head of the final flashing arm.
 e.cut(63, 5)
+
+# 4, 37 and 49: hold both lifts up to the next chord.
+for m, x, y in ((4.75, 0, 0), (4.75, 12, 7), (37.75, 0, 0), (37.75, 8, 11), (49.875, 0, 0),
+                (49.875, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 26: keep the left hand up from the flick to the next tap while the
+# right plays the run.
+e.line(26.75, 0, 27.25, 3)
+# 38-42 and 56-60: sustain the flicks over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((38.625, 0, 0), (42.625, 11, 12), (56.75, 0, 0), (60.75, 0, 3)):
+    e.line(m, x, m+0.25, y)
+# 45: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(45, 9, 45.25, 11)
+# 55 and 57: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((55.25, 0, 0), (57.25, 9, 12)):
+    e.line(m, x, m+0.25, y)
+# 55 and 57: the paired slide releases lead to a single wide hit. Keep
+# both hands up to that beat.
+e.land_pair(55.75, 0, 9, 56, 0)
+e.land_pair(57.75, 0, 9, 58, 0)
 save(e, 478, 29)

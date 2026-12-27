@@ -115,4 +115,11 @@ head(left, 0, 12, gold=True)
 right.points[0] = (right.tick, 12, 3, True)
 tip(left, 0, 8)
 tip(right, 8, 8)
+
+# 32: the full-width slide lifts into a pair. Both landing
+# taps belong to that single wide return. The centre up then
+# comes back on the same two keys as the left taper releases.
+e.line(32, 0, 32.25)
+for x in (3, 9): e.kind(32.25, x, 'CHR')
+e.line(32.5, 7, 32.75, 7)
 save(e, 856, 30)

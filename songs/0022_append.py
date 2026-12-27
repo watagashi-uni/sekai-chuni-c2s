@@ -26,4 +26,15 @@ e.hold(24, 24.25, 8, 3)
 # 80.75: guides that carry the four last holds on after their ends: a line behind a note (the 0465 way).
 assert len([z for z in e.c.crushes if z.tick >= e.t(80.7)]) == 8
 e.c.crushes = [z for z in e.c.crushes if z.tick < e.t(80.7)]
+
+# 23 and 31: the short holds leave the outer hand free. Bring
+# it back just as the other hand releases, twice on each side.
+for m, x, y in ((23.375, 12, 9), (23.75, 11, 8), (31.375, 0, 4), (31.75, 0, 0)):
+    e.line(m, x, m+.25, y)
+# 33, 35 and 37: return to the pickup of each quick swipe.
+# At 37 both left fingers rise together. Only the inner one lands.
+e.line(33, 11, 33.375, 7)
+e.line(35, 0, 35.375, 5)
+e.line(37, 0, 37.375)
+e.line(37, 4, 37.375, 5)
 save(e, 22, 31)

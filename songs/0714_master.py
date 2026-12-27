@@ -68,4 +68,31 @@ for m, x, way in ((91.125, 12, 'R'), (91.625, 1, 'L'), (92.125, 12, 'R')):
 # m84.25: keep the tap behind the passing diagonal gold.
 # The sliding hand crosses its keys just before the attack.
 e.kind(84.25, 7, 'CHR')
+
+# 3, 23 and 96: hold both lifts up to the next chord.
+for m, x, y in ((3.125, 0, 0), (3.125, 11, 7), (23.5, 3, 0), (23.5, 8, 7), (96.375, 0, 0),
+                (96.375, 8, 5)):
+    e.line(m, x, m+0.25, y)
+# 10 and 103: hold both flicks up to the next chord.
+for m, x, y in ((10.125, 0, 0), (10.125, 8, 8), (103.125, 0, 0), (103.125, 8, 11)):
+    e.line(m, x, m+0.375, y)
+# 18 and 101: alternate the flicks over the rests, starting on the
+# right.
+for m, x, y in ((18.75, 8, 12), (101.125, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 75, 104 and 105: bring each raised hand back on its next tap after
+# the gap.
+for m, x, y in ((75.875, 8, 11), (104.125, 8, 11), (105.125, 4, 4)):
+    e.line(m, x, m+0.25, y)
+# 79: open out from the paired slide releases to the next chord.
+e.line(79, 3, 79.5, 0)
+e.line(79, 8, 79.5, 11)
+# 85: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(85.25, 4, 85.5, 0)
+
+# 2: split the two centre ups between hands. At 9.75, 24.75 and 102.75
+# let the two wide side flicks answer each other 150 ms apart.
+for m, x, way in ((2, 4, 'AIR'), (9.75, 0, 'AUR'), (24.75, 0, 'AUL'), (102.75, 0, 'AUR')):
+    e.air(m, x, way)
 save(e, 714, 31)

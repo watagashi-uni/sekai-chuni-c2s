@@ -26,4 +26,13 @@ e.cut(36, 8)
 e.cut(49.375, 4)
 for m in (49.4062, 49.4375, 49.4688): e.cut(m, 9)
 e.slide((49.375, 0, 11), (49.4062, 3, 9, False), (49.4375, 5, 8, False), (49.4688, 8, 7))
+
+# 3: sustain the central flick over the rest and land on the tap.
+e.line(3.375, 5, 3.625, 5)
+# 8: sustain the central flick over the rest and land on the tap.
+e.line(8, 4, 8.1875, 4)
+# 10: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x, y in ((10.5, 7, 9), (10.75, 3, 0)):
+    e.line(m, x, m+0.1875, y)
 save(e, 735, 30)

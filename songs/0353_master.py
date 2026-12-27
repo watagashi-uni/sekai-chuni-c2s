@@ -31,4 +31,26 @@ for m, k, side in ((42, 12, 'AIR'), (44, 9, 'AUL'), (46, 4, 'AUL'),
 # staggered centre taps at 58.25 and 58.258 independent.
 e.long(56.9375, 7).ex = True
 e.line(57.875, 7, 58.125)
+
+# 5: carry the left flick straight up to the next tap.
+e.line(5, 0, 5.25, 0)
+# 6 and 7: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((6.375, 0, 5), (7, 0, 5), (7.5, 11, 8)):
+    e.line(m, x, m+0.1875, y)
+# 25, 26 and 29: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((25, 8, 9), (26, 8, 8), (29, 0, 4)):
+    e.line(m, x, m+0.1875, y)
+# 41, 43 and 51: sustain the slide releases over the long notes on the
+# other side. Land on the next slide for that hand.
+for m, x, y in ((41, 0, 0), (43.25, 12, 11), (43.75, 11, 11), (51.25, 0, 0), (51.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 45: keep the left hand up from the flick to the next slide while the
+# right takes the intervening tap.
+e.line(45, 0, 45.25, 4)
+# 59, 61 and 65: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((59.25, 11, 8), (61, 11, 8), (61.25, 0, 4), (65.5, 0, 0)):
+    e.line(m, x, m+0.1875, y)
 save(e, 353, 31)

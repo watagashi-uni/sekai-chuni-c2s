@@ -49,4 +49,16 @@ for m in (65.5, 66.5, 69.5, 70.5):
 # m38.5: the arc has just passed through the hold head.
 # Keep its gold pickup and lift both hands at m38.75.
 e.long(38.5, 7).ex = True
+
+# 15: sustain the central slide release over the rest and land on the
+# tap.
+e.line(15.125, 7, 15.625, 7)
+# 16: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x in ((16, 11), (16.5, 0)):
+    e.line(m, x, m+0.25, x)
+# 20: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x in ((20, 0), (20.5, 11)):
+    e.line(m, x, m+0.25, x)
 save(e, 561, 31)

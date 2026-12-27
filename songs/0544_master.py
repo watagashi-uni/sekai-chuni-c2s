@@ -51,4 +51,25 @@ for m, k, side in ((69.375, 11, 'AUR'), (71.875, 11, 'AUR'), (73.875, 1, 'AUL'))
     e.air(m, k, side)
 # 82: one two-key pickup splits in two. No extra tap.
 e.cut(82, 7)
+
+# 9, 13, 40, 67 and 77: keep both hands up from the lifts to the next
+# pair of hits.
+for m, x, y in ((9.75, 0, 5), (9.75, 11, 12), (13.75, 0, 0), (13.75, 11, 7), (40, 0, 0), (40, 11, 13),
+                (67.75, 0, 0), (67.75, 9, 9), (77.125, 0, 0), (77.125, 9, 13)):
+    e.line(m, x, m+0.25, y)
+# 22: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x, y in ((22.25, 8, 12), (22.5, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 36: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(36, 0, 36.25, 0)
+# 36 and 40: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((36.75, 0, 0), (40.75, 11, 13)):
+    e.line(m, x, m+0.5, y)
+# 74 and 76: carry the left-hand flicks to the next hits while the
+# right hand takes the long notes.
+for m in (74, 76):
+    e.line(m, 0, m+0.25, 0)
 save(e, 544, 30)

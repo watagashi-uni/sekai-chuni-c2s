@@ -25,4 +25,28 @@ e.kind(48.5, 0, 'CHR')
 e.kind(100.5, 12, 'CHR')
 # 94: the right hand flicks out before the left takes the wide one.
 e.air(94.625, 7, 'AUR')
+
+# 11, 12 and 13: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((11, 0, 3), (12, 12, 9), (13.75, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 15 and 28: alternate the slide releases over the rests, starting on
+# the left.
+for m, x, y in ((15, 0, 0), (28, 13, 8)):
+    e.line(m, x, m+0.25, y)
+# 32 and 84: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((32, 8, 13), (84, 0, 0)):
+    e.line(m, x, m+0.5, y)
+# 39: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(39.75, 0, 40, 3)
+# 59 and 61: hold both lifts through the rest. Only the side with a new
+# hit needs to land.
+for m, x, y in ((59, 0, None), (59, 8, 8), (61, 0, 0), (61, 8, None)):
+    e.line(m, x, m+0.25, y)
+# 102 and 104: sustain the flicks over the offbeats on the other side.
+# Land on the next hit for that hand.
+for m, x, y in ((102.25, 11, 8), (102.75, 0, 0), (104.25, 0, 4), (104.75, 11, 8)):
+    e.line(m, x, m+0.25, y)
 save(e, 373, 29)

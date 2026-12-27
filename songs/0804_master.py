@@ -65,15 +65,11 @@ right.air = left.air
 left.points[j:] = [(t-2, 0, 16, False), (t, 0, 8, True)]
 left.air = 'AIR'
 
-# m45/49: the traces between two pairs of short holds are
-# already reached by the fingers moving onto the next pair.
-# Keep each real hold, with a gold pickup, and both closing arcs.
+# m45/49: remove the loose traces before placing the same
+# contacts on the two continuous paths below.
 for m in (45, 49):
     for dt in (1/8, 1/4):
         e.clear(m+dt+4/384, m+dt+5/384, ('CHR',))
-    for l in e.c.longs:
-        if e.t(m) < l.tick <= e.t(m+.25)+8:
-            l.ex = True
 
 # m50: each diagonal swipe runs towards the middle.
 e.note(50.5+1/48, 6).flick = 'R'
@@ -98,4 +94,48 @@ for m, x, way in [(62, 0, 'L'), (66, 13, 'R')]:
 # pairs, leaving time to get back for the wide closing trill.
 for x in (0, 12): e.air(75.125, x)
 
+# 4, 18, 38 and 39: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((4.75, 11, 9), (18, 8, 8), (18.25, 0, 4), (38.25, 0, 3), (39, 8, 8)):
+    e.line(m, x, m+0.1875, y)
+# 20: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(20.25, 0, 20.5, 0)
+# 25 and 36: carry the left-hand slide releases to the next hits while
+# the right hand takes the long notes.
+for m, x, y in ((25.75, 0, 1), (36.75, 0, 5)):
+    e.line(m, x, m+0.25, y)
+# 28: hold both slide releases up to the next chord.
+e.line(28, 0, 28.25, 0)
+e.line(28, 9, 28.25, 8)
+# 31, 33 and 38: carry the left-hand flicks to the next hits while the
+# right hand takes the offbeats.
+for m in (31.75, 33.75, 38.75):
+    e.line(m, 0, m+0.25, 0)
+# 38: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(38, 8, 38.1875, 8)
+# 39: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(39.25, 0, 39.5, 0)
+# 72: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x, y in ((72, 0, 0), (72.375, 8, 12)):
+    e.line(m, x, m+0.1875, y)
+
+# 53: the first two rightward guides end on a trace, the third
+# enters a strip. Leave the slide on the left intact.
+e.add('FLK', 53 + 1/96, 12, 4, flick='R')
+e.add('FLK', 53 + 76/384, 9, 6, flick='R')
+
+# 45 and 49: only the opening pair has real taps. The hands move
+# together along the six guides with two stops and three turns each.
+# One hand lifts as the other follows the long arc. At 53.375 the
+# last guide enters the right strip.
+for m, steps in ((45, ((0, 5, 5, 12), (5, 12, 0, 7), (0, 7, 5, 11))),
+                 (49, ((5, 12, 0, 7), (0, 7, 5, 12), (5, 12, 0, 5)))):
+    for i, (left, right, a, b) in enumerate(steps):
+        e.lead_in(m+i/8, left, 8, a, side='L', tail=i>0)
+        e.lead_in(m+i/8, right, 8, b, side='R', tail=i>0)
+e.lead_in(53.375, 5, 8, 11)
 save(e, 804, 31)

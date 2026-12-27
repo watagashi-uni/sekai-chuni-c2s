@@ -28,4 +28,32 @@ e.air(98.75, 7, 'AUL')
 # separate opposite hit before each change of hands.
 # m118 and 120. The outside gold hits sit on the widening
 # strip just as it jumps away. Keep the hits and both jumps.
+
+# 13: carry both slide releases to the right in parallel across the
+# rest.
+e.line(13, 0, 13.25, 5)
+e.line(13, 8, 13.25, 12)
+# 29: keep the right hand up from the slide release to the next slide
+# while the left follows the long note.
+e.line(29, 11, 29.5, 12)
+# 44 and 52: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x in ((44.25, 0), (52.25, 11)):
+    e.line(m, x, m+0.25, x)
+# 49 and 61-73: sustain the releases over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((49+11/12, 0, 0), (61+11/12, 8, 8), (65+11/12, 8, 8), (67+11/12, 3, 5),
+                (69+11/12, 5, 5), (73+11/12, 5, 5)):
+    e.line(m, x, m+0.25, y)
+# 56: hold both lifts up to the next chord.
+e.line(56.5, 0, 56+11/12, 0)
+e.line(56.5, 8, 56+11/12, 9)
+# 57: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x, y in ((57.25, 9, 11), (57.5, 0, 0), (57.75, 9, 11)):
+    e.line(m, x, m+0.25, y)
+# 78 and 86: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((78+11/12, 0, 0), (86+11/12, 11, 12)):
+    e.line(m, x, m+0.25, y)
 save(e, 301, 31)

@@ -12,6 +12,7 @@ e.cut(.5, 1)
 e.cut(.75, 13)
 for i, (x, w) in enumerate(((3, 5), (5, 6), (8, 5), (11, 5)), 1):
     e.add('FLK', .5 + i/16, x, w, flick='R')
+e.air(1, 8)
 
 # 3-5, 25-32, 43-58, 78, 97, 99, 114-117 and 128-129:
 # the short brushes follow their guides, even towards centre. In 97
@@ -69,6 +70,7 @@ for n in source.notes:
     if n.trace and e.t(37.25) < n.tick <= e.t(38):
         direction = 'L' if e.t(37.5) < n.tick <= e.t(37.75) else 'R'
         e.add('FLK', n.tick / 384, *span(n.cell, n.width), flick=direction)
+e.air(38, 11)
 # 38.25: sweep back left towards the next slide with the same hand.
 e.add('FLK', 38 + 1/3, 7, 6, flick='L')
 e.add('FLK', 38 + 5/12, 3, 6, flick='L')
@@ -168,4 +170,41 @@ for i in range(4):
 # 109: the two small gold traces during the stop are on the centre
 # keys. Keep both visible as gold, with no action above the slow scroll.
 for m in (109, 109.5): e.kind(m, 7, 'CHR')
+
+# 3, 121 and 125: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((3, 0, 0), (3, 11, 7), (121.75, 0, 0), (121.75, 9, 11), (125.75, 0, 0), (125.75, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 9 and 47: carry the left-hand flicks to the next taps while the right
+# hand takes the offbeats.
+for m in (9, 47.25, 47.75):
+    e.line(m, 0, m+0.25, 0)
+# 13 and 14: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((13.25, 9), (13.75, 0), (14.25, 9)):
+    e.line(m, x, m+0.25, x)
+# 23, 60, 72 and 83: hold both lifts through the rest. Only the side
+# with a new hit needs to land.
+for m, x, y in ((23, 0, None), (23, 11, 11), (60.25, 0, None), (60.25, 9, 8), (72.25, 0, 0),
+                (72.25, 9, None), (83.75, 0, None), (83.75, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 124: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(124, 0, 124.25, 0)
+e.line(124, 8, 124.25)
+
+# 25-32, 55, 114 and 128: the last brush and next tap share all their
+# keys, only 68 ms apart. Keep both strokes and the original
+# intervening tap on the free side.
+for m, x in ((25.625, 5), (27.375, 9), (32.8125, 0),
+             (55.125, 5), (55.625, 0), (114.125, 5), (114.625, 11),
+             (128.125, 7), (128.625, 12)):
+    e.kind(m, x, 'CHR')
+# 58 and 117: each hand strikes where its own previous
+# swipe ended while the other is playing. Keep the eight
+# returns and the shorter mirrored pair on their own beats.
+for i, x in enumerate((0, 8, 3, 11, 0, 8, 1, 8)):
+    e.kind(58.125 + i/16, x, 'CHR')
+e.kind(117.5, 8, 'CHR')
+e.kind(117.5625, 3, 'CHR')
 save(e, 755, 34)

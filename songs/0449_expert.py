@@ -93,4 +93,19 @@ e.cut(126.875, 7)
 e.add('CHR', 126.875, 0, 16)
 e.c.lines.append(Line('CHR', [(e.t(126.875), 0, 16, 5, False),
                               (e.t(127), 0, 4, 5, False), (e.t(129), 0, 2, 5, True)]))
+
+# 24, 82, 92, 103 and 106: hold both lifts through the rest. Only the
+# side with a new hit needs to land.
+for m, x, y in ((24.75, 5, None), (24.75, 8, 8), (82, 5, None), (82, 8, 12), (92.75, 0, None),
+                (92.75, 8, 12), (103.75, 0, 0), (103.75, 8, None), (106, 0, 0), (106, 13, None)):
+    e.line(m, x, m+0.25, y)
+# 26-29 and 35: sustain the flicks over the offbeats on the other side.
+# Land on the next hit for that hand.
+for m, x, y in ((26.375, 0, 4), (27.125, 4, 0), (28.375, 12, 8), (29.125, 8, 12), (35.5, 0, 0)):
+    e.line(m, x, m+0.375, y)
+# 37: keep the right hand up from the flick to the next tap while the
+# left takes the two taps.
+e.line(37.5, 11, 37.875, 8)
+# 38: carry the left flick straight up to the next slide.
+e.line(38.625, 0, 38.875, 0)
 save(e, 449, 30)

@@ -62,4 +62,29 @@ e.c.longs.append(Long('SLD', points, ex=True, air='AIR'))
 
 # m38: keep the broad return on the original held keys. m44
 # and m71: the short sweeps after the tips stay on flicks.
+
+# 2: carry the left slide release inwards to the next tap.
+e.line(2.75, 4, 3, 8)
+# 25 and 27: carry the right-hand flicks to the next taps while the
+# left hand takes the long notes.
+for m in (25.25, 27.25):
+    e.line(m, 11, m+0.25, 12)
+# 25, 26 and 48: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((25.75, 11, 8), (26.25, 0, 4), (48.25, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 26: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(26.75, 0, 27.125, 3)
+# 41: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(41, 0, 41.25, 0)
+# 46 and 59: hold both lifts through the rest. Only the side with a new
+# hit needs to land.
+for m, x, y in ((46.25, 0, 0), (46.25, 8, None), (59, 0, 4), (59, 9, None)):
+    e.line(m, x, m+0.25, y)
+# 47, 49 and 50: bring each raised hand back on its next hit after the
+# gap.
+for m, x, y in ((47.25, 0, 1), (47.75, 0, 0), (49.25, 0, 1), (49.75, 0, 0), (50.25, 11, 12)):
+    e.line(m, x, m+0.25, y)
 save(e, 524, 30)

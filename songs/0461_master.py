@@ -63,4 +63,28 @@ for m, x in ((90, 0), (90.125, 11)):
     arm.points.extend(tail.points)
     arm.air = tail.air
     e.c.longs.remove(tail)
+
+# 31 and 43: sustain the flicks over the offbeats on the other side.
+# Land on the next hit for that hand.
+for m, x, y in ((31, 12, 9), (31.5, 0, 0), (43.75, 0, 3)):
+    e.line(m, x, m+0.25, y)
+# 37 and 38: alternate the hold releases, starting on the right. Leave
+# the offbeats to the opposite hand.
+for m, x in ((37.25, 12), (37.75, 0), (38.25, 12)):
+    e.line(m, x, m+0.25, x)
+# 44 and 68: carry the right-hand flicks to the next taps while the
+# left hand takes the offbeats.
+for m, x, y in ((44.625, 11, 8), (68.75, 8, 8)):
+    e.line(m, x, m+0.1875, y)
+# 51: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(51, 0, 51.25, 0)
+# 51: alternate the slide releases, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((51.25, 9, 9), (51.5, 0, 0), (51.75, 9, 11)):
+    e.line(m, x, m+0.25, y)
+# 52: the paired lifts lead to a single wide hit. Keep both hands up to
+# that beat.
+e.line(52.75, 0, 53)
+e.line(52.75, 11, 53, 11)
 save(e, 461, 29)

@@ -92,4 +92,28 @@ for l in e.c.longs:
         l.points[0] = (e.t(66.75), 5, 6, True)
         i = next(i for i, p in enumerate(l.points) if p[0] == e.t(67))
         l.points[:i+1] = approach(l.points[:i+1], x, 3, e.c.notes)
+
+# 11: keep the right hand up from the flick to the next tap while the
+# left takes the two taps.
+e.line(11.875, 11, 12.25, 11)
+# 17, 52 and 93: sustain the releases over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((17, 0, 0), (52.25, 0, 4), (52.5, 8, 12), (93.75, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 20 and 78: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x in ((20.375, 0), (78.25, 11)):
+    e.line(m, x, m+0.25, x)
+# 36: carry the right flick straight up to the next tap.
+e.line(36.25, 8, 36.5, 11)
+# 41 and 68: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x in ((41, 0), (68, 11)):
+    e.line(m, x, m+0.25, x)
+# 69: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(69.875, 0, 70.125, 0)
+# 89: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(89, 11, 89.25, 11)
 save(e, 608, 30)

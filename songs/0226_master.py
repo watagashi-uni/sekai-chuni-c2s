@@ -30,4 +30,25 @@ for t in (82.625, 90.25):
     for x in (1, 13):
         e.kind(t, x, 'CHR')
         e.line(t, x, t+.25, x)
+
+# 15, 62 and 92: sustain the slide releases over the long notes on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((15.875, 0, 0), (62, 0, 0), (92, 12, 11), (92.5, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 24: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(24.25, 0, 24.5, 0)
+# 29 and 33: carry the right-hand flicks to the next slides while the
+# left hand takes the ground notes.
+for m in (29.5, 33.5):
+    e.line(m, 12, m+0.375, 12)
+# 31: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(31.5, 12, 31.75, 12)
+# 32: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(32.5, 0, 32.75, 0)
+# 45: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(45, 7, 45.375, 8)
 save(e, 226, 29)

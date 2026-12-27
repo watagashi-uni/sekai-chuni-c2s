@@ -100,4 +100,12 @@ e.cut(126.875, 5)
 e.add('CHR', 126.875, 0, 16)
 e.c.lines.append(Line('CHR', [(e.t(126.875), 0, 16, 5, False),
                               (e.t(127), 0, 4, 5, False), (e.t(129), 0, 2, 5, True)]))
+
+# 8: hold both flicks up to the next chord.
+e.line(8.875, 0, 9.5, 0)
+e.line(8.875, 11, 9.5, 11)
+
+# 16: flick right from the tip of the trace sweep. The left hand can
+# start the broad strip on that same beat.
+e.air(16, 11, 'AUR')
 save(e, 449, 33)

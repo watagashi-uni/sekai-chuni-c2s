@@ -22,4 +22,30 @@ e.line(35, 2, 35.375, 2); e.line(35, 13, 35.5, 13)
 e.line(37.125, 7, 37.375, 2); e.line(37.125, 13, 37.5, 13)
 e.line(57.875, 3, 58.5, 3); e.line(57.875, 12, 58.5, 12)
 e.line(81.5, 2, 82, 2); e.line(81.5, 7, 82, 13)
+
+# 11, 13 and 15: alternate the flicks, starting on the left. Leave the
+# ground notes to the opposite hand.
+for m, x, y in ((11, 0, 5), (13, 11, 8), (15, 0, 5)):
+    e.line(m, x, m+0.375, y)
+# 43, 78 and 80: alternate the slide releases, starting on the left.
+# Leave the long notes to the opposite hand.
+for m, x in ((43, 0), (78.5, 11), (80.5, 0)):
+    e.line(m, x, m+0.25, x)
+# 47: keep the left hand up from the hold release to the next tap while
+# the right follows the long note.
+e.line(47.5, 0, 47.75, 0)
+# 49: keep the left hand up from the hold release to the next tap while
+# the right follows the long note.
+e.line(49.5, 0, 49.75, 0)
+# 60 and 64: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x, y in ((60.5, 0, 0), (64.5, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 65: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(65.5, 0, 65.75, 4)
+# 82: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x, y in ((82, 11, 8), (82.25, 0, 0), (82.5, 11, 8)):
+    e.line(m, x, m+0.25, y)
 save(e, 424, 28)

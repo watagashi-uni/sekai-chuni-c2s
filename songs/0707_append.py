@@ -22,4 +22,10 @@ for x in (0, 8):
     first.points[-1] = second.points[-1]
     e.c.longs.remove(second)
     e.draw((68.875, x+.5), (68.875, x+7.5), color='BLK')
+
+# 13: sustain the central flick over the rest and land on the hold.
+e.line(13.75, 5, 14, 4)
+# 88: keep both hands up from the flicks to the next pair of hits.
+e.line(88.75, 0, 89, 3)
+e.line(88.75, 9, 89, 7)
 save(e, 707, 33)

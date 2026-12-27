@@ -191,4 +191,8 @@ for m, x in ((37.3125, 5), (63.0625, 5), (146.1875, 13)):
 # m62. Let the final trace reach another half-panel inwards. The long
 # sweep now keeps moving all the way to the last flick.
 e.place(62.625, 7, 6, 5)
+
+# 116: hold both slide releases up to the next chord.
+e.line(116.5, 0, 117, 1)
+e.line(116.5, 8, 117, 12)
 save(e, 778, 35)

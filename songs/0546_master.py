@@ -101,4 +101,25 @@ e.slide((83, 0, 4), (83.375, 8, 4), (83.75, 0, 4), (84, 5, 4),
         ex=True, air=tail.air)
 e.c.longs[-1].points.extend(tail.points)
 e.c.longs.remove(tail)
+
+# 9, 71, 87 and 89: sustain the flicks over the offbeats on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((9, 0, 3), (71.25, 1, 0), (71.75, 1, 0), (87.75, 0, 1), (89.75, 9, 11)):
+    e.line(m, x, m+0.25, y)
+# 29: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(29, 0, 29.25, 1)
+# 33: bring both hands in from the outer flicks to the narrower chord.
+e.line(33, 0, 33.25, 5)
+e.line(33, 11, 33.25, 8)
+# 37 and 39: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((37.25, 8, 9), (39.25, 0, 1)):
+    e.line(m, x, m+0.25, y)
+# 47: carry the left flick straight up to the next tap.
+e.line(47, 0, 47.25, 0)
+# 79: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(79, 0, 79.25, 0)
+e.line(79, 9, 79.25)
 save(e, 546, 29)

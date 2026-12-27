@@ -18,4 +18,21 @@ e.line(8.4427, 2, 9, 6); e.line(8.4427, 13, 9, 13)
 e.line(12.4427, 13, 12.8177, 13); e.line(12.4427, 2, 12.875, 6)
 e.line(28.125, 13, 28.5, 14); e.line(28.125, 2, 28.6927, 4)
 e.line(48.125, 2, 48.75, 6); e.line(48.125, 13, 48.8177, 9)
+
+# 6: sustain the central flick over the rest and land on the tap.
+e.line(6.75, 7, 6.875, 5)
+# 7: keep the left hand up from the flick to the next hold while the
+# right follows the long note.
+e.line(7, 0, 7.125, 0)
+# 8 and 12: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((8, 8, 13), (12, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 19 and 20: hold both slide releases up to the next chord.
+for m, x, y in ((19, 0, 0), (19, 8, 11), (20, 0, 0), (20, 8, 8)):
+    e.line(m, x, m+0.25, y)
+
+# 49.625: two full-width ups close the phrase after a 409 ms gap.
+# Alternate hands so neither has to lift twice in 152 ms.
+e.air(49.625, 0)
 save(e, 394, 28)

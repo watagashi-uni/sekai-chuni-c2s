@@ -110,4 +110,19 @@ e.long(86, 2).ex = True
 # rub. The last left flick runs into the centre hold 52 ms later.
 e.swipe(36, 3, 'RRRLLLLRRRRLL', head='TAP')
 e.long(36.4375, 5).ex = True
+
+# 11 and 15: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((11, 0), (15, 12)):
+    e.line(m, x, m+0.25, x)
+# 20: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(20, 0, 20.4375, 0)
+# 57: keep the left hand up from the flick to the next slide while the
+# right takes the two taps.
+e.line(57, 0, 57.25, 0)
+
+# 27.625: the two brushes change direction at the wall. Protect the
+# new attack on the way back through the same keys.
+e.kind(27.625, 4, 'CHR')
 save(e, 448, 32)

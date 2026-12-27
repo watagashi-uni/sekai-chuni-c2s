@@ -17,8 +17,9 @@ for m, xs in ((18.75, (12, 9, 8, 7, 7)), (26.75, (5, 3, 1, 0, 0))):
     e.clear(m, m+.25, ('FLK',))
     e.drop(m+.1875, xs[-1])
     e.glide(4, *((m+i/16, x) for i, x in enumerate(xs)))
-# 21: sustain the broad up until the centre trill.
-e.line(21, 0, 21.625)
+# 21: land on the right of the centre trill so the left
+# can start the reply 65 ms later.
+e.line(21, 0, 21.625, 8)
 
 # 49-51: restore the right-left pairs, alternating hands.
 e.air(49, 0, 'AUR')
@@ -51,4 +52,20 @@ knots = [(t, 2), (t+18, 6), (t+36, 9), (right.tick, 11)]
 left.points.extend(glide_points(knots, 5, set()))
 left.points.extend(right.points[1:])
 e.c.longs.remove(right)
+
+# 10: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(10.75, 4, 11)
+e.line(10.75, 8, 11, 8)
+# 26: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(26.75, 12, 27, 12)
+# 31: keep both hands up from the flicks to the next pair of hits.
+e.line(31, 3, 31.25, 0)
+e.line(31, 8, 31.25, 7)
+# 54: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(54.75, 0, 55, 0)
+# 65: sustain the central flick over the rest and land on the tap.
+e.line(65.75, 5, 66, 8)
 save(e, 412, 29)

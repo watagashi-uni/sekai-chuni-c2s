@@ -78,4 +78,23 @@ for m, x, y in ((43, 9, 12), (43.5, 1, 1), (44, 9, 10), (44.5, 1, 4),
 
 # 67: the four unjudged wings at the crossing last 11 ticks
 # a stroke: too short to be seen as a drawing, left out.
+
+# 8: carry the left slide release outwards to the next tap.
+e.line(8.75, 1, 9, 0)
+# 10: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(10.75, 0, 11, 3)
+# 25: carry the right flick straight up to the next tap.
+e.line(25, 11, 25.25, 11)
+# 45 and 73: hold both slide releases up to the next chord.
+for m in (45.375, 73.375):
+    e.line(m, 0, m+0.375, 0)
+    e.line(m, 8, m+0.375, 9)
+# 46, 47, 55 and 75: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((46.75, 0, 0), (47.25, 0, 1), (47.75, 11, 8), (55, 0, 0), (75.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 53: hold both slide releases up to the next chord.
+e.line(53, 0, 53.25, 5)
+e.line(53, 8, 53.25, 11)
 save(e, 695, 29)

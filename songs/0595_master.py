@@ -119,4 +119,27 @@ for n in e.source.notes:
 l = e.long(83.5, 13)
 l.points[:0] = [(e.t(83.25), 0, 5, True), (e.t(83.375), 5, 6, True)]
 l.ex = True
+
+# 0: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(0.875, 1, 1.375, 5)
+# 2: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(2.75, 3, 3.125, 0)
+# 4, 6, 20, 31 and 54: sustain the flicks over the offbeats on the
+# other side. Land on the next tap for that hand.
+for m, x, y in ((4.75, 12, 12), (6.75, 0, 0), (20.75, 0, 0), (31, 11, 11), (54.25, 0, 3),
+                (54.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 18, 29, 50, 62 and 78: sustain the flicks over the long notes on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((18.375, 11, 11), (29.625, 11, 7), (50, 0, 0), (62.875, 0, 0), (78.75, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 49: hold both lifts up to the next chord.
+e.line(49, 0, 49.25, 0)
+e.line(49, 11, 49.25, 12)
+# 60: alternate the slide releases, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((60, 0, 0), (60.25, 11, 12)):
+    e.line(m, x, m+0.25, y)
 save(e, 595, 30)

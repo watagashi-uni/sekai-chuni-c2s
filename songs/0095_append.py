@@ -52,4 +52,17 @@ for m, k in ((49.5, 13), (49.6667, 2), (49.8333, 7)): e.cut(m, k)
 # 28.28, 61.28: check.py's note on a long note: the other hand's head on the keys a held slide crosses (PJSK's).
 # 30.5-31.75, 34-38, 64-64.75: zigzagging and wobbling slides: an effect, kept as PJSK draws them.
 # 72-76: a long slide each side that spikes out to the middle every 1/4 under a critical trace: kept.
+
+# 5, 7, 22, 53 and 57: sustain the flicks over the offbeats on the
+# other side. Land on the next tap for that hand.
+for m, x, y in ((5, 8, 8), (5.75, 0, 5), (7.75, 11, 8), (22.5, 0, 4), (53.75, 0, 4), (57.5, 8, 8)):
+    e.line(m, x, m+0.1875, y)
+# 6, 8 and 24: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((6.75, 0, 3), (8.75, 11, 8), (24.5, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 54, 55 and 56: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((54.75, 8, 8), (55.75, 8, 8), (56.75, 0, 4)):
+    e.line(m, x, m+0.1875, y)
 save(e, 95, 29)

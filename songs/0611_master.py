@@ -126,4 +126,28 @@ for i in range(6):
     n = e.note(81+i/6+1/48, (3, 3, 1, 1, 0, 0)[i])
     n.kind, n.flick = 'FLK', 'L'
 e.clear(83.75, 84, ('FLK',))
+
+# 17: alternate the flicks, starting on the right. Leave the long notes
+# to the opposite hand.
+for m, x, y in ((17.25, 12, 11), (17.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 22 and 64: carry the left-hand slide releases to the next hits while
+# the right hand takes the long notes.
+for m in (22.25, 64):
+    e.line(m, 0, m+0.25, 0)
+# 33: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x, y in ((33, 0, 4), (33.5, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 51: hold both lifts up to the next chord.
+e.line(51.75, 0, 52, 0)
+e.line(51.75, 8, 52, 11)
+# 52 and 53: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((52.25, 3, 0), (52.75, 9, 11), (53.25, 3, 0)):
+    e.line(m, x, m+0.25, y)
+
+# 60: the second of the mirrored brushes ends on an up
+# trace. Lift off it with the independent right gold key.
+e.air(60, 0)
 save(e, 611, 29)

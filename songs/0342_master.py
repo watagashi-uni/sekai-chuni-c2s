@@ -18,4 +18,9 @@ e.line(6.9375, 5, 7.125, 11)
 e.line(42.75, 0, 43, 0)
 e.line(42.75, 8, 43, 11)
 e.line(68.75, 0, 69, 0)
+
+# 17 and 23: keep both hands up from the slide releases to the next
+# pair of hits.
+for m, x, y in ((17.75, 0, 0), (17.75, 8, 7), (23.75, 0, 0), (23.75, 8, 13)):
+    e.line(m, x, m+0.25, y)
 save(e, 342, 29)

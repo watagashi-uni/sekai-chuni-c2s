@@ -18,4 +18,19 @@ e.kind(67.25, 8, 'CHR')
 # the hand that strikes it cannot go up without letting its slide go (hands.py). The accent stays.
 e.air(77.25, 4, '')
 e.kind(77.25, 4, 'CHR')
+
+# 7: keep both hands up from the slide releases to the next pair of
+# hits.
+e.line(7+2/3, 5, 8, 0)
+e.line(7+2/3, 8, 8, 8)
+# 12: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(12.5, 0, 12.875, 4)
+# 58: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(58.125, 0, 58.375, 0)
+
+# 13: the right tap rises over the start of the left arc. The left
+# lifts as the right starts the next one.
+e.air(13, 11)
 save(e, 329, 37)

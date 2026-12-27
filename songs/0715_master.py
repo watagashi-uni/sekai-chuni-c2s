@@ -68,4 +68,27 @@ for m, x, way in ((85.875, 11, 'R'), (86.125, 4, 'L'), (91.875, 4, 'L'),
                   (92.125, 11, 'R'), (92.875, 4, 'L'), (93.125, 11, 'R')):
     n = e.note(m + 1/64, x)
     n.kind, n.flick = 'FLK', way
+
+# 16 and 20: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((16, 0, 4), (20, 8, 8)):
+    e.line(m, x, m+0.1875, y)
+# 33 and 44: sustain the slide releases over the long notes on the
+# other side. Land on the next hit for that hand.
+for m, x in ((33.25, 11), (33.5, 0), (44.875, 0)):
+    e.line(m, x, m+0.25, x)
+# 46: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(46.25, 9, 46.4375, 7)
+# 48 and 83: carry the paired flicks over the gap to the two new heads.
+for m in (48, 83):
+    e.line(m, 0, m+0.25, 0)
+    e.line(m, 8, m+0.25, 11)
+# 67: hold both flicks up to the next chord.
+e.line(67, 0, 67.25, 0)
+e.line(67, 8, 67.25, 8)
+# 86: carry the right flick straight up to the next tap.
+e.line(86.5, 8, 86.75, 11)
+# 92: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(92.5, 11, 92.75, 8)
 save(e, 715, 31)

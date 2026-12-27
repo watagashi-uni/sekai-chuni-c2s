@@ -64,4 +64,28 @@ for m, k in ((70.28125, 1), (70.53125, 12), (70.78125, 1)):
     e.long(m, k).ex = True
 e.cut(70 + 49/64, 1)
 e.long(70, 7).points.append((e.t(70 + 49/64), 5, 6, True))
+
+# 18: carry the right-hand hold releases to the next holds while the
+# left hand takes the long notes.
+for m, x, y in ((18.25, 11, 9), (18.75, 9, 8)):
+    e.line(m, x, m+0.25, y)
+# 23, 24 and 42: bring each raised hand back on its next hit after the
+# gap.
+for m, x, y in ((23.5, 9, 8), (24.25, 0, 0), (42.25, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 39, 41 and 45: sustain the slide releases over the long notes on the
+# other side. Land on the next tap for that hand.
+for m, x, y in ((39, 0, 0), (41, 12, 11), (45, 12, 11)):
+    e.line(m, x, m+0.25, y)
+# 58 and 59: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((58.25, 0, 0), (59.75, 9, 12)):
+    e.line(m, x, m+0.25, y)
+# 72: hold both lifts up to the next chord.
+e.line(72.25, 0, 72.5, 0)
+e.line(72.25, 8, 72.5, 9)
+# 77 and 78: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((77.25, 12), (77.75, 0), (78.25, 12), (78.75, 0)):
+    e.line(m, x, m+0.25, x)
 save(e, 534, 30)

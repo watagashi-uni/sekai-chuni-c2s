@@ -82,4 +82,25 @@ e.add('TAP', 65.5, 12, 4)
 arm = e.long(65.5, 0)
 arm.points[0] = (arm.tick, 0, 4, True)
 arm.ex = True
+
+# 21-30: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((21.75, 13, 11), (24.5, 11, 9), (25, 0, 4), (25.5, 11, 9), (26, 0, 4), (26.5, 11, 9),
+                (28.5, 0, 1), (30, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 30 and 31: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((30.5, 0, 1), (31, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 36: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(36, 0, 36.1875, 4)
+# 47 and 49: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((47.5, 3, 4), (49.5, 11, 9)):
+    e.line(m, x, m+0.25, y)
+# 55 and 57: alternate the hold releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((55.375, 11, 8), (57.375, 0, 4)):
+    e.line(m, x, m+0.25, y)
 save(e, 483, 29)

@@ -31,4 +31,24 @@ for m, first in ((64, 'RL'), (72, 'LR')):
 
 # m81.875 and 83.625: the right hand lifts again 200 ms later.
 # Keep the later lift and the preceding ground hit in each pair.
+
+# 15: keep the right hand up from the flick to the next tap while the
+# left takes the two taps.
+e.line(15.375, 12, 15.5625, 11)
+# 43-54: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((43.25, 11, 11), (46.25, 0, 3), (46.5, 11, 9), (46.75, 0, 0), (47, 11, 12),
+                (47.25, 0, 0), (51.25, 0, 0), (54.25, 11, 9)):
+    e.line(m, x, m+0.25, y)
+# 43 and 51: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((43.5, 0, 5), (51.5, 11, 8)):
+    e.line(m, x, m+0.1875, y)
+# 54 and 55: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((54.5, 0, 3), (54.75, 11, 12), (55, 0, 0), (55.25, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 83: carry the paired flicks over the gap to the two new heads.
+e.line(83.75, 0, 84, 0)
+e.line(83.75, 8, 84, 8)
 save(e, 341, 30)

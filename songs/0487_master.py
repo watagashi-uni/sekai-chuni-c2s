@@ -144,4 +144,33 @@ for n in e.c.notes:
 g, = [g for g in source.longs if g.tick == T(136.1875) and g.kind == 'GUIDE']
 for side in (0, 1):
     e.draw(*((t/384, x + .5 + side*(w - 1)) for t, x, w, _ in path(g)), color='YEL')
+
+# 5: alternate the flicks, starting on the right. Leave the long notes
+# to the opposite hand.
+for m, x in ((5.5625, 8), (5.8125, 0)):
+    e.line(m, x, m+0.1875, x)
+# 32 and 43: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((32.25, 4, 0), (32.25, 8, 8), (43.875, 0, 1), (43.875, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 45 and 110: hold both lifts through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((45.625, 0, 0), (45.625, 11, None), (110.25, 1, 4), (110.25, 8, None)):
+    e.line(m, x, m+0.25, y)
+# 53 and 113: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((53.75, 5, 0), (53.75, 8, 8), (113.75, 0, 1), (113.75, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 121: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(121, 8, 121.5, 8)
+
+# 132: the rightward run leaves the left edge of the next
+# broad slide only just clear. Keep the original gold attack.
+e.long(132, 0).ex = True
+
+# 36.625: repeat the right brush on the outward chord. At 115-117 the
+# left stroke reaches the wall before each new downbeat. Keep the
+# other hand on its own keys.
+for m, x in ((36.625, 11), (115, 0), (116, 0), (117, 0)): e.kind(m, x, 'CHR')
 save(e, 487, 34)

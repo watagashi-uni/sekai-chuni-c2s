@@ -180,4 +180,12 @@ for l in e.c.longs:
         l.ex = l.ex or n.kind == 'CHR'
 e.ground()
 e.flow()
+
+# 103: keep the left hand up from the slide release to the next tap
+# while the right takes the two taps.
+e.line(103.125, 0, 103.5, 4)
+
+# 126.5-128: the tips of the four fast brushes clip the near edge of
+# the alternating taps. Leave all four strikes on the original keys.
+for m, x in ((126.5, 3), (127, 8), (127.5, 4), (128, 7)): e.kind(m, x, 'CHR')
 save(e, 827, 34)

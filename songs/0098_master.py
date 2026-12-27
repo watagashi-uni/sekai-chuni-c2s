@@ -9,4 +9,12 @@ e = start()
 # The two lifts by either one hand are at least 463 ms apart.
 for m in (43.375, 47.375):
     e.long(m, 13, end=True).air = 'AUR'
+
+# 33 and 51-55: alternate the flicks, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((33, 0, 4), (51, 12, 12), (53, 0, 0), (55, 12, 12)):
+    e.line(m, x, m+0.1875, y)
+# 67: the paired flicks lead to a single wide hit. Keep both hands up
+# to that beat.
+e.land_pair(67.5, 0, 8, 67.75, 0)
 save(e, 98, 33)

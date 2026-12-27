@@ -22,4 +22,26 @@ e.drop(148, 3, end=True); e.drop(148, 12, end=True)
 # 78-79: all four fans are right flicks in PJSK. Keep the drawn
 # trails and play the four short sweeps in their original direction.
 for m in (78.375, 78.75, 79.125, 79.5): e.swipe(m, 1, 'R')
+
+# 80 and 82: the unlifted tap leads into a broad curve.
+# Follow the constriction, reverse once, then release beside
+# the first gold stair. Keep the opposite hand's outward lift.
+for m, x in ((80.5, 0), (82, 9)):
+    e.follow(m, x)
+# 94 and 119: the narrow critical dots lie inside a fast
+# swipe. Do not break the stroke with a two-key red hit.
+for m, x, way in ((94.4375, 11, 'R'), (119+7/12, 7, 'L'), (119.875, 7, 'L')):
+    n = e.note(m, x, ('TAP',))
+    n.kind, n.flick = 'FLK', way
+# 97: answer the leftward sweep from the other side, then
+# turn once into the wide strip. Keep both quick return runs
+# in 118-119 pointing left all the way past the middle.
+for a, b in ((94.25, 94.5), (97.25, 97.5), (97.8125, 97.9375), (118.5, 119.95)):
+    e.flow(a, b)
+e.note(97.75, 10, ('FLK',)).flick = 'L'
+
+# 46 and 47: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x in ((46.25, 0), (47.75, 12)):
+    e.line(m, x, m+0.25, x)
 save(e, 691, 37)

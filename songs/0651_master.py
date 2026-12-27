@@ -57,4 +57,19 @@ for m, x in ((65, 0), (65.25, 11)):
     e.clear(m, m + .125, ('FLK',))
     e.drop(m + 3/128, x)
     e.slide((m, 5, 6), (m + 1/32, x, 5), (m + .125, x, 5))
+
+# 33: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(33.5, 11, 33.875, 8)
+# 47: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(47, 0, 47.25, 0)
+# 62-66: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x in ((62.25, 11), (63.25, 0), (64.25, 11), (64.75, 11), (66.25, 11)):
+    e.line(m, x, m+0.25, x)
+# 72 and 74: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x in ((72.5, 0), (74.5, 11)):
+    e.line(m, x, m+0.25, x)
 save(e, 651, 30)

@@ -13,4 +13,13 @@ e.long(36.125, 1).air = 'AUL'
 for m, x in ((45.625, 13), (46.625, 1), (47.625, 13), (49.625, 13), (50.625, 1), (51.625, 13)):
     e.kind(m, x, 'CHR')
     e.line(m, x, m+.25, x)
+
+# 44, 51 and 69: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((44.625, 8, 8), (51.875, 11, 11), (69.625, 0, 4)):
+    e.line(m, x, m+0.1875, y)
+# 48: bring both hands in from the outer slide releases to the narrower
+# chord.
+e.line(48.625, 0, 48.875, 4)
+e.line(48.625, 12, 48.875, 8)
 save(e, 87, 28)

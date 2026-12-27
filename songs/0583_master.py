@@ -30,4 +30,16 @@ e.draw((42.5, .5), (42.5, 15.5), color='BLK')
 # without travelling. Keep the rub, lifting on the last full up.
 e.kind(68, 7, 'CHR')
 e.air(68, 7)
+
+# 44.875: the trace between the gold hit and its right
+# flick is a 15 ms step along the same swipe.
+e.flick(44.875+1/96, 11, 'R')
+
+# 5: both hands rise on the chord. Land the left on the tap and let the
+# right finish in the air.
+e.line(5, 0, 5.25, 0)
+e.line(5, 9, 5.25)
+# 15: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(15, 8, 15.25, 8)
 save(e, 583, 31)

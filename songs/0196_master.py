@@ -12,4 +12,9 @@ e.line(26, 11, 26.125, 11)
 e.line(27, 0, 27.125, 0)
 e.kind(27, 5, 'CHR')
 e.line(27, 5, 27.125)
+
+# 9 and 11: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x in ((9, 0), (11, 12)):
+    e.line(m, x, m+0.25, x)
 save(e, 196, 26)

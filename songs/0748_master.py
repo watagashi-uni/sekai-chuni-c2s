@@ -28,4 +28,24 @@ e.line(28.25, 0, 28.5, 5)
 e.line(28.25, 7, 28.5)
 e.line(28.75, 5, 29, 7)
 e.line(28.75, 12, 29)
+
+# 24: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(24, 8, 24.25, 11)
+# 25 and 36-38: sustain the releases over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((25.5, 11, 11), (36.75, 12, 11), (37.75, 0, 0), (38.75, 12, 11)):
+    e.line(m, x, m+0.25, y)
+# 32: keep the right hand up from the flick to the next slide while the
+# left takes the two taps.
+e.line(32, 11, 32.25, 8)
+# 35-41: sustain the releases over the long notes on the other side.
+# Land on the next hold for that hand.
+for m, x, y in ((35.625, 4, 0), (35.75, 11, 11), (39.625, 8, 11), (39.75, 0, 0), (40.75, 11, 11),
+                (41.75, 0, 0)):
+    e.line(m, x, m+0.125, y)
+# 40, 41 and 49: sustain the flicks over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((40.625, 0, 0), (41.625, 11, 11), (49, 11, 9)):
+    e.line(m, x, m+0.125, y)
 save(e, 748, 28)

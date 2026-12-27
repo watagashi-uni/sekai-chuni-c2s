@@ -63,4 +63,25 @@ for g in e.source.longs:
 arm = e.long(43.6875, 12)
 thin = iter((11, 12, 13.33, 14.67))
 arm.points = [(t, next(thin), 1.33, s) if w == 2 else (t, x, w, s) for t, x, w, s in arm.points]
+
+# 2: keep the right hand up from the slide release to the next slide
+# while the left follows the long note.
+e.line(2, 11, 2.25, 11)
+# 2: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(2.75, 0, 3, 0)
+# 8, 38 and 40: alternate the flicks over the rests, starting on the
+# right.
+for m, x, y in ((8.125, 7, 12), (38.6875, 0, 0), (40.6875, 12, 8)):
+    e.line(m, x, m+0.125, y)
+# 29: hold both flicks up to the next chord.
+e.line(29.125, 0, 29.25, 0)
+e.line(29.125, 11, 29.25, 8)
+# 41: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(41.4375, 3, 41.5625)
+e.line(41.4375, 11, 41.5625, 8)
+# 43: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(43.6875, 0, 43.8125, 3)
 save(e, 577, 28)

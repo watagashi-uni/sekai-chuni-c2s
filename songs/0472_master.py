@@ -122,4 +122,25 @@ for i in range(1, 8):
 # m92.875: left goes up with the centre while right taps outside.
 # Right takes the following centre lift over the new left slide.
 e.air(92.875, 6, 'AUL')
+
+# 13: carry the left flick straight up to the next slide.
+e.line(13.5, 0, 14, 0)
+# 14-18 and 65-67: sustain the flicks over the offbeats on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((14.25, 11, 9), (18.75, 9, 9), (65, 8, 8), (67, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 15 and 21: keep both hands up from the flicks to the next pair of
+# hits.
+for m, x, y in ((15.75, 0, 0), (15.75, 12, 8), (21.75, 4, 0), (21.75, 9, 12)):
+    e.line(m, x, m+0.25, y)
+# 17: carry the left flick straight up to the next tap.
+e.line(17.75, 3, 18, 0)
+# 19 and 58: sustain the flicks over the long notes on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((19.75, 9, 11), (58, 12, 12), (58.5, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 52: alternate the flicks, starting on the right. Leave the long notes
+# to the opposite hand.
+for m, x in ((52, 12), (52.5, 0)):
+    e.line(m, x, m+0.1875, x)
 save(e, 472, 31)

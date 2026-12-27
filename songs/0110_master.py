@@ -14,4 +14,10 @@ e.air(68.9375, 14, 'AUR')
 
 # m74. The two double flicks are likewise only 0.195 s apart.
 # Both hands still strike twice, lifting on the second chord.
+
+# 57: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(57, 0, 57.1875, 0)
+# 66: sustain the central flick over the rest and land on the tap.
+e.line(66.5, 5, 66.75, 8)
 save(e, 110, 32)

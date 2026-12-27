@@ -64,4 +64,23 @@ for m, x, mid, tip in ((125.5, 12, 9, 7), (125.75, 0, 3, 5),
 # own accents, including the last overlapping pairs.
 for m in (128.625, 129.375, 130.125): e.air(m, 1, 'AUL')
 for m in (129, 129.75, 130): e.air(m, 13, 'AUR')
+
+# 11, 74 and 122: hold both lifts up to the next chord.
+for m, x, y in ((11, 0, 3), (11, 8, 9), (74, 0, 1), (74, 12, 11), (122.25, 0, 0), (122.25, 12, 12)):
+    e.line(m, x, m+0.25, y)
+# 13, 79, 112 and 116: sustain the flicks over the offbeats on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((13.25, 8, 8), (79.5, 8, 8), (112.75, 12, 8), (116.75, 0, 4)):
+    e.line(m, x, m+0.375, y)
+# 17-23: alternate the flicks, starting on the left. Leave the offbeats
+# to the opposite hand.
+for m, x, y in ((17, 0, 4), (19, 12, 8), (21, 0, 4), (23, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 112, 114 and 116: bring each raised hand back on its next tap after
+# the gap.
+for m, x in ((112.5, 4), (114.5, 8), (116.5, 8)):
+    e.line(m, x, m+0.25, x)
+# 118: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(118.5, 4, 118.75, 4)
 save(e, 486, 31)

@@ -12,4 +12,9 @@ e = start()
 # left hand comes back for the critical tap on 0-5, and the right hand keeps it to 25: PJSK's own.
 # 37.375-37.625: a critical slide sweeps from the right side to the left, past the left hand's lift:
 # the hands hand it over on the way (hands.py finds a way).
+
+# 30 and 38: alternate the flicks over the rests, starting on the
+# right.
+for m, x in ((30.5, 11), (38.5, 0)):
+    e.line(m, x, m+0.25, x)
 save(e, 193, 29)

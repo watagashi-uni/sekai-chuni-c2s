@@ -40,4 +40,28 @@ e.air(87.4375, 11)
 # gold strike. Hold through the pulses and lift at the end.
 e.clear(107.5, 108)
 e.hold(107.5, 107.75, 0, 16, ex=True, air='AIR')
+
+# 1: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(1.5, 12, 2, 12)
+# 7, 82 and 83: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x in ((7.75, 12), (82, 8), (82.5, 4), (83, 8)):
+    e.line(m, x, m+0.25, x)
+# 12, 13 and 87: bring each raised hand back on its next tap after the
+# gap.
+for m, x in ((12.5, 0), (13, 12), (13.5, 0), (87.75, 0)):
+    e.line(m, x, m+0.25, x)
+# 37, 39 and 41: hold both flicks through the rest. Only the side with
+# a new hit needs to land.
+for m, x, y in ((37.5, 0, 4), (37.5, 12, None), (39.5, 0, None), (39.5, 12, 8), (41.5, 0, None),
+                (41.5, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 48: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(48.75, 3, 49.1875, 5)
+# 70 and 74: alternate the hold releases, starting on the right. Leave
+# the offbeats to the opposite hand.
+for m, x in ((70.375, 8), (74.375, 4)):
+    e.line(m, x, m+0.25, x)
 save(e, 465, 31)

@@ -39,4 +39,23 @@ for m, x, m2, y in ((5.5, 0, 5.75, 5), (5.5, 7, 5.75, 12), (9.5, 5, 9.75, 0), (9
                     (53.5, 0, 53.75, 3), (53.5, 11, 53.75, 8)):
     e.line(m, x, m2, y)
 for m, x in ((52.5, 0), (53, 11), (53.75, 3), (53.75, 8)): e.long(m, x).ex = True
+
+# 29 and 30: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((29.75, 0, 0), (30.75, 7, 12)):
+    e.line(m, x, m+0.25, y)
+# 30-31 and 62-69: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((30.25, 4, 0), (31.25, 7, 12), (62.25, 11, 12), (64.25, 0, 0), (67.25, 11, 12),
+                (69.25, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 46 and 50: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((46, 0), (50, 12)):
+    e.line(m, x, m+0.25, x)
+# 62-68: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((62.75, 11, 12), (63.75, 11, 12), (64.75, 0, 0), (65.75, 0, 0), (66.75, 11, 12),
+                (67.75, 11, 12), (68.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
 save(e, 548, 28)

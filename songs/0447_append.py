@@ -66,4 +66,21 @@ e.line(114.90625, 14, 117)
 # Keep those edges so the right and left rolls are mirror images.
 # 66: PJSK's bar before the drop is empty; the beats are there to strike, as in the official chart
 for m, cell in ((66.25, 3), (66.5, 6), (66.75, 2), (66.75, 8)): e.add('TAP', m, cell, 3)
+
+# 19-25: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((19.25, 0, 0), (20.25, 12, 9), (21.25, 12, 12), (22.25, 0, 3), (23.25, 12, 12),
+                (24.25, 0, 3), (25.25, 0, 0)):
+    e.line(m, x, m+0.25, y)
+
+# 38, 67-72, 75-76, 85, 93 and 101: the free hand brushes across all
+# three traces from the opposite key. Keep the other hand on its lift
+# or the two narrow holds.
+for m, way in ((67, 'RL'), (68, 'LR'), (71, 'LR'), (72, 'RL')):
+    for i, side in enumerate(way):
+        e.flicks(m + 3*i/8 + 1/32, 1/32, side * 3)
+for m, way in ((38.5, 'L'), (38.75, 'R'), (75.75, 'R'), (76.75, 'L'),
+               (85, 'L'), (85.375, 'R'), (93, 'R'), (93.375, 'L'),
+               (101.125, 'R'), (101.5, 'L')):
+    e.flicks(m + 1/24, 1/24, way * 3)
 save(e, 447, 35)

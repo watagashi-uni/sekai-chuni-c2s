@@ -65,4 +65,9 @@ for l in [l for l in e.c.lines if e.t(68) <= l.points[0][0] <= e.t(75)]:
     assert len(flicks) >= 7, (t0, flicks)
     e.clear((t0 + 1) / 384, (t1 + 1) / 384, ('FLK',), keys=(cell, cell + w))
     for t in flicks: e.c.crushes.append(Crush(t, cell, w, h, 1, cell, w, h, 38400, 'NON'))
+
+# 29 and 30: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((29.75, 8, 11), (30.25, 5, 0)):
+    e.line(m, x, m+0.1875, y)
 save(e, 554, 33)

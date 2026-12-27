@@ -60,4 +60,25 @@ for k, x, mid in ((1, 4, 0), (13, 8, 9)):
 # 63: the last pair shares the same gold strike.
 for l in e.c.longs:
     if l.tick == e.t(63.125): l.ex = True
+
+# 3: keep both hands up from the slide releases to the next pair of
+# hits.
+e.line(3.5, 0, 4, 0)
+e.line(3.5, 11, 4, 11)
+# 5: carry the right slide release straight up to the next tap.
+e.line(5.5, 12, 5.75, 12)
+# 22: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(22, 9, 22.25, 11)
+# 33 and 41: keep both hands up from the flicks to the next pair of
+# hits.
+for m, x, y in ((33.5, 0, 0), (33.5, 11, 12), (41.5, 0, 0), (41.5, 9, 12)):
+    e.line(m, x, m+0.25, y)
+# 44 and 48: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((44.875, 11), (48, 0)):
+    e.line(m, x, m+0.25, x)
+# 49: hold both flicks up to the next chord.
+e.line(49.75, 0, 50, 4)
+e.line(49.75, 9, 50, 11)
 save(e, 538, 30)

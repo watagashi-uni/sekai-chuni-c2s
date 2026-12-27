@@ -138,4 +138,35 @@ outer.points = points + [(e.t(m), 0, w, True) for m, w in
                          ((89.75, 11), (89.875, 5), (89.9375, 3))]
 e.kind(88, 12, 'CHR')
 e.line(88, 12, 89.625)
+
+# 14: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(14.75, 12, 15, 12)
+# 31: the paired slide releases lead to a single wide hit. Keep both
+# hands up to that beat.
+e.land_pair(31.25, 0, 13, 31.5, 0)
+# 42: keep the right hand up from the hold release to the next tap
+# while the left takes the intervening tap.
+e.line(42, 12, 42.25, 11)
+# 66 and 68: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((66, 11), (68, 0)):
+    e.line(m, x, m+0.25, x)
+# 69 and 83: keep both hands up from the flicks to the next pair of
+# hits.
+for m, x, y in ((69.75, 0, 0), (69.75, 9, 12), (83.75, 0, 0), (83.75, 11, 12)):
+    e.line(m, x, m+0.25, y)
+
+# 40, 42 and 44: while one hand holds the trembling strip the
+# other swipes to the wall, then strikes again on that side.
+for m, x in ((40.5, 13), (42.5, 0), (44.5, 0)):
+    e.add('FLK', m + 1/96, x, 3, flick='R' if x else 'L')
+
+# 18-22: each gold full-width attack jumps to the side the
+# previous strip left free. The other hand plays the taps.
+for m, x, w in ((18, 0, 9), (20, 9, 7), (22, 0, 4)):
+    e.handoff(m, x, w)
+# 35.75: begin the returning taper beside the left tip.
+# Lift on the right as the left picks up the broad slide at 36.
+e.handoff(35.75, 3, 13)
 save(e, 687, 30)

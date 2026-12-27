@@ -6,11 +6,13 @@ e = start()
 for m, x, y in ((2, 8, 8), (6, 0, 4), (12.8125, 4, 0)):
     e.kind(m, x, 'CHR')
     e.line(m, x, m+.1875, y)
-# 18, 22 and 35: let the three full-width accents ring
-# over the rest, leaving the mirrored starts independent.
-for m in (18, 22, 35.75):
-    e.kind(m, 0, 'CHR')
-    e.line(m, 0, m+.25)
+# 18 and 22: the centre arm returns to the slide while
+# the outside tap starts independently. Reverse the hands.
+e.line(18, 0, 18.25, 5)
+e.line(22, 0, 22.25, 7)
+# 35.75: the last full-width up has a single full-width
+# answer. Land on its beat before the short right pickup.
+e.line(35.75, 0, 36, 0)
 
 # 50-51: restore the third alternating flick. A second left
 # lift fits beside the right hand on the following chord.

@@ -16,4 +16,12 @@ e.kind(51.75, 0, 'CHR')
 e.line(51.75, 0, 52)
 e.kind(51.75, 12, 'CHR')
 e.line(51.75, 12, 52, 9)
+
+# 6 and 7: alternate the flicks, starting on the right. Leave the long
+# notes to the opposite hand.
+for m, x, y in ((6, 9, 13), (6.5, 3, 0), (7, 9, 13)):
+    e.line(m, x, m+0.1875, y)
+# 7: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(7.5, 3, 7.75, 0)
 save(e, 775, 27)

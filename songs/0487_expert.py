@@ -88,4 +88,26 @@ for m, x, side in ((125, 1, 'AUL'), (125.125, 12, 'AUR'), (125.25, 1, 'AUL')):
 # sideways during the jump with no extra hold or lift.
 for m, x in ((131, 12), (131.25, 1)): e.long(m, x).ex = True
 e.c.crushes.extend(trail(guides[136.1875]))
+
+# 12 and 13: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((12, 11), (13, 0)):
+    e.line(m, x, m+0.5, x)
+# 33 and 78: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((33.25, 0, 0), (78, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 34, 78 and 79: sustain the flicks over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((34, 0, 0), (78.5, 8, 11), (79, 8, 11), (79.5, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 37, 42 and 43: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((37.75, 0, 4), (37.75, 11, 8), (42.75, 0, 0), (42.75, 12, 12), (43.625, 0, 0),
+                (43.625, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 111, 128 and 130: alternate the flicks, starting on the right. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((111.875, 11, 8), (128.625, 0, 0), (130.625, 8, 11)):
+    e.line(m, x, m+0.375, y)
 save(e, 487, 31)

@@ -71,4 +71,21 @@ for l in e.source.longs:
     if l.tick/384 in (79.5, 79.75, 87.5, 87.75) and not l.head and not l.end:
         e.c.crushes.extend(trail(l, color='BLK'))
 
+# 3 and 7: carry the left flicks across the gaps to the next slides.
+for m in (3.75, 7.75):
+    e.line(m, 0, m+0.25, 4)
+# 9: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(9.875, 0, 10.25, 5)
+# 25, 79 and 87: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((25, 0, 0), (25, 11, 11), (79, 0, 0), (79, 9, 11), (87, 0, 0), (87, 9, 11)):
+    e.line(m, x, m+0.25, y)
+
+# 76.625 and 82.625: mirror the earlier triple at 74.625. Take the
+# three ups left-right-left so the right hand is free for the next side
+# flick.
+e.air(76.75, 8)
+e.air(82.75, 5)
+e.air(82.875, 3)
 save(e, 774, 31)

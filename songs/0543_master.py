@@ -54,4 +54,26 @@ for l in source.longs:
         e.drop(114.5, 8)
         for side in (0, 1):
             e.draw(*((t / 384, x + .5 + side * (w - 1)) for t, x, w, _ in path(l)))
+
+# 28, 29, 45 and 88: alternate the flicks, starting on the left. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((28.75, 0, 3), (29, 11, 8), (29.25, 0, 3), (45.25, 11, 11), (88.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 48, 60, 92 and 103: bring each raised hand back on its next tap after
+# the gap.
+for m, x, y in ((48.75, 11, 12), (60.25, 11, 9), (92.25, 0, 0), (103.75, 0, 3)):
+    e.line(m, x, m+0.25, y)
+# 73: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((73.4375, 0, 4), (73.9375, 4, 8)):
+    e.line(m, x, m+0.3125, y)
+# 75: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(75.875, 1, 76.375, 1)
+# 79: carry the left slide release straight up to the next slide.
+e.line(79, 1, 79.25, 1)
+
+# 51-52: the final key of the inward flick leads straight into the
+# next pickup. At 71.5 the stroke meets the outer edge of the tap in
+# the same way.
+for m, x in ((51.875, 4), (52.125, 8), (71.5, 0)): e.kind(m, x, 'CHR')
 save(e, 543, 33)

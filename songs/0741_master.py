@@ -125,4 +125,28 @@ for i in range(3):
         for n in p.notes:
             if n.tick == e.t(m) and not n.trace:
                 e.add('CHR', m, *span(n.cell, n.width), air=('AUL' if n.cell == 0 else 'AUR') if j else '')
+
+# 0: sustain the central flick over the rest and land on the tap.
+e.line(0, 0, 0.25, 0)
+# 7: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(7.375, 11, 7.625, 11)
+# 31: sustain the central slide release over the rest and land on the
+# tap.
+e.line(31.5, 7, 31.75, 3)
+# 38 and 81: carry the left-hand flicks to the next slides while the
+# right hand takes the offbeats.
+for m, x in ((38.75, 3), (81.75, 0)):
+    e.line(m, x, m+0.25, x)
+
+# 92.5: the up trace is the release of the fourth shaker.
+# Let the right lift there and the left start the broad contraction.
+e.cut(92.5, 11)
+e.long(92.5, 11, end=True).air = 'AIR'
+e.handoff(92.5, 0, 11)
+
+# 31.25: lift on the up trace where the diamond fills
+# the field. Save the hand on the taper for its own lift.
+e.kind(31.25, 3, 'CHR')
+e.air(31.25, 3)
 save(e, 741, 31)

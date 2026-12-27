@@ -201,4 +201,14 @@ for tap in [n for n in source.notes if n.tick >= e.t(130) and not n.trace]:
     points.extend([(t + 9, x, w, True), (end, x, w, False)])
     e.add('FLK', last.tick/384, *span(last.cell, last.width), flick=last.flick)
 e.c.longs.append(Long('SLD', points, ex=True, air='AUL'))
+
+# 20: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x, y in ((20, 0, 4), (20.25, 9, 9)):
+    e.line(m, x, m+0.25, y)
+# 20: carry the left slide release straight up to the next tap.
+e.line(20.75, 1, 21, 0)
+# 56: carry both lifts to the right in parallel across the rest.
+e.line(56, 0, 56.1875, 1)
+e.line(56, 8, 56.1875, 9)
 save(e, 647, 32)

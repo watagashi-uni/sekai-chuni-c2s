@@ -29,4 +29,12 @@ e.line(3.875, 2, 4.25, 2); e.line(6.375, 2, 6.75, 2); e.line(10.375, 13, 10.75, 
 # 8 and 12 (mirrored): both up, nothing on the half beat, both down.
 e.line(8, 2, 8.25, 8); e.line(8, 13, 8.25, 13)
 e.line(12, 2, 12.25, 2); e.line(12, 13, 12.25, 6)
+
+# 15 and 72: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((15, 12), (72, 0)):
+    e.line(m, x, m+0.1875, x)
+# 24: open out from the paired flicks to the next chord.
+e.line(24.75, 5, 25, 0)
+e.line(24.75, 8, 25, 12)
 save(e, 390, 28)

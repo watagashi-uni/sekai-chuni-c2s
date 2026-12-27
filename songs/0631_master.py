@@ -133,4 +133,34 @@ l.ex = True
 l.points[0:1] = [(e.t(97), 0, 8, True), (e.t(97) + 2, 0, 16, False)]
 e.add('CHR', 97, 8, 8)
 e.line(97, 12, 97.875, 13)
+
+# 1 and 5: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x, y in ((1, 5, 3), (5, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 2 and 6: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((2.875, 12), (6.875, 1)):
+    e.line(m, x, m+0.25, x)
+# 7, 19 and 83: sustain the flicks over the offbeats on the other side.
+# Land on the next hit for that hand.
+for m, x, y in ((7.75, 11, 12), (19.625, 8, 11), (83.75, 1, 0)):
+    e.line(m, x, m+0.25, y)
+# 10-13 and 82-84: keep both hands up from the lifts to the next pair
+# of hits.
+for m, x, y in ((10.5, 0, 3), (10.5, 11, 9), (13, 0, 5), (13, 11, 12), (82.75, 1, 0), (82.75, 8, 11),
+                (84.75, 4, 0), (84.75, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 18 and 101: carry the left-hand flicks to the next taps while the
+# right hand takes the offbeats.
+for m, x, y in ((18.75, 0, 0), (101.75, 1, 3)):
+    e.line(m, x, m+0.25, y)
+# 39 and 40: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((39.75, 3), (40.75, 8)):
+    e.line(m, x, m+0.25, x)
+# 80 and 82: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((80.125, 9, 12), (82, 0, 4)):
+    e.line(m, x, m+0.25, y)
 save(e, 631, 30)

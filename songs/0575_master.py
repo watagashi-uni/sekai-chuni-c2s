@@ -95,4 +95,21 @@ steps(54.125, 54.25, 54.5, 5, (7, 11, 7), air='AIR', ex=True)
 e.kind(57.1875, 5, 'CHR')
 e.kind(57.875, 0, 'CHR')
 e.line(57.875, 0, 58.5, 0)
+
+# 19: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(19.875, 0, 20.375, 4)
+# 27-32 and 66: sustain the flicks over the offbeats on the other side.
+# Land on the next hit for that hand.
+for m, x, y in ((27.75, 0, 4), (28.25, 0, 4), (32.75, 11, 8), (66.375, 0, 5)):
+    e.line(m, x, m+0.25, y)
+# 28: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(28.75, 0, 29.125, 4)
+# 31: carry the right flick inwards to the next tap.
+e.line(31.75, 11, 32, 8)
+# 44, 45 and 53: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((44.875, 11, 11), (45.875, 0, 0), (53.875, 12, 7)):
+    e.line(m, x, m+0.25, y)
 save(e, 575, 29)

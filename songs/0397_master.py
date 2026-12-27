@@ -44,4 +44,26 @@ e.air(56.625, 9, 'AUR')
 # after the tempo and scroll ramps have settled.
 e.kind(62.875, 7, 'CHR')
 e.line(62.875, 7, 63+1/6)
+
+# 35: keep the left hand up from the slide release to the next slide
+# while the right follows the long note.
+e.line(35.5, 0, 35.75, 0)
+# 36: keep both hands up from the slide releases to the next pair of
+# hits.
+e.line(36.25, 0, 36.5, 5)
+e.line(36.25, 11, 36.5, 12)
+# 45 and 49: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((45.75, 12), (49.75, 0)):
+    e.line(m, x, m+0.25, x)
+# 52: keep the right hand up from the flick to the next slide while the
+# left takes the intervening tap.
+e.line(52.75, 9, 53, 12)
+# 53: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(53, 0, 53.25, 0)
+# 54: carry the paired slide releases over the gap to the two new
+# heads.
+e.line(54+5/24, 0, 54.375, 0)
+e.line(54+5/24, 12, 54.375, 12)
 save(e, 397, 29)

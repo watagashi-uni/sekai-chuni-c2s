@@ -22,4 +22,27 @@ e.long(77.5, 1).ex = True
 e.line(98, 6, 98.5, 8)
 e.line(139.25, 4, 140, 1)
 e.long(140, 1).ex = True
+
+# 27, 54 and 120: sustain the flicks over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((27, 0, 0), (54, 0, 0), (120, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 51, 52 and 53: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((51, 8, 8), (52, 3, 0), (53, 11, 11)):
+    e.line(m, x, m+0.375, y)
+# 74, 75 and 83: hold both flicks through the rest. Only the side with
+# a new hit needs to land.
+for m, x, y in ((74, 0, None), (74, 11, 12), (75, 0, 0), (75, 11, None), (83.75, 0, 0),
+                (83.75, 12, None)):
+    e.line(m, x, m+0.25, y)
+# 76: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x, y in ((76, 0, 3), (76.5, 11, 9)):
+    e.line(m, x, m+0.25, y)
+# 108-111: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((108, 0, 3), (108.5, 12, 9), (109, 0, 3), (109.5, 11, 8), (110, 0, 4), (110.5, 12, 8),
+                (111, 0, 4), (111.5, 11, 7)):
+    e.line(m, x, m+0.25, y)
 save(e, 162, 32)

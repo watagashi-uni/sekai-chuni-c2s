@@ -48,10 +48,13 @@ for key in (1, 5, 9): e.kind(102.75, key, 'TAP')
 for m, cells in ((102.8125, (1, 5, 9)), (102.875, (2, 7, 11)), (102.9375, (4, 8, 12))):
     for cell in cells: e.add('FLK', m, cell, 3, flick='R')
 for key in (6, 10, 14): e.air(103, key, 'AIR')
-# 106.25: one hand sweeps the traces 1/32 from the right edge to the left and back, the other strikes
-# the pair 0-11 and flicks up every 1/4. Here the sweep turns over that pair: three hands. The pair
-# goes (the hand that flicked up at 106 stays up until 106.5); the sweep is whole.
-e.cut(106.25, 2); e.cut(106.25, 8)
+# 106.25: the trace sweep turns on 3-7 between the two 1/32s.
+# Strike the exposed ends of the original 0-5 and 5-11 chord.
+# The left hand lifts on the beat. The right stays on the turn
+# and takes 7-11 with its outer fingers before sliding back out.
+e.place(106.25, 2, 0, 3)
+e.place(106.25, 8, 7, 4)
+e.air(106.25, 8, '')
 # 113.8-114.6, 150.17-150.92: traces rubbed into the head of a hold 0.02 s on: the hand is on its keys
 # before it comes (as with a slide swept onto a note): ExTAP heads.
 for m, key in ((113.8125, 1), (114.0625, 13), (114.3125, 1), (114.5625, 13), (150.171875, 9), (150.421875, 5), (150.671875, 9), (150.921875, 5)):
@@ -125,10 +128,27 @@ for l in e.c.longs:
 # other hand's. 49, 55-57: a slide that jumps to each TAP as it comes: the hand slides onto it (ExTAP).
 # 79-85: TAPs inside wide holds and on a hold over the whole field, for the hand that is not holding.
 # 138-139: two holds a hand and a broad TAP over one of them for the other hand.
-# 216.03: the trace flick over the critical flick it starts on is one with it (the draft's rule).
 # 14, 22: four wide flicks alternate sides with three taps inside each
 # one, 68 ms apart. Keep every accent and lift only on the last of each
 # group so the hands can alternate on the roll.
 for m in (14, 22):
     for i in range(3): e.air(m + i / 4, 8, '')
+
+# 203.5 and 215.5: one hand sweeps through all three traces
+# in 44 ms while the other flicks out. Swap sides each beat.
+# At 216 the wide right hit overlaps the centre trace, but
+# that trace belongs to the moving left hand.
+e.add('FLK', 216 + 12/384, 5, 6, flick='R')
+for m, right in ((203.5, 12), (215.5, 11)):
+    e.flow(m, m+.5625)
+    e.air(m, right, 'AUR')
+    e.air(m+.25, 0, 'AUL')
+    e.air(m+.5, 0, '')
+
+# 37: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(37, 4, 37.25, 0)
+# 87: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(87.5, 0, 87+2/3, 4)
 save(e, 676, 37)

@@ -28,4 +28,18 @@ e.air(105.625, 3, 'AUL')
 for m in (37, 39):
     e.kind(m + 7/16, 8, 'CHR')
     e.line(m + 7/16, 8, m + .75)
+
+# 32: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(32, 0, 32.375, 3)
+# 34: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(34, 0, 34.25, 0)
+# 62: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(62, 3, 62.25, 3)
+# 62: alternate the slide releases, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((62.25, 11, 11), (62.5, 3, 3), (62.75, 11, 12)):
+    e.line(m, x, m+0.25, y)
 save(e, 379, 31)

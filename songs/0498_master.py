@@ -135,4 +135,21 @@ for m, x, a, b in ((75, 0, 5, 9), (77, 12, 8, 5)):
 e.kind(78.125, 8, 'CHR')
 e.long(76.625, 5, end=True).air = 'AUL'
 e.kind(78.1875, 5, 'CHR')
+
+# 4: keep both hands up from the slide releases to the next pair of
+# hits.
+e.line(4.75, 1, 5, 0)
+e.line(4.75, 11, 5, 7)
+# 9 and 11: sustain the slide releases over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((9, 0, 0), (9.25, 11, 12), (11, 11, 11), (11.25, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 13 and 15: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x in ((13.5, 0), (15.5, 11)):
+    e.line(m, x, m+0.375, x)
+# 18: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x in ((18, 11), (18.25, 0), (18.5, 11)):
+    e.line(m, x, m+0.25, x)
 save(e, 498, 29)

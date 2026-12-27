@@ -49,6 +49,12 @@ for m, *pts in ((47, (11, 5), (9, 4), (7, 4), (9, 4), (12, 4)), (47.25, (0, 5), 
                 (47.5, (11, 5), (8, 4), (4, 5), (8, 4), (11, 5)), (47.75, (0, 5), (4, 5), (8, 5), (4, 5), (0, 5))):
     e.slide(*((m+i/16, *p) for i, p in enumerate(pts)), ex=True)
 
+# 49 and 66: the last two full-width gold hits are 93 ms apart.
+# Release the unjudged end of the fan just before the first one
+# so the beat and the pickup both read as fresh presses.
+for m in (49.875, 66.875):
+    e.restrike(m, 8)
+
 # 50 and 67: the scroll flies for a measure, and the guides from the
 # last strike stand on the field as walls that close in on the next
 # head, or cross over to the next two. Draw their edges.
@@ -84,4 +90,17 @@ e.line(68.75, 8, 69, 7)
 # 77: the gold tap is the head of the last strip, not a second key.
 e.cut(77, 8)
 e.long(77, 8).ex = True
+
+# 42 and 59: hold both flicks through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((42.75, 0, None), (42.75, 8, 12), (59.75, 0, 0), (59.75, 8, None)):
+    e.line(m, x, m+0.25, y)
+# 72: keep both hands up from the lifts to the next pair of hits.
+e.line(72.75, 0, 73, 0)
+e.line(72.75, 11, 73, 12)
+
+# 35: all four drawn fans end together on one critical up.
+# Use the full-width lift when the light returns.
+e.kind(35, 0, 'CHR')
+e.air(35, 0)
 save(e, 758, 29)

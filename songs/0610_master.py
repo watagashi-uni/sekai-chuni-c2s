@@ -100,4 +100,22 @@ e.air(63, 7, '')
 e.long(65.5, 7, end=True).air = ''
 for x in (1, 14):
     e.long(65.5 + 1/48, x).ex = True
+
+# 40 and 48: gold keys send a pair of traces outwards.
+# The narrow one comes first, then last, in both phrases.
+for m, x, way in ((40, 3, 'L'), (48, 11, 'R')):
+    e.flick(m+9/64, x, way)
+    e.flick(m+26/64, x, way)
+
+# 17: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(17.25, 8, 17.5, 12)
+# 43, 44 and 51: sustain the slide releases over the long notes on the
+# other side. Land on the next slide for that hand.
+for m, x in ((43, 11), (43.375, 11), (43.75, 11), (44.125, 11), (51, 0), (51.375, 0)):
+    e.line(m, x, m+0.25, x)
+# 44 and 52: open out from the paired slide releases to the next chord.
+for m in (44.75, 52.75):
+    e.line(m, 0, m+0.25, 0)
+    e.line(m, 8, m+0.25, 12)
 save(e, 610, 31)

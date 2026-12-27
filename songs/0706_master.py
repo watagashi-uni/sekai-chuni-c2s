@@ -42,4 +42,26 @@ for m in (51, 52):
 # 80: the nine fast traces cross the keyboard in one straight stroke.
 # The hands are free before and after it, so keep a single left sweep.
 e.swipe(80.75, 12, 'L')
+
+# 13: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(13.5, 0, 13.75, 4)
+e.line(13.5, 12, 13.75)
+# 24 and 26: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x, y in ((24.75, 0, 0), (26.75, 11, 12)):
+    e.line(m, x, m+0.375, y)
+# 28 and 30: carry the left-hand flicks to the next taps while the
+# right hand takes the long notes.
+for m in (28.75, 30.875):
+    e.line(m, 0, m+0.25, 0)
+# 29: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((29.5, 0, 3), (29.6875, 8, 11)):
+    e.line(m, x, m+0.1875, y)
+# 79: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(79, 0, 79.1875, 4)
+# 80: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(80, 0, 80.1875, 4)
 save(e, 706, 30)

@@ -49,4 +49,20 @@ for m, right in ((25, 12), (29, 11), (55, 12), (59, 8)):
         e.line(m, x, m+.25, y)
         t, _, _, h, action = e.c.lines[-1].points[-1]
         e.c.lines[-1].points[-1] = (t, *e.any(m+.25, y)[1:3], h, action)
+
+# 27, 30 and 32: sustain the flicks over the offbeats on the other
+# side. Land on the next hit for that hand.
+for m, x in ((27.25, 0), (30.75, 0), (32.25, 12)):
+    e.line(m, x, m+0.25, x)
+# 27: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(27.75, 12, 28.125, 12)
+# 43, 63 and 64: alternate the flicks, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x in ((43, 0), (63.5, 12), (64.5, 0)):
+    e.line(m, x, m+0.25, x)
+# 44 and 63: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((44, 9, 12), (63, 0, 0)):
+    e.line(m, x, m+0.25, y)
 save(e, 481, 28)

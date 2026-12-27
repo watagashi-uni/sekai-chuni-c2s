@@ -14,4 +14,17 @@ for n in e.c.notes:
 # 80: the last note is a flick up over the whole width: both arms up and nothing after it
 n = e.note(80, 8); n.kind, n.flick = 'CHR', ''
 e.split(80, 1); e.air(80, 1, 'AUL'); e.air(80, 13, 'AUR'); e.burst(80)
+
+# 74 and 78: the last two traces run right in 54 ms. Keep
+# the independent left brush and the later right-hand tap.
+e.flick(74-1/32, 11, 'R')
+e.flick(78-1/32, 7, 'R')
+
+# 37: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(37.5, 1, 37.75, 0)
+# 44 and 45: sustain the flicks over the offbeats on the other side.
+# Land on the next hit for that hand.
+for m, x, y in ((44, 8, 8), (44.25, 0, 0), (45, 0, 4), (45.25, 8, 12)):
+    e.line(m, x, m+0.25, y)
 save(e, 501, 31)

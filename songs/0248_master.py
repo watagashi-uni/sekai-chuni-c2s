@@ -12,4 +12,22 @@ e.air(17.5, 13, 'AUR')
 # Give each centre flick to the hand opposite the outside tap.
 e.air(60.5, 6, 'AUL')
 e.air(64.5, 9, 'AUR')
+
+# 2 and 18: keep both hands up from the flicks to the next pair of
+# hits.
+for m, x, y in ((2.75, 0, 5), (2.75, 11, 12), (18.5, 0, 0), (18.5, 12, 11)):
+    e.line(m, x, m+0.25, y)
+# 13 and 17: the paired flicks lead to a single wide hit. Keep both
+# hands up to that beat.
+e.land_pair(13.875, 0, 11, 14.125, 0)
+e.land_pair(17.875, 0, 11, 18.125, 0)
+# 28, 30 and 76: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((28.5, 4, 4), (28.5, 8, 8), (30.5, 4, 0), (30.5, 8, 12), (76.75, 0, 0),
+                (76.75, 12, 11)):
+    e.line(m, x, m+0.25, y)
+# 69: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(69.5, 0, 69.875, 0)
+e.line(69.5, 9, 69.875)
 save(e, 248, 32)

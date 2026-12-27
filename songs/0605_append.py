@@ -27,4 +27,11 @@ for m in (56.75, 58.75, 59.75):
 # with a yellow head on the unjudged branch so both start in one touch.
 branch, = [l for l in e.c.longs if l.tick == e.t(68.75) and l.points[-1][1] == 13]
 branch.ex = True
+
+# 30: keep the right hand up from the flick to the next tap while the
+# left takes the two taps.
+e.line(30.875, 9, 31.375, 12)
+# 44: hold both flicks up to the next chord.
+e.line(44.25, 4, 44.5, 0)
+e.line(44.25, 8, 44.5, 7)
 save(e, 605, 29)

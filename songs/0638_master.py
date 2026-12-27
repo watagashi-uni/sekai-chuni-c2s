@@ -53,4 +53,34 @@ for m, x, d, y in ((45.75, 0, .25, 0), (46, 8, .5, 8), (46.5, 0, .5, 0)):
 e.cut(48.625, 5)
 arm = e.long(48.625, 5)
 arm.points[:1] = [(arm.tick, 4, 8, True), (arm.tick+2, 1.333, 13.333, False)]
+
+# 5, 6 and 7: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((5, 11, 8), (6, 0, 4), (7, 11, 8)):
+    e.line(m, x, m+5/24, y)
+# 17: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(17, 11, 17.25, 11)
+# 17: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(17.5, 0, 17.75, 1)
+# 18: keep the right hand up from the slide release to the next hold
+# while the left follows the long note.
+e.line(18, 11, 18+5/24, 8)
+# 33, 34 and 36: bring each raised hand back on its next tap after the
+# gap.
+for m, x, y in ((33.25, 9, 12), (33.5, 9, 12), (34.25, 4, 0), (34.5, 4, 0), (36, 8, 9), (36.125, 3, 1),
+                (36.25, 11, 12)):
+    e.line(m, x, m+0.125, y)
+# 35: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x in ((35, 8), (35.25, 4), (35.5, 8), (35.75, 4)):
+    e.line(m, x, m+0.25, x)
+
+# 12.375: both gold hits sweep in along the two guides. Meet at the
+# middle trace. Carry just one strip beyond it to keep the single
+# original release.
+m = 12.375
+e.lead_in(m, 0, 8, 5, side='L')
+e.carry(m, 11, (m+4/384, 8, 5), (m+8/384, 8, 3))
 save(e, 638, 29)

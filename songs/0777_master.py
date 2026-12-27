@@ -163,4 +163,34 @@ for n in source.notes:
 for g in source.longs:
     if g.tick >= e.t(90):
         e.c.crushes.extend(trail(g, color='BLK' if g.ex else 'YEL'))
+
+# 6: both hands rise on the chord. Land the left on the tap and let the
+# right finish in the air.
+e.line(6, 0, 6.1875, 4)
+e.line(6, 9, 6.1875)
+# 22 and 39: carry the right-hand flicks to the next taps while the
+# left hand takes the long notes.
+for m in (22, 39.5):
+    e.line(m, 8, m+0.25, 12)
+# 22, 30, 53 and 68: sustain the flicks over the long notes on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((22.5, 0, 0), (30, 12, 8), (53, 11, 9), (68, 3, 5)):
+    e.line(m, x, m+0.1875, y)
+# 24: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(24.75, 0, 24.9375, 4)
+# 40 and 41: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((40, 0), (40.5, 12), (41, 0)):
+    e.line(m, x, m+0.375, x)
+# 57, 60 and 61: hold both lifts up to the next chord.
+for m, x, y in ((57, 0, 5), (57, 11, 11), (60, 0, 3), (60, 9, 11), (61, 0, 0), (61, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 74: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(74.5, 11, 74.6875, 12)
+
+# 30.75: take the middle up with the left between the right release and
+# the right tap. Return to the outside head on the next double.
+e.air(30.75, 5)
 save(e, 777, 32)

@@ -155,4 +155,17 @@ l.points += e.c.longs.pop().points[1:-1] + nxt.points
 l.air = nxt.air
 e.c.longs.remove(nxt)
 
+# 4, 6, 12, 14 and 62: sustain the flicks over the offbeats on the
+# other side. Land on the next tap for that hand.
+for m, x, y in ((4.75, 11, 12), (6.75, 0, 0), (12.75, 1, 0), (14.75, 8, 12), (62.5, 12, 12)):
+    e.line(m, x, m+0.25, y)
+# 59: keep both hands up from the slide releases to the next pair of
+# hits.
+e.line(59.75, 0, 60, 0)
+e.line(59.75, 12, 60, 9)
+
+# 15.625: move from the middle to the right while the left lifts. At
+# 30.75 leave the right tap beside the leftward sweep.
+e.lead_in(15.625, 5, 8, 11)
+e.lead_in(30.75, 5, 8, 3)
 save(e, 488, 34)

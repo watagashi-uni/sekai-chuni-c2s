@@ -16,4 +16,16 @@ e.line(65, 0, 65.25, 0)
 e.line(65, 12, 65.25, 12)
 e.line(69, 0, 69.25, 5)
 e.line(69, 12, 69.25, 12)
+
+# 12-17: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((12.75, 0, 4), (13.75, 0, 0), (14.75, 0, 0), (16.75, 8, 8), (17.75, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 31 and 32: carry the left-hand flicks to the next taps while the
+# right hand takes the long notes.
+for m, x in ((31.375, 3), (32, 0)):
+    e.line(m, x, m+0.25, x)
+# 70: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(70.375, 0, 70.75, 0)
 save(e, 238, 27)

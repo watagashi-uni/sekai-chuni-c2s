@@ -99,4 +99,33 @@ for n in e.c.notes:
 # trace; keep a full two-key movement to the second flick.
 n = e.note(31.25 + 8/384, 2)
 n.cell, n.width = 2, 3
+
+# 2: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(2.5, 13, 2.875, 11)
+# 3: carry the right slide release straight up to the next slide.
+e.line(3.5, 11, 3.75, 12)
+# 6 and 8: alternate the flicks, starting on the right. Leave the
+# ground notes to the opposite hand.
+for m, x, y in ((6.375, 12, 9), (8.375, 0, 3)):
+    e.line(m, x, m+0.25, y)
+# 18 and 22: hold both slide releases up to the next chord.
+for m, x, y in ((18.5, 1, 0), (18.5, 8, 7), (22.5, 4, 5), (22.5, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 21: hold both slide releases up to the next chord.
+e.line(21.5, 3, 21.75, 1)
+e.line(21.5, 11, 21.75, 9)
+# 26 and 38: sustain the slide releases over the long notes on the
+# other side. Land on the next tap for that hand.
+for m, x in ((26+11/24, 12), (26+23/24, 0), (38+11/24, 0), (38+23/24, 12)):
+    e.line(m, x, m+1/6, x)
+# 33 and 53: hold both slide releases through the rest. Only the side
+# with a new hit needs to land.
+for m, x, y in ((33.25, 0, 3), (33.25, 12, None), (53.25, 0, None), (53.25, 12, 11)):
+    e.line(m, x, m+5/24, y)
+
+# 25: a widening lift on one side and an inward sweep on the other.
+# Each sweep starts from the outside gold hit. Trade hands six times.
+for i in range(6):
+    e.add('FLK', 25 + i/8 + 1/96, 3 if i%2 else 9, 4, flick='R' if i%2 else 'L')
 save(e, 797, 30)

@@ -98,4 +98,37 @@ for m, right in ((46.125, True), (46.375, False), (47.125, False),
 
 # 33: leave the identical centre handoff at 33.75 as a relay.
 # The right hand still flicks out of the separate short hold.
+
+# 1, 2 and 3: hold both lifts through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((1+11/24, 0, 5), (1+11/24, 9, None), (2+11/24, 0, 4), (2+11/24, 9, None),
+                (3+11/24, 0, 5), (3+11/24, 9, None)):
+    e.line(m, x, m+0.125, y)
+# 2 and 34: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((2.875, 0, 0), (34.5, 9, 8)):
+    e.line(m, x, m+0.125, y)
+# 22 and 34: carry the left flicks across the gaps to the next taps.
+for m, x, y in ((22.25, 4, 0), (34.25, 0, 3)):
+    e.line(m, x, m+0.125, y)
+# 35: carry the left flick straight up to the next tap.
+e.line(35.25, 0, 35.375, 3)
+# 39: bring both hands in from the outer flicks to the narrower chord.
+e.line(39.75, 0, 39.875, 3)
+e.line(39.75, 11, 39.875, 9)
+
+# 22.5: three gold pairs open one step at a time. Flick out along
+# both short guides before each new pair of independent strikes.
+for i, x in enumerate((3, 1, 0)):
+    for y, way in ((x, 'L'), (12-x, 'R')):
+        e.add('FLK', 22.5 + i/8 + 1/96, y, 4, flick=way)
+# 31: the shorter right and left sweeps lead into the wider ones.
+for t, x, way in ((228, 11, 'R'), (244, 1, 'L')):
+    e.add('FLK', 31 + t/384, x, 4, flick=way)
+
+# 49.125: strike the seven free keys beside the left release. Slide
+# over the trace into the right arm, retaining the tap beside its
+# tip.
+e.place(49.125, 7, 4, 7)
+e.lead_in(49.125, 7, 4, 5)
 save(e, 828, 30)

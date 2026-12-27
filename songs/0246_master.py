@@ -39,4 +39,17 @@ for m, a, b in ((45.5, 0, 11), (55.75, 0, 7)):
     e.line(m, a, m+.25, 0)
     e.line(m, b, m+.25, 12 if m == 45.5 else 7)
 e.line(66.875, 13, 67.125)
+
+# 16-19: sustain the slide releases over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((16.125, 8, 12), (16.625, 4, 0), (17.125, 12, 12), (17.625, 0, 0), (18.125, 4, 0),
+                (18.625, 8, 12), (19.125, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 20 and 24: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((20, 0, 3), (24, 11, 9)):
+    e.line(m, x, m+0.1875, y)
+# 56: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(56.75, 12, 57.0625, 11)
 save(e, 246, 29)

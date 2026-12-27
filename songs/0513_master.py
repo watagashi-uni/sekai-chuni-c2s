@@ -4,6 +4,13 @@ e = start()
 e.ground()
 e.flow()
 
+# 29-30: one hand stays on the centre while the other traces
+# the outer arcs. Both have to start again on the two short
+# chord figures that follow. The earlier arc ends in their
+# path, so keep the four pickups gold and the final lifts paired.
+for m, keys in ((30.25, (5, 11)), (30.5, (0, 5))):
+    for key in keys: e.long(m, key).ex = True
+
 
 def carry(first, *pieces):
     """One SLIDE of a tap or a long note and the pieces that the same
@@ -60,9 +67,10 @@ for m, x, y in ((10.5, 10, 11), (44.5, 4, 3), (60.5, 10, 11), (62.5, 4, 3)): e.p
 # 31-32: the swing of the guide goes on in single traces.
 e.note(31.75, 5).flick = 'L'
 
-# 42: a flick on a trace at the end of the sweep is a swipe.
+# 42: finish the rightward stroke at full width and lift
+# there on the up trace, clear of the previous narrow tip.
 n = e.note(42.75, 0)
-n.kind, n.flick = 'FLK', 'R'
+n.kind, n.flick, n.air = 'FLK', 'R', 'AIR'
 
 # 60 and 62: guides under the swipes that lead nowhere else.
 e.c.crushes = [p for p in e.c.crushes if p.tick not in (e.t(60.5), e.t(62.5))]
@@ -73,4 +81,18 @@ for m, x, y in ((59.25, 0, 0), (59.75, 9, 12), (60.25, 0, 0), (61.25, 9, 12), (6
     e.line(m, x, m+.25, y)
     o = e.any(m+.25, y)[4]
     if isinstance(o, Long): o.ex = True
+
+# 17, 18 and 19: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((17.375, 4, 0), (17.375, 8, 11), (18.375, 0, 3), (18.375, 12, 8), (19.375, 4, 0),
+                (19.375, 8, 12), (19.625, 4, 0), (19.625, 8, 12)):
+    e.line(m, x, m+0.125, y)
+# 32: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(32.75, 0, 33, 0)
+# 51, 52 and 53: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((51.375, 4, 0), (51.375, 8, 12), (52.375, 0, 4), (52.375, 12, 8), (53.375, 4, 0),
+                (53.375, 8, 12), (53.625, 4, 0), (53.625, 8, 12)):
+    e.line(m, x, m+0.125, y)
 save(e, 513, 28)

@@ -11,4 +11,15 @@ for m, m2, key in ((.125, .4375, 6), (.625, .8125, 10)):
 # 23.5, 44: keys struck on a slide (PJSK's own); check.py lists them.
 # 69.75-70: a stair of critical traces 0.038 s apart from the left, crossing the other hand's slide
 # going left: each its own ExTAP (draft stairs()), the last a flick right as PJSK has it.
+
+# 26: keep the right hand up from the hold release to the next tap
+# while the left follows the long note.
+e.line(26.5, 12, 26.75, 12)
+# 65: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(65.875, 12, 66.125, 12)
+
+# 71.96875: take all three traces to the left edge as the two strips
+# release on the right.
+e.flicks(72 - 1/32, 1/64, 'LLL')
 save(e, 474, 33)

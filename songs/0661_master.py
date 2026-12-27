@@ -54,9 +54,6 @@ for m, x in ((15, 6), (15, 13), (15.5, 1), (15.5, 8)):
     l.points[-1], l.air = tail.points[-1], tail.air
     e.c.longs.remove(tail)
 
-# m19: both hands swipe inwards onto the middle hold in 25 ms.
-e.long(19 + 25/64, 7).ex = True
-
 # m25-26: each tap starts the next headless strip while the
 # previous hand lifts. Widen immediately to the original body.
 # Keep the wide accents in between and those on m30 and 58-60.
@@ -105,4 +102,34 @@ e.add('CHR', 73, 0, 16, air='AIR')
 # unjudged releases are real. Show each new strike on its own.
 for m, key in ((42.75, 0), (43, 8), (60.75, 0)):
     e.restrike(m, key)
+
+# 1: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(1, 0, 1.25)
+e.line(1, 12, 1.25, 12)
+# 7, 8 and 35: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((7, 8, 8), (8, 0, 4), (35.625, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 19: sustain the central hold release over the rest and land on the
+# tap.
+e.line(19.625, 5, 19.875, 5)
+# 36 and 41: carry the left-hand flicks to the next taps while the
+# right hand takes the offbeats.
+for m in (36.625, 41.75):
+    e.line(m, 0, m+0.1875, 4)
+
+# 11 and 12: take the exposed five keys on each side change.
+# The hand leaving the half-width tip can lift in the middle.
+e.handoff(11.375, 8, 5)
+e.handoff(12.375, 3, 5)
+
+# 19.375: take both taps in to the centre. One hand holds the common
+# end. Reverse the gesture at 61.5, taking the two halves of the gold
+# pickup outwards to their separate lifts.
+e.lead_in(19.375, 0, 6, 5, side='L')
+e.carry(19.375, 12, (19.375+3/384, 9, 4), (19.375+6/384, 8, 3))
+e.split(61.5, 6)
+e.lead_in(61.5, 4, 6, 1, side='L')
+e.lead_in(61.5, 8, 6, 11, side='R')
 save(e, 661, 31)

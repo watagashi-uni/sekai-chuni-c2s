@@ -22,4 +22,8 @@ e.line(36.125, 4, 36.375)
 e.line(36.125, 12, 36.375, 12)
 e.line(38.125, 0, 38.375)
 e.line(38.125, 11, 38.375, 12)
+
+# 68: keep both hands up from the lifts to the next pair of hits.
+e.line(68.75, 1, 69, 0)
+e.line(68.75, 12, 69, 11)
 save(e, 1, 26)

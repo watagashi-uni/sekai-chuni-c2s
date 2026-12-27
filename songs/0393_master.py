@@ -20,4 +20,16 @@ e.line(46.5, 2, 46.75, 6); e.line(46.5, 13, 46.75, 9)
 # 47.5-50.5: one hand draws the long curve, the other was flicked
 # off and has nothing until the next curve starts from its side.
 for m, x, end in ((47.5, 13, 48.5), (48.5, 2, 49.5), (49.5, 13, 50), (50, 2, 50.5)): e.line(m, x, end, x)
+
+# 18: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(18.6875, 12, 18.875, 8)
+# 47: keep both hands up from the slide releases to the next pair of
+# hits.
+e.line(47.25, 0, 47.5, 0)
+e.line(47.25, 12, 47.5, 11)
+# 70: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x, y in ((70, 8, 12), (70.375, 0, 0)):
+    e.line(m, x, m+0.1875, y)
 save(e, 393, 28)

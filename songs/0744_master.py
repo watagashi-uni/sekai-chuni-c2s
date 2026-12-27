@@ -207,4 +207,22 @@ sweep([n for n in run if (n.trace or n.crit) and
        (not n.flick or n.tick % 384 in (256, 296, 328))])
 sweep([n for n in run if e.t(76) + 240 <= n.tick <= e.t(76) + 280 and n.flick])
 sweep([n for n in run if n.tick >= e.t(76) + 336], air='AIR')
+
+# 31: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(31, 0, 31.25, 0)
+e.line(31, 8, 31.25)
+
+# 12.5: eight traces follow a single expanding and shrinking band.
+# Stay down through both guides, from the right edge to the left.
+# The gold full-width attack at 13 starts afresh after the gap.
+assert e.clear(12.5, 13) == 8
+e.slide((12.5, 14, 2), (12.71875, 4, 8), (12.9375, 0, 2), ex=True)
+e.long(13, 0).ex = True
+
+# 19.375 and 23.375: the centre strip opens to six keys.
+# Take the gold attack on its free side, following every jump
+# back to the edge. Mirror the exchange in the second phrase.
+e.handoff(19.375, 11, 5)
+e.handoff(23.375, 0, 5)
 save(e, 744, 33)

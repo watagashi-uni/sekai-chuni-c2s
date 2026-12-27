@@ -41,4 +41,9 @@ for m, key, key2 in ((68.5, 7, 4), (68.75, 10, 5), (69, 12, 8), (74.5, 8, 12), (
     e.c.notes.remove(n)
 # 70-71: slides shaking every 1/64: an effect, kept. 78-79: nearly full-width keys every 1/16 over the
 # two side slides: PJSK's own (check.py's notes on long notes); each hand strikes on its slide.
+
+# 68 and 74: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((68.5, 11, 7), (74.5, 0, 3)):
+    e.line(m, x, m+0.25, y)
 save(e, 489, 31)

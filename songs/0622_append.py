@@ -73,4 +73,13 @@ for x in e.c.notes + e.c.longs:
             if long: x.ex = True
             else: x.kind = 'CHR'
             break
+
+# 49: hold both slide releases up to the next chord.
+e.line(49.875, 0, 50.125, 0)
+e.line(49.875, 12, 50.125, 12)
+
+# 18: right, left, right, left on the four full-width ups. Each hand
+# gets 311 ms and the right returns on the next half-width hit.
+for m in (18, 18.125, 18.25):
+    e.air(m, 0)
 save(e, 622, 36)

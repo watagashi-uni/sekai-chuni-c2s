@@ -12,4 +12,8 @@ for m, x, y in ((57, 9, 12), (59, 5, 0), (65, 0, 4), (67, 13, 8)):
 # 79: both strips end in a lift before the closing pair.
 for x, y in ((5, 0), (12, 8)):
     e.line(79+1/6, x, 79.5, y)
+
+# 18: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(18, 0, 18.5, 0)
 save(e, 215, 28)

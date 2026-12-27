@@ -16,4 +16,12 @@ for m, key in ((14.875, 12), (15.375, 8), (15.875, 4), (16.375, 1)): e.air(m, ke
 e.long(89.875, 13, end=True).air = ''
 e.swipe(89 + 57/64, 11, 'L')
 e.air(89.9375, 1, 'AUL')
+
+# 10, 21, 52 and 54: alternate the slide releases, starting on the
+# right. Leave the long notes to the opposite hand.
+for m, x, y in ((10.875, 11, 9), (21.5, 0, 0), (52.375, 11, 11), (54.375, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 47: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(47.375, 0, 47.75, 4)
 save(e, 439, 31)

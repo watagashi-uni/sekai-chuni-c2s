@@ -39,6 +39,13 @@ for m, a, b in ((21, 21.07, 22.7), (23, 23.07, 24.45), (26, 26.07, 26.7)):
         points[t] = (t, left, right-left, True) if snug else (t, x, w, False)
     arm.points = sorted([q for q in arm.points if not a < q[0] < b] + list(points.values()))
 
+# 25: the gold tap starts the unjudged fan. Show its full-width
+# turn once. The stationary strip beside it carries the traces.
+e.cut(25, 9)
+fan = e.long(25, 9)
+fan.ex = True
+fan.points = [(t, x, w, shown or t == e.t(25.0625)) for t, x, w, shown in fan.points]
+
 # 25-27: the free hand swipes up beside the strips.
 for m, x in ((25.25, 12), (25.75, 12), (26.25, 0), (26.75, 0), (27.25, 12), (27.75, 0)): e.air(m, x)
 
@@ -111,4 +118,33 @@ for m, x, m2, y in ((35.9375, 0, 36.125, 0), (35.9375, 9, 36.125, 11), (49, 0, 4
     e.line(m, x, m2, y)
     tip, (t, cell, w) = e.c.lines[-1].points, e.any(m2, y)[:3]
     if tip[-1][1] < cell or sum(tip[-1][1:3]) > cell + w: tip[-1] = (t, cell, w, *tip[-1][3:])
+
+# 2 and 3: alternate the flicks, starting on the right. Leave the long
+# notes to the opposite hand.
+for m, x in ((2.9375, 12), (3.4375, 1)):
+    e.line(m, x, m+0.1875, x)
+# 5: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(5.875, 8, 6.125, 12)
+# 37 and 41: hold both lifts through the rest. Only the side with a new
+# hit needs to land.
+for m, x, y in ((37, 0, None), (37, 9, 9), (41, 0, 1), (41, 9, None)):
+    e.line(m, x, m+0.1875, y)
+# 39 and 43: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((39, 9, 9), (43, 0, 1)):
+    e.line(m, x, m+0.25, y)
+# 53 and 57: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((53.5, 7), (57.5, 4)):
+    e.line(m, x, m+0.1875, x)
+# 54: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(54.75, 9, 55, 9)
+# 55: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(55.5, 9, 55.75, 9)
+# 56: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(56, 1, 56.1875, 0)
 save(e, 826, 29)

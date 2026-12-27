@@ -74,4 +74,16 @@ for m in (46, 46.25, 48, 48.25, 51, 51.25, 51.5, 51.75, 52):
     if m in (46, 48, 51): e.kind(m, x, 'CHR')
     e.line(m, x, m + .125, x)
 
+# 5-9 and 20-25: sustain the flicks over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((5, 0, 0), (9, 11, 12), (20.5, 11, 9), (21, 0, 3), (25, 11, 9)):
+    e.line(m, x, m+0.125, y)
+# 20, 24 and 26: carry the left-hand flicks to the next taps while the
+# right hand takes the offbeats.
+for m, x, y in ((20, 0, 4), (24, 0, 3), (26, 0, 4)):
+    e.line(m, x, m+0.125, y)
+# 29: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(29, 0, 29.125)
+e.line(29, 11, 29.125, 8)
 save(e, 794, 29)

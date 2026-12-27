@@ -11,4 +11,8 @@ e = start()
 # m36.75: the full-width gold up closes the run. Hold it
 # in the air for two beats, leaving a beat for the next taps.
 e.line(36.75, 7, 37.25)
+
+# 38 and 42: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((38.875, 0, 4), (42.875, 12, 9)):
+    e.line(m, x, m+0.25, y)
 save(e, 6, 33)

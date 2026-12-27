@@ -140,4 +140,25 @@ for g in load_pjsk(sys.argv[1]).longs:
     outer = a if x < mid else a+w
     ink(0, t, 0, [(mid, -2*h-1), ((mid+outer)/2, -h), (outer, 0)],
         arc(x, 0, w/2, h, 0, 1, 7))
+
+# 9: both hands rise on the chord. Land the left on the tap and let the
+# right finish in the air.
+e.line(9, 0, 9.1875, 0)
+e.line(9, 11, 9.1875)
+# 23-35: keep both hands up from the lifts to the next pair of hits.
+for m, x, y in ((23.75, 3, 4), (23.75, 11, 12), (27.5, 0, 0), (27.5, 11, 11), (31.75, 0, 0),
+                (31.75, 11, 12), (33.5, 0, 0), (33.5, 12, 12), (35.5, 3, 3), (35.5, 9, 8)):
+    e.line(m, x, m+0.25, y)
+# 55 and 61: hold both lifts up to the next chord.
+for m, x, y in ((55.5, 0, 0), (55.5, 12, 11), (61.5, 0, 0), (61.5, 12, 12)):
+    e.line(m, x, m+0.25, y)
+# 59: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(59.0625, 0, 59.25, 0)
+# 59: carry the left slide release outwards to the next tap.
+e.line(59.75, 3, 60, 0)
+
+# 69-72: the inner tips catch the edge of the other hand’s tap three
+# times. The return at 72.25 runs straight into the wide strike.
+for m, x in ((69.375, 1), (70.375, 8), (71.375, 1), (72.25, 0)): e.kind(m, x, 'CHR')
 save(e, 669, 31)

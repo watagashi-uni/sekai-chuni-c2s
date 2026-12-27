@@ -125,4 +125,22 @@ curve = [p for p in path(g) if e.t(63.5) < p[0] < e.t(64.6)]
 e.c.longs.append(Long('SLD', [(e.t(63.375), 11, 5, True), (e.t(63.4375), 5, 6, True), (e.t(63.5), 0, 5, True),
                               *((t, x, w, False) for t, x, w, _ in curve), (e.t(64.625), 11, 5, True)], ex=True, air='AUR'))
 e.line(64.625, 11, 65, 12)
+
+# 33: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(33, 12, 33.1875, 9)
+# 37: alternate the flicks, starting on the right. Leave the long notes
+# to the opposite hand.
+for m, x, y in ((37, 12, 11), (37.5, 0, 0)):
+    e.line(m, x, m+0.1875, y)
+# 42: alternate the slide releases, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x in ((42, 0), (42.25, 11), (42.5, 0)):
+    e.line(m, x, m+0.25, x)
+# 49: hold both slide releases up to the next chord.
+e.line(49.1875, 0, 49.375, 0)
+e.line(49.1875, 11, 49.375, 11)
+# 49: bring both hands in from the outer flicks to the narrower chord.
+e.line(49.6875, 0, 49.875, 3)
+e.line(49.6875, 11, 49.875, 8)
 save(e, 693, 29)

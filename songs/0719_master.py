@@ -55,4 +55,19 @@ e.add('FLK', 67.5 + 3/384, 5, 7, flick='L')
 e.cut(68.5, 1)
 e.long(68.5, 1).ex = True
 e.air(69.625, 9, 'AUR')
+
+# 0-10: sustain the flicks over the offbeats on the other side. Land on
+# the next tap for that hand.
+for m, x, y in ((0.25, 0, 5), (1.25, 11, 8), (2.25, 0, 5), (6.5, 3, 0), (8, 0, 0), (10.5, 11, 8)):
+    e.line(m, x, m+0.375, y)
+# 0-8: bring each raised hand back on its next tap after the gap.
+for m, x, y in ((0.75, 11, 9), (1.75, 0, 4), (2.75, 11, 9), (4.5, 11, 11), (8.5, 3, 0)):
+    e.line(m, x, m+0.25, y)
+# 4 and 8: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((4.875, 0), (8.875, 11)):
+    e.line(m, x, m+0.25, x)
+# 7: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(7.125, 0, 7.375, 0)
 save(e, 719, 30)

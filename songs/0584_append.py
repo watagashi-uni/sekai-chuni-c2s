@@ -54,4 +54,16 @@ for m in (37, 71):
 # 81.69-81.88: one sweep to the left over critical traces 1/32 apart (all FLK): all flick to the left.
 for n in e.c.notes:
     if n.kind == 'FLK' and T(81.7) <= n.tick <= T(81.88): n.flick = 'L'
+
+# 41.5: lift the outside pair while the gold key sends
+# the opposite hand out on two traces. Then mirror it.
+e.flick(41.5+1/64, 3, 'L')
+e.flick(41.75+1/64, 11, 'R')
+
+# 8: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(8.875, 9, 9.125, 11)
+# 36: keep the right hand up from the flick to the next hold while the
+# left follows the long note.
+e.line(36.5, 11, 36.6875, 8)
 save(e, 584, 35)

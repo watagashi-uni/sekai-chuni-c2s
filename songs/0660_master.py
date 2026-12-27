@@ -92,4 +92,31 @@ for m in (28.625, 68.5):
 # the single keys beside them.
 for m in (9, 9.125): e.air(m, 1, 'AUL')
 for m in (10, 10.125): e.air(m, 15, 'AUR')
+
+# 11 and 24: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((11.5, 12), (24, 0)):
+    e.line(m, x, m+0.25, x)
+# 24 and 61: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((24.25, 11, 9), (61.5, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 29 and 30: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((29, 12, 11), (30, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 31, 33, 41, 62 and 63: sustain the flicks over the offbeats on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((31.75, 4, 0), (33.25, 0, 1), (41.75, 1, 3), (62, 0, 4), (63, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 32: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(32.25, 8, 32.5, 12)
+# 39: keep the left hand up from the flick to the next slide while the
+# right takes the two taps.
+e.line(39.25, 0, 39.5, 0)
+# 62 and 63: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((62.25, 8, 8), (63.25, 0, 4)):
+    e.line(m, x, m+0.1875, y)
 save(e, 660, 29)

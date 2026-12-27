@@ -34,4 +34,30 @@ for m, end, x in ((42, 44, 12), (44, 46, 0), (46, 47.75, 12), (48, 48.75, 0)):
 # the guide and lift right on the final trace flick at m81.
 l = e.long(80, 13)
 l.ex, l.air = True, 'AUR'
+
+# 2, 14 and 20: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((2, 0, 4), (14.25, 8, 8), (20.25, 0, 4)):
+    e.line(m, x, m+0.375, y)
+# 5: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(5.5, 0, 5.75, 4)
+# 17: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(17.75, 8, 18, 8)
+# 32, 36 and 38: sustain the flicks over the offbeats on the other
+# side. Land on the next hit for that hand.
+for m, x in ((32.5, 12), (36.5, 0), (38.125, 0)):
+    e.line(m, x, m+0.25, x)
+# 43 and 45: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((43.75, 0, 0), (45.75, 13, 12)):
+    e.line(m, x, m+0.25, y)
+# 56-72: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((56, 12, 8), (60.5, 0, 0), (64.5, 12, 12), (68.5, 0, 0), (72.5, 12, 12)):
+    e.line(m, x, m+0.25, y)
+# 62: keep both hands up from the lifts to the next pair of hits.
+for m, x, y in ((62, 0, 3), (62, 11, 8), (62.5, 3, 0), (62.5, 8, 7)):
+    e.line(m, x, m+0.25, y)
 save(e, 437, 30)

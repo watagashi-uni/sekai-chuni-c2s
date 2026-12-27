@@ -83,4 +83,19 @@ for m, x, m2, y in ((16.25, 8, 16.5, 13), (17.25, 8, 17.5, 2), (36, 2, 36.25, 2)
                     (38, 13, 38.25, 14), (39.375, 8, 39.625, 2)):
     if m < 18: e.kind(m, x, 'CHR')
     e.line(m, x, m2, y)
+
+# 29 and 33: alternate the flicks over the rests, starting on the
+# right.
+for m, x, y in ((29, 11, 8), (33, 0, 3)):
+    e.line(m, x, m+0.125, y)
+# 29-35: sustain the flicks over the long notes on the other side. Land
+# on the next hit for that hand.
+for m, x, y in ((29.25, 0, 3), (30.75, 0, 0), (31+19/96, 11, 11), (33.25, 12, 7), (34.75, 11, 8),
+                (35+19/96, 0, 0)):
+    e.line(m, x, m+0.125, y)
+# 29 and 33: the paired flicks lead to a single wide hit. Keep both
+# hands up to that beat.
+for m in (29.75, 33.75):
+    e.line(m, 0, m+0.125)
+    e.line(m, 8, m+0.125, 8)
 save(e, 594, 28)

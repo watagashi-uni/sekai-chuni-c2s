@@ -34,4 +34,19 @@ for m, keys in ((57, (12, 5, 10, 4, 9, 2, 8, 1)),
 for i in range(6):
     e.air(116 + i/4, 13)
     e.air(118 + i/4, 1)
+
+# 1: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(1.25, 0, 1.75, 0)
+# 6, 12 and 16: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((6.75, 11, 8), (12.25, 0, 4), (16.25, 11, 8)):
+    e.line(m, x, m+0.5, y)
+# 43: keep the left hand up from the flick to the next hold while the
+# right follows the long note.
+e.line(43.375, 0, 43.75, 4)
+# 100: alternate the flicks, starting on the left. Leave the offbeats
+# to the opposite hand.
+for m, x, y in ((100, 0, 4), (100.5, 12, 8)):
+    e.line(m, x, m+0.375, y)
 save(e, 250, 30)

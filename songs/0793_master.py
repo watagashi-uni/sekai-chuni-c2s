@@ -123,4 +123,32 @@ e.glide(1, (103.125, 5), (103.25, 5), (103.5, 5), (103.75, 4),
 l = e.c.longs[-1]
 l.points = [(e.t(103), 0, 16, True)] + [(t, x, 16-2*x, v and t > e.t(103.125)) for t, x, _, v in l.points]
 
+# 10, 64, 108 and 112: alternate the flicks over the rests, starting on
+# the right.
+for m, x, y in ((10.75, 8, 12), (64.75, 5, 0), (108.75, 8, 9), (112.5, 3, 4)):
+    e.line(m, x, m+0.25, y)
+# 27: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(27.75, 0, 28, 0)
+# 36 and 37: carry the right-hand flicks to the next hits while the
+# left hand takes the offbeats.
+for m, x, y in ((36.25, 8, 12), (37.5, 9, 8)):
+    e.line(m, x, m+0.25, y)
+# 39: alternate the slide releases, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x in ((39.25, 1), (39.5, 11), (39.75, 1)):
+    e.line(m, x, m+0.25, x)
+# 74: keep the left hand up from the flick to the next slide while the
+# right takes the intervening tap.
+e.line(74.25, 3, 74.5, 0)
+# 92, 93 and 95: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((92.25, 0, 0), (93, 0, 0), (93.25, 12, 11), (93.5, 0, 0), (95, 8, 8), (95.25, 4, 1),
+                (95.5, 8, 8), (95.75, 1, 0)):
+    e.line(m, x, m+0.25, y)
+
+# 26.75: the penultimate flick is still on the right. The left takes
+# the final up, preserving the alternating pattern through the widening
+# keys.
+e.air(26.75, 3, 'AUR')
 save(e, 793, 31)

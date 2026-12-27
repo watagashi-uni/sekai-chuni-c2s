@@ -16,4 +16,17 @@ e.long(33.875, 5).ex = True
 # 69.25: the second arc has already swept into the third head (8-12) after 1/32.
 # Give that head an ExTAP so the sweep can continue across it. Keep all three arcs.
 e.long(69.25, 9).ex = True
+
+# 3, 9 and 11: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((3.875, 11, 12), (9.875, 5, 5), (11.875, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 52: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(52.875, 3, 53.125)
+e.line(52.875, 8, 53.125, 11)
+# 65: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(65.875, 0, 66.0625)
+e.line(65.875, 8, 66.0625, 9)
 save(e, 324, 29)

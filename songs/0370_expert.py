@@ -18,5 +18,26 @@ e.kind(102.0625, 5, 'CHR')
 e.kind(47.5625, 12, 'CHR')
 e.kind(76.4375, 0, 'CHR')
 
+# 1 and 5: hold both flicks through the rest. Only the side with a new
+# hit needs to land.
+for m, x, y in ((1, 0, None), (1, 12, 8), (1.5, 0, 4), (1.5, 12, None), (5, 0, 4), (5, 12, None),
+                (5.5, 0, None), (5.5, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 15: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(15, 3, 15.25, 0)
+# 16 and 20: hold both lifts through the rest. Only the side with a new
+# hit needs to land.
+for m, x, y in ((16+11/24, 3, 0), (16+11/24, 9, None), (20+11/24, 3, None), (20+11/24, 9, 8)):
+    e.line(m, x, m+7/24, y)
+# 51, 52 and 53: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((51, 12, 8), (51.5, 0, 4), (52.25, 12, 12), (52.75, 0, 0), (53.25, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 74 and 75: hold both flicks through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((74, 0, None), (74, 12, 8), (74.5, 0, 4), (74.5, 12, None), (75.5, 0, 0),
+                (75.5, 12, None)):
+    e.line(m, x, m+0.25, y)
 guard(e.c)
 save_c2s(e.c.sort(), sys.argv[2], 370, level=31)

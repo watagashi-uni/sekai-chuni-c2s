@@ -78,4 +78,24 @@ for x, y in ((0, 3), (8, 11)):
     e.line(36.75, x, 37, y)
     tip = e.c.lines[-1].points
     tip[-1] = (tip[-1][0], y, 2, *tip[-1][3:])
+
+# 11 and 23: hold both releases through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((11+23/24, 0, 0), (11+23/24, 12, None), (23+23/24, 0, None), (23+23/24, 13, 11)):
+    e.line(m, x, m+0.125, y)
+# 24 and 42-48: bring each raised hand back on its next tap after the
+# gap.
+for m, x, y in ((24+11/24, 0, 0), (42.5, 0, 3), (46.5, 12, 9), (48+11/24, 0, 0)):
+    e.line(m, x, m+0.125, y)
+# 33: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(33, 8, 33.125, 13)
+# 37 and 38: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((37.625, 8, 11), (38.625, 3, 3)):
+    e.line(m, x, m+0.125, y)
+# 41 and 45: hold both flicks through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((41, 0, None), (41, 8, 12), (45, 0, 0), (45, 8, None)):
+    e.line(m, x, m+5/24, y)
 save(e, 639, 29)

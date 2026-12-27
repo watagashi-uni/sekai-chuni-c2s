@@ -42,4 +42,14 @@ for m in (29, 45):
 # 44, 59: the repeated up flicks have 231 ms between them. Keep both.
 e.air(44, 7)
 e.air(59.4375, 7)
+
+# 10: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(10.5, 0, 10.75, 0)
+# 19: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(19, 1, 19.375, 4)
+# 28: carry the paired lifts over the gap to the two new heads.
+e.line(28.875, 0, 29.5, 0)
+e.line(28.875, 11, 29.5, 11)
 save(e, 692, 30)

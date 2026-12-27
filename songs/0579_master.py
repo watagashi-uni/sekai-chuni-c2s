@@ -82,4 +82,28 @@ for m, x, u, m2, y, v in ((2, 0, 12, 2.25, 0, 13), (31.625, 0, 12, 32, 0, 9),
                           (49.875, 3, 12, 50.5, 3, 12), (67, 0, 12, 67.25, 2, 12)):
     e.line(m, x, m2, y)
     e.line(m, u, m2, v)
+
+# 10 and 26-28: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((10.25, 12, 8), (26, 0, 3), (27, 8, 8), (28, 11, 12)):
+    e.line(m, x, m+0.1875, y)
+# 10: keep the left hand up from the slide release to the next slide
+# while the right takes the intervening tap.
+e.line(10.625, 4, 10.875, 4)
+# 14 and 16: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((14.75, 7, 13), (16.75, 4, 0)):
+    e.line(m, x, m+0.25, y)
+# 23, 27, 33, 41 and 57: sustain the flicks over the offbeats on the
+# other side. Land on the next tap for that hand.
+for m, x, y in ((23, 12, 8), (27.375, 9, 8), (33.5, 12, 12), (41.5, 0, 0), (57.625, 12, 11)):
+    e.line(m, x, m+0.25, y)
+# 38, 63 and 65: sustain the releases over the long notes on the other
+# side. Land on the next slide for that hand.
+for m, x, y in ((38.875, 12, 9), (63.25, 11, 8), (63.75, 0, 4), (65.25, 11, 11)):
+    e.line(m, x, m+0.25, y)
+
+# 37.375: release the left curve on the upward trace as the right hand
+# takes the gold head of the next path.
+e.air(37.375, 5)
 save(e, 579, 28)

@@ -86,4 +86,30 @@ for m, key in ((51, 6), (53.5, 4), (54.5, 8), (55.5, 4),
         t, x, w, _ = l.points[0]
         if t == e.t(m) and x <= key < x + w:
             l.ex = True
+
+# 63.75: sweep all three two-key traces to the right.
+# The final one gives the direction of the entire 60 ms run.
+for x in (3, 7):
+    e.flick(63.75 + (x-7)/256, x, 'R')
+
+# 2, 60 and 63: hold both lifts up to the next chord.
+for m, x, y in ((2.5, 0, 1), (2.5, 8, 9), (60.5, 0, 0), (60.5, 9, 9), (63, 0, 4), (63, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 9: keep the right hand up from the flick to the next tap while the
+# left takes the two taps.
+e.line(9, 8, 9.25, 8)
+# 15 and 33: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x, y in ((15, 0, 4), (15.5, 11, 8), (33.75, 0, 0)):
+    e.line(m, x, m+1/6, y)
+# 16 and 56: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((16.25, 9, 8), (56.5, 0, 0)):
+    e.line(m, x, m+1/6, y)
+# 35: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(35.5, 0, 35.75, 1)
+# 43: keep the right hand up from the slide release to the next slide
+# while the left follows the long note.
+e.line(43, 8, 43.25, 8)
 save(e, 603, 26)

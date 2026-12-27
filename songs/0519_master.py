@@ -51,4 +51,31 @@ e.line(9.125, 3, 9+11/24, 3)
 e.line(10.125, 8, 10+11/24, 11)
 e.line(11, 0, 11.75, 0)
 e.long(11.75, 0).ex = True
+
+# 6: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(6, 12, 6.25, 12)
+# 12: alternate the flicks, starting on the left. Leave the long notes
+# to the opposite hand.
+for m, x, y in ((12.125, 0, 4), (12.875, 12, 12)):
+    e.line(m, x, m+0.125, y)
+# 13: alternate the hold releases over the rests, starting on the
+# right.
+for m, x, y in ((13.375, 8, 11), (13.625, 4, 0)):
+    e.line(m, x, m+0.125, y)
+# 34: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x, y in ((34+1/3, 0, 4), (34+5/6, 12, 12)):
+    e.line(m, x, m+1/6, y)
+# 35 and 44: sustain the slide releases over the long notes on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((35.375, 0, 0), (35.875, 0, 0), (44.875, 12, 8)):
+    e.line(m, x, m+0.125, y)
+# 43: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(43.75, 3, 43+11/12, 4)
+# 45: carry the right-hand flicks to the next hits while the left hand
+# takes the offbeats.
+for m in (45.125, 45.375, 45.625):
+    e.line(m, 8, m+0.125, 8)
 save(e, 519, 28)

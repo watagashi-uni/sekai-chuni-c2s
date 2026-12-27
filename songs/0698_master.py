@@ -88,4 +88,15 @@ for arm in [l for l in e.c.longs if l.tick == e.t(48.375)]:
     arm.ex = True
 for m, x, y in ((48.625, 1, 7), (48.625, 12, 13), (52.625, 1, 1), (52.625, 12, 7)):
     e.line(m, x, m+.25, y)
+
+# 34: keep the right hand up from the flick to the next slide while the
+# left takes the intervening tap.
+e.line(34.625, 12, 34.8125, 12)
+# 35: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(35.625, 12, 35.875, 11)
+
+# 14 and 56: the expanding sweep brushes the last key of
+# the left pickup before going right. Keep both left attacks.
+for m in (14.625, 56.625): e.long(m, 0).ex = True
 save(e, 698, 29)

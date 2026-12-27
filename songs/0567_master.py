@@ -88,4 +88,19 @@ e.kind(87+5/12, 8, 'CHR')
 # to the left of the held centre as the fan unfolds.
 e.place(87.75, 4, 4, 3)
 e.kind(87.75, 4, 'CHR')
+
+# 31-37: bring each raised hand back on its next tap after the gap.
+for m, x, y in ((31.5, 4, 5), (33.25, 8, 1), (33.5, 9, 3), (33.75, 11, 4), (35.25, 5, 4), (35.5, 4, 3),
+                (35.75, 3, 1), (37.25, 8, 1)):
+    e.line(m, x, m+1/6, y)
+# 37: carry the right flick straight up to the next tap.
+e.line(37.5, 9, 37+2/3, 3)
+# 39, 40 and 41: sustain the slide releases over the long notes on the
+# other side. Land on the next tap for that hand.
+for m, x in ((39, 0), (40.5, 9), (41.5, 12)):
+    e.line(m, x, m+1/6, x)
+# 65: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(65.75, 4, 66, 0)
+e.line(65.75, 8, 66)
 save(e, 567, 29)

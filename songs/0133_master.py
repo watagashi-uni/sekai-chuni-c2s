@@ -34,4 +34,21 @@ for m, steps in ((15, (11,)), (17, (8,)), (21, (18, 21)),
 # then return to the original centre for the last accent.
 e.place(50+20/24, 7, 6, 2)
 e.place(50+21/24, 7, 8, 2)
+
+# 9: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(9+5/6, 0, 10)
+e.line(9+5/6, 8, 10, 12)
+# 11: carry the left flick outwards to the next tap.
+e.line(11+7/12, 4, 11.75, 0)
+# 19 and 23: hold both flicks through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((19, 0, None), (19, 11, 8), (23, 0, 4), (23, 11, None)):
+    e.line(m, x, m+0.125, y)
+# 37: both hands rise on the chord. Land the left on the tap and let
+# the right finish in the air.
+e.line(37, 0, 37+5/24, 0)
+e.line(37, 12, 37+5/24)
+# 40: carry the right flick straight up to the next tap.
+e.line(40.5, 12, 40.75, 11)
 save(e, 133, 31)

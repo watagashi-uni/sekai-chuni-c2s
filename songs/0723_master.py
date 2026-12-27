@@ -76,4 +76,30 @@ e.line(52.75, 1, 53.25, 6)
 # guide following the shaking bar, without two new attacks.
 e.clear(78, 78.625)
 e.long(77.75, 7).points.extend([(e.t(m), 5, 6, True) for m in (78.25, 78.5)])
+
+# 19: the paired releases lead to a single wide hit. Keep both hands up
+# to that beat.
+e.line(19.25, 0, 19.5)
+e.line(19.25, 8, 19.5, 8)
+# 25: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(25.5, 12, 25.75, 11)
+# 41 and 45: alternate the flicks, starting on the left. Leave the
+# ground notes to the opposite hand.
+for m, x, y in ((41.75, 0, 0), (45.75, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 42-46 and 84-88: sustain the slide releases over the ground notes on
+# the other side. Land on the next tap for that hand.
+for m, x, y in ((42.25, 12, 12), (46.25, 0, 0), (84.25, 0, 0), (88.25, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 49 and 53: alternate the hold releases, starting on the right. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((49.75, 11, 12), (53.75, 3, 1)):
+    e.line(m, x, m+0.5, y)
+# 51: carry the right flick straight up to the next slide.
+e.line(51.75, 13, 52, 12)
+# 83 and 87: alternate the hold releases, starting on the left. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((83.25, 0, 0), (87.25, 12, 8)):
+    e.line(m, x, m+0.25, y)
 save(e, 723, 30)

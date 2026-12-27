@@ -85,5 +85,30 @@ finish(e.source, e.c)
 for l in hits:
     if l.tick in (e.t(3.75), e.t(3.875)): l.ex = True
 e.c.longs.extend(hits)
+
+# 7, 24, 40, 41 and 46: sustain the flicks over the offbeats on the
+# other side. Land on the next tap for that hand.
+for m, x, y in ((7.125, 12, 9), (7.625, 0, 4), (24, 0, 4), (40.25, 12, 8), (41.25, 12, 12),
+                (46.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 12, 14 and 45: sustain the flicks over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((12.75, 0, 3), (14.75, 12, 11), (45.25, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 40: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(40, 0, 40.25, 0)
+# 56, 58 and 62: sustain the releases over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((56, 0, 1), (58, 13, 11), (62, 13, 8)):
+    e.line(m, x, m+0.25, y)
+# 64: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(64, 0, 64.25)
+e.line(64, 8, 64.25, 11)
+# 73 and 81: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((73.25, 0, 0), (73.75, 0, 0), (81.25, 9, 9), (81.75, 9, 12)):
+    e.line(m, x, m+0.25, y)
 guard(e.c)
 save_c2s(e.c.sort(), sys.argv[2], 621, level=30)

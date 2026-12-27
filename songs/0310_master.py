@@ -22,4 +22,11 @@ for m, x, y, a, b, slide in ((33, 5, 12, 0, 5, 5), (41, 0, 7, 5, 12, 5),
 e.long(56, 12).ex = True
 e.line(55.5, 5, 56, 12)
 e.line(59, 8, 59.5, 5)
+
+# 51 and 53: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((51, 4, 0), (51.5, 8, 12), (53, 4, 0), (53.5, 8, 12)):
+    e.line(m, x, m+0.25, y)
+# 76: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(76, 0, 76.5, 0)
 save(e, 310, 29)

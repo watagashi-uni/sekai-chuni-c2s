@@ -43,4 +43,16 @@ for m in (49, 50, 53, 54):
 # 167 ms before another pair, so lift on the second each time.
 for m, k in ((52.5, 1), (52.75, 13), (77.875, 2), (85.875, 13)):
     e.long(m, k).ex = True
+
+# 12: alternate the slide releases, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x in ((12.25, 0), (12.5, 12)):
+    e.line(m, x, m+0.25, x)
+# 38: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(38.75, 0, 39, 0)
+
+# 82: the left tap sweeps over two dots onto the next strip. Keep the
+# right outward lift beside its head.
+e.lead_in(82, 4, 12, 0)
 save(e, 428, 31)

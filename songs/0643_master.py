@@ -88,4 +88,14 @@ for m in (68, 70):
         e.note(m+d, x).flick = way
 for m, x, way in ((69.25, 8, 'L'), (69.625, 3, 'R'), (69.875, 5, 'R')):
     e.note(m, x).flick = way
+
+# 10: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(10.375, 8, 10.5625, 11)
+# 14 and 18: carry the centre flicks across the gaps to the next taps.
+for m in (14.875, 18.875):
+    e.line(m, 4, m+0.25, 5)
+# 59: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(59.375, 9, 59.5625, 12)
 save(e, 643, 29)

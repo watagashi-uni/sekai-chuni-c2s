@@ -123,4 +123,17 @@ e.cut(112.9375, 12)
 e.add('CHR', 112.9375, 8, 8)
 e.long(112.9375, 1).ex = True
 e.line(112.9375, 12, 115)
+
+# 16: open out from the paired flicks to the next chord.
+e.line(16.375, 0, 16.625, 0)
+e.line(16.375, 8, 16.625, 12)
+# 17-23: hold both hold releases through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((17.875, 4, None), (17.875, 12, 8), (18.875, 0, 4), (18.875, 8, None),
+                (19.875, 4, None), (19.875, 12, 8), (21.875, 4, None), (21.875, 12, 8),
+                (22.875, 0, None), (22.875, 8, 12), (23.875, 4, 0), (23.875, 12, None)):
+    e.line(m, x, m+0.25, y)
+# 57: keep the right hand up from the hold release to the next tap
+# while the left takes the intervening tap.
+e.line(57, 8, 57.375, 8)
 save(e, 447, 32)

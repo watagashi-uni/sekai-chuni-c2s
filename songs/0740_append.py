@@ -24,4 +24,8 @@ for m, key in ((55.0312, 8), (55.2812, 7), (55.5312, 8), (55.7812, 7)): e.long(m
 # the one that has: ExTAPs, struck with it.
 for l in e.c.longs:
     if e.t(60) <= l.tick <= e.t(60) + 1 and l.kind == 'SLD': l.ex = True
+
+# 72: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((72.25, 0, 3), (72.5, 9, 8)):
+    e.line(m, x, m+0.25, y)
 save(e, 740, 30)

@@ -24,4 +24,25 @@ e.cut(54, 0)
 # A wide hand following the last pinch can brush key 3 just before
 # the left tap 75 ms later, so protect that tap without moving it.
 e.kind(80.3125, 1, 'CHR')
+
+# 9: both hands rise on the chord. Land the left on the tap and let the
+# right finish in the air.
+e.line(9.75, 0, 10, 4)
+e.line(9.75, 12, 10)
+# 11, 13 and 15: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((11.75, 0, 4), (13.75, 12, 8), (15.75, 0, 4)):
+    e.line(m, x, m+0.375, y)
+# 26-32: sustain the flicks over the long notes on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((26.25, 11, 8), (26.75, 3, 3), (28.25, 3, 5), (28.75, 11, 11), (30.25, 12, 8),
+                (30.75, 1, 5), (32.25, 1, 5), (32.75, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 42-47: sustain the flicks over the long notes on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((42.75, 12, 11), (43.75, 0, 0), (46.75, 0, 0), (47.75, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 44: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(44.75, 12, 45, 11)
 save(e, 707, 30)

@@ -29,4 +29,24 @@ e.line(79, 4, 79.25, 11)
 for m, x, y in ((99.5, 0, 0), (100.5, 12, 12), (101.5, 0, 0),
                 (103.5, 12, 7), (104.5, 0, 5), (105.5, 12, 7)):
     e.line(m, x, m+.25, y)
+
+# 9, 47 and 106: sustain the flicks over the long notes on the other
+# side. Land on the next tap for that hand.
+for m, x in ((9.25, 12), (47, 12), (106.875, 0)):
+    e.line(m, x, m+0.25, x)
+# 49 and 102: alternate the slide releases, starting on the right.
+# Leave the long notes to the opposite hand.
+for m, x, y in ((49.5, 12, 12), (102.875, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 53, 62 and 75: sustain the releases over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x in ((53.875, 12), (62, 12), (62.25, 0), (75.875, 0)):
+    e.line(m, x, m+0.25, x)
+# 61 and 74: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((61.75, 0), (74.875, 12)):
+    e.line(m, x, m+0.25, x)
+# 107: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(107.5, 0, 107.75, 0)
 save(e, 355, 29)

@@ -22,4 +22,9 @@ for m, x in [(41, 4), (42, 10), (42.5, 4)]:
 # the same tick as the two critical traces in the middle (compare.py lists them): the slides cover them
 # to their last moment, so the hands holding them touch them, as in PJSK.
 # 19 (check.py: a key on a long note): the hourglass's neck, PJSK's own.
+
+# 30.5: the last short hold releases between two outer ups.
+# Close both hands in on the two middle keys after the rest.
+e.line(30.5, 0, 30.875, 4)
+e.line(30.5, 12, 30.875, 8)
 save(e, 100, 29)

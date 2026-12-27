@@ -128,4 +128,22 @@ for m in [47.5+i/2 for i in range(15)]:
 
 # 71-73: nothing but two bars at the edges while the scroll flies.
 for x in (.3, 3.7, 12.3, 15.7): e.draw((71.875+1/64, x), (73, x))
+
+# 27: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(27.625, 0, 28, 3)
+# 30: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(30.25, 12, 30.5, 12)
+# 36, 44, 61, 69 and 82: sustain the flicks over the long notes on the
+# other side. Land on the next tap for that hand.
+for m, x in ((36.875, 0), (44.875, 0), (61.875, 0), (69.875, 11), (82, 11)):
+    e.line(m, x, m+0.25, x)
+# 37, 45, 61 and 76: alternate the flicks, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((37.875, 0, 0), (45.875, 11, 12), (61, 0, 3), (76.875, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 62: keep the right hand up from the flick to the next slide while the
+# left takes the intervening tap.
+e.line(62.25, 11, 62.5, 11)
 save(e, 690, 29)

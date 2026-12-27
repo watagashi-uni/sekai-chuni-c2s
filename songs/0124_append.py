@@ -52,4 +52,19 @@ flicks(52.0156, (10, 'L'))
 flicks(52.1406, (4, 'R'))
 # 49-49.75: slides with holes spelling ミ and 7: joined and drawn as PJSK has them (draft).
 # 56.375-57: slides drawn as quavers (♪ ♫): kept, each a slide as PJSK judges it.
+
+# 10, 27 and 28: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((10.375, 11), (27, 0), (27.375, 11), (28.125, 0)):
+    e.line(m, x, m+0.25, x)
+# 11: keep the left hand up from the slide release to the next slide
+# while the right follows the long note.
+e.line(11.875, 0, 12.125, 0)
+# 18: carry the paired flicks over the gap to the two new heads.
+e.line(18.75, 0, 19, 0)
+e.line(18.75, 8, 19, 8)
+# 21 and 22: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x in ((21.125, 11), (21.375, 3), (21.625, 11), (22.125, 0), (22.375, 8)):
+    e.line(m, x, m+0.25, x)
 save(e, 124, 29)

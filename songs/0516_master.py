@@ -68,4 +68,31 @@ for m, x in ((44, 0), (44.5, 8), (45, 3), (45.5, 8)):
     l.ex = True
     e.cut(m, x)
 
+# 15 and 28: carry the left-hand flicks to the next taps while the
+# right hand takes the offbeats.
+for m, x, y in ((15.25, 0, 3), (28.75, 0, 4)):
+    e.line(m, x, m+0.125, y)
+# 28 and 47: bring each raised hand back on its next tap after the gap.
+for m, x, y in ((28.5, 0, 0), (47.125, 1, 3), (47.375, 0, 0), (47.625, 12, 9)):
+    e.line(m, x, m+0.125, y)
+# 29: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(29, 12, 29.125, 12)
+# 30: alternate the releases, starting on the right. Leave the long
+# notes to the opposite hand.
+for m, x, y in ((30, 8, 12), (30.5, 4, 0)):
+    e.line(m, x, m+0.125, y)
+# 31: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(31.625, 0, 31+19/24, 0)
+# 37: hold both flicks up to the next chord.
+e.line(37.75, 0, 38, 0)
+e.line(37.75, 9, 38, 8)
+
+# 46.25 and 46.75: the broad arcs contract to the middle
+# on the up traces. Lift on the exposed side as it opens,
+# leaving the short holds and their real releases in place.
+for m, x in ((46.25, 11), (46.75, 0)):
+    e.kind(m, x, 'CHR')
+    e.air(m, x)
 save(e, 516, 30)

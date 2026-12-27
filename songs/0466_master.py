@@ -61,4 +61,16 @@ for m, m2, pairs in ((11, 11.25, ((0, 4), (11, 8))), (32.25, 32.5, ((0, 0), (12,
         t, _, _, h, action = e.c.lines[-1].points[-1]
         e.c.lines[-1].points[-1] = (t, *e.any(m2, y)[1:3], h, action)
 e.line(34, 0, 35)
+
+# 12, 13 and 14: bring each raised hand back on its next tap after the
+# gap.
+for m, x, y in ((12, 0, 0), (13, 0, 4), (14, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 19: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(19.75, 0, 19.9375, 3)
+# 35: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(35, 0, 35.1875)
+e.line(35, 11, 35.1875, 8)
 save(e, 466, 28)

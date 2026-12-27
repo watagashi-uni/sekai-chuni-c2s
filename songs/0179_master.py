@@ -33,4 +33,21 @@ e.kind(7.3125, 12, 'CHR')
 e.kind(13.3125, 5, 'CHR')
 e.kind(27.5625, 5, 'CHR')
 e.kind(35.3125, 12, 'CHR')
+
+# 13-20: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((13.75, 0, 4), (14.25, 8, 12), (16.25, 4, 0), (18.25, 4, 4), (20.25, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 15 and 17: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((15.25, 12), (17.25, 0)):
+    e.line(m, x, m+0.25, x)
+# 49, 57, 72 and 74: sustain the releases over the offbeats on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((49.75, 12, 8), (57.75, 0, 4), (72.75, 3, 0), (74.75, 9, 12)):
+    e.line(m, x, m+0.25, y)
+# 79: carry the paired slide releases over the gap to the two new
+# heads.
+e.line(79.25, 0, 79.5, 0)
+e.line(79.25, 8, 79.5, 8)
 save(e, 179, 27)

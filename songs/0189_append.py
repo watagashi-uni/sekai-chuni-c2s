@@ -28,4 +28,12 @@ e.cut(31, 1)
 e.cut(31 + 1/48, 4)
 l.points[:0] = [(e.t(31), 0, 5, True), (e.t(31) + 8, 3, 5, False)]
 l.ex = True
+
+# 4-7: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x, y in ((4, 11, 8), (5, 0, 4), (6, 12, 8), (7, 0, 4)):
+    e.line(m, x, m+0.125, y)
+# 12: keep the right hand up from the flick to the next hold while the
+# left takes the intervening tap.
+e.line(12, 7, 12.125, 12)
 save(e, 189, 25)

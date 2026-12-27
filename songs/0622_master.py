@@ -132,4 +132,38 @@ for side, air in enumerate(('AUL', 'AUR')):
             x, w = pair[side]
         pts.append((t/384, x, w, i in (0, 8)))
     e.slide(*pts, ex=True, air=air)
+
+# 1 and 3: hold both slide releases through the rest. Only the side
+# with a new hit needs to land.
+for m, x, y in ((1.25, 1, None), (1.25, 11, 9), (3.25, 0, 4), (3.25, 9, None)):
+    e.line(m, x, m+0.25, y)
+# 22: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(22.25, 8, 22.5, 8)
+# 26: carry both slide releases to the left in parallel across the
+# rest.
+e.line(26.75, 0, 27, 0)
+e.line(26.75, 8, 27, 7)
+# 40: carry the left-hand flicks to the next taps while the right hand
+# takes the offbeats.
+for m in (40.25, 40.75):
+    e.line(m, 0, m+0.25, 0)
+# 57 and 59: sustain the flicks over the offbeats on the other side.
+# Land on the next hit for that hand.
+for m, x, y in ((57, 0, 3), (57.25, 9, 9), (57.625, 9, 9), (59.25, 9, 9), (59.625, 9, 9)):
+    e.line(m, x, m+0.25, y)
+# 85: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(85.875, 0, 86.125, 0)
+# 94: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(94, 0, 94.25, 4)
+
+# 10: take the wide gold accent beside the right tip with the
+# left hand. Follow its curve all the way to the left edge.
+e.handoff(10, 0, 13)
+
+# 99.1875: the right sweep reaches the wall, where the tap repeats
+# its exact four keys.
+e.kind(99.1875, 12, 'CHR')
 save(e, 622, 33)

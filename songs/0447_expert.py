@@ -49,4 +49,29 @@ for g in guides:
     way = 'L' if g.points[-1][1] < g.points[0][1] else 'R'
     for n in e.c.notes:
         if n.kind == 'FLK' and g.tick < n.tick <= g.last: n.flick = way
+
+# 8: hold both lifts up to the next chord.
+e.line(8.75, 0, 9, 0)
+e.line(8.75, 12, 9, 11)
+# 21 and 25: alternate the slide releases, starting on the left. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((21, 0, 0), (25, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 25, 26 and 27: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((25.875, 11, 8), (26.875, 0, 4), (27.875, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 37: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(37, 0, 37.25, 0)
+# 45: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(45, 8, 45.25, 11)
+# 65-70 and 86: sustain the flicks over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((65, 0, 0), (66, 11, 11), (69, 11, 11), (70, 0, 0), (86.75, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 84: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(84.25, 0, 84.5, 4)
 save(e, 447, 30)

@@ -31,4 +31,13 @@ e.line(58.25, 0, 58.5, 0)
 e.line(58.25, 11, 58.5, 8)
 e.line(66.5, 7, 66.875, 0)
 e.line(66.5, 12, 66.75, 11)
+
+# 11 and 12: carry the right-hand flicks to the next hits while the
+# left hand takes the offbeats.
+for m in (11.75, 12.25, 12.75):
+    e.line(m, 8, m+0.25, 12)
+# 33 and 37: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((33, 11, 8), (37, 0, 4)):
+    e.line(m, x, m+0.25, y)
 save(e, 289, 29)

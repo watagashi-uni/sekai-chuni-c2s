@@ -35,4 +35,21 @@ e.long(41.1406, 12).ex = True
 # 53.125-53.625: five taps in the middle, each wider, each flicked up 1/8 apart. The draft keeps only the
 # last AIR (one hand, by the side), but the two hands take them in turn, an AIR each 0.4 s: all five.
 for m, key in ((53.125, 8), (53.25, 8), (53.375, 8), (53.5, 8)): e.air(m, key)
+
+# 9: the gold grip sends one hand out on two traces while
+# the other lifts. Keep both steps of each brush.
+e.flick(9+9/64, 3, 'L')
+e.flick(9+25/64, 11, 'R')
+
+# 21 and 25: carry the centre flicks across the gaps to the next taps.
+for m in (21.75, 25.75):
+    e.line(m, 4, m+0.25, 7)
+# 33: hold both lifts up to the next chord.
+e.line(33, 0, 33.25, 0)
+e.line(33, 8, 33.25, 11)
+# 34: keep the right hand up from the slide release to the next slide
+# while the left follows the long note.
+e.line(34.375, 8, 34.75, 7)
+# 35: carry the right slide release straight up to the next slide.
+e.line(35.375, 12, 35.625, 11)
 save(e, 11, 30)

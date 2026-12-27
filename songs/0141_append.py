@@ -18,4 +18,11 @@ for key in (0, 4): e.long(42, key).ex = True
 # 62.125-62.375, 63.125-63.375: three slides crossing, each end flicked up 1/8 apart. The hand that
 # keeps the last slide also has the middle one's end (they run together on the same keys), so it
 # cannot lift there without letting go of the last: the middle end is a plain end (draft thin_airs()).
+
+# 55 and 56: sustain the flicks over the offbeats on the other side.
+# Land on the next hit for that hand.
+for m, x in ((55.25, 4), (55.5, 8), (56.75, 8)):
+    e.line(m, x, m+0.25, x)
+# 62: carry the right slide release straight up to the next slide.
+e.line(62.375, 13, 62.625, 12)
 save(e, 141, 29)

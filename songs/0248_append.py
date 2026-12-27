@@ -12,12 +12,22 @@ e.c.lines = [l for l in e.c.lines if l.points[0][0] != e.t(32.75)]
 e.swipe(60 + 17/64, 6, 'R')
 e.swipe(64 + 17/64, 10, 'L')
 
-# 76: the palms move in and back out after the crossing, then
-# repeat from two taps. Give the shared centre flick to the left
-# hand instead of holding only that side of the pattern.
-for m in (76, 76.25):
-    e.swipe(m + (1/32 if m == 76 else 0), 4, 'RRLL', head='FLK' if m == 76 else 'TAP')
+# 31.25: the right-hand brush goes left across the other strip.
+e.flow(31.25, 31.3125)
+
+# 75-76: both palms close and open. Leave the shared centre
+# flick to the left and clear its right edge by one key.
+for m in (75, 75.25, 76, 76.25):
+    tail = m == 76
+    e.swipe(m + (1/32 if tail else 0), 4, 'RRLL', head='FLK' if tail else 'TAP')
     e.place(m + 1/16, 6, 5, 5)
     e.note(m + 1/32, 10).flick = 'L'
     for i in (3, 4): e.note(m + i/32, 10 if i == 3 else 12).flick = 'R'
+
+# 32: carry the right flick outwards to the next slide.
+e.line(32.5, 9, 32.75, 11)
+# 36 and 40: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((36.75, 9, 7), (40.75, 1, 4)):
+    e.line(m, x, m+0.25, y)
 save(e, 248, 31)

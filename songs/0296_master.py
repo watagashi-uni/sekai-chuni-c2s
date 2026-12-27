@@ -13,9 +13,10 @@ for m, x, y in ((3.75, 0, 0), (10, 12, 7), (14, 0, 5),
 for m, left, right in ((31.375, 31.625, 31.625), (63.375, 63.6875, 63.625)):
     e.line(m, 0, left, 0)
     e.line(m, 8, right, 12)
-for m in (32, 40):
-    e.kind(m, 0, 'CHR')
-    e.line(m, 0, m+.25)
+e.line(32, 0, 32.25)
+# 40: the next phrase starts with a single centre hit.
+# Land on it before the offbeat on the right.
+e.line(40, 0, 40.25, 5)
 
 # 35 and 39: the first pickup after the slide is only 69 ms
 # from the moving tip. 38 has a true outside reattack.
@@ -31,4 +32,12 @@ e.kind(47.375, 8, 'CHR')
 e.long(48, 8).ex = True
 e.line(47.375, 8, 48, 8)
 e.line(55.375, 8, 55.625, 5)
+
+# 33: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(33.75, 11, 34.0625, 8)
+# 43 and 44: carry the left-hand flicks to the next taps while the
+# right hand takes the offbeats.
+for m, x, y in ((43.5, 0, 3), (44, 0, 4)):
+    e.line(m, x, m+0.1875, y)
 save(e, 296, 29)

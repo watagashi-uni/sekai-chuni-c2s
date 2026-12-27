@@ -25,4 +25,15 @@ e.air(50.5, 14)
 for key in (1, 14):
     e.line(51, key, 51.5)
 e.line(85, 8, 85.5)
+
+# 48, 51, 66, 67 and 85: keep both hands up from the lifts to the next
+# pair of hits.
+for m, x, y in ((48.25, 0, 0), (48.25, 12, 12), (51.75, 0, 0), (51.75, 9, 8), (66.625, 0, 3),
+                (66.625, 11, 8), (67.75, 0, 5), (67.75, 11, 8), (85.75, 0, 0), (85.75, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 64 and 65: keep both hands up from the lifts to the next pair of
+# hits.
+for m in (64.25, 64.75, 65.25):
+    e.line(m, 0, m+0.25, 0)
+    e.line(m, 9, m+0.25, 9)
 save(e, 281, 31)

@@ -40,4 +40,27 @@ e.line(50.3125, 0, 50.4375, 5)
 for m, x, m2, y in ((28.6875, 8, 29, 12), (29.25, 12, 29.5, 7), (29.75, 0, 30, 5),
                     (39.25, 0, 39.5, 0), (39.75, 11, 40, 11), (40.25, 0, 40.5, 0), (40.75, 11, 40.9375, 8)):
     e.line(m, x, m2, y)
+
+# 3 and 7: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((3.3125, 0, 4), (7.3125, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 8: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(8, 4, 8.3125, 5)
+# 13-16: keep both hands up from the lifts to the next pair of hits.
+for m, x, y in ((13.125, 0, 0), (13.125, 11, 5), (14.125, 0, 0), (14.125, 11, 11), (15.125, 0, 0),
+                (15.125, 11, 5), (16.125, 0, 0), (16.125, 11, 11)):
+    e.line(m, x, m+0.125, y)
+# 21 and 22: carry the paired slide releases over the gap to the two
+# new heads.
+for m in (21.5625, 22.0625):
+    e.line(m, 0, m+0.1875, 0)
+    e.line(m, 12, m+0.1875, 12)
+# 33: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(33.375, 11, 33.5625, 12)
+# 51: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(51.6875, 12, 51.875, 12)
 save(e, 455, 28)

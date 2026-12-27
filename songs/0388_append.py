@@ -46,4 +46,23 @@ e.long(218.75, 1).air = ''
 # it (a hand over its half). 224.5: the flick over the whole field comes while both hands hold:
 # out. 224.75, 225: the flicks on the ends of 0-12 and 0-8 come with a flick up beside them: that is the motion.
 e.cut(224.5, 8); e.cut(224.75, 4); e.cut(225, 4)
+
+# 157 and 159: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((157.75, 13), (159.25, 0)):
+    e.line(m, x, m+0.25, x)
+
+# 119.5: open out from the gold tap to the right edge. The second trace
+# there starts the return to the left just before the next hold.
+e.flicks(119.5625, 1/16, 'RRRLLLLL')
+
+# 120: the penultimate stroke crosses the new head on its way left.
+e.long(120, 5).ex = True
+# 169: both silent layers start on the held left strip, one a
+# tick later than the other. Group their heads on the step and
+# keep the offset oscillations and independent endings intact.
+for l in e.c.longs:
+    if e.t(169) <= l.tick <= e.t(169)+1 and l.points[0][1:3] == (0, 4):
+        l.points[0] = (e.t(169), 0, 4, True)
+        l.ex = True
 save(e, 388, 36)

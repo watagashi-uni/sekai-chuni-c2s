@@ -97,4 +97,18 @@ for m, x, y, w, way in ((65.125, 11, 5, 3, 'AUR'), (65.625, 1, 7, 4, 'AUL'),
     e.clear(m, m+.26, keys=(4, 16) if x == 11 else (0, 12))
     e.slide((m, x, w), (m+1/16, (x+y)//2, w), (m+1/8, y, w),
             (m+3/16, (x+y)//2, w), (m+.25, x, w), ex=True, air=way)
+
+# 27: keep the right hand up from the slide release to the next slide
+# while the left follows the long note.
+e.line(27, 8, 27.25, 12)
+# 36: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(36, 0, 36.1875, 4)
+# 37: keep the left hand up from the slide release to the next slide
+# while the right follows the long note.
+e.line(37.5, 0, 37.75, 0)
+# 47 and 51: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((47.5, 11, 8), (51.5, 0, 4)):
+    e.line(m, x, m+0.25, y)
 save(e, 625, 29)

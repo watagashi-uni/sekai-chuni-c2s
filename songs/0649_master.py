@@ -57,5 +57,30 @@ finish(e.source, e.c)
 # From the third stroke the preceding finger can brush the next head.
 for l in strokes[2:]: l.ex = True
 e.c.longs.extend(strokes)
+
+# 8: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(8+55/96, 0, 8.75, 0)
+# 17: keep the right hand up from the slide release to the next tap
+# while the left takes the two taps.
+e.line(17, 11, 17.375, 9)
+# 23 and 35: open out from the paired lifts to the next chord.
+for m in (23+67/96, 35+19/96):
+    e.line(m, 3, m+17/96, 0)
+    e.line(m, 8, m+17/96, 11)
+# 24 and 36: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((24.5, 11), (36, 0)):
+    e.line(m, x, m+31/96, x)
+# 28: hold both flicks up to the next chord.
+e.line(28, 0, 28.25, 0)
+e.line(28, 8, 28.25, 8)
+# 31: alternate the slide releases, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((31.125, 12, 9), (31.5, 0, 0)):
+    e.line(m, x, m+0.125, y)
+# 47: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(47.875, 12, 48, 8)
 guard(e.c)
 save_c2s(e.c.sort(), sys.argv[2], 649, level=30)

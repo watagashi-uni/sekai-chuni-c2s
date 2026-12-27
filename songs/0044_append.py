@@ -20,4 +20,18 @@ e.c.lines = [l for l in e.c.lines if l.points[0][0] != e.t(57.25)]
 e.cut(57.25, 0)
 e.cut(57.5, 6)
 e.slide((57.25, 0, 4), (57.5, 5, 4))
+
+# 6, 33 and 57: carry the left-hand flicks to the next hits while the
+# right hand takes the offbeats.
+for m, x, y in ((6.625, 1, 0), (33, 0, 0), (57.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 8: carry the right flick straight up to the next slide.
+e.line(8.5, 12, 8.6875, 12)
+# 12 and 56: carry the right-hand flicks to the next hits while the
+# left hand takes the offbeats.
+for m, x, y in ((12.5, 12, 12), (56.5, 11, 9)):
+    e.line(m, x, m+0.1875, y)
+# 26: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(26, 11, 26.25, 11)
 save(e, 44, 28)

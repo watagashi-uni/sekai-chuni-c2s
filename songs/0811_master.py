@@ -92,4 +92,28 @@ for l in e.c.longs:
         l.points[:1] = [(e.t(67.25), 0 if left else 12, 4, True),
                         (e.t(67.25)+3, 3 if left else 9, 4, False),
                         (e.t(67.25)+6, 5 if left else 8, 3, True)]
+
+# 4 and 5: alternate the flicks, starting on the right. Leave the long
+# notes to the opposite hand.
+for m, x in ((4.8125, 11), (5.8125, 0)):
+    e.line(m, x, m+0.1875, x)
+# 9, 13 and 44: carry the right flicks across the gaps to the next
+# hits.
+for m, x, y in ((9.25, 12, 8), (13.25, 12, 8), (44.375, 13, 13)):
+    e.line(m, x, m+0.25, y)
+# 21: bring both hands in from the outer flicks to the narrower chord.
+e.line(21.25, 0, 21.5, 3)
+e.line(21.25, 11, 21.5, 9)
+# 26, 52 and 53: carry the right-hand flicks to the next taps while the
+# left hand takes the offbeats.
+for m, x, y in ((26, 11, 11), (52.5, 11, 12), (53, 11, 12), (53.5, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 30: carry the left flick inwards to the next tap.
+e.line(30, 0, 30+5/24, 4)
+# 30: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(30.5, 11, 30+5/6, 8)
+# 45: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(45.875, 0, 46.125, 3)
 save(e, 811, 30)

@@ -19,4 +19,7 @@ e.air(52, 1, 'AUL')
 # original gold centre key. The left hand begins the next hold.
 e.kind(54, 7, 'CHR')
 e.line(54, 7, 55, 8)
+
+# 9: carry the left slide release straight up to the next tap.
+e.line(9, 0, 9.1875, 0)
 save(e, 51, 29)

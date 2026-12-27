@@ -31,4 +31,19 @@ e.air(115.25, 8, 'AUR')
 # between the repeated slides. Retain their swung reattacks.
 # 75: guard the full-width hit immediately after the shake.
 e.kind(75, 0, 'CHR')
+
+# 16, 20 and 24: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((16+2/3, 3, 4), (20+2/3, 8, 8), (24+2/3, 3, 4)):
+    e.line(m, x, m+0.25, y)
+# 44, 48 and 52: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((44+2/3, 0, 0), (48+2/3, 11, 12), (52+2/3, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 82: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(82.5, 0, 82+5/6, 4)
+# 114: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(114, 11, 114+1/3, 11)
 save(e, 346, 29)

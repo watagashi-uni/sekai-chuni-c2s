@@ -31,4 +31,20 @@ e.line(64.5, 0, 64.75, 0)
 for m, x, y in ((77.25, 7, 12), (77.75, 5, 0), (78.25, 5, 12), (78.75, 5, 0)):
     e.kind(m, x, 'CHR')
     e.line(m, x, m+.25, y)
+
+# 2 and 4: alternate the flicks, starting on the left. Leave the ground
+# notes to the opposite hand.
+for m, x, y in ((2+11/12, 0, 4), (4+11/12, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 7 and 8: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((7.25, 0, 4), (8.25, 8, 12), (8.75, 4, 0)):
+    e.line(m, x, m+0.25, y)
+# 21 and 22: alternate the flicks over the rests, starting on the left.
+for m, x, y in ((21.375, 0, 5), (22.375, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 51 and 52: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x in ((51, 0), (52.5, 12)):
+    e.line(m, x, m+0.25, x)
 save(e, 282, 29)

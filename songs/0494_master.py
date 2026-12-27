@@ -87,4 +87,24 @@ for m, x in ((90.5625, 1), (90.5625, 12)):
 # sweep across the other slide. Lift both hands out on the last pair.
 e.clear(97.75, 98.01)
 sweep(97.75, 98, 11, 5, ex=True, air='AUL')
+
+# 17 and 79: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((17.75, 0, 0), (79.25, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 26, 70 and 94: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((26, 12), (70, 0), (94, 11)):
+    e.line(m, x, m+0.25, x)
+# 47: alternate the slide releases over the rests, starting on the
+# right.
+for m, x in ((47, 12), (47.5, 0)):
+    e.line(m, x, m+0.25, x)
+# 75-81: sustain the slide releases over the long notes on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((75, 12, 10), (76.5, 11, 8), (77.75, 0, 0), (81, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 80: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(80, 0, 80.25, 0)
 save(e, 494, 31)

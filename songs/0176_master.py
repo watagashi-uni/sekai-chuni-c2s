@@ -14,4 +14,17 @@ e.air(76.5, 8, 'AIR')
 # group so the hands can alternate on the roll.
 for m in (92, 100):
     for i in range(3): e.air(m + i / 4, 8, '')
+
+# 18, 77 and 88: keep both hands up from the lifts to the next pair of
+# hits.
+for m, x, y in ((18.75, 0, 0), (18.75, 8, 7), (77.375, 0, 0), (77.375, 12, 12), (88.125, 0, 0),
+                (88.125, 8, 12), (88.75, 0, 4), (88.75, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 42: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(42.5, 0, 42.75, 0)
+# 66, 74 and 115: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((66.625, 12, 8), (74.625, 0, 4), (115, 4, 0)):
+    e.line(m, x, m+0.25, y)
 save(e, 176, 36)

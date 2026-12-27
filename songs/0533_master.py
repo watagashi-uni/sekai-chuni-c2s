@@ -32,4 +32,23 @@ for m, x, b, y in ((52, 7, 52.25, 3), (52, 12, 52.375, 5),
 
 # 64: the right hand can lift twice beside the left tap.
 e.air(64.6875, 11, 'AUR')
+
+# 6 and 7: alternate the slide releases, starting on the right. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((6.75, 11, 11), (7.75, 0, 1)):
+    e.line(m, x, m+0.25, y)
+# 8: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(8.25, 1, 8.5625, 4)
+# 8 and 65: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((8.75, 11, 11), (65.5, 11, 7), (65.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 25 and 33: carry the right-hand slide releases to the next hits while
+# the left hand takes the ground notes.
+for m in (25.5, 33.5):
+    e.line(m, 11, m+0.5, 11)
+# 40 and 65: bring each raised hand back on its next tap after the gap.
+for m, x, y in ((40, 4, 0), (40.25, 7, 11), (65, 11, 7), (65.25, 0, 4)):
+    e.line(m, x, m+0.1875, y)
 save(e, 533, 29)

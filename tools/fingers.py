@@ -330,6 +330,22 @@ def trills(chart, sec):
     return out
 
 
+def staggered_releases(chart):
+    """Two hands can lift a few ticks apart. When a second strip
+    releases into its own AIR line beside the first, keep the lift
+    on the hand that held that strip (怪獣になりたい APPEND m13)."""
+    lines = [l for l in chart.lines if l.target in ('HLD', 'SLD')]
+    out = set()
+    for l in lines:
+        t, x, w = l.points[0][:3]
+        for other in lines:
+            u, a, v = other.points[0][:3]
+            if u < t < other.points[-1][0] and (x+w <= a or a+v <= x):
+                out.add((t, x, x+w))
+                break
+    return out
+
+
 class Comfort:
     """The soft costs of hands.play(). For each hand it remembers: x (the middle of the
     hand), hits (its last three times: when, (a, b), FLK or not, each key), up (when it last went up),
@@ -345,6 +361,7 @@ class Comfort:
         self.asked = None
         self.saved, self.first, self.next = {}, saved or {}, 0
         self.links, self.circles, self.flung, self.posts = motion or motions(chart)
+        self.separate = staggered_releases(chart)
         self.rising = {}   # AIR lines by the tick they start at: a, b, when they end
         for l in chart.lines:
             t, c, w = l.points[0][:3]
@@ -493,7 +510,7 @@ class Comfort:
                 rose = [(st[0], st[1]) for st in mine] + [self.keys(i, t) for i in held if self.longs[i].last <= t]
                 for a, b, until in lines:
                     if not any(p < b and a < q for p, q in rose): continue
-                    if above: along = max(along, until)
+                    if above and ((t, a, b) not in self.separate or hand.holds): along = max(along, until)
                     else: line, up = max(line, until), s
             flicks = any(st[2] in UP for st in mine)
             if flicks and above: pass
@@ -909,6 +926,7 @@ def perform(chart):
     for i, l in enumerate(chart.longs):
         if l.kind != 'GUIDE': starts.setdefault(l.tick, []).append(i); ends.setdefault(l.last, []).append(i)
     for l in chart.lines: rising.setdefault(l.points[0][0], []).append((*l.points[0][1:3], seconds(l.points[-1][0])))
+    separate = staggered_releases(chart)
     keeps, aloft = [-9.0, -9.0], [False, False]   # by hand: until when it is up on an AIR line
     touches, lifts, longs = [], [], {}
     struck = {}   # (seconds, a, b): the hand
@@ -941,17 +959,19 @@ def perform(chart):
         # line; the other one if it is up on a line already, or this one holds a long note on.
         below = [(x.cell, x.cell + x.width, x.hand, x.air) for x in touches[first:] if not x.held]
         below += [(c, c + w, longs[i].held[-1][1], longs[i].air) for i in ends.get(t, []) for c, w in [chart.longs[i].at(t)]]
-        rise = {}
+        rise, releases = {}, set()
         for a, b, side, up in below:
             ends_at = [until for c, w, until in rising.get(t, []) if a < c + w and c < b]
             if up in UP or ends_at: rise[side] = max([rise.get(side, -9.0), *ends_at])
+            if (t, a, b) in separate: releases.add(side)
         s = seconds(t)
         for side in (0, 1):
             down = any(x[3] in ('strike', 'press') for x in new[side])
             if down and keeps[side] <= s: keeps[side] = -9.0
             aloft[side] = not down and keeps[side] > s - ALOFT
         for side in sorted(rise):
-            who = 1 - side if aloft[1 - side] or hands[side].holds and hands[side].air <= s else side
+            occupied = hands[side].holds and hands[side].air <= s
+            who = 1 - side if occupied or aloft[1 - side] and side not in releases else side
             keeps[who] = max(keeps[who], rise[side])
             if (t, who) not in lifts[-2:]: lifts.append((t, who))
     for side in (0, 1):

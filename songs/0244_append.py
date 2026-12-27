@@ -31,4 +31,20 @@ e.cut(33, 8); e.long(33, 8).ex = True
 # heads starting on it at 35-36.75 and the black strokes of PJSK's crossing decorations are PJSK's
 # own (check.py's notes on a long note): whichever hand strikes, the other keeps holding.
 # 37.25-39.75: traces flicked up on the slide the left hand holds: it cannot lift, so it rubs (FLKs).
+
+# 5 and 6: alternate the flicks, starting on the right. Leave the long
+# notes to the opposite hand.
+for m, x, y in ((5+23/24, 12, 9), (6+23/24, 0, 4)):
+    e.line(m, x, m+1/6, y)
+# 24, 41 and 42: hold both lifts through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((24.5, 0, None), (24.5, 11, 8), (41, 0, None), (41, 11, 8), (42.75, 0, 3),
+                (42.75, 8, None)):
+    e.line(m, x, m+0.125, y)
+# 25: hold both lifts up to the next chord.
+e.line(25.5, 0, 25.75, 0)
+e.line(25.5, 11, 25.75, 11)
+# 52: open out from the paired slide releases to the next chord.
+e.line(52.75, 4, 52.875, 0)
+e.line(52.75, 8, 52.875, 12)
 save(e, 244, 29)

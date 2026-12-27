@@ -17,4 +17,18 @@ for k in (2, 14):
 # m15: the single gold up has the same break as the double
 # at m63. Match its length, leaving half a bar to return.
 e.line(15, 7, 16)
+
+# 28: the paired lifts lead to a single wide hit. Keep both hands up to
+# that beat.
+e.line(28.5, 0, 29)
+e.line(28.5, 12, 29, 12)
+# 37 and 38: alternate the flicks, starting on the left. Leave the long
+# notes to the opposite hand.
+for m, x in ((37, 0), (38, 11)):
+    e.line(m, x, m+0.25, x)
+# 49-61: hold both slide releases up to the next chord.
+for m, x, y in ((49.5, 5, 0), (49.5, 12, 7), (51.5, 5, 0), (51.5, 12, 12), (53.5, 4, 5),
+                (53.5, 12, 12), (55.5, 4, 0), (55.5, 12, 12), (57.5, 4, 4), (57.5, 11, 12),
+                (59.5, 4, 0), (59.5, 11, 8), (61.5, 4, 0), (61.5, 8, 8)):
+    e.line(m, x, m+0.25, y)
 save(e, 160, 31)

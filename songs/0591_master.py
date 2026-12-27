@@ -61,4 +61,22 @@ for m, x in ((86, 0), (87, 4), (88, 8), (89, 12)):
 for g in e.source.longs:
     if g.kind == 'GUIDE' and g.tick == e.t(104+11/12):
         e.c.crushes.extend(trail(g))
+
+# 20: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(20.25, 4, 20+7/12, 4)
+# 42 and 79: hold both flicks through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((42+5/12, 4, None), (42+5/12, 8, 8), (79+5/12, 4, 4), (79+5/12, 8, None)):
+    e.line(m, x, m+0.25, y)
+# 45: keep the right hand up from the flick to the next slide while the
+# left takes the intervening tap.
+e.line(45.75, 7, 46, 11)
+# 49 and 50: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((49.75, 11), (50.75, 0)):
+    e.line(m, x, m+0.25, x)
+# 72: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(72, 11, 72.5, 8)
 save(e, 591, 29)

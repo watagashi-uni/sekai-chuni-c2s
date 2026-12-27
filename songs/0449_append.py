@@ -32,12 +32,17 @@ e.long(27.78125, 0).ex = True
 # the last pair before an empty bar
 for k, a in ((1, 'AUL'), (14, 'AUR')): e.kind(33.25, k, 'CHR'); e.air(33.25, k, a)
 e.burst(33.25)
-# m38/39: the same zigzag as m34-37, without the guide.
-# Set the gold pickup before attaching the AIR line to it.
-for a, k, k2, k3, k4 in ((38, 2, 8, 0, 5), (39, 12, 6, 14, 9)):
-    e.kind(a+96/384, k, 'CHR')
-    e.line(a+96/384, k, a+264/384, k4, via=[(a+144/384, k2, 2, 5), (a+216/384, k3, 2, 5)])
-    e.clear(a+100/384, a+260/384, ('TAP', 'CHR'), (0, 12) if a == 38 else (4, 16))
+# 34-39: the narrow gold traces zigzag beside the expanding
+# slide at 76 ms a step. Keep both hands down through the two
+# turns. The matching figure at 38-39 has no guide. Leave the
+# other hand's edge taps at the half measures intact.
+e.c.lines = [l for l in e.c.lines if not e.t(34) <= l.points[0][0] < e.t(38)]
+for m in (34.25, 35.25, 36.25, 37.125, 38.25, 39.25):
+    xs = (6, 9, 12, 9, 6) if m == 37.125 else (2, 5, 8, 5, 2, 0, 2, 5)
+    if int(m) in (35, 39):
+        xs = tuple(14-x for x in xs)
+    e.clear(m, m+len(xs)/16, ('TAP', 'CHR'), (0, 12) if xs[0] == 2 else (4, 16))
+    e.glide(2, *((m+i/16, x) for i, x in enumerate(xs)), ex=True)
 # 40.375: a flick along a slide that runs into the long one held: a swipe, no lift
 for t, k, k2, f in ((144, 3, 5, 7), (240, 1, 4, 6), (336, 0, 3, 4)):
     for key in (k, k2): e.air(40+t/384, key, '')
@@ -45,10 +50,13 @@ for t, k, k2, f in ((144, 3, 5, 7), (240, 1, 4, 6), (336, 0, 3, 4)):
 l = e.long(40, 14); l.points[-1] = (e.t(41.75), *l.points[-1][1:]); l.air = 'AIR'
 # 41.3: narrow keys that creep across at a key in 0.06 s: the hand slides with them
 e.clear(41.3, 41.8, keys=(5, 16)); e.slide((41.3125, 5, 2), (41.5, 9, 2), (41.75, 14, 2), ex=True)
-# a guide with a trace on its corner, the other hand holds
-e.line(43.5, 1, 43.875, 1, via=[(43.6875, 6, 2, 5, True)]); e.cut(43.6875, 6)
-# the slides end: up, down on 70
-e.line(69.25, 7, 70, 6)
+# 43.5: the stair reaches a trace, then goes out and back on
+# the floor. Keep the two right holds through the whole turn.
+for m, x in ((43.5, 0), (43.6875, 6), (43.875, 0)):
+    e.cut(m, x)
+e.slide((43.5, 0, 2), (43.6875, 6, 2), (43.875, 0, 2), ex=True)
+# 69.25: five unjudged tips meet before the speed jump. Only
+# the two outlines run through the gap. Both hands return at 70.
 # 70: every hit is a pair: one hand goes round, the other stays on the middle. Critical traces: ExTAPs.
 for n in e.c.notes:
     if e.t(70) <= n.tick < e.t(71.5) and n.kind == 'TAP' and 6 <= n.cell + n.width/2 < 10: n.kind = 'CHR'
@@ -102,4 +110,16 @@ e.split(123, 1); e.air(123, 1, 'AUL'); e.burst(123)
 n = e.note(126.875, 1, ('FLK',)); n.kind, n.flick = 'CHR', ''; n.width = 5
 e.c.notes = [x for x in e.c.notes if x is n or not (x.tick == n.tick and x.cell<6)]
 e.line(126.875, 1, 128); e.line(126.875, 14, 128)
+
+# 86: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(86, 0, 86.25, 1)
+
+# 119.75-120.125: the two singles between chords both stay on the
+# right. The left can lift on all three outer accents, 227 ms apart.
+for m in (119.75, 119.9375):
+    e.air(m, 0, 'AUL')
+# 41.75: the narrow right sweep finishes on a directional trace. Lift
+# it outwards as the left strips release together.
+e.air(41.75, 14, 'AUR')
 save(e, 449, 37)

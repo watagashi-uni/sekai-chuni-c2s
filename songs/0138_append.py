@@ -23,4 +23,18 @@ e.cut(1.75, 7)
 # widths of the full-field strip at 78.
 # 72.375-72.875, 76.375-76.875: traces six ticks after the taps fan
 # out on both sides. Keep both outward FLKs even after a single tap.
+
+# 2 and 5: hold both lifts up to the next chord.
+for m in (2, 5.75):
+    e.line(m, 0, m+0.25, 0)
+    e.line(m, 11, m+0.25, 11)
+# 18: keep the right hand up from the flick to the next hold while the
+# left takes the intervening tap.
+e.line(18, 8, 18.25, 7)
+# 19: carry the right flick outwards to the next tap.
+e.line(19.875, 8, 20.125, 12)
+# 23: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(23.875, 0, 24.125)
+e.line(23.875, 8, 24.125, 12)
 save(e, 138, 28)

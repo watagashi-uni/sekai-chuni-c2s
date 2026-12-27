@@ -117,4 +117,31 @@ e.glide(2, *[(83.5 + i/8, x) for i, x in (
     (0, 7), (4, 7), (5, 8), (6, 9), (7, 8), (8, 7), (12, 7),
     (13, 5), (14, 4), (15, 5), (16, 7), (20, 7), (21, 8),
     (22, 9), (23, 8), (24, 7), (28, 7))], ex=True, air='AIR')
+
+# 21, 31, 32, 39 and 40: sustain the flicks over the long notes on the
+# other side. Land on the next tap for that hand.
+for m, x, y in ((21, 8, 11), (31, 11, 11), (32, 0, 0), (39, 0, 0), (40, 11, 11)):
+    e.line(m, x, m+0.25, y)
+# 28 and 36: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x in ((28, 11), (36, 0)):
+    e.line(m, x, m+0.25, x)
+# 29, 37 and 68: hold both lifts through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((29, 0, 0), (29, 8, None), (37, 0, None), (37, 11, 11), (68, 0, None), (68, 8, 8)):
+    e.line(m, x, m+0.25, y)
+# 30 and 38: hold both flicks up to the next chord.
+for m, x, y in ((30, 0, 0), (30, 11, 11), (38, 0, 0), (38, 8, 11)):
+    e.line(m, x, m+0.25, y)
+# 31 and 39: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x in ((31.5, 0), (39.5, 11)):
+    e.line(m, x, m+0.25, x)
+# 32, 40 and 54: alternate the slide releases, starting on the right.
+# Leave the offbeats to the opposite hand.
+for m, x, y in ((32.5, 11, 11), (40.5, 0, 0), (54.75, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 43: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(43, 9, 43.5, 11)
 save(e, 802, 30)

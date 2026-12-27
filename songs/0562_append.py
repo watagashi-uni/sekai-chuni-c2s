@@ -41,4 +41,13 @@ for m, m2, cell in ((60, 62, 12), (62, 64, 0), (64, 66, 12), (66, 67.875, 0)):
 e.c.lines = []
 e.drop(92.25, 8); e.c.notes.remove(e.note(92.5, 8, ('FLK',)))
 e.slide(*((92.25 + t, 7, 2) for t in (0, 1/16, 1/8, 1/4)))
+
+# 23: carry the right flick inwards to the next tap.
+e.line(23.125, 13, 23.375, 8)
+# 60: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(60.875, 3, 61.125, 0)
+# 74: bring both hands in from the outer flicks to the narrower chord.
+e.line(74.25, 0, 74.5, 4)
+e.line(74.25, 8, 74.5, 8)
 save(e, 562, 33)

@@ -69,4 +69,31 @@ for arm in e.c.longs:
         x, w = (5 if arm.points[1][1] < 5 else 8), 3
     arm.points[:1] = [(arm.tick, x, w, True), (arm.tick+2, *arm.at(arm.tick+2), False)]
     arm.ex = True
+
+# 18 and 66: hold both lifts through the rest. Only the side with a new
+# hit needs to land.
+for m, x, y in ((18.25, 0, None), (18.25, 9, 8), (66.25, 0, 0), (66.25, 8, None)):
+    e.line(m, x, m+0.25, y)
+# 21, 25, 45 and 71: alternate the slide releases, starting on the
+# right. Leave the long notes to the opposite hand.
+for m, x, y in ((21, 12, 12), (25, 0, 0), (45, 12, 12), (71.25, 4, 0)):
+    e.line(m, x, m+0.25, y)
+# 43-46: sustain the flicks over the long notes on the other side. Land
+# on the next hit for that hand.
+for m, x, y in ((43, 0, 5), (44, 11, 12), (45.5, 0, 0), (46, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 43: hold both slide releases up to the next chord.
+e.line(43.5, 0, 43.75, 0)
+e.line(43.5, 11, 43.75, 11)
+# 59 and 63: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((59.75, 0, 3), (63.75, 11, 8)):
+    e.line(m, x, m+0.375, y)
+# 67-75: sustain the flicks over the long notes on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((67, 13, 12), (69, 13, 12), (73, 0, 0), (75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 72: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(72.25, 12, 72.5, 12)
 save(e, 489, 29)

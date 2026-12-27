@@ -27,4 +27,26 @@ for m, x, end, y in ((63, 0, 63.75, 0), (63, 11, 63.75, 7),
 
 # m67: the entire scroll jump is on the expanding slide.
 # m71/75/79: the wide traces are already visible relays.
+
+# 14-20: sustain the flicks over the offbeats on the other side. Land
+# on the next tap for that hand.
+for m, x, y in ((14.375, 0, 4), (17.375, 0, 4), (18.125, 0, 4), (19.375, 12, 8), (20.125, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 29: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(29.375, 12, 29.625, 8)
+# 37: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(37.375, 0, 37.625, 4)
+# 51 and 59: hold both flicks through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((51, 0, None), (51, 8, 11), (59, 0, 0), (59, 8, None)):
+    e.line(m, x, m+0.25, y)
+# 72 and 76: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((72.25, 9, 9), (76.25, 1, 3)):
+    e.line(m, x, m+0.25, y)
+# 85: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(85, 8, 85.25, 8)
 save(e, 512, 30)

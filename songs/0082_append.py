@@ -41,4 +41,26 @@ assert e.clear(40.75, 40.76) == 2
 e.add('CHR', 40.75, 4, 8, air='AIR')
 # 41.875: three holds and a fourth head are in reach with two
 # fingers per side. Keep the separate starts and releases.
+
+# 13, 15, 45 and 55: hold both flicks through the rest. Only the side
+# with a new hit needs to land.
+for m, x, y in ((13.75, 1, None), (13.75, 8, 12), (15.75, 0, None), (15.75, 8, 12), (45.75, 0, None),
+                (45.75, 8, 13), (55.75, 0, None), (55.75, 8, 13)):
+    e.line(m, x, m+0.25, y)
+# 24: alternate the flicks, starting on the left. Leave the offbeats to
+# the opposite hand.
+for m, x, y in ((24, 0, 4), (24.25, 11, 8)):
+    e.line(m, x, m+0.1875, y)
+# 39, 51 and 52: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((39.25, 4, 1), (51, 0, 0), (52, 9, 9)):
+    e.line(m, x, m+0.25, y)
+# 51, 52 and 53: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x in ((51.5, 0), (52.5, 9), (53, 0), (53.5, 9)):
+    e.line(m, x, m+0.25, x)
+# 54: carry the left-hand flicks to the next taps while the right hand
+# takes the long notes.
+for m in (54, 54.5):
+    e.line(m, 0, m+0.25, 0)
 save(e, 82, 27)

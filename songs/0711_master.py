@@ -111,4 +111,21 @@ e.drop(124.875, 1)
 e.drop(124.9375, 7)
 e.slide((124.875, 0, 9), (124.9375 - 2/384, 0, 9, False),
         (124.9375, 0, 16), (125.375, 0, 16))
+
+# 22: alternate the flicks, starting on the right. Leave the offbeats
+# to the opposite hand.
+for m, x, y in ((22.375, 11, 8), (22.625, 0, 3)):
+    e.line(m, x, m+0.25, y)
+# 23, 91 and 92: alternate the slide releases, starting on the right.
+# Leave the offbeats to the opposite hand.
+for m, x, y in ((23.625, 11, 8), (91.625, 0, 3), (92.625, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 43 and 94: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((43.875, 11), (94, 0)):
+    e.line(m, x, m+0.25, x)
+# 102: carry the right hold release straight up to the next tap.
+e.line(102.25, 11, 102.5, 11)
+# 102: carry the right flick straight up to the next slide.
+e.line(102.875, 8, 103.125, 8)
 save(e, 711, 31)

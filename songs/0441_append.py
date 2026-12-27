@@ -24,4 +24,8 @@ for m in (18.75, 47.25):
 # two hands resting on either half cover it.
 # 57.7083-58.125, 59.7083-60: a critical trace pair in the middle a 1/24 before each side key: short
 # ExTAP HOLDs (draft); the guides from the side keys to them only lead the hand: not drawn (draft).
+
+# 57 and 59: alternate the flicks over the rests, starting on the left.
+for m, x in ((57.5, 0), (59.5, 12)):
+    e.line(m, x, m+0.125, x)
 save(e, 441, 29)

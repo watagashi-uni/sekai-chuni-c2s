@@ -15,4 +15,10 @@ for m, keys in ((60, (2,)), (60.5, (13,)), (62, (13,)), (62.5, (2,)), (64, (2,))
 e.air(88.5, 8, 'AIR')
 # 100.125-102: four holds released right to left, then a burst of traces over 0-12 within 0.02 s:
 # one FLK left (draft), going on the way the releases went.
+
+# 2: sustain the central flick over the rest and land on the tap.
+e.line(2.75, 5, 3, 4)
+# 35: hold both slide releases up to the next chord.
+e.line(35.75, 4, 36, 4)
+e.line(35.75, 12, 36, 12)
 save(e, 99, 30)

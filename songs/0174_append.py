@@ -35,4 +35,19 @@ e.cut(72.25, 9)
 l = e.long(72.125, 4, end=True)
 l.points.extend([(e.t(72.1875), 5, 7, False), (e.t(72.25), 8, 8, True)])
 l.air = 'AUR'
+
+# 8, 9 and 34: hold both lifts up to the next chord.
+for m, x, y in ((8, 3, 4), (8, 8, 8), (9, 3, 4), (9, 8, 8), (34, 0, 5), (34, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 12, 20 and 23: sustain the flicks over the offbeats on the other
+# side. Land on the next hit for that hand.
+for m, x, y in ((12, 3, 0), (20, 8, 11), (23.25, 11, 12)):
+    e.line(m, x, m+0.25, y)
+# 15 and 23: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((15, 11, 8), (23, 0, 4)):
+    e.line(m, x, m+0.1875, y)
+# 39: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(39.5, 12, 39.75, 9)
 save(e, 174, 26)

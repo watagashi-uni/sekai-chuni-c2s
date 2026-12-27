@@ -88,4 +88,19 @@ e.slide((58.5, 12, 4), (58+7/12, 9, 4), (58+2/3, 7, 4), (58.75, 4, 4), ex=True)
 for m, x, y in ((17.5, 0, 0), (18.5, 11, 12), (43.5, 5, 5), (44.5, 7, 7),
                 (22.75, 0, 0), (31, 0, 5), (31, 8, 12), (48.75, 8, 12), (56.75, 0, 0)):
     e.line(m, x, m+.25, y)
+
+# 17, 43 and 44: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((17, 11, 12), (43, 0, 0), (44, 9, 12)):
+    e.line(m, x, m+0.125, y)
+# 21: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(21.5, 11, 21.75, 11)
+# 25 and 52: hold both lifts through the rest. Only the side with a new
+# hit needs to land.
+for m, x, y in ((25, 0, 5), (25, 11, None), (52, 0, None), (52, 12, 8)):
+    e.line(m, x, m+0.125, y)
+# 48: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(48, 0, 48.1875, 0)
 save(e, 527, 28)

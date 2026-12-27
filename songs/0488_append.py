@@ -7,11 +7,8 @@ e = start()
 # 91, 107: one big flick and an empty half bar
 for m in (91.25, 107.75): e.split(m, 1); e.air(m, 12, 'AUR')
 e.burst(91.25)
-# the end: the last hand goes up along the guide
-last = max(e.c.longs, key=lambda l:(l.last, l.points[-1][1]))
-t, cell, w = last.points[-1][:3]
-last.air = ''
-e.c.lines.append(Line(last.kind, [(t, cell, w, 5.0, False), (e.t(132.5), 14, 2, 7.0, True)]))
+# 127-132: all five releases are plain. Let the five gold
+# guides converge on their own through the long empty ending.
 # 26-28 (playtest 26.838): PJSK holds four slides that end one after another at 27, 27.25, 27.5
 # and 27.75, while a long note with no head goes on from the first and widens over each end in
 # turn. Written out, that widening slide begins with a head at 27 and each step to a new width
@@ -27,4 +24,21 @@ first.air = widening.air
 # 86.5: a genuine gold tap starts the fan of traces. Separate
 # the unjudged tip from that tap so the new strike is visible.
 e.restrike(86.5, 7)
+
+# 69-70: each outside tap moves two keys onto a trace head in
+# 37 ms. Keep contact while the other hand flicks away.
+for m, x, y, z in ((69.75, 9, 8, 7), (70.75, 1, 3, 4)):
+    e.carry(m, x, (m+1/64, y, 5), (m+1/32, z, 5))
+# 85.375: three keys of travel alongside the curve. Keep the
+# two original trace beats as a short slide before the next hit.
+e.carry(85.375, 1, (85.4375, 3, 2), (85.5, 4, 3))
+
+# 20 and 28: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((20.875, 11, 13), (28.875, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 59: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(59.75, 0, 60)
+e.line(59.75, 13, 60, 13)
 save(e, 488, 37)

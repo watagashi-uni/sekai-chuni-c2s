@@ -83,4 +83,24 @@ e.plates(*((n.tick/384, *span(n.cell, n.width), 5) for n in ups[1:]))
 for key in (2, 13):
     e.cut(85, key)
     e.long(85, key).ex = True
+
+# 13: hold both flicks up to the next chord.
+e.line(13, 0, 13.375, 0)
+e.line(13, 8, 13.375, 11)
+# 14: carry the right slide release inwards to the next tap.
+e.line(14, 11, 14.25, 8)
+# 34, 44 and 46: hold both lifts up to the next chord.
+for m, x, y in ((34, 0, 5), (34, 8, 12), (44, 0, 0), (44, 11, 7), (46, 0, 0), (46, 11, 7)):
+    e.line(m, x, m+0.25, y)
+# 49, 62 and 64: hold both lifts through the rest. Only the side with a
+# new hit needs to land.
+for m, x, y in ((49.5, 0, None), (49.5, 8, 11), (62, 0, None), (62, 8, 12), (64, 0, 0), (64, 8, None)):
+    e.line(m, x, m+0.25, y)
+# 61: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(61.5, 12, 61.75, 11)
+
+# 30 and 31: each outgoing run brushes the inside of the following
+# up. Keep both lifted hits level on the two sides.
+for m, x in ((30.25, 3), (31.25, 5)): e.kind(m, x, 'CHR')
 save(e, 745, 33)

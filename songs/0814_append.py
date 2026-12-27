@@ -70,4 +70,31 @@ a, b = e.long(91.25, 13, end=True), e.long(91.5, 2, end=True)
 a.points[0] = (T(90), 8, 3, True); b.points[0] = (T(90), 5, 3, True)
 for l in (a, b): l.ex = True
 e.cut(91.25, 13); e.cut(91.5, 2)
+
+# 33.46875: the last tap of the stair has the same one-step
+# trace as its neighbours. Hold it for six ticks before the
+# wide pickup. The second pass at 73.75 is a new right swipe
+# even though a decorative guide comes back from the right.
+e.cut(33+30/64, 12)
+e.cut(33+31/64, 12)
+e.hold(33+30/64, 33+31/64, 12, 4, ex=True)
+
+# 39: hold both slide releases up to the next chord.
+e.line(39, 0, 39.25, 4)
+e.line(39, 8, 39.25, 8)
+# 73: keep the right hand up from the slide release to the next tap
+# while the left takes the intervening tap.
+e.line(73, 11, 73.25, 8)
+# 100: sustain the central flick over the rest and land on the tap.
+e.line(100, 0, 100.25, 1)
+
+# 39.25-40.75: the singles are all in the opposite hand. The right
+# flicks three times on the paired hits. Then the left takes all four,
+# 239 ms apart.
+for m, x, way in ((39.25, 8, 'AUL'), (39.5, 8, 'AUR'), (40, 0, 'AUL'), (40.25, 0, 'AUR'), (40.5, 0, 'AUL')):
+    e.air(m, x, way)
+# 74.25 and 78.25: the left holds both sliding fingers. Flick the right
+# up and return it to the outside strip as the left pair lifts.
+for m in (74.25, 78.25):
+    e.air(m, 11)
 save(e, 814, 37)

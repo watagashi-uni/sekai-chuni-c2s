@@ -115,4 +115,28 @@ for i in range(14):
     e.slide((m, tap.cell, tap.width),
             *((n.tick/384, *span(n.cell, n.width), n == ns[-1]) for n in ns),
             ex=tap.kind == 'CHR', air=tap.air)
+
+# 23: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(23.875, 3, 24.125, 5)
+# 28: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(28.875, 0, 29.25, 0)
+# 39: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(39.75, 11, 39+23/24, 11)
+# 56: keep the left hand up from the slide release to the next slide
+# while the right follows the long note.
+e.line(56.5, 0, 56.75, 0)
+# 71: open out from the paired slide releases to the next chord.
+e.line(71.75, 3, 72, 1)
+e.line(71.75, 9, 72, 12)
+
+# 43.375: left takes the new broad taper off the right tip.
+# Leave the right hand clear for the next two-key tap.
+e.handoff(43.375, 0, 13)
+
+# 59: the brush just before the bar line crosses the middle of the
+# next strike. Leave the beat before 60 distinct.
+e.kind(59 + 23/24, 5, 'CHR')
 save(e, 590, 32)

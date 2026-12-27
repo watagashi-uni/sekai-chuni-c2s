@@ -59,4 +59,26 @@ for m in (71.125, 71.875, 72.625, 73.375, 74.1875):
 
 # m90.375. Keep the widening end of the last slide through the
 # scroll jump. Its end does not call for an extra lift.
+
+# 0 and 5: alternate the flicks over the rests, starting on the right.
+for m, x, y in ((0.5, 9, 11), (5.5, 4, 5)):
+    e.line(m, x, m+0.25, y)
+# 2 and 10: alternate the hold releases, starting on the right. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((2.375, 11, 13), (10.375, 0, 0)):
+    e.line(m, x, m+0.625, y)
+# 8 and 13: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((8.75, 3, 1), (13.125, 12, 8)):
+    e.line(m, x, m+0.25, y)
+# 18: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(18.5, 4, 18.75, 0)
+# 66: both hands rise on the chord. Land the right on the tap and let
+# the left finish in the air.
+e.line(66.5, 0, 66.75)
+e.line(66.5, 8, 66.75, 11)
+# 87: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(87.375, 1, 87.75, 4)
 save(e, 451, 32)

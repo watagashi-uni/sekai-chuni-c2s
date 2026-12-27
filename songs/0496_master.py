@@ -70,4 +70,30 @@ e.bounce(56.5, 3, 56.75)
 for m, x, way in ((65, 4, 'L'), (66, 10, 'R'), (67, 10, 'R'), (68, 4, 'L')):
     n = e.note(m + 33/64, x)
     n.kind, n.flick = 'FLK', way
+
+# 25 and 26: alternate the flicks, starting on the right. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((25.25, 11, 7), (26.25, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 28: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(28, 11, 28.25, 11)
+# 28: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(28.25, 0, 28.5, 0)
+# 35, 37 and 38: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((35, 9, 8), (35.5, 11, 11), (37.5, 0, 0), (38.25, 12, 12)):
+    e.line(m, x, m+0.25, y)
+# 37 and 87: carry the left-hand flicks to the next taps while the
+# right hand takes the long notes.
+for m in (37, 87.5):
+    e.line(m, 0, m+0.25, 0)
+# 55 and 65: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((55.5, 12), (65, 0)):
+    e.line(m, x, m+0.25, x)
+# 79: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(79.25, 0, 79.5, 0)
 save(e, 496, 31)

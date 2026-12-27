@@ -42,4 +42,26 @@ for m, k in ((78.5, 13), (79.5, 7), (80.5, 2), (81.5, 7)):
 
 # m83 and 85. The short diagonals and the returning curves
 # already pass through each trace. Keep the opposite attacks.
+
+# 2 and 4: hold both flicks up to the next chord.
+for m, x, y in ((2.75, 0, 0), (2.75, 11, 11), (4.75, 0, 0), (4.75, 11, 7)):
+    e.line(m, x, m+0.25, y)
+# 12: carry the right flick inwards to the next tap.
+e.line(12.375, 11, 12.75, 8)
+# 13, 21, 50, 66, 68 and 75: hold both flicks through the rest. Only
+# the side with a new hit needs to land.
+for m, x, y in ((13, 0, None), (13, 12, 12), (21, 0, 0), (21, 12, None), (50.5, 0, 0),
+                (50.5, 12, None), (66, 0, 4), (66, 12, None), (68, 0, None), (68, 12, 8),
+                (75.625, 0, 4), (75.625, 8, None)):
+    e.line(m, x, m+0.25, y)
+# 16: keep the left hand up from the flick to the next tap while the
+# right takes the two taps.
+e.line(16.375, 0, 16.875, 4)
+# 38: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(38.625, 8, 39, 8)
+# 40 and 48: alternate the flicks, starting on the left. Leave the
+# offbeats to the opposite hand.
+for m, x, y in ((40.625, 0, 0), (48.625, 8, 12)):
+    e.line(m, x, m+0.375, y)
 save(e, 406, 31)

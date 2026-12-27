@@ -20,4 +20,12 @@ e.kind(25.5, 13, 'CHR')
 e.line(25.5, 13, 25.75, 8)
 e.line(27.5, 0, 27.75)
 e.line(27.5, 8, 27.75)
+
+# 28, 30 and 32: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((28.625, 8, 12), (30.625, 4, 1), (32.625, 4, 0)):
+    e.line(m, x, m+0.25, y)
+# 36: keep the left hand up from the flick to the next slide while the
+# right takes the intervening tap.
+e.line(36.5, 0, 36.75, 5)
 save(e, 74, 26)

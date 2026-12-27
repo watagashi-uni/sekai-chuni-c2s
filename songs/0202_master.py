@@ -14,4 +14,19 @@ e.line(36.625, 0, 36.875, 0)
 for m in (44.125, 44.625):
     for x in (0, 8):
         e.line(m, x, m+.25, x)
+
+# 31: alternate the slide releases, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((31, 12, 8), (31.125, 4, 0), (31.25, 12, 12), (31.375, 4, 4), (31.5, 8, 12),
+                (31.625, 0, 4)):
+    e.line(m, x, m+0.125, y)
+# 31 and 33: sustain the slide releases over the long notes on the
+# other side. Land on the next hit for that hand.
+for m, x, y in ((31.75, 8, 12), (31.875, 0, 0), (33, 0, 4), (33.125, 8, 12), (33.25, 0, 0),
+                (33.375, 8, 8), (33.5, 4, 0), (33.625, 12, 8)):
+    e.line(m, x, m+0.125, y)
+# 33: alternate the slide releases, starting on the left. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((33.75, 4, 0), (33.875, 12, 12)):
+    e.line(m, x, m+0.125, y)
 save(e, 202, 28)

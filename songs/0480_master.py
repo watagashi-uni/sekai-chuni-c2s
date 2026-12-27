@@ -128,4 +128,23 @@ for g in e.source.longs:
 # two side strikes can alternate hands across the full width.
 e.line(72.5, 0, 72.875, 0)
 e.air(75.625, 0, 'AUL')
+
+# 14: keep the left hand up from the slide release to the next tap
+# while the right follows the long note.
+e.line(14, 0, 14.25, 0)
+# 22 and 28: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((22, 12, 12), (22.5, 0, 0), (28, 11, 8)):
+    e.line(m, x, m+0.25, y)
+# 53: carry the right-hand flicks to the next taps while the left hand
+# takes the offbeats.
+for m in (53, 53.375):
+    e.line(m, 11, m+0.1875, 8)
+# 62, 63 and 64: alternate the flicks, starting on the left. Leave the
+# ground notes to the opposite hand.
+for m, x in ((62.25, 0), (63.25, 11), (64.25, 0)):
+    e.line(m, x, m+0.25, x)
+# 74: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(74, 12, 74.375, 8)
 save(e, 480, 29)

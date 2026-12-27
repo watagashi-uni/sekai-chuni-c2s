@@ -18,4 +18,14 @@ for key in (0, 12):
     e.long(60, key).ex = True
 # 54: all four arcs close onto 7-9. Preserve their separate starts
 # and the single upward flick where they meet.
+
+# 11: carry the left flick straight up to the next tap.
+e.line(11.75, 0, 12, 0)
+# 19: the paired flicks lead to a single wide hit. Keep both hands up
+# to that beat.
+e.land_pair(19.5, 0, 12, 19.75, 3)
+# 38 and 42: alternate the slide releases, starting on the left. Leave
+# the offbeats to the opposite hand.
+for m, x, y in ((38.75, 4, 4), (42.75, 8, 11)):
+    e.line(m, x, m+0.25, y)
 save(e, 548, 27)

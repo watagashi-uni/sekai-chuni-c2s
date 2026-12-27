@@ -38,4 +38,19 @@ e.air(85.25, 7)
 # right. Preserve the two narrow steps and the final full-width lift.
 for m, k in ((107.5, 6), (107.625, 4)): e.long(m, k).ex = True
 e.long(107.625, 4).air = 'AIR'
+
+# 1: carry the right flick inwards to the next slide.
+e.line(1.5, 12, 1.875, 8)
+# 7, 75, 86 and 87: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x, y in ((7.75, 0, 0), (75.75, 8, 12), (86.75, 11, 12), (87.75, 0, 0)):
+    e.line(m, x, m+0.25, y)
+# 17 and 21: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x in ((17.5, 11), (21.75, 0)):
+    e.line(m, x, m+0.25, x)
+# 61 and 62: sustain the flicks over the offbeats on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((61.25, 0, 4), (61.75, 8, 8), (62.25, 8, 8)):
+    e.line(m, x, m+1/6, y)
 save(e, 465, 33)

@@ -87,4 +87,22 @@ for m in (59, 60):
 # 84 ms apart. A broad touch can catch the new arm early.
 e.long(10.5, 5).ex = True
 e.long(40.5, 8).ex = True
+
+# 15: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(15.75, 11, 16, 12)
+# 19 and 27: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((19, 0, 0), (27, 12, 11)):
+    e.line(m, x, m+0.125, y)
+# 26 and 50: alternate the slide releases, starting on the left. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((26.875, 0, 5), (50.875, 11, 11)):
+    e.line(m, x, m+0.125, y)
+# 34: keep the left hand up from the flick to the next slide while the
+# right takes the intervening tap.
+e.line(34.75, 0, 35, 0)
+# 43: keep the right hand up from the flick to the next slide while the
+# left follows the long note.
+e.line(43, 11, 43.125, 12)
 save(e, 429, 29)

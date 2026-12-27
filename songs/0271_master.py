@@ -30,4 +30,17 @@ for m, x, y in ((68.75, 0, 5), (70.75, 11, 7)):
 # 84 and 92: adjacent middle flicks are by opposite hands.
 e.air(84.75, 4, 'AUR')
 e.air(92.75, 4, 'AUL')
+
+# 30 and 34: alternate the flicks, starting on the right. Leave the
+# long notes to the opposite hand.
+for m, x, y in ((30, 8, 12), (34, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 60-64 and 100-104: sustain the flicks over the offbeats on the other
+# side. Land on the next tap for that hand.
+for m, x in ((60, 11), (64, 0), (100, 0), (104, 11)):
+    e.line(m, x, m+0.25, x)
+# 62-66 and 102-106: bring each raised hand back on its next tap after
+# the gap.
+for m, x, y in ((62.625, 11, 12), (66.625, 0, 0), (102.625, 0, 0), (106.625, 11, 12)):
+    e.line(m, x, m+0.25, y)
 save(e, 271, 29)

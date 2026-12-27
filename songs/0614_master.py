@@ -77,4 +77,21 @@ e.line(76, 0, 76.5, 0)
 # taper are critical traces. Keep their separate landings.
 for m, x in ((83.5, 11), (84, 7), (86.5, 7)):
     e.kind(m, x, 'CHR')
+
+# 41: keep the left hand up from the slide release to the next tap
+# while the right takes the intervening tap.
+e.line(41, 0, 41.25, 0)
+# 41: keep the right hand up from the flick to the next tap while the
+# left takes the intervening tap.
+e.line(41.5, 11, 41.75, 11)
+# 49 and 74: alternate the slide releases, starting on the right. Leave
+# the long notes to the opposite hand.
+for m, x, y in ((49, 11, 11), (74, 0, 4)):
+    e.line(m, x, m+0.25, y)
+# 75: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(75.75, 0, 76, 0)
+# 80: keep the right hand up from the flick to the next tap while the
+# left follows the long note.
+e.line(80, 8, 80.5, 13)
 save(e, 614, 29)

@@ -85,4 +85,24 @@ for m, x, y, a, b in ((59.75, 0, 8, 0, 8), (61.25, 0, 9, 0, 8), (61.75, 0, 8, 0,
     e.line(m, x, m+.25, a)
     e.line(m, y, m+.25, b)
 e.long(60, 0).ex = e.long(60, 8).ex = e.long(62, 8).ex = True
+
+# 2: keep the left hand up from the flick to the next tap while the
+# right takes the intervening tap.
+e.line(2, 5, 2.375, 3)
+# 24, 30 and 32: carry the paired lifts over the gap to the two new
+# heads.
+for m, x, y in ((24.25, 3, 4), (24.25, 8, 11), (30.75, 0, 0), (30.75, 11, 12), (32.25, 3, 0),
+                (32.25, 8, 7)):
+    e.line(m, x, m+0.25, y)
+# 56: keep the right hand up from the slide release to the next tap
+# while the left follows the long note.
+e.line(56, 9, 56.25, 12)
+# 56: keep the left hand up from the flick to the next tap while the
+# right follows the long note.
+e.line(56.5, 3, 56.75, 0)
+
+# 28.375 and 57.375: strike the original wide key at the
+# start of each silent arc. Keep the separate right tap at 28.
+e.taper(28.375, 5)
+e.taper(57.375, 8)
 save(e, 537, 28)

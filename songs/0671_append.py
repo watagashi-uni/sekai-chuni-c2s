@@ -31,6 +31,12 @@ for m in (2, 4):
 
 # 28.375, 32.375: a short hold drawn on top of a longer one on the same keys: one hold.
 for m, key in ((28.4375, 14), (32.4375, 2)): e.drop(m, key, end=True)
+# 42: the right half of the fan carries the trace up. Lift off
+# the release with the right hand. The left starts the narrow
+# staircase at the far edge 91 ms later.
+e.cut(42, 12)
+e.long(42, 12, end=True).air = 'AIR'
+
 # 45: a key a lane wide walks 1.3 keys a step. Rounded one by one, two of them share keys; laid edge to
 # edge instead (as draft.py's tiles() lays stairs): 0-1 1-3 3-4 4-5 5-7 7-8 8-9 9-11.
 walk = ((45, 0), (45.125, 0), (45.25, 2), (45.375, 4), (45.5, 4), (45.625, 6), (45.75, 8), (45.875, 10))
@@ -101,4 +107,10 @@ for cell, x, side in ((0, 3, 'L'), (8, 8, 'R')):
     l.air = ''
     l.points[-1] = (T(6)-6, cell, 8, True)
     e.add('FLK', 6, x, 5, flick=side)
+
+# 13: the five ups sweep across the tips in 68 ms. Carry the
+# two actual releases, twelve ticks apart, to the two new heads
+# at 14. The gold tap between them stays on its own.
+e.line(13 + 11/32, 9, 14, 12)
+e.line(13.375, 4, 14, 5)
 save(e, 671, 38)

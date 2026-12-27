@@ -131,4 +131,20 @@ for m, x, y, z in ((59, 3, 2, 0), (59.25, 8, 11, 12)):
     e.place(m+1/64, x, y, 3)
     e.place(m+1/32, 0 if x == 3 else 11, z, 4)
 e.line(59.5, 0, 60, 8)
+
+# 26 and 32: carry the right-hand flicks to the next taps while the
+# left hand takes the long notes.
+for m, x in ((26.5, 11), (32.5, 12)):
+    e.line(m, x, m+0.25, x)
+# 33 and 46: carry the left-hand slide releases to the next taps while
+# the right hand takes the long notes.
+for m in (33, 46):
+    e.line(m, 0, m+0.25, 0)
+# 42: keep the left hand up from the flick to the next slide while the
+# right follows the long note.
+e.line(42.5, 0, 42.75, 0)
+# 53 and 57: sustain the flicks over the long notes on the other side.
+# Land on the next tap for that hand.
+for m, x, y in ((53, 11, 12), (53.5, 0, 0), (57, 0, 0), (57.5, 11, 12)):
+    e.line(m, x, m+0.25, y)
 save(e, 627, 29)
