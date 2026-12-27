@@ -26,7 +26,7 @@ python3 -m unittest discover -s tests
 python3 tools/publish.py --dry-run    # 再去掉 --dry-run，发布到测试文件夹
 ```
 
-7. 试打的人确认之后，才用 `publish.py --release` 发布到正式文件夹。推送 Git 会更新公开预览链接所读的谱面，正式游戏站需要另行发布。
+7. 用户说“上线”就发布到正式站，无需等待试打或另行确认。核对本次范围和测试站版本后，用 `publish.py --release --dry-run` 预检，再去掉 `--dry-run` 正式发布，回读核对。只发布部分谱面时，两步都加 `--only` 指定本批。推送 Git 只更新公开预览链接所读的谱面。
 
 新增的规则要有测试，谱面在测试里现编（`examples/demo.py` 的 `Score`）。
 
