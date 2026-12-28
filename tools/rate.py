@@ -5,13 +5,15 @@
 
 The constant comes from the numbers of strain.features() by a regression on official charts of
 12 and up (10 to 12 count less): a polynomial of the second degree of their logarithms. rating.json holds its
-coefficients, how far it was off on official charts it had not seen, and the tables for the
-marks of scores.py; no chart is in it. train_rating.py writes it, again after every change to what is counted.
+coefficients, how far it was off on official charts it had not seen, how much higher new charts stand than old ones
+with the same numbers (today()), and the tables for the marks of scores.py; no chart is in it. train_rating.py writes it, again after every change to what is counted.
+
+The constant is that of a MASTER chart of the newest version. The one without today() is kept beside it ('among all'): with
+that a chart is compared with official ones, whose constants under 14.5 are mostly years old.
 
 The interval is as wide as those errors were for charts of the same level that were just as
 unlike the others. That it holds for charts of another make, such as those converted here, is
-not known: nobody has given them a constant. Probably they come out .05 to .1 too high on average, and
-single ones .3 to .4 off.
+not known: nobody has given them a constant, and no official chart is as unlike the others as most of them are.
 
 A constant is a mean over the whole chart. No official chart is longer than about LONG seconds, so what an easy
 half does to a longer one was never learned: such a chart gets the constant of its hardest stretch beside its own.
@@ -40,7 +42,7 @@ LIMIT = 5.0          # standard deviations: further out makes no difference
 LOWEST, HIGHEST = 12.5, 15.4   # below and above these the constant says less
 LONG, STRETCH = 175, 140   # seconds: the longest official chart, and how much of a longer one is rated by itself
 UNSURE = 0.4         # techniques patterns.RELIABLE puts below this get a question mark
-NOTE = '''八成把握：拿没见过的官方谱来估，十张里有八张落在这个范围。转来的谱没有官方定数可以对：从写法相近的官方谱看，平均不偏高也不偏低，单张有时会差 0.3～0.4。
+NOTE = '''八成把握：拿没见过的官方谱来估，十张里有八张落在这个范围。转来的谱没有官方定数可以对：它们的写法和官方谱差得远，估得准不准没法直接验证，单张有时会差 0.3～0.4。
 强度：只用来比较各处哪里更难，一般比整首的定数高 1 左右。'''
 
 # What the columns of strain.features() count, for the warnings.
@@ -88,6 +90,11 @@ def constant(z, model):
     bell = math.exp(-model['width'] * sum(map(mul, z, z)))
     curved = model['one'] + sum(map(mul, model['line'], z)) + sum(v * sum(map(mul, row, z[i:])) for i, (v, row) in enumerate(zip(z, model['square'])))
     return model['base'] + bell * curved + sum(map(mul, model['levels'], z))
+
+
+def today(about, table):
+    """What the game would give a chart now that stands at `about` among all official ones: more below 15, where old charts kept their constants."""
+    return about + scores.between(about, table['at'], table['add'])
 
 
 def unlike(z, about, usual):
@@ -171,10 +178,11 @@ def rate(chart, perf, model=None):
     about = constant(z, model['constant'])
     far, away = unlike(z, about, model['usual'])
     half = interval(about, far, model['spread'])
+    now = today(about, model['today'])
     alone = None
     if numbers['seconds'] > LONG:
         a, b = stretch(chart, perf)
-        alone = {'seconds': STRETCH, 'from': measure(a), 'to': measure(b), 'constant': constant(scaled(features(*cut(chart, perf, a, b)), model['constant']), model['constant'])}
+        alone = {'seconds': STRETCH, 'from': measure(a), 'to': measure(b), 'constant': today(constant(scaled(features(*cut(chart, perf, a, b)), model['constant']), model['constant']), model['today'])}
     found = find(chart, perf)
     kinds = dimensions(chart, perf, found)
     if kinds.keys() != model['scores']['kinds'].keys(): raise Stale
@@ -191,8 +199,8 @@ def rate(chart, perf, model=None):
     raw = slow.burden(chart, perf)
     slows = {'score': slow.score(about, raw), 'places': [{**p, 'from': measure(p['from']), 'to': measure(p['to']),
         'seconds': round(p['seconds'], 1), 'share': round(p['share'], 3)} for p in slow.places(chart, perf)]}
-    return {'constant': about, 'interval': {k: [about - v, about + v] for k, v in half.items()}, 'far': far, 'alone': alone,
-        'warnings': warnings(about, far, away, model['usual'], numbers['seconds']),
+    return {'constant': now, 'among all': about, 'interval': {k: [now - v, now + v] for k, v in half.items()}, 'far': far, 'alone': alone,
+        'warnings': warnings(now, far, away, model['usual'], numbers['seconds']),
         'scores': marks, 'axes': scores.axes(marks, model['scores']), 'tags': scores.tags(kinds, about, model['scores']), 'slow': slows, 'hardest': hardest,
         'passages': [{'kind': p.kind, 'from': measure(p.start), 'to': measure(p.end), 'hands': list(p.hands), 'count': p.count,
             'strength': round(p.strength, 2), 'points': round(x, 1)} for x, p in worth[:8]]}

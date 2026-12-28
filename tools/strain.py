@@ -234,6 +234,7 @@ def costs(chart, perf, seconds=None):
             went = way if dt < FAST else 0
             fast = pace(dt) * soft
             c['press'], c['notes'], c['run'] = soft, float(len(z.keys)), max(0.0, before - soft) / (1 - SOFT)
+            c['odd'] *= soft
             if last:
                 c['jack' if z.at(last) else 'alt'] = fast
                 c['hammer'] = c['jack'] * fast
@@ -246,7 +247,7 @@ def costs(chart, perf, seconds=None):
             c['flickair'], c['start'], c['hold'] = float(z.flick and z.up), float(z.long), float(z.holds)
             k = bisect.bisect_left(lifts[side], z.s - 0.003)
             c['lift'] = float(k < len(lifts[side]) and lifts[side][k] < z.s + 0.003)
-            if k: c['land'] = max(0.0, 1 - (z.s - lifts[side][k - 1]) / 0.3)
+            if k: c['land'] = max(0.0, 1 - (z.s - lifts[side][k - 1]) / 0.3) * soft
             k = bisect.bisect_right(times[1 - side], z.s + CHORD)
             if k and z.s - times[1 - side][k - 1] <= CHORD: c['unison'], c['pair'], c['mixed'] = 1.0, fast, float(two[1 - side][k - 1].kinds != z.kinds)
             out.append((z.s, side, c, z))

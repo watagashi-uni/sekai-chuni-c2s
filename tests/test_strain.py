@@ -6,6 +6,7 @@ import random
 import sys
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest import mock
 
@@ -179,6 +180,18 @@ class Costs(unittest.TestCase):
         for cells in ((0, 10, 0), (0, 5, 0)):                                # over a gap, or back again: no such motion
             self.assertGreater(costs(5, *cells)[1], 1.3 * most)
         self.assertEqual(costs(5, 0, 5, by='LR')[0], 2)                      # a hand each
+
+    def test_flicks_on_the_end_of_a_strike_land_with_it(self):
+        """A hand that comes down after an AIR, and two flicks 20 ms apart that it takes along: one landing, not three."""
+        up = [Note('TAP', RES, 0, 4, air='AIR')]
+        down = [Note('TAP', RES + 24, 0, 4)]
+        grace = [Note('FLK', RES + 24 + 4 * k, 3 * k, 3) for k in (1, 2)]
+        one, all_ = (total(c, 'land', replace(played(c, 'L'), lifts=[(RES, 0)])) for c in (chart(up + down), chart(up + down + grace)))
+        self.assertGreater(one, 0.1)
+        self.assertLess(all_, 1.8 * one)
+        off = [Note('TAP', RES + 5, 0, 4)]   # and off the grid
+        one, all_ = (total(c, 'odd', played(c, 'L')) for c in (chart(off), chart(off + [Note('FLK', RES + 5 + 4 * k, 3 * k, 3) for k in (1, 2)])))
+        self.assertEqual(one, 1); self.assertLess(all_, 2)
 
     def test_a_second_of_it_costs_the_same_however_fast(self):
         def second(step, curve, cells=(4,)):

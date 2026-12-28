@@ -6,6 +6,7 @@ import json
 import math
 import pickle
 import random
+import re
 import sys
 import tempfile
 import unittest
@@ -103,11 +104,32 @@ class SameAsTraining(unittest.TestCase):
         with self.assertRaises(rate.Stale): rate.scaled(numbers, MODEL['constant'])
 
 
+class Today(unittest.TestCase):
+    """The game put nearly all its charts from 14.5 up on a new scale and left the others: a new chart stands higher there than an old one like it."""
+
+    def test_more_below_and_nothing_from_15_on(self):
+        of = lambda c: rate.today(c, MODEL['today']) - c
+        self.assertTrue(all(0 < of(c) < 0.5 for c in (12, 12.5, 13, 13.5, 14)), MODEL['today'])
+        self.assertGreater(of(13), of(14)); self.assertGreater(of(14), of(14.7))
+        self.assertEqual([of(c) for c in (15, 15.6, 17)], [0, 0, 0])
+
+    def test_what_is_harder_stays_harder(self):
+        got = [rate.today(c / 20, MODEL['today']) for c in range(9 * 20, 17 * 20)]
+        self.assertGreater(min(b - a for a, b in zip(got, got[1:])), 0.02)
+
+    def test_a_chart_gets_it_and_is_compared_without_it(self):
+        r = rated(song(100, measures=20))
+        self.assertAlmostEqual(r['constant'], rate.today(r['among all'], MODEL['today']))
+        self.assertGreater(r['constant'], r['among all'])
+        self.assertAlmostEqual(sum(r['interval']['80']) / 2, r['constant'])
+        self.assertEqual(r['scores'], rate.scores.score(rate.dimensions(*(lambda c: (c, perform(c)))(song(100, measures=20))), r['among all'], MODEL['scores']))
+
+
 class Constant(unittest.TestCase):
     def test_faster_is_harder_and_goes_on(self):
         got = [rated(song(bpm))['constant'] for bpm in (100, 125, 150, 175, 200)]
         self.assertGreater(min(b - a for a, b in zip(got, got[1:])), 0.1, got)
-        self.assertTrue(12 < got[0] < 14 and 15.5 < got[-1] < 17, got)
+        self.assertTrue(12 < got[0] < 14.3 and 15.5 < got[-1] < 17, got)
 
     def test_no_tempo_is_a_cliff(self):
         for cells in ((6,), (2, 2, 10, 10)):   # jacks; from 222 BPM on their notes are closer than 4 frames, and one press takes two
@@ -275,7 +297,7 @@ class Words(unittest.TestCase):
 
 class NoChartInIt(unittest.TestCase):
     """rating.json: only names of columns and techniques, and lists as long as there are columns, not charts."""
-    ROWS = {'constant', 'check', 'made up', 'usual', 'spread', 'scores'}
+    ROWS = {'constant', 'today', 'check', 'made up', 'usual', 'spread', 'scores'}
 
     def test_small_and_only_what_is_meant(self):
         self.assertLess(rate.MODEL.stat().st_size, 600 * 1024)
@@ -284,7 +306,7 @@ class NoChartInIt(unittest.TestCase):
         self.assertEqual(set(MODEL['scores']), {'levels', 'kinds', 'axes'})
 
     def test_no_words_but_the_names(self):
-        known = {*MODEL['constant']['columns'], *KINDS, *AXES, *self.ROWS, 'at 0', *('columns add mean sd width base one line square levels numbers constant far error '
+        known = {*MODEL['constant']['columns'], 'at', *KINDS, *AXES, *self.ROWS, 'at 0', *('columns add mean sd width base one line square levels numbers constant far error '
             'most least slope times 80 50 kinds axes reliable whole fall falls score relative features dimensions').split()}
         found = set()
 
@@ -346,6 +368,43 @@ class Training(unittest.TestCase):
         return said.getvalue(), None
 
     def charts_in(self, text): return int(text.split('trained on ')[-1].split()[0])
+
+    def test_an_expert_chart_counts_as_one_and_a_chart_of_no_kind_as_master(self):
+        import numpy as np
+        r = np.random.RandomState(2)
+        level = 12 + 3 * r.rand(300)
+        kinds = train_rating.kinds_of([{'diff': (3, 3, 2, 4)[k % 4]} for k in range(300)])
+        x, y = np.exp(np.c_[level / 4, level / 6, r.randn(300)]), level - 0.5 * kinds[:, 0] + 0.2 * kinds[:, 1]
+        m, own = train_rating.train(x, y, ['level', 'level 50', 'trill'], kinds=kinds)
+        self.assertLess(abs(train_rating.predict(m, x) - level).mean(), 0.05)
+        self.assertLess(abs(train_rating.predict(m, x, kinds, own) - y).mean(), 0.05)
+        self.assertLess(abs((train_rating.predict(m, x) - level).mean()), 0.02)
+        self.assertLess((train_rating.predict(train_rating.train(x, y, ['level', 'level 50', 'trill']), x) - level).mean(), -0.05)   # not told, it is taken in between
+
+    def test_todays_scale_is_that_of_the_newest_version(self):
+        import numpy as np
+        r = np.random.RandomState(3)
+        guess, release = 12 + 3.5 * r.rand(2000), r.randint(0, 22, 2000)
+        kinds = train_rating.kinds_of([{'diff': 4 if k % 9 == 0 else 3} for k in range(2000)])
+        y = guess + 0.2 * r.randn(2000) + 0.4 * (release > 19) * (guess < 14) + 5 * kinds[:, 1]   # (what ULTIMA charts do is not looked at)
+        table = train_rating.today(guess, y, release, kinds)
+        got = [rate.today(c, table) - c for c in (12.5, 13, 14.7, 15, 16)]
+        self.assertTrue(0.25 < got[0] < 0.45 and 0.25 < got[1] < 0.45 and abs(got[2]) < 0.1 and got[3:] == [0, 0], got)
+        self.assertLess(max(map(abs, train_rating.today(guess, guess, release, kinds)['add'])), 1e-9)
+        self.assertEqual(set(train_rating.today(guess, y, train_rating.releases([{}] * 2000), kinds)['add']), {0})   # versions not known
+
+    def test_ahead_adds_todays_scale_once(self):
+        import numpy as np
+        r = np.random.RandomState(4)
+        level = 12 + 3 * r.rand(400)
+        release = np.repeat(np.arange(4), 100)
+        x, y = np.exp(np.c_[level / 4, level / 6, r.randn(400)]), level + 0.3 * (release > 1) * (level < 14)
+        c = train_rating.Charts([str(k) for k in range(400)], y, np.arange(400).astype(str), x, x,
+            {'columns': ['level', 'level 50', 'trill'], 'rows': [{'diff': 3, 'release': int(k)} for k in release]})
+        said = io.StringIO()
+        with mock.patch.object(train_rating, 'cross', lambda b: (np.array([b.x[:, 0]]) * 0 + 4 * np.log(b.x[:, 0]), None, None)), contextlib.redirect_stdout(said): train_rating.ahead(c, 1)
+        plain, moved = (float(k) for k in re.findall(r'off by ([0-9.]+)', said.getvalue()))
+        self.assertLess(moved, plain)
 
     def test_the_songs_set_aside_are_not_opened_without_final(self):
         text, e = self.run_it()

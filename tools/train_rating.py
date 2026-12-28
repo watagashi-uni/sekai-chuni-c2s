@@ -5,7 +5,8 @@
   train_rating.py --final         once, at the very end: how far off on the songs set aside, then trains on all charts
 
 Again after every change to what strain.py, patterns.py or fingers.py count: tests/test_rate.py says so. It needs numpy, and
---compare scikit-learn and lightgbm; and under .cache/ratings: index.json, a list of {id, diff, constant, path}; split.json,
+--compare scikit-learn and lightgbm; and under .cache/ratings: index.json, a list of {id, diff, constant: what the game gives it now, path, release: the number of
+the version its song came with, one more for each (Music.xml, releaseTagName)}; split.json,
 {locked: the names <id>_<diff> nobody has looked at, group: {name: song}}. The hands it takes from perf/<name>.pkl where those
 are of the present fingers.py, and works them out where not. None of it is part of this repository, and rating.json holds no
 chart: only coefficients, and means over many charts.
@@ -27,8 +28,17 @@ Huber's loss, a fifth of trees mixed in; nor a scale for each column, or the dim
   - The easier the chart, the less its constant says (SPREAD), so hard ones count more.
   - What the errors flatter: strain.WEIGHTS, the curves and the settings here were chosen on the same charts. The weights
     fitted anew in each fold make it no worse (RMSE by less than 0.001); the rest only the songs set aside can tell.
-  - New songs stand 0.08 higher than the model says, ULTIMA charts 0.06. That is real but tiny (RMSE 0.002) and not in the
-    model: a chart that is in no version of the game has no such age.
+  - An EXPERT chart has a lower constant than a MASTER chart with the same numbers, .9 at 11, .1 at 13 and next to nothing at 14,
+    and converted charts look like EXPERT ones. So the kinds have terms of their own (terms()), and rate.py says what a MASTER
+    chart would have. Official charts come out as well as without (RMSE .3510 for .3514), converted ones .2 higher at 13, .1 at 14.5.
+    Leaving out the numbers that tell how official charts are written (long notes held by one hand, AIR DOWN, notes a stroke)
+    does the same to converted charts and not more: it is one effect, not two.
+  - Constants under 14.5 are not on one scale. With VERSE the game rated nearly all charts from 14.5 up anew and hardly any of those below, while
+    new ones stand higher there than old ones with the same numbers. today() says by how much; rate.py adds it. Tried on the
+    charts of a version by those before it, that takes the MAE from .267 to .223 on 2.50 and from .255 to .243 on 2.45, and
+    the charts still stand .1 higher than it says: it goes up to the newest version, not beyond.
+    So no constant may be from before VERSE where it was changed: take them from a table of the game as it is, and leave out
+    songs that are gone from it. Training on the songs from VERSE on alone, a quarter of all, is worse (MAE .235 on them for .219).
 """
 import os
 for k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS'): os.environ.setdefault(k, '1')
@@ -57,6 +67,8 @@ WIDTH, HEIGHT, LINE = 0.15, 2.0, 1.0   # of the kernel: exp(-WIDTH * mean square
 SPREAD = ((11, .42), (12.5, .42), (13.4, .40), (13.8, .28), (14.5, .20), (15.2, .13))   # how far off, by level: only the charts' weights hang on it
 SHUFFLES, FOLDS, JOBS = 5, 10, 3
 AT = [12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5]
+WALK, STAY, NEAR = 0.2, 0.1, 0.7     # of today(): how far the scale goes in ten versions, how far off it always was, and over how many levels alike
+ANEW = 15                            # from here on the game has put old charts on today's scale (nearly so from 14.5 on)
 Charts = namedtuple('Charts', 'names y group x raw info')   # x: features(), raw: dimensions(), a row a chart
 FORK = multiprocessing.get_context('fork')   # (the workers read SHARED)
 
@@ -122,6 +134,20 @@ def spread(level): return np.interp(level, *zip(*SPREAD))
 def rows_weight(y): return np.where(y >= LEAST, 1.0, LOW)
 
 
+def kinds_of(rows):
+    """For each chart: is it an EXPERT (or ADVANCED) one, is it an ULTIMA one. No kind is told: as a MASTER chart."""
+    kind = np.array([r.get('diff', 3) for r in rows])
+    return np.c_[kind < 3, kind == 4].astype(float)
+
+
+def releases(rows): return np.array([r.get('release', -1) for r in rows])
+
+
+def terms(kinds, level):
+    """The columns of kinds_of() as the regression takes them: a shift for each, that of EXPERT going evenly with the level (scaled)."""
+    return np.c_[kinds, kinds[:, 0] * level]
+
+
 def scaling(x, columns):
     x = np.maximum(x, 0)
     add = 0.1 * x.mean(0) + 1e-6
@@ -146,8 +172,8 @@ def solve(kernel, y, w, rounds=3):
     return c, base
 
 
-def train(x, y, columns, w=None):
-    """The model as rate.constant() reads it."""
+def train(x, y, columns, w=None, kinds=None):
+    """The model as rate.constant() reads it; and beside it, if the kinds of the charts are given (kinds_of()), what predict() takes for those."""
     m = scaling(x, columns)
     z, w = scaled(x, m), rows_weight(y) if w is None else w
     n = z.shape[1]
@@ -156,22 +182,42 @@ def train(x, y, columns, w=None):
     share = HEIGHT * LINE ** 2 / max(1, levels.sum())
     bell = np.exp(-g / 2 * (z ** 2).sum(1))
     s = g * z @ z.T
-    c, base = solve(HEIGHT * np.outer(bell, bell) * (1 + s + s * s / 2) + share * z[:, levels] @ z[:, levels].T, y, w)
+    kernel = HEIGHT * np.outer(bell, bell) * (1 + s + s * s / 2) + share * z[:, levels] @ z[:, levels].T
+    if kinds is not None: own = terms(kinds, z[:, list(columns).index('level')]); kernel += own @ own.T
+    c, base = solve(kernel, y, w)
     a = HEIGHT * c * bell   # the sum over the charts, written out in powers of z
     square = g * g / 2 * (z.T * a) @ z
     square = np.triu(2 * square) - np.diag(np.diag(square))
     line = np.where(levels, share * z.T @ c, 0)
-    return {**m, 'width': float(f'{g / 2:.6g}'), 'base': round(float(base), 5), 'one': round(float(a.sum()), 5),
+    m = {**m, 'width': float(f'{g / 2:.6g}'), 'base': round(float(base), 5), 'one': round(float(a.sum()), 5),
         'line': np.round(g * a @ z, 5).tolist(),
         'square': [np.round(r[i:], 5).tolist() for i, r in enumerate(square)], 'levels': np.round(line, 5).tolist()}
+    return m if kinds is None else (m, own.T @ c)
 
 
-def predict(m, x):
-    """rate.constant() of many charts."""
+def predict(m, x, kinds=None, own=None):
+    """rate.constant() of many charts, all as MASTER charts; or with what train() gave for their kinds."""
     z = scaled(x, m)
     square = np.zeros((z.shape[1],) * 2)
     for i, r in enumerate(m['square']): square[i, i:] = r
-    return m['base'] + np.exp(-m['width'] * (z ** 2).sum(1)) * (m['one'] + z @ m['line'] + ((z @ square) * z).sum(1)) + z @ m['levels']
+    out = m['base'] + np.exp(-m['width'] * (z ** 2).sum(1)) * (m['one'] + z @ m['line'] + ((z @ square) * z).sum(1)) + z @ m['levels']
+    return out if kinds is None else out + terms(kinds, z[:, m['columns'].index('level')]) @ own
+
+
+# ---- today's scale ----
+
+def today(guess, y, release, kinds, at=None):
+    """How much higher than guess (from other charts) a chart of the newest version stands, by level: the misses y - guess, smoothed by a Gaussian
+    process over the level and the versions. The table rate.today() reads. Without ULTIMA charts: their song tells no version of theirs."""
+    at = np.array(at or [11.5, *AT[:AT.index(ANEW)]], float)
+    use = (kinds[:, 1] == 0) & (release >= 0) & (guess >= 11) & (guess < 16)
+    g, r, miss = guess[use], release[use].astype(float), (y - guess)[use]
+    if not use.any(): return {'at': [*at.tolist(), ANEW], 'add': [0.0] * (len(at) + 1)}
+    alike = lambda a, b: np.exp(-0.5 * ((a[:, None] - b) / NEAR) ** 2)
+    walk = lambda a, b: STAY ** 2 + WALK ** 2 * (np.minimum(a[:, None], b) + 1) / 10
+    c = np.linalg.solve(alike(g, g) * walk(r, r) + np.diag((1.15 * spread(g)) ** 2), miss)
+    add = (alike(at, g) * walk(np.full(len(at), r.max()), r)) @ c
+    return {'at': [*at.tolist(), ANEW], 'add': [*np.round(add, 3).tolist(), 0.0]}
 
 
 # ---- how far off, and how unlike ----
@@ -215,8 +261,9 @@ def one_fold(job):
     seed, k = job
     c = SHARED
     out = folds(c, seed) == k
-    m = train(c.x[~out], c.y[~out], c.info['columns'])
-    guess = predict(m, c.x[out])
+    kinds = kinds_of(c.info['rows'])
+    m, own = train(c.x[~out], c.y[~out], c.info['columns'], kinds=kinds[~out])
+    guess = predict(m, c.x[out], kinds[out], own)
     return seed, out, guess, apart(usual(c.x[~out], c.y[~out], m), c.x[out], guess, m)
 
 
@@ -269,13 +316,14 @@ def held(c, guess, far):
 def write(c, path):
     """Trains on all of c, checks that rate.py says the same, and writes rating.json. Gives what cross() gave."""
     guess, far, one = cross(c)
-    m = train(c.x, c.y, c.info['columns'])
+    kinds = kinds_of(c.info['rows'])
+    m, _ = train(c.x, c.y, c.info['columns'], kinds=kinds)
     u = usual(c.x, c.y, m)
     ordinary = guess >= LEAST
     u |= {'far': round(float(np.quantile(far[ordinary], 0.99)), 3), 'one': round(float(np.quantile(one[ordinary], 0.99)), 2)}
     r = np.random.RandomState(3)   # numbers of no chart: what the training side makes of them, for the test
     fake = np.array([[float(f'{v:.6g}') for v in np.maximum(np.exp(m['mean'] + k * r.randn(len(m['sd'])) * m['sd']) - m['add'], 0)] for k in (0, 1, 1, 3)])
-    table = {'constant': m, 'check': {'numbers': fake.tolist(), 'constant': predict(m, fake).tolist()}, 'made up': rate.counted(), 'usual': u,
+    table = {'constant': m, 'today': today(guess.mean(0), c.y, releases(c.info['rows']), kinds), 'check': {'numbers': fake.tolist(), 'constant': predict(m, fake).tolist()}, 'made up': rate.counted(), 'usual': u,
         'spread': widths(guess.ravel(), far.ravel(), np.tile(c.y, len(guess))),
         'scores': scores.fit([(float(y), dict(zip(c.info['kinds'], map(float, r)))) for y, r in zip(c.y, c.raw)], RELIABLE)}
     new = path.with_name(path.name + '.new')
@@ -314,7 +362,9 @@ def others(c):
         both = lambda z: np.hstack([np.cos(z @ way), np.sin(z @ way)]) * (HEIGHT / count) ** .5
         return lambda a, b: both(a) @ both(b).T
 
-    def shipped(x, y, w, more): m = train(x, y, cols, w); return lambda x, more: predict(m, x)
+    def shipped(x, y, w, more): m, own = train(x, y, cols, w, more[:, [2, 1]]); return lambda x, more: predict(m, x, more[:, [2, 1]], own)
+
+    def plain(x, y, w, more): m = train(x, y, cols, w); return lambda x, more: predict(m, x)
 
     def huber(x, y, w, more):
         m = scaling(x, cols); z = scaled(x, m); k = full(z, z); v = w
@@ -337,7 +387,7 @@ def others(c):
             return lambda x, more: base + (full(scaled(x, m), z) + more[:, which] @ e.T) @ a
         return fit
 
-    return {'the one here': (shipped, LOW), 'the same, no charts under 12': (shipped, 0), 'the same, those in full': (shipped, 1),
+    return {'the one here': (shipped, LOW), 'the same, EXPERT as MASTER': (plain, LOW), 'the same, no charts under 12': (shipped, 0), 'the same, those in full': (shipped, 1),
         'the whole kernel, no line': (process(full), LOW), 'one noise for all': (process(full, rounds=1), LOW), 'ridge, logs and squares': (process(ridge), LOW),
         'random features, 1000 pairs': (process(waves(1000)), LOW), 'random features, 3000 pairs': (process(waves(3000)), LOW), "Huber's loss": (huber, LOW),
         'support vectors': (svr, LOW), 'trees': (trees, LOW), 'here and a fifth trees': (mixed, LOW),
@@ -357,7 +407,7 @@ def other_fold(job):
 def compare(c):
     global SHARED
     ids = np.array([r['id'] for r in c.info['rows']])
-    more = np.c_[ids >= np.quantile(ids[c.y >= LEAST], .9), [r['diff'] == 4 for r in c.info['rows']]].astype(float)
+    more = np.c_[ids >= np.quantile(ids[c.y >= LEAST], .9), kinds_of(c.info['rows'])[:, ::-1]].astype(float)   # new song, ULTIMA, EXPERT
     models = others(c)
     SHARED = c, models, more
     guess = {n: np.zeros((SHUFFLES, len(c.y))) for n in models}
@@ -389,6 +439,22 @@ def compare(c):
         mine.append(e[0]); theirs.append(e[1]); first.append(best)
     print(f'the best on half of the songs beats the one here by {-1e4 * np.mean(mine):.0f} there and by {-1e4 * np.mean(theirs):.0f} on the other half; '
         'most often it is ' + ', '.join(f'{n} ({first.count(n) / 4:.0f} %)' for n in sorted(set(first), key=lambda n: -first.count(n))[:3]))
+
+
+def ahead(c, last=2):
+    """today() on what it is for: each of the last versions, by a model that knows only those before."""
+    kinds, release = kinds_of(c.info['rows']), releases(c.info['rows'])
+    for v in sorted(set(release))[-last:]:
+        before, now = release < v, (release == v) & (kinds[:, 1] == 0)
+        b = Charts(c.names, c.y[before], c.group[before], c.x[before], c.raw[before], {**c.info, 'rows': [r for r, k in zip(c.info['rows'], before) if k]})
+        guess = cross(b)[0].mean(0)
+        m, own = train(b.x, b.y, b.info['columns'], kinds=kinds[before])
+        plain = predict(m, c.x[now], kinds[now], own)
+        table = today(guess, b.y, release[before], kinds[before])
+        moved = np.array([rate.today(g, table) for g in plain])
+        placed, y = plain >= LEAST, c.y[now]
+        print(f'version {v}, {placed.sum()} charts put at {LEAST:g} and up by those before it: ' + ', '.join(
+            f'{name} bias {(g - y)[placed].mean():+.3f}, off by {np.abs(g - y)[placed].mean():.3f}' for name, g in (('without today()', plain), ('with it', moved))))
 
 
 # ---- the songs set aside ----
@@ -436,7 +502,7 @@ def main():
     else:
         if looked(told).get('written'): split['locked'] = []; print(f'the songs set aside were looked at ({told.name}): they are among the others now')
         c = charts(split)
-        if a.compare: compare(c)
+        if a.compare: compare(c); ahead(c)
         guess, far, _ = write(c, a.out)
     print('on charts not seen (folds by song):')
     report(c, guess, far, held(c, guess, far))
