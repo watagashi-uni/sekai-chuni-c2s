@@ -220,8 +220,9 @@ for g in source.longs:
         e.c.crushes.extend(trail(g))
 
 # 52.875 and 56.875: split the full-width hit. One hand follows the
-# original returning curve. The other stays up over eight shrinking
-# repetitions, with the ninth on the line's action before the next tap.
+# original returning curve. The other stays up through the shrinking
+# traces. Only the last two plates fit beyond the moving edge before
+# the ninth stroke on the line's ACTION.
 for m, x, key in ((52.875, 0, 1), (56.875, 8, 14)):
     e.drop(m + 2/24, key)
     e.place(m, 8, x, 8)
@@ -231,8 +232,8 @@ for m, x, key in ((52.875, 0, 1), (56.875, 8, 14)):
     e.line(m, key, m + .375)
     pulses = taps(m + .01, m + .38)
     assert len(pulses) == 9 and all(n.flick == 'U' for n in pulses)
-    for n in pulses[:-1]:
-        e.plates((n.tick/384, *span(n.cell, n.width), 5))
+    for n, w in zip(pulses[-3:-1], (2, 4)):
+        e.plates((n.tick/384, 0 if x == 0 else 16-w, w, 5))
     e.c.lines[-1].points[-1] = (*point(pulses[-1])[:3], 5.0, True)
 
 # 54: both rightward guides start on critical taps, meeting the new
@@ -338,8 +339,8 @@ for m in (95.75, 95.875, 96):
 
 # 94.125 and 96.125: split the wide strike between the contracting
 # ground strip and a hand that keeps flicking up. The airborne traces
-# change width and sweep back across the field. Finish on the last
-# pulse as the ground hand lifts off the opposite edge.
+# change width and sweep back across the field. Only cut the parts
+# exposed as the ground strip retreats. Keep all nine bends.
 for m, x in ((94.125, 8), (96.125, 0)):
     l, = [l for l in heads(m) if l.air]
     e.c.longs = [h for h in e.c.longs if h.tick != T(m) or h is l]
@@ -348,11 +349,10 @@ for m, x in ((94.125, 8), (96.125, 0)):
     e.add('CHR', m, x, 8)
     pulses = [n for n in taps(m, m + .38) if n.trace and n.tick > T(m)]
     assert len(pulses) == 9 and all(n.flick == 'U' for n in pulses)
-    via = []
-    for n in pulses[:-1]:
-        row = (n.tick/384, *span(n.cell, n.width), 5)
-        via.append(row)
-        e.plates(row)
+    via = [(n.tick/384, *span(n.cell, n.width), 5) for n in pulses[:-1]]
+    exposed = [(6, 3), (5, 7)] if m == 94.125 else [(8, 3), (7, 5), (4, 8)]
+    for n, (cell, width) in zip(pulses[-1-len(exposed):-1], exposed):
+        e.plates((n.tick/384, cell, width, 5))
     e.line(m, x, m + .375, via=via)
     e.c.lines[-1].points[-1] = (*point(pulses[-1])[:3], 5.0, True)
 

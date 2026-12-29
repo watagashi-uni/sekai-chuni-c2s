@@ -8,23 +8,22 @@ def until(m, key, m2):
     l = e.long(m, key); t = e.t(m2)
     l.points = [q for q in l.points if q[0] < t] + [(t, *(round(v) for v in l.at(t)), True)]; l.air = ''
 
-# 68, 75.75-77, 115.6, 279.75: AIRs of one hand closer than 0.25 s that the draft keeps because another
+# 68, 115.6, 279.75: AIRs of one hand closer than 0.25 s that the draft keeps because another
 # note of that hand flicks at the same tick (thin_airs only looks at its neighbour). As the rule wants:
 # of a run that close, only the last flick up stays.
 e.air(68, 8, '')
 e.air(115.625, 1, '')
 e.air(279.75, 8, '')
-# 75.75-77: but here PJSK flicks up from the same two keys (0-4 and 5-9, one hand) eight times, with
-# only the other hand's notes (12-16, 9-13 and the wide ones) between: one AIR line from the first of
-# them to the last, a plate where each of the others was (docs/charting.md 4.1).
-e.cut(75.75, 6); e.place(75.75, 0, 0, 9)
-for m in (75.875, 76.125, 76.375, 76.625, 76.75, 76.875, 77):
-    e.cut(m, 1); e.cut(m, 6)
-e.line(75.75, 0, 77)
-e.plates(*((m, 0, 9, 5.0) for m in (75.875, 76.125, 76.375, 76.625, 76.75, 76.875)))
+# At 75.75-77 all eight gold pairs need fresh strikes. Plates
+# hide the full-width taps 118 ms later. Play the pairs with the
+# left hand, lifting after each group of quick repeats. The right
+# hand takes the wide taps and every intervening edge hit.
+for m in (75.75, 76.625, 76.75, 76.875):
+    e.air(m, 1, '')
 # 88.5-89: a hold over the whole field, flicked up from on top of it every 1/8 (a critical tap and three
 # traces): one hand holds it (the left half), the other goes up from the right half once and stays up,
-# a plate for each flick after the first. The hold's own flick at its end stays.
+# the last repeat stays on the line to clear the next wide tap.
+# The hold's own flick at its end stays.
 l = e.long(88.5, 0); l.points = [(q[0], 0, 8, q[3]) for q in l.points]
 for m in (88.5, 88.625, 88.75, 88.875): e.place(m, 12, 8, 8)
 e.bounce(88.5, 12, 88.9)

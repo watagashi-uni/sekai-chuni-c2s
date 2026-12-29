@@ -2,8 +2,10 @@
 from song import *
 e = start()
 # 6: the five full-width critical traces all flick up. Keep the
-# hand up for one beat. Leave the gap before the alternating doubles.
+# hand up for one beat. Put the final gesture on the right half
+# so the first left double is already visible.
 e.up_run(6, 6.25, 5)
+e.action_span(6.25, 8, 8)
 # 8.75-9: PJSK marks each beat with a trace and starts the short holds 6 ticks after it, ending them
 # 6 ticks before the next. Where the trace is on the hold's own keys (4-8 at 8.75, 8-12 at 8.875) the
 # draft has a FLK / ExTAP and the hold's head 6 ticks (0.013 s) later on the same keys: two touches

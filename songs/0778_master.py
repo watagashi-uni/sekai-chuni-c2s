@@ -170,6 +170,10 @@ for m, x, pulses in ((83, 7, (0, 1/6, 2/6, 3/6, 4/6, 5/6)),
     e.line(m, 0, m + 1 + pulses[-1], via=[(m + 1, x, 8, 5)])
     e.c.lines[-1].points[-1] = (e.t(m + 1 + pulses[-1]), x, 8, 5, True)
     e.plates(*((m + 1 + f, x, 8, 5) for f in pulses[:-1]))
+# 84 and 88: the next stairs approach from the opposite edge.
+# Keep both last ups on the exposed side of the respective fans.
+e.action_span(84+5/6, 11, 4)
+e.action_span(88+5/6, 1, 7)
 
 # m98. The two broad pulls start at opposite edges. Leave the new head
 # clear of the preceding tip, then keep the two sharp V turns into the stop.

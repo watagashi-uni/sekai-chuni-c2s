@@ -95,7 +95,8 @@ for n in e.c.notes:
     if e.t(64) < n.tick <= e.t(64.03125) and n.kind == 'FLK': n.flick = 'L'
 
 # 66-67: hold the shaking strip with one hand. The six real up traces
-# start with a moving lift and five pulses. Keep the two full-width
+# trace the arc in the air. Plates would cover the full-width
+# slide throughout the turn. Keep the two full-width
 # attacks after the strip releases, with their original lifts.
 ups = [n for n in e.source.notes if e.t(66) < n.tick < e.t(67) and n.trace and n.flick == 'U']
 e.clear(66, 67, ('FLK',))
@@ -103,7 +104,6 @@ e.add('FLK', 66.25, 3, 8, flick='L')
 pulses = [(n.tick/384, *span(n.cell, n.width), 5) for n in ups[1:]]
 e.line(66.25, 5, 66.875, via=pulses[:-1])
 e.c.lines[-1].points[-1] = (e.t(66.875), 8, 8, 5, True)
-e.plates(*pulses)
 e.long(66, 4).air = 'AIR'
 e.air(67.125, 5)
 

@@ -64,10 +64,8 @@ for i, (c, off) in enumerate(C):
         layer = Image.new('RGBA', tile.size); gl = ImageDraw.Draw(layer)
         for z in c.crushes:
             if z.tick + z.duration < lo or z.tick > hi: continue
-            for k in ([] if not z.interval else [0] if z.interval >= 38400 else range(0, z.duration + 1, z.interval)):
-                f = k / z.duration if z.duration else 0
-                cc, ww = z.cell + (z.cell2 - z.cell) * f, z.width + (z.width2 - z.width) * f
-                gl.rectangle((X(cc) + 1, Y(z.tick + k) - 2, X(cc + ww) - 1, Y(z.tick + k) + 2), (200, 90, 255, 255))
+            for t, cc, ww, _ in z.plates():
+                gl.rectangle((X(cc) + 1, Y(t) - 2, X(cc + ww) - 1, Y(t) + 2), (200, 90, 255, 255))
             if z.color == 'NON': continue
             # A thin line in the middle of its keys, however many.
             gl.line((X(z.cell + z.width / 2), Y(z.tick), X(z.cell2 + z.width2 / 2), Y(z.tick + z.duration)),

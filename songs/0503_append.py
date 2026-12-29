@@ -81,10 +81,9 @@ for i, (x, end) in enumerate(((4, 13), (3, 12), (1, 11), (0, 9))):
     e.slide(*pts, ex=True, air='AUR' if i == 3 else '')
 
 # 64 (PJSK 62): both sides flick out. Keep the five-key left hit clear
-# of the roll that precedes it, with the original lift on each side.
+# of the roll and the right release visible. Both lift without plates.
 e.long(64, 12, end=True).air = 'AUR'
 e.note(64, 1).air = 'AUL'
-e.burst(64)
 # 82.5 (PJSK 80.5): two slides lift into four rows of repeated flicks.
 # Both hands stay up. Preserve each row's original widths as separate plates.
 for key in (1, 14): e.line(82.5, key, 82.75)

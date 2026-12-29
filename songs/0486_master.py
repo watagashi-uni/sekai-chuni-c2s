@@ -59,13 +59,14 @@ for m, way in ((59.625, 'R'), (60, 'L'), (60.375, 'R'), (60.75, 'L')):
 # flick up independently. The six plain traces at 128 + 1, 3 and 5
 # twenty-fourths are between up strokes on those same held AIR lines.
 # Only the actual up traces get plates. End each line on its last
-# flick, using the action at 129 to leave the chord 235 ms later clear.
+# flick. At 129 the outer five keys leave the chord 235 ms later clear.
 e.drop(127.5, 1)
 e.clear(127.5, 129.01, ('FLK',))
 e.hold(127.5, 128, 0, 8, ex=True)
 e.add('CHR', 127.5, 8, 8)
 e.line(127.5, 12, 128.625)
 e.line(128, 3, 129)
+e.action_span(129, 0, 5)
 for n in source.notes:
     if n.trace and n.flick == 'U' and e.t(127.5) < n.tick < e.t(129):
         x = 8 if n.tick < e.t(128) or n.cell >= 8 else 0

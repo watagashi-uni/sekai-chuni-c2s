@@ -28,7 +28,7 @@ def hit(c):
     out = [(n.tick, n.cell, n.width) for n in c.notes]
     out += [p[:3] for l in c.longs for p in l.points if p[3]]
     out += [p[:3] for l in c.lines for p in l.points if p[4]]
-    return out + [(z.tick, z.cell, z.width) for z in c.crushes if z.interval]
+    return out + [p[:3] for z in c.crushes for p in z.plates()]
 
 
 def missing(p, c, slack=5):
@@ -654,7 +654,7 @@ def made_up(p, c, slack=5):
     """The ticks of plates that stand for nothing in PJSK's chart: no note, and
     no long note that ends on a flick."""
     real = [n.tick for n in p.notes] + [l.last for l in p.longs if l.flick]
-    return sorted({z.tick for z in c.crushes if z.interval and not any(abs(t - z.tick) <= slack for t in real)})
+    return sorted({u for z in c.crushes for u, *_ in z.plates() if not any(abs(t - u) <= slack for t in real)})
 
 
 KINDS = ('TAP', 'CHR', 'FLK', 'HLD', 'SLD', 'AIR', 'line', 'plate', 'trail')
@@ -670,7 +670,9 @@ def bars(c, offset=0):
     for l in c.longs:
         if l.air: add(l.last, 'AIR')
     for l in c.lines: add(l.points[0][0], 'line')
-    for z in c.crushes: add(z.tick, 'plate' if z.interval else 'trail')
+    for z in c.crushes:
+        if not z.interval: add(z.tick, 'trail')
+        for t, *_ in z.plates(): add(t, 'plate')
     return out
 
 

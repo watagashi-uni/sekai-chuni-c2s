@@ -7,21 +7,21 @@ long note's body, more than two hands, a note under the hand that holds an AIR
 line, a leap no hand makes, an AIR line too short to lift for, and AIR CRUSH
 with no hand free; an AIR, or a fast run of keys, while both hands hold; TAPs
 that creep along (the hand slides there); plates and ACTIONs where the scroll
-stops or leaps, plates that hide the next keys, a FLK on the end of a long
+stops or leaps, plates and ACTIONs that hide the floor, a FLK on the end of a long
 note; an AIR line or AIR CRUSH in the air that arrives while the scroll is fast
 (it rushes into the face). A finding is a place to look at, not always a fault (real charts have
 each of them somewhere).
 """
 from bisect import bisect_left, bisect_right
 import sys
-from c2s import RES, load_c2s
+from c2s import RES, Crush, load_c2s
 from settings import early_master
 
 HAND = 11           # keys one hand covers (official charts ask for that much)
 HALF = 8            # keys a hand plays with its fingers while some of them hold: half the field
 RUN, RUN_SECONDS = 8, 0.09   # so many keys, closer than that, are a run for the fingers of hands that hold
 AIR_SECONDS = 0.2
-HIDE_SECONDS = 0.25  # a stack of plates over a hand's half hides the keys this soon after it
+HIDE_SECONDS = 0.25  # an airborne bar can hide the next strike on these keys
 LEAP = ((0.075, 4), (0.12, 7), (0.17, 10))   # seconds, keys a hand moves
 
 
@@ -59,6 +59,38 @@ def scrolled(chart):
     """How far the scroll has gone at a time, both in seconds."""
     parts = [(chart.seconds(t), chart.seconds(t + d), v) for t, d, v in chart.sfl]
     return lambda s: s + sum((min(s, b) - a) * (v - 1) for a, b, v in parts if a < s)
+
+
+def air_obstructions(chart):
+    """(line or ALD, point index, bar, ground contact) for each obstruction.
+    AHD and ASD draw a pink ACTION bar even without a single ALD (0709
+    APPEND m73). Check the bar's own keys, including on bends and fans."""
+    heads = {}
+    for t, x, w, kind in chart.heads():
+        if kind != 'AIR': heads.setdefault(t, []).append((x, w, kind))
+    ticks = sorted(heads)
+
+    def below(t, x, w):
+        def overlaps(y, v): return min(x+w, y+v) - max(x, y) > 1e-6
+        i = bisect_left(ticks, t)
+        while i < len(ticks) and chart.seconds(ticks[i]) - chart.seconds(t) < HIDE_SECONDS - 1e-9:
+            u = ticks[i]
+            for y, v, kind in heads[u]:
+                if overlaps(y, v): return u, y, v, kind
+            i += 1
+        for l in chart.longs:
+            if l.kind != 'GUIDE' and l.tick < t <= l.last:
+                y, v = l.at(t)
+                if overlaps(y, v): return t, y, v, l.kind + ' path'
+
+    for line in chart.lines:
+        for i, (t, x, w, _, action) in enumerate(line.points):
+            if action and (hit := below(t, x, w)):
+                yield line, i, (t, x, w), hit
+    for z in chart.crushes:
+        for i, (t, x, w, _) in enumerate(z.plates()):
+            if hit := below(t, x, w):
+                yield z, i, (t, x, w), hit
 
 
 def slide_links(chart):
@@ -301,8 +333,8 @@ def check(chart):
     up = [(l.points[0][0], l.points[-1][0], l.points[0][1], sum(l.points[0][1:3])) for l in chart.lines]
     moved = {n.tick + k for n in chart.notes if n.air for k in range(-2, 8)} | {l.last + k for l in chart.longs if l.air for k in range(-2, 8)}
     moved |= {q[0] + k for l in chart.lines for q in l.points if q[4] for k in range(-2, 8)}
-    plates = [z.tick + k for z in chart.crushes if z.interval for k in ([0] if z.interval >= 38400 else range(0, z.duration + 1, z.interval))]
-    for t in sorted(set(heads) | set(plates)):
+    cuts = {p[0] for z in chart.crushes for p in z.plates()}
+    for t in sorted(set(heads) | cuts):
         row = [(a, b) for a, b, _ in heads.get(t, [])]
         held = []
         for l in chart.longs:
@@ -313,8 +345,8 @@ def check(chart):
         # Lines off one note, or off one hand's notes, are one hand.
         rising = {s for s in {(a, max(0, c // 8)) for a, b, c, d in up if a < t < b}}
         # A plate where a hand goes up or down an AIR anyway is cut by that.
-        need = hands([n for n in row if not fingers(n, held)] + held) + len(rising) + (1 if t in plates and not rising and t not in moved else 0)
-        if need > 2: say(t, f'{need} hands: notes {row} held {[(round(a, 1), round(b, 1)) for a, b in held]} lines {len(rising)} plate {t in plates}')
+        need = hands([n for n in row if not fingers(n, held)] + held) + len(rising) + (1 if t in cuts and not rising and t not in moved else 0)
+        if need > 2: say(t, f'{need} hands: notes {row} held {[(round(a, 1), round(b, 1)) for a, b in held]} lines {len(rising)} plate {t in cuts}')
     # A hand that holds plays on with its other fingers. A long fast run is too
     # much where it goes to keys that do not lie against what is held.
     run, off = [], 0
@@ -362,11 +394,14 @@ def check(chart):
     way = scrolled(chart)
     def comes(t):
         s = S(t); return 0.6 < (way(s) - way(s - 0.4)) / 0.4 < 1.6 and (way(s + 0.2) - way(s)) / 0.2 > 0.4
-    for t in sorted({z.tick for z in chart.crushes if z.interval}):
+    for obj, _, (t, x, w), (u, y, v, kind) in air_obstructions(chart):
+        bar = 'AIR CRUSH' if isinstance(obj, Crush) else 'AIR ACTION'
+        say(t, f'{bar} {x:g}-{x+w:g} hides {kind} {y:g}-{y+v:g} at {at(u)}')
+    for t in sorted(cuts):
         if not comes(t): say(t, 'a plate where the scroll stops, slows or leaps')
     for l in chart.lines:
         for q in l.points:
-            if q[4] and S(q[0]) < S(max(heads)) and not comes(q[0]): say(q[0], "an AIR line's ACTION where the scroll stops, slows or leaps")
+            if q[4] and heads and q[0] < max(heads) and not comes(q[0]): say(q[0], "an AIR line's ACTION where the scroll stops, slows or leaps")
     for z in chart.crushes:
         after = [t for t in heads if t > z.tick + z.duration]
         if 0 < z.interval < 38400 and z.width >= 8 and after and S(min(after)) - S(z.tick + z.duration) < HIDE_SECONDS: say(z.tick, 'a stack of plates before the keys that follow: they cannot be seen')
@@ -404,7 +439,7 @@ if __name__ == '__main__':
     for path in sys.argv[1:]:
         c = load_c2s(path)
         n = lambda k: sum(x.kind == k for x in c.notes)
-        plates = sum(1 if z.interval >= 38400 else z.duration // z.interval + 1 for z in c.crushes if z.interval)
+        count = sum(1 for z in c.crushes for _ in z.plates())
         airs = sum(bool(x.air) for x in c.notes) + sum(bool(l.air) for l in c.longs)
-        print(f'{path}: TAP {n("TAP")} CHR {n("CHR")} FLK {n("FLK")} HLD {sum(l.kind == "HLD" for l in c.longs)} SLD {sum(l.kind == "SLD" for l in c.longs)} AIR {airs} lines {len(c.lines)} plates {plates}')
+        print(f'{path}: TAP {n("TAP")} CHR {n("CHR")} FLK {n("FLK")} HLD {sum(l.kind == "HLD" for l in c.longs)} SLD {sum(l.kind == "SLD" for l in c.longs)} AIR {airs} lines {len(c.lines)} plates {count}')
         for _, text in check(c): print('  ' + text)

@@ -9,10 +9,10 @@ e.flow()
 e.carry(17.75, 0, (17.75 + 4/384, 0, 7))
 
 # m37: the up traces contract to the left while the right
-# hand returns to tap. No plates in front of the staircase.
+# hand returns to tap. Stop inside the three keys left of the stairs.
 e.clear(37.5, 37.76, kinds=('FLK',))
 e.line(37.5, 13, 37.75, via=((37.625, 0, 11, 5),))
-e.c.lines[-1].points[-1] = (e.t(37.75), 0, 5, 5, True)
+e.c.lines[-1].points[-1] = (e.t(37.75), 0, 3, 5, True)
 # m53: leave a clear frame after the unjudged stationary tip
 # for the real gold hold. Swipe out beside it on release.
 e.restrike(53.1875, 7, hold=True)

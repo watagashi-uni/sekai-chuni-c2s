@@ -78,7 +78,8 @@ for l in source.longs:
 # m39: the four full-width flicks alternate R/L. Take the left
 # hand up on the last left flick, then the right on its first up.
 # Both stay up for the alternating double and full-width flicks,
-# one plate for each real stroke. The next ground run waits to 40.5.
+# with the right pickup itself playing its first up at 39.5.
+# Only the already raised left hand needs a plate on that beat.
 e.long(39, 7, end=True).air = 'AUR'
 e.air(39.125, 7, 'AUL')
 e.air(39.25, 7, 'AUR')
@@ -88,7 +89,8 @@ e.c.lines[-1].points[-1] = (e.t(40), 0, 8, 5, True)
 e.add('CHR', 39.5, 8, 8)
 e.line(39.5, 12, 40)
 e.plates(*[(n.tick/384, *span(n.cell, n.width), 5) for n in source.notes
-           if e.t(39.5) <= n.tick <= e.t(40) and n.flick == 'U'])
+           if e.t(39.5) <= n.tick <= e.t(40) and n.flick == 'U'
+           and (n.tick > e.t(39.5) or n.cell < 8)])
 
 # m44.5: the right zero-length start and end frame the same broad
 # slide. Hold the right side to the missing outward flick.

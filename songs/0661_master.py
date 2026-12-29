@@ -81,12 +81,13 @@ for m in (37, 76):
             l.ex = True
 
 # m56: thirty-three actual full-width ups from the paired
-# releases. Both hands rise and stay up until the next rest.
+# releases. The first up belongs to those releases. Both hands
+# stay up for the remaining 32 repeats.
 # m65: one such up on top of two taps; lift the right hand.
 e.clear(56, 57.1, ('FLK',))
 for x in (3, 13):
     e.line(56, x, 57)
-e.plates(*[(56+i/32, 0, 16, 5) for i in range(33)])
+e.plates(*[(56+i/32, 0, 16, 5) for i in range(1, 33)])
 e.clear(65, 65.01, ('FLK',))
 e.air(65, 12)
 

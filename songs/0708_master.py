@@ -62,11 +62,11 @@ e.c.longs.append(Long('SLD', path(guide)))
 # 121: nine up traces on the same left edge, growing to full width.
 # Lift on the first, follow the next seven pulses with separate plates
 # at their own widths and use the line's final action for the last.
-# A plate on that last beat would mask the right tap 200 ms later.
+# Finish on the exposed left half before the right tap 200 ms later.
 e.drop(121, 2)
 e.add('CHR', 121, 0, 5)
 e.line(121, 2, 121.5)
-e.c.lines[-1].points[-1] = (e.t(121.5), 0, 16, 5.0, True)
+e.c.lines[-1].points[-1] = (e.t(121.5), 0, 8, 5.0, True)
 pulses = [n for n in source.notes if e.t(121) < n.tick < e.t(121.5)]
 assert len(pulses) == 7 and all(n.trace and n.flick == 'U' for n in pulses)
 for n in pulses:

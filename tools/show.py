@@ -26,8 +26,12 @@ def rows(c, first, last, offset=0):
         if inside(l.last): add(l.last, f"({keys(*l.points[-1][1:3])} ends{' ' + (getattr(l, 'flick', '') or getattr(l, 'air', '') or '')})".replace(' )', ')'))
     for l in getattr(c, 'lines', ()):
         if inside(l.points[0][0]): add(l.points[0][0], f"<AIR line {keys(*l.points[0][1:3])} to {l.points[-1][0] / RES - offset:.3f}>")
+        for t, x, w, _, action in l.points:
+            if action and inside(t): add(t, f'ACTION {keys(x, w)}')
     for z in getattr(c, 'crushes', ()):
-        if inside(z.tick): add(z.tick, f"{'plate' if z.interval else 'trail'} {keys(z.cell, z.width)} {z.color}")
+        if not z.interval and inside(z.tick): add(z.tick, f'trail {keys(z.cell, z.width)} {z.color}')
+        for t, x, w, _ in z.plates():
+            if inside(t): add(t, f'plate {keys(x, w)} {z.color}')
     return [(t, sorted(out[t]), sorted(keys(*l.at(t)) for l in c.longs if l.tick < t < l.last and l.kind != 'GUIDE')) for t in sorted(out)]
 
 

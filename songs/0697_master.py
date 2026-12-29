@@ -90,6 +90,8 @@ for m, x in ((70.75, 11), (82.75, 0)):
         # inside the same flick but clear of its landing keys.
         a = 13 if m == 70.75 and n.tick >= e.t(70.9375) else x
         e.plates((n.tick/384, a, x + 5 - a, 5))
+# 71: keep the final up on the same three exposed keys.
+e.action_span(71, 13, 3)
 
 # 76.75: the left strip crosses a gold right pickup, then returns
 # to its starting edge for the up flick. Keep both full trajectories.

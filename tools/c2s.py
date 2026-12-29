@@ -83,6 +83,15 @@ class Crush:
     color: str = 'DEF'
     shape: str = 'DEF'   # how the trail faces: DEF flat, AxisY standing, AxisZ along the field, Trace a tube
 
+    def plates(self):
+        """(tick, cell, width, height) of each cut, including one exactly
+        at the end. A ribbon has no cuts, even when it crosses a key."""
+        if self.interval <= 0: return
+        for k in ([0] if self.interval >= 38400 else range(0, self.duration + 1, self.interval)):
+            f = k / self.duration if k else 0
+            yield (self.tick + k, self.cell + f * (self.cell2 - self.cell),
+                   self.width + f * (self.width2 - self.width), self.height + f * (self.height2 - self.height))
+
 
 @dataclass
 class Chart:
@@ -157,7 +166,7 @@ def load_c2s(path):
         elif k in AIRS: airs.append((t, int(p[3]), int(p[4]), k, p[5]))
         elif k in ('AHD', 'AHX'):
             c, w = int(p[3]), int(p[4])
-            chart.lines.append(Line(p[5], [(t, c, w, 5.0, False), (t + int(p[6]), c, w, 5.0, True)]))
+            lines.append((t, c, w, p[5], 5.0, t + int(p[6]), c, w, 5.0, True))
         elif k in ('ASD', 'ASC'):
             lines.append((t, num(p[3]), num(p[4]), p[5], float(p[6]), t + int(p[7]), num(p[8]), num(p[9]), float(p[10]), k == 'ASD'))
         elif k == 'ALD':
@@ -169,7 +178,9 @@ def load_c2s(path):
             chart.longs.append(at)
         at.points.append((e, c2, w2, shown))
     for t, c, w, target, h, e, c2, w2, h2, action in sorted(lines, key=lambda x: x[0]):
-        at = next((l for l in chart.lines if target in ('ASD', 'ASC') and l.points[-1][:4] == (t, c, w, h)), None)
+        # A straight continuation is still the same lift. A covered
+        # intermediate ACTION must not bring the whole line down.
+        at = next((l for l in chart.lines if target in ('AHD', 'AHX', 'ASD', 'ASC') and l.points[-1][:4] == (t, c, w, h)), None)
         if at is None:
             at = Line(target, [(t, c, w, h, False)])
             chart.lines.append(at)

@@ -74,6 +74,8 @@ for m, x in ((40.75, 0), (42.75, 8)):
            for n in e.source.notes if e.t(m) < n.tick < e.t(m+.25)
            and n.trace and n.flick == 'U']
     e.line(m, x, m+.25, via=via)
+# 41: finish the left up beside the next HOLD head at 5-12.
+e.action_span(41, 0, 5)
 
 # 43: retain the final disappearing guide without a new head.
 for g in e.source.longs:

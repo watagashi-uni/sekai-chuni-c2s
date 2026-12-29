@@ -72,6 +72,17 @@ class Edit:
         self.c.lines = [l for l in self.c.lines if l.points[0][:3] != (t, cell, w)]
         self.c.lines.append(Line(kind, points))
 
+    def action_span(self, m, cell, width):
+        """Keep a real last up on the exposed part of its original
+        ACTION bar. Never move it onto other keys or create a new one."""
+        t = self.t(m)
+        tips = [l for l in self.c.lines if l.points[-1][0] == t and l.points[-1][4]
+                and l.points[-1][1] <= cell and cell+width <= sum(l.points[-1][1:3])]
+        if len(tips) != 1 or width < 2:
+            raise ValueError(f'expected one final ACTION covering {cell}+{width} at {m}')
+        points = tips[0].points
+        points[-1] = (t, cell, width, *points[-1][3:])
+
     def land_pair(self, m, left, right, m2, key):
         """Land two lifts on one wide tap. Keep separate AIR tips and one strike."""
         tap = self.note(m2, key, ('TAP', 'CHR'), slack=0)

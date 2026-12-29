@@ -11,9 +11,9 @@ for n in e.c.notes:
     if n.kind == 'FLK' and e.t(62) < n.tick < e.t(63): n.flick = 'R'
 # 72.25, 76.875: the two critical traces land on two-key spans.
 # Keep the draft TAPs at those boundaries to avoid extending either edge.
-# 80: the last note is a flick up over the whole width: both arms up and nothing after it
+# 80: both arms lift off the last wide flick. Keep the gold pair clear.
 n = e.note(80, 8); n.kind, n.flick = 'CHR', ''
-e.split(80, 1); e.air(80, 1, 'AUL'); e.air(80, 13, 'AUR'); e.burst(80)
+e.split(80, 1); e.air(80, 1, 'AUL'); e.air(80, 13, 'AUR')
 
 # 74 and 78: the last two traces run right in 54 ms. Keep
 # the independent left brush and the later right-hand tap.

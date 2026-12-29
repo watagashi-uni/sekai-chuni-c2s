@@ -60,16 +60,13 @@ for m, x, gold in [(24, 11, True), (24.25, 0, False)]:
              (48, 8, 3), (60, 7.5, 2.5), (72, 7, 2)]
     e.slide(*[(m+t/384, a if gold else 16-a-w, w, t % 24 == 0) for t, a, w in strip], ex=gold)
 
-# m44-47: one hand keeps the taper, the other lifts eight times
-# in the same place. Stay on one AIR line through the last UP,
-# shrinking to the two middle keys as in the source.
+# m44-47: every UP is inside the taper. Follow the eight strokes
+# with one line shrinking to the middle two keys. Leave the
+# held strip and its release clear of plates.
 e.clear(44, 48, ('FLK',))
 e.add('CHR', 44.25, 5, 6)
 e.line(44.25, 5, 47.75, via=[(45.75, 5, 6, 5), (46.25, 7, 2, 5)])
 e.c.lines[-1].points[-1] = (e.t(47.75), 7, 2, 5, True)
-for i in range(1, 8):
-    x, w = (5, 6) if i < 4 else (7, 2)
-    e.plates((44.25+i/2, x, w, 5))
 
 # m49/54: leave the real attack beside the relay. At 54 that
 # hand keeps moving right while the other curves away left.

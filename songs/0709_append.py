@@ -40,9 +40,14 @@ e.line(6+11/12, 4, 7+1/6, 5)
 # 15: keep the left hand up from the flick to the next tap while the
 # right takes the two taps.
 e.line(15.75, 0, 16, 1)
-# 37 and 73: hold both lifts up to the next chord.
-for m, x, y in ((37.5, 1, 1), (37.5, 9, 9), (73.125, 3, 4), (73.125, 8, 8)):
-    e.line(m, x, m+0.25, y)
+# 37.5: stay up from the slide releases to the next chord.
+for x in (1, 9):
+    e.line(37.5, x, 37.75, x)
+# 73.125: keep both original upward flicks as single lifts. Even
+# without the ACTION bars, two flat lines mask the gold pair at
+# 73.375, just 150 ms before the three outward lifts at 73.5.
+for m, left in ((73.125, 3), (73.375, 4)):
+    for x in (left, 8): e.kind(m, x, 'CHR')
 
 # 83: keep the scattered flashes and their separate gold heads. The two
 # runs of three within them each travel inwards from one edge.

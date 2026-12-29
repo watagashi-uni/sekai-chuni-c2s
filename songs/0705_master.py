@@ -35,7 +35,8 @@ e.kind(47.5625, 5, 'CHR')
 
 # 36/38, 44/46, 74/76, 82/84: the hand is already up on the side flick.
 # Carry its repeated ups in the air, following the width and oscillation
-# of the traces. Only the widening slide belongs on the ground.
+# of the traces. The plates would run directly over the widening
+# and full-width slides. Keep all the turns on the raised line.
 for m, key in ((36, 12), (38, 2), (44, 2), (46, 12),
                (74, 12), (76, 2), (82, 2), (84, 12)):
     end = e.long(m + .125, 5).last
@@ -45,7 +46,6 @@ for m, key in ((36, 12), (38, 2), (44, 2), (46, 12),
            if e.t(m) < n.tick <= end and n.trace and n.flick == 'U']
     e.line(m - .125, key, ups[-1][0], via=ups[:-1])
     e.c.lines[-1].points[-1] = (e.t(ups[-1][0]), *ups[-1][1:], True)
-    e.plates(*ups)
 
 # 51, 89: the full-width up is the release of the last short hold.
 for m, x in ((51.875, 4), (89.875, 8)):

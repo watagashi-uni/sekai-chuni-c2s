@@ -46,8 +46,8 @@ for m in (80, 80.25, 80.5): e.air(m, 11)
 
 # 90-96: one hand lifts repeatedly while the guide opens to
 # full width. Follow each opening with the AIR line and put the
-# original up traces on it. Let the last line carry 95.75 into
-# its final action at 95.875 to keep the landing at 96 visible.
+# original up traces on it. The line carries 95.75 and 95.875
+# without a bar in front of the full-width landing at 96.
 e.clear(90, 98.5, ('FLK',))
 for m in (90, 92.25):
     g = guides[m]

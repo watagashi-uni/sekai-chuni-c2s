@@ -67,7 +67,7 @@ e.c.longs = [l for l in e.c.longs if not (e.t(51) <= l.tick < e.t(54)
 # m39: a left up release and two repeated ups while right plays.
 # m57: the three nested holds lift in sequence. Left can cover
 # the remaining strips with its thumb while tapping the edge.
-# Keep the exact widths of the three rising traces.
+# The taper follows the three ups. Leave every HOLD tip visible.
 e.clear(39.875, 40.01, ('FLK',))
 e.line(39.75, 1, 40)
 e.plates((39.875, 0, 5, 5), (40, 0, 5, 5))
@@ -75,17 +75,15 @@ e.clear(57.75, 58.01, ('FLK',))
 e.c.lines.append(Line('HLD', [(e.t(57.75), 8, 8, 5, False),
                               (e.t(57.875), 7, 9, 5, False),
                               (e.t(58), 5, 11, 5, True)]))
-e.plates((57.75, 8, 8, 5), (57.875, 7, 9, 5), (58, 5, 11, 5))
 
 # m59: this time two left ups start on the hold, which runs
 # all the way through. Right thumb holds at key 4 while its
-# outer fingers tap. Keep the first plate clear of the tap at 3.
+# outer fingers tap. The two ups share one lift over the HOLD.
 e.cut(59.75, 1)
 e.cut(59.875, 1)
 e.add('CHR', 59.75, 0, 3)
 e.line(59.75, 1, 60)
 e.long(59.5, 1).air = ''
-e.plates((59.75, 0, 3, 5), (59.875, 0, 5, 5))
 
 # m77: four full-width gold ups 100 ms apart, with no more
 # ground hits. Lift from the first, pulsing on each of the

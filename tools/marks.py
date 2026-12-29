@@ -53,8 +53,11 @@ def near(chart, start, stop):
             rows.append((l.tick, f'{l.kind} {a}+{w} .. {at(l.last)} {b}+{v}{" " + l.air if l.air else ""}'))
     for l in chart.lines:
         if l.points[0][0] <= stop and l.points[-1][0] >= start: rows.append((l.points[0][0], f'AIR line {l.points[0][1]}+{l.points[0][2]} .. {at(l.points[-1][0])} {l.points[-1][1]}+{l.points[-1][2]}'))
+        rows += [(t, f'AIR ACTION {x:g}+{w:g} height {h:g}')
+                 for t, x, w, h, action in l.points if action and start <= t <= stop]
     drawn = [z for z in chart.crushes if z.tick <= stop and z.tick + z.duration >= start]
-    rows += [(z.tick, f'AIR CRUSH {z.cell}+{z.width} height {z.height}') for z in drawn if z.interval]
+    rows += [(t, f'AIR CRUSH {x:g}+{w:g} height {h:g}')
+             for z in drawn for t, x, w, h in z.plates() if start <= t <= stop]
     ribbons = [z for z in drawn if not z.interval and z.color != 'NON']
     if ribbons: rows.append((min(z.tick for z in ribbons), f'{len(ribbons)} ribbon pieces, {"/".join(sorted({z.color for z in ribbons}))}'))
     return [f'    {at(t)} {text}' for t, text in sorted(rows)]

@@ -51,10 +51,12 @@ e.air(19.875, 1)
 
 # m21.5. The right tail leads into fourteen more ups on the same
 # seven keys. Left takes the whole accompaniment. Use the line's
-# action alone on the last up at 22.5, so no plate hides 22.6875.
+# action alone on the last up at 22.5. Stay outside the two taps
+# that move right as far as key 12.
 e.c.lines = [l for l in e.c.lines if l.points[0][0] == e.t(21.5)]
 e.clear(21.6, 22.51, ('FLK',))
 e.cut(22.5, 13)
+e.action_span(22.5, 12, 4)
 for n in traces(21.5, 22.46):
     if n.flick == 'U':
         e.plates((n.tick/384, *span(n.cell, n.width), 5))

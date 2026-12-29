@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
 import build, constants, marks, preview, publish, settings   # noqa: E401,E402
 from c2s import RES, Chart, Crush, Line, Long, Note, load_c2s, load_pjsk, save_c2s   # noqa: E402
-from check import check, overlapping_tips, slide_links   # noqa: E402
+from check import air_obstructions, check, overlapping_tips, slide_links   # noqa: E402
 from compare import (covered_pickups, flick_taps, forgiven, guide_entries, guide_jumps, guide_steps, guided_ups, long_trace_rubs, lost_attacks,
                      made_up, merged_chords, missing, missing_lifts, narrow_swipes, opposed_swipes,
                      relay_taps, repeated_sweeps, scrub_slides, sweep_landings, sweep_restarts, swipe_pauses, swipe_turns,
@@ -41,6 +41,149 @@ class Charts(unittest.TestCase):
         """The chart as it is after a file."""
         save_c2s(chart, self.dir / 'chart.c2s')
         return load_c2s(self.dir / 'chart.c2s')
+
+
+class AirVisibility(Charts):
+    def test_two_straight_lifts_over_a_narrower_chord(self):
+        # 0709 APPEND m73: the offending bars are implicit in AHD.
+        s = Score(bpm=200)
+        for x in (2, 6): s.flick(1.125, x, 4)
+        for x in (3, 6): s.tap(1.375, x, 3)
+        for x in (0, 4, 8): s.flick(1.5, x, 4)
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0])
+        for x in (4, 8): e.line(1.125, x, 1.375, x)
+        c = self.again(e.c)
+        self.assertFalse(c.crushes)
+        self.assertEqual([t for t, msg in check(c) if 'AIR ACTION' in msg], [528, 528])
+        before = c.heads()
+        c = self.again(finish(p, c))
+        self.assertEqual(c.heads(), before)
+        self.assertEqual([l.points[-1] for l in c.lines],
+                         [(528, 3, 5, 1, False), (528, 8, 5, 1, False)])
+        self.assertTrue(all(n.air for n in c.notes if n.tick == 576))
+        self.assertFalse(check(c) or missing(p, c))
+        self.assertEqual(self.again(finish(p, c)), c)
+
+    def test_slide_descent_preserves_a_bend_and_a_clear_action(self):
+        s = Score(bpm=120)
+        s.chain((1, 0, 3), (1.25, 0, 3), flick=True)
+        s.chain((2, 9, 3), (2.5, 6, 3))
+        s.tap(1.5, 6, 3)
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0])
+        e.line(1.25, 0, 2, 12, via=[(1.5, 4, 4, 5, True), (1.875, 10, 4, 5)])
+        # The first ACTION touches only the edge of the other tap.
+        self.assertEqual([t for t, msg in check(e.c) if 'AIR ACTION' in msg], [768])
+        c = self.again(finish(p, e.c))
+        line, = c.lines
+        self.assertEqual(line.target, 'HLD')
+        self.assertEqual(line.points, [(480, 0, 4, 5, False), (576, 4, 4, 5, True),
+                                       (672, 8, 4, 5, False), (720, 10, 4, 3, False),
+                                       (768, 12, 4, 1, False)])
+        self.assertEqual(c.heads(), e.c.heads())
+        self.assertFalse(list(air_obstructions(c)))
+
+    def test_hidden_bend_and_an_action_above_a_held_slide(self):
+        s = Score()
+        s.flick(1, 0, 3)
+        s.chain((1, 9, 3), (2, 3, 3))
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0])
+        e.line(1, 0, 2.25, via=[(1.25, 10, 4, 5), (1.5, 6, 3, 5, True)])
+        e.plates((2, 7, 2, 5))
+        self.assertEqual([(t, msg.split()[2]) for t, msg in check(e.c) if ' hides ' in msg],
+                         [(576, 'ACTION'), (768, 'CRUSH')])
+        c = self.again(finish(p, e.c))
+        self.assertEqual([q[4] for q in c.lines[0].points], [False, False, False, True])
+        self.assertEqual(c.longs, e.c.longs)
+        self.assertFalse(c.crushes or list(air_obstructions(c)))
+
+    def test_moving_crush_checks_each_cut_including_the_end(self):
+        s = Score(bpm=120)
+        s.tap(1.25, 5, 2)
+        s.trace(1.5, 10, 2)
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0])
+        e.crush(1, 1.5, 0, 4, cell2=12, w2=4, height2=7, every=1/8, color='BLK')
+        e.draw((1, 8), (1.5, 8))
+        c = self.again(e.c)
+        self.assertEqual([(t, k) for _, _, (t, _, _), (_, _, _, k) in air_obstructions(c)],
+                         [(480, 'TAP'), (576, 'FLK')])
+        # 1.125 and 1.375 are exactly 250 ms ahead of the strikes.
+        c = self.again(finish(p, c))
+        self.assertEqual([pt for z in c.crushes for pt in z.plates()],
+                         [(384, 0, 4, 5), (432, 3, 4, 5.5), (528, 9, 4, 6.5)])
+        self.assertEqual(sorted(z.color for z in c.crushes if not z.interval), ['BLK', 'GRY'])
+        self.assertFalse(list(air_obstructions(c)))
+
+    def test_only_strikes_on_the_bars_keys_count(self):
+        s = Score(bpm=120)
+        s.tap(1, 3, 3)
+        s.tap(1.125, 0, 3)
+        s.chain((2, 0, 3), (2.5, 0, 3))
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0])
+        e.plates((1, 0, 4, 5), (1+1/RES, 0, 4, 5), (2.25, 3, 3, 5))
+        e.crush(1.5, 2, 8, 8, cell2=0, w2=4, every=None)
+        e.draw((1, 1), (2.5, 1), height=5)
+        self.assertEqual([t for t, msg in check(e.c) if 'AIR CRUSH' in msg], [385, 864])
+        c = self.again(finish(p, e.c))
+        self.assertEqual([z.tick for z in c.crushes if z.interval], [384, 576])
+        self.assertEqual(len(c.longs), 1)
+        self.assertFalse(list(air_obstructions(c)))
+
+    def test_a_real_last_up_can_fit_beside_the_next_key(self):
+        s = Score(bpm=180)
+        s.flick(1, 0, 6)
+        s.tap(1.375, 3, 3)
+        e = Edit(draft(self.pjsk(s))[0], offset=2)
+        e.line(3, 0, 3.25)
+        self.assertTrue(list(air_obstructions(e.c)))
+        with self.assertRaises(ValueError): e.action_span(3.25, 7, 4)
+        with self.assertRaises(ValueError): e.action_span(3, 0, 4)
+        e.action_span(3.25, 0, 4)
+        c = self.again(finish(None, e.c))
+        self.assertEqual(c.lines[0].points[-1], (480, 0, 4, 5, True))
+        self.assertFalse(check(c))
+
+    def test_straight_continuation_does_not_land_in_the_middle(self):
+        s = Score()
+        s.flick(1, 0, 3)
+        s.tap(1.25, 0, 3)
+        e = Edit(draft(self.pjsk(s))[0])
+        e.line(1, 0, 1.75, via=[(1.25, 0, 4, 5, True), (1.5, 0, 4, 5, True)])
+        c = self.again(e.c)
+        line, = c.lines
+        self.assertEqual(len(line.points), 4)
+        self.assertIn('    1.250 AIR ACTION 0+4 height 5', marks.near(c, 480, 481))
+        c = self.again(finish(None, c))
+        line, = c.lines
+        self.assertEqual(line.points[1:], [(480, 0, 4, 5, False), (576, 0, 4, 5, True),
+                                           (672, 0, 4, 5, True)])
+        self.assertFalse(any('ACTION' in s for s in marks.near(c, 480, 481)))
+
+    def test_one_burst_cannot_be_left_floating_a_tick_after_its_pickup(self):
+        s = Score()
+        s.flick(1, 0, 6, direction=1)
+        s.flick(1, 6, 6, direction=2)
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0])
+        e.burst(1)
+        self.assertEqual(len(list(air_obstructions(e.c))), 2)
+        c = self.again(finish(p, e.c))
+        self.assertFalse(c.crushes)
+        self.assertEqual([n.air for n in c.notes], ['AUL', 'AUR'])
+
+    def test_mark_and_source_compare_use_the_moving_plates_own_time(self):
+        s = Score(bpm=120)
+        s.flick(1, 0, 3)
+        s.flick(1.125, 9, 3)
+        p = self.pjsk(s)
+        e = Edit(draft(p)[0])
+        e.crush(1, 1.125, 0, 4, height=3, cell2=12, height2=7, every=1/16)
+        self.assertEqual(marks.near(e.c, 407, 409), ['    1.062 AIR CRUSH 6+4 height 5'])
+        self.assertEqual(made_up(p, e.c), [408])
 
 
 class Lifts(Charts):
@@ -1433,8 +1576,9 @@ class Draft(Charts):
         c.crushes = [Crush(RES, 0, 8, 2.0, RES, 0, 2, 7.0, 1, 'NON')]
         guard(c)
         self.assertEqual((c.lines, c.notes[0].air), ([], 'AIR'))   # too short before the speed-up: an AIR
-        z, = c.crushes
-        self.assertLessEqual(z.tick + z.duration, int(1.6 * RES))   # the plates end before it
+        cuts = [t for z in c.crushes for t, *_ in z.plates()]
+        self.assertEqual((min(cuts), max(cuts)), (RES, int(1.6 * RES)))
+        self.assertNotIn(int(1.5 * RES), cuts)  # leave the lift's key clear too
         self.assertEqual(check(c), [])
 
     def test_a_guide_from_a_tap_to_a_trace_is_a_slide(self):
@@ -1622,7 +1766,7 @@ class Edits(Charts):
         e = Edit(draft(self.pjsk(s))[0])
         with self.assertRaises(ValueError): e.land_pair(1, 0, 1, 1.25, 8)
         for m in (1, 2): e.land_pair(m, 0, 12, m+.25, 8)
-        c = self.again(e.c)
+        c = self.again(finish(None, e.c))
         self.assertEqual([n.kind for n in c.notes], ['CHR'] * 6)
         self.assertEqual([l.points[-1][1:3] for l in c.lines], [(4, 4), (8, 4), (0, 4), (12, 4)])
         self.assertFalse(check(c))
@@ -1635,7 +1779,7 @@ class Edits(Charts):
         e = Edit(draft(self.pjsk(s))[0])
         e.line(1, 0, 1.25, 8)
         e.line(2, 0, 2.25, 8, ex=False)
-        c = self.again(e.c)
+        c = self.again(finish(None, e.c))
         self.assertEqual([n.kind for n in c.notes], ['CHR', 'CHR', 'TAP', 'TAP'])
         self.assertEqual([l.target for l in c.lines], ['CHR', 'TAP'])
         self.assertFalse(check(c))

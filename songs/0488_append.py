@@ -4,9 +4,8 @@ e = start()
 # 3-3.625, 107.75-109.25: the scroll stands still and then leaps. A line's end or a
 # plate there hangs in one place and is at the hand at once: nothing to play in them
 # 75-82: everything flashes by at 10000 times the speed: PJSK's own keys, nothing in the air
-# 91, 107: one big flick and an empty half bar
+# 91, 107: both hands lift off the wide flick. Keep both halves clear.
 for m in (91.25, 107.75): e.split(m, 1); e.air(m, 12, 'AUR')
-e.burst(91.25)
 # 127-132: all five releases are plain. Let the five gold
 # guides converge on their own through the long empty ending.
 # 26-28 (playtest 26.838): PJSK holds four slides that end one after another at 27, 27.25, 27.5

@@ -5,7 +5,8 @@ e = start(1)
 for i in range(16):
     m = 2+i/4
     if any(n.tick == e.t(m) and 3<n.cell<12 for n in e.c.notes): e.cut(m, 0); e.cut(m, 15)
-e.burst(9.75)
+# 9.75, 67.875, 80.75: the releases and later gold pairs already
+# lift outwards. Leave them visible without the stacks of plates.
 # 43.875-47.75 (PJSK 42.875-46.75): the right slide narrows to the
 # edge. Keep it on the floor so the thumb can take the last keys of
 # the 69 ms stairs while the outer fingers stay on the slide.
@@ -38,7 +39,6 @@ for m, key in ((51, 2), (55, 10), (59, 6), (63, 6)):
         beat.points = [(t, 12 if a>8 else 0, 4, *shown) for t, a, w, *shown in beat.points]
 for m in (67.875, 80.75):
     for k, a in ((2, 'AUL'), (12, 'AUR')): e.kind(m, k, 'CHR'); e.air(m, k, a)
-    e.burst(m)
 # 86.75-89 (PJSK 85.75-88): the left hand travels through
 # the final trace into a trace-headed slide 52 ms later. Keep
 # the two hands side by side until both reach the left edge.

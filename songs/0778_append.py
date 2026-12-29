@@ -119,10 +119,12 @@ arm.points[0] = (arm.tick, 7, 2, True)
 
 # m84, 88. The hand on the rattling strip follows its taper. Reserve
 # the other edge of the full-width hit for the separate rising hand.
-# Its repeated traces move the AIR line, never a row of ground flicks.
-for m, pulses in ((84, ((1/6, 11), (2/6, 8), (3/6, 7), (4/6, 8), (5/6, 11))),
-                  (88, ((1/12, 12), (2/12, 9), (3/12, 8), (3/8, 7),
-                        (1/2, 7), (11/16, 8), (7/8, 11)))):
+# Its repeated traces move the AIR line. The first plates fit in
+# the space the taper has already opened, the last above the gap
+# beside the next hit at 85 and 89.
+for m, pulses in ((84, ((1/6, 6), (2/6, 8), (3/6, 7), (4/6, 8), (5/6, 5))),
+                  (88, ((1/12, 4), (2/12, 6), (3/12, 8), (3/8, 7),
+                        (1/2, 7), (11/16, 8), (7/8, 3)))):
     arm = e.long(m - 1, 5)
     for i, (t, x, w, shown) in enumerate(arm.points):
         if t >= e.t(m):
@@ -144,6 +146,7 @@ for m, pulses in ((84, ((1/6, 11), (2/6, 8), (3/6, 7), (4/6, 8), (5/6, 11))),
 e.clear(90.55, 91.01)
 e.kind(90.5, 4, 'CHR')
 e.line(90.5, 4, 91)
+e.action_span(91, 5, 6)
 e.plates(*((90.5 + i/16, 5, 6, 5) for i in range(1, 8)))
 
 # m96-97, 106. The diagonal lifts alternate hands, then the centre

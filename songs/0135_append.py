@@ -12,8 +12,8 @@ n = e.note(80.5, 8); n.kind, n.flick, n.air = 'CHR', '', 'AIR'; n.cell, n.width 
 for cell in (80.7656,): e.clear(80.76, 80.78)
 e.kind(80.75, 4, 'CHR'); e.place(80.75, 4, 0, 8); e.place(80.75, 11, 8, 8)
 e.air(80.75, 1, 'AUL'); e.air(80.75, 12, 'AUR')
-# the last note: both arms up, a bar of the fading tempo, down
-e.split(92.375, 1); e.air(92.375, 1, 'AUL'); e.air(92.375, 13, 'AUR'); e.burst(92.375)
+# 92.375: both arms lift on the last flick. Leave the gold pair clear.
+e.split(92.375, 1); e.air(92.375, 1, 'AUL'); e.air(92.375, 13, 'AUR')
 
 # 51 and 75: sweep left from the right tap. The opposite side
 # still gets its lift at the end of each three-trace run.

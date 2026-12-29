@@ -1,8 +1,8 @@
 """MarbleBlue. APPEND"""
 from song import *
 e = start()
-# two slides end on flicks, an empty quarter bar: fling up
-e.burst(13.75)
+# 13.75, 33.25, 87, 103, 123: the original hits and slide
+# releases lift on their own. Keep the stacks off those keys.
 # the flick over the whole width and the guide that blooms from it: the arm goes with it
 e.line(16, 12, 17, 15)
 # m25-29: keep the three original paths and all seven short
@@ -31,7 +31,6 @@ e.c.longs.remove(b)
 e.long(27.78125, 0).ex = True
 # the last pair before an empty bar
 for k, a in ((1, 'AUL'), (14, 'AUR')): e.kind(33.25, k, 'CHR'); e.air(33.25, k, a)
-e.burst(33.25)
 # 34-39: the narrow gold traces zigzag beside the expanding
 # slide at 76 ms a step. Keep both hands down through the two
 # turns. The matching figure at 38-39 has no guide. Leave the
@@ -73,13 +72,12 @@ e.slide((86.25, 1, 2), (86+144/384, 6, 2, False), (86.5, 9, 2), (86+216/384, 9, 
 # 92: four slides from one place; the two at the edges would hold both hands while 93 is played
 e.drop(94, 14, end=True); e.drop(94, 1, end=True)
 for k in (4, 11): e.long(92.75, k, end=True).air = 'AIR'   # without those two the hands are free to lift
-# 87, 103: everything ends and it is quiet
+# 87: the left flick and the right slide release lift together.
 n = e.note(87, 1); n.kind, n.flick, n.air, n.cell, n.width = 'CHR', '', 'AUL', 0, 4
-e.air(87, 14, 'AUR'); e.burst(87)
+e.air(87, 14, 'AUR')
 # 90.5: full-width traces 1/32 apart -> one scrub, left and right
 e.clear(90.5, 91, ('CHR', 'FLK'))
 for i in range(8): e.add('FLK', 90.5+i/16, 0 if i%2 == 0 else 5, 11)
-e.burst(103)
 # 91.5: three swipes over the whole width, each with traces 0.013 s apart that narrow the way it goes:
 # dense, so a SLIDE from the full-width hit narrowing to that side, no lift
 for m, right in ((91.5, False), (91.6875, True), (91.875, False)):
@@ -105,7 +103,7 @@ for m, side, b in [(114, 1, 114.375), (114.375, 14, 114.75), (114.75, 1, 115.125
     e.split(m, 1)
 for m, side, b in [(114, 1, 114.375), (114.375, 14, 114.75), (114.75, 1, 115.125), (115.125, 1, 115.5), (115.5, 14, 115.75)]:
     e.air(m, 14 if side == 1 else 1, ''); e.line(m, side, b, side)
-e.split(123, 1); e.air(123, 1, 'AUL'); e.burst(123)
+e.split(123, 1); e.air(123, 1, 'AUL')
 # the end: up with the two guides, and down
 n = e.note(126.875, 1, ('FLK',)); n.kind, n.flick = 'CHR', ''; n.width = 5
 e.c.notes = [x for x in e.c.notes if x is n or not (x.tick == n.tick and x.cell<6)]

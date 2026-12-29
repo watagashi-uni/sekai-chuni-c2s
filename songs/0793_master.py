@@ -104,8 +104,8 @@ for m, way in [(77.25, 'R'), (77.75, 'L'), (78.25, 'R'), (78.75, 'L')]:
             n.flick = way
 
 # m79-80: the left hand repeats UPs while the right is held.
-# Let the final full-width UP reach both hands. Leave the right
-# quarter clear for the key that follows the last two plates.
+# Let the final full-width UP reach both hands. Keep the entire
+# right HOLD clear of the widening plates, including its release.
 e.clear(79, 80.5625, ('FLK',))
 e.add('CHR', 79, 0, 7)
 e.line(79, 0, 80.5, via=[(79.5, 0, 8, 5), (80, 0, 11, 5)])
@@ -113,7 +113,7 @@ e.c.lines[-1].points[-1] = (e.t(80.5), 0, 11, 5, True)
 e.long(79, 11).air = 'AIR'
 for n in e.source.notes:
     if e.t(79) < n.tick < e.t(80.5) and n.trace and n.flick == 'U':
-        e.plates((n.tick/384, 0, min(11 if n.tick >= e.t(80.375) else 16, round(n.width)), 5))
+        e.plates((n.tick/384, 0, min(11, round(n.width)), 5))
 
 # m103-104: one full hit, then the guide draws in and opens
 # out through six centred critical traces. Keep both sides even.

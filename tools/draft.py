@@ -12,7 +12,7 @@ from copy import deepcopy
 from itertools import groupby
 from math import ceil, floor
 from c2s import RES, Chart, Crush, Line, Long, Note, load_pjsk, save_c2s
-from check import diagonal_links, pinned, slide_links
+from check import air_obstructions, diagonal_links, pinned, slide_links
 
 SLACK = 4            # ticks: PJSK puts a trace or a guide a moment off its note
 APART = 6            # ticks before a real re-strike after a release (Edit.restrike)
@@ -542,8 +542,66 @@ def guard(chart):
     for l, i, width in centred_pulses(chart):
         t, x, _, _ = l.points[i]
         l.points[i] = (t, x, width, False)
+    clear_landings(chart)
     unrushed(chart)
     return swept
+
+
+def lower_tip(line):
+    """Bring the last beat of a lift down to a real strike. A flat ASC
+    loses the pink bar but its bright centre still crosses the key in
+    perspective (0709 APPEND m73). Preserve the beat and both edges."""
+    points = line.points
+    end = points[-1][0]
+    last_action = next((p[0] for p in reversed(points[:-1]) if p[4]), points[0][0])
+    start = max(end - RES // 4, last_action)
+    for i, (a, b) in enumerate(zip(points, points[1:]), 1):
+        if a[0] < start < b[0]:
+            f = (start - a[0]) / (b[0] - a[0])
+            x, w, h = (p + (q - p) * f for p, q in zip(a[1:4], b[1:4]))
+            points.insert(i, (start, *control_span(x, w), h, False))
+            break
+    for i, (t, x, w, h, _) in enumerate(points):
+        if t > start:
+            points[i] = (t, x, w, 1 + (h - 1) * (end - t) / (end - start), False)
+
+
+def clear_cuts(z, blocked):
+    """Keep the visible trail and the safe runs of cuts on its path.
+    A five-tick burst is a single flourish on its pickup (Sage m9.75).
+    Dropping just its first plate would leave the rest in front of it."""
+    if not (z.interval == 1 and z.duration <= 5):
+        for skip, group in groupby(enumerate(z.plates()), lambda item: item[0] in blocked):
+            if skip: continue
+            run = [p for _, p in group]
+            for part in ([run] if z.interval < 48 else [[p] for p in run]):
+                a, x, w, h = part[0]
+                b, y, v, k = part[-1]
+                yield Crush(a, *control_span(x, w), h, max(1, b-a), *control_span(y, v),
+                            k, z.interval if a < b else 38400, 'NON')
+    if z.color != 'NON':
+        z.interval = 0
+        yield z
+
+
+def clear_landings(chart):
+    """Keep the ground. Silence only the conflicting AIR ACTION or
+    plate, after the song script has placed both hands and all paths."""
+    blocked = {}
+    for obj, i, (t, _, _), (u, _, _, kind) in list(air_obstructions(chart)):
+        if isinstance(obj, Crush):
+            blocked.setdefault(id(obj), set()).add(i)
+            continue
+        obj.points[i] = (*obj.points[i][:4], False)
+        if i == len(obj.points) - 1 and t == u and kind in ('TAP', 'CHR', 'FLK', 'HLD', 'SLD'):
+            lower_tip(obj)
+
+    if not blocked: return
+    keep = []
+    for z in chart.crushes:
+        if id(z) in blocked: keep.extend(clear_cuts(z, blocked[id(z)]))
+        else: keep.append(z)
+    chart.crushes = keep
 
 
 def rushing(chart, t):

@@ -42,12 +42,14 @@ for m, x, y in ((49, 12, 8), (49.25, 4, 0), (49.5, 12, 8), (49.75, 4, 0)):
 e.c.lines.clear()
 e.clear(50, 51.0625, ('FLK',))
 e.line(50, 1, 51)
+e.action_span(51, 0, 3)
 for n in e.source.notes:
     if n.trace and e.t(50) < n.tick < e.t(51):
         x, w = span(n.cell, n.width)
         # Follow the alternating widths up to the next free
-        # lane. Narrow the last two plates before the chord.
+        # lane. The chord at 51.125 reaches key 3.
         edge = 8 if n.tick < e.t(50.8125) else 4
+        if n.tick == e.t(50.9375): edge = 3
         e.plates((n.tick/384, x, min(w, edge - x), 5))
 
 # 52 and 53: the returning taps are inside the last bend.

@@ -51,10 +51,10 @@ right.points.extend([(e.t(53) + 243, 7, 5, False), (e.t(53) + 246, 4, 5, True),
                      (e.t(53) + 282, 4, 5, False), (e.t(53.75), 5, 8, True)])
 
 # m53.75: sixteen right ups drift outwards while left holds.
-# Stop placing plates 250 ms before the full-width slide at 54.75.
-# The penultimate up at 54.625 is covered by the held AIR (listed
-# by compare), the last is the ACTION. m56.5: left keeps lifting
-# from the slide end through all four ups before the speed change.
+# The first is the slide release. Leave the last two ups on the
+# raised line so the full-width slide at 54.75 stays visible.
+# At m56.5 the left hand lifts from the slide end through all
+# four ups before the speed change.
 e.clear(53.75, 54.75, ('FLK',))
 e.c.lines.append(Line('SLD', [(e.t(53.75), 5, 8, 5, False),
                               (e.t(53.8125), 7, 8, 5, False),
@@ -62,7 +62,7 @@ e.c.lines.append(Line('SLD', [(e.t(53.75), 5, 8, 5, False),
                               (e.t(54.1875), 9, 7, 5, False),
                               (e.t(54.6875), 9, 7, 5, True)]))
 e.plates(*[(n.tick/384, *span(n.cell, n.width), 5) for n in source.notes
-           if e.t(53.75) <= n.tick <= e.t(54.5625) and n.flick == 'U'])
+           if e.t(53.75) < n.tick <= e.t(54.5625) and n.flick == 'U'])
 e.bounce(56.5, 3, 56.75)
 
 # m65-68: the overlapping critical trace 21 ms after each tap

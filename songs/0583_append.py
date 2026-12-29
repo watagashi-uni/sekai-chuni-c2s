@@ -22,6 +22,8 @@ n.kind, n.flick, n.air = 'CHR', '', 'AIR'
 # right accent coincides with a separate tap and slide on the left.
 for m in (28.5, 28.75, 30.5):
     e.up_run(m, m + 3/16, 4)
+# 28.9375: finish the left rise outside the SLIDE starting at 29.
+e.action_span(28.9375, 1, 3)
 e.up_run(30.75, 31, 5)
 e.long(29, 4).ex = True
 # 29, 57: long notes that shake several keys to and fro every few ticks: an effect, kept as PJSK draws it.
