@@ -385,7 +385,9 @@ class Edit:
             raise ValueError(f'check the other hand on the way to {dest} at {m}')
         arm, = arms
         end = arm.points[0][:3]
-        if not any(l.kind != 'GUIDE' and l.trace_head and (l.tick, *span(*l.points[0][1:3])) == end
+        # The head is a trace itself, or a strip without one has a trace on its first row.
+        dotted = any(n.trace and not n.flick and (n.tick, *span(n.cell, n.width)) == end for n in self.source.notes)
+        if not any(l.kind != 'GUIDE' and (l.trace_head or dotted and not l.head) and (l.tick, *span(*l.points[0][1:3])) == end
                    for l in self.source.longs):
             raise ValueError(f'no original trace head on {dest} at {m}+{ticks} ticks')
         dots = {}

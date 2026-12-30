@@ -1692,6 +1692,24 @@ class Edits(Charts):
         self.assertEqual(c.longs[0].last, 480)
         self.assertFalse(c.longs[0].ex)
 
+    def test_a_tap_sweeps_onto_a_trace_that_opens_a_headless_strip(self):
+        s, e = Score(), Edit(Chart())
+        s.tap(1, 4, 4)
+        s.chain((1, 4, 4), (1+8/RES, 0, 3), guide=True)
+        s.trace(1+4/RES, 2, 3)
+        s.trace(1+8/RES, 0, 3)
+        s.chain((1+8/RES, 0, 3), (1.25, 0, 3))
+        s.notes[-2].update(noteBaseType=9)
+        p = e.source = self.pjsk(s)
+        self.assertFalse(next(l for l in p.longs if l.kind != 'GUIDE').head)
+        e.add('TAP', 1, 5, 6)
+        e.hold(1+8/RES, 1.25, 0, 4, ex=True)
+        e.lead_in(1, 5, 8, 0)
+        l, = e.c.longs
+        self.assertEqual([(t, x, w) for t, x, w, show in l.points if show],
+                         [(384, 5, 6), (388, 3, 4), (392, 0, 4), (480, 0, 4)])
+        self.assertFalse(l.ex or e.c.notes)
+
     def test_named_sweeps_keep_both_hands_and_reject_a_lift_or_a_real_head(self):
         s, e = Score(), Edit(Chart())
         for start, middle, end in ((0, 2, 3), (9, 7, 6)):
