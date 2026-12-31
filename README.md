@@ -146,6 +146,8 @@ python3 tools/card.py out.png charts/0448_append.c2s        # 一张图：难在
 
 ### 其他工具
 
+改谱后用 `python3 tools/retest.py --base HEAD~1` 生成[离线试打清单](docs/retest.md)，可合并测试站的标记、记录实机结论并导出待改项。
+
 - `stats.py`：统计一批 c2s 的写法，也可以看某张谱处在什么位置。
 - `marks.py`：读取网页播放器「标记」按钮复制出来的清单，列出每个位置附近的键。
 - `constants.py`：算出全部谱面的定数，发布时一起带上。
